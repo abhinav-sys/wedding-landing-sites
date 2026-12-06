@@ -1,0 +1,133 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --background: #0b1f18;
+  --foreground: #f7f1e6;
+  --forest: #1a3c32;
+  --forest-deep: #0b1f18;
+  --forest-soft: #2a5246;
+  --forest-mist: #dce9df;
+  --gold: #c5a059;
+  --gold-soft: #e8d5a8;
+  --gold-bright: #dfc27a;
+  --ivory: #fdfbf7;
+  --ink: #1c1712;
+  --font-cinzel: "Cinzel Decorative", serif;
+  --font-great-vibes: "Great Vibes", cursive;
+  --font-playfair: "Playfair Display", serif;
+  --font-cormorant: "Cormorant Garamond", serif;
+  --font-lora: "Lora", serif;
+  --font-montserrat: "Montserrat", sans-serif;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    color: var(--foreground);
+    background: var(--background);
+    font-family: var(--font-montserrat), sans-serif;
+    min-height: 100vh;
+  }
+
+  ::selection {
+    background: rgba(197, 160, 89, 0.35);
+    color: #fff;
+  }
+}
+
+@layer components {
+  .kalash-shell {
+    @apply relative min-h-screen overflow-x-hidden bg-forest-glow text-foreground;
+  }
+
+  .kalash-shell::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    background-image: radial-gradient(
+        circle at 1px 1px,
+        rgba(197, 160, 89, 0.12) 1px,
+        transparent 0
+      );
+    background-size: 28px 28px;
+    opacity: 0.45;
+    z-index: 0;
+  }
+
+  .kalash-shell > * {
+    position: relative;
+    z-index: 1;
+  }
+
+  .brand-mark {
+    @apply font-display tracking-[0.18em] uppercase text-gold;
+  }
+
+  .brand-script {
+    @apply font-script text-gold-soft;
+  }
+
+  .btn-gold {
+    @apply inline-flex items-center justify-center gap-2 rounded-sm bg-gold px-6 py-3 text-sm font-medium tracking-wide text-forest-deep transition hover:bg-gold-bright focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gold;
+  }
+
+  .btn-ghost {
+    @apply inline-flex items-center justify-center gap-2 rounded-sm border bg-transparent px-6 py-3 text-sm font-medium tracking-wide text-gold-soft transition hover:border-gold;
+    border-color: rgba(197, 160, 89, 0.4);
+  }
+
+  .btn-ghost:hover {
+    background: rgba(197, 160, 89, 0.1);
+  }
+
+  .section-label {
+    @apply mb-3 font-display text-xs uppercase tracking-[0.28em] text-gold;
+  }
+
+  .panel {
+    @apply backdrop-blur-md;
+    border: 1px solid rgba(197, 160, 89, 0.2);
+    background: rgba(26, 60, 50, 0.6);
+  }
+}
+
+@layer utilities {
+  .text-balance {
+    text-wrap: balance;
+  }
+}
+
+@keyframes kalash-fall {
+  0% {
+    transform: translateY(-10vh) rotate(0deg);
+    opacity: 0;
+  }
+  10% {
+    opacity: 0.8;
+  }
+  100% {
+    transform: translateY(110vh) rotate(360deg);
+    opacity: 0;
+  }
+}
+
+.kalash-petal {
+  animation-name: kalash-fall;
+  animation-timing-function: linear;
+  animation-iteration-count: infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .kalash-petal,
+  .animate-floaty,
+  .animate-fade-up,
+  .animate-shimmer {
+    animation: none !important;
+  }
+}

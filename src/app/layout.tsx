@@ -1,0 +1,89 @@
+import type { Metadata } from "next";
+import {
+  Cinzel_Decorative,
+  Cormorant_Garamond,
+  Great_Vibes,
+  Lora,
+  Montserrat,
+  Playfair_Display,
+} from "next/font/google";
+import "./globals.css";
+
+const greatVibes = Great_Vibes({
+  weight: "400",
+  subsets: ["latin"],
+  variable: "--font-great-vibes",
+  display: "swap",
+});
+
+const cinzel = Cinzel_Decorative({
+  weight: ["400", "700"],
+  subsets: ["latin"],
+  variable: "--font-cinzel",
+  display: "swap",
+});
+
+const playfair = Playfair_Display({
+  subsets: ["latin"],
+  variable: "--font-playfair",
+  display: "swap",
+});
+
+const cormorant = Cormorant_Garamond({
+  weight: ["400", "500", "600", "700"],
+  subsets: ["latin"],
+  variable: "--font-cormorant",
+  display: "swap",
+});
+
+const lora = Lora({
+  subsets: ["latin"],
+  variable: "--font-lora",
+  display: "swap",
+});
+
+const montserrat = Montserrat({
+  subsets: ["latin"],
+  variable: "--font-montserrat",
+  display: "swap",
+});
+
+export const metadata: Metadata = {
+  title: {
+    default: "Kalash · कलश — Premium Indian Wedding Invitations",
+    template: "%s · Kalash",
+  },
+  description:
+    "Kalash (कलश) — elegant digital wedding invitations for Indian celebrations. Templates, RSVP, and WhatsApp-ready sharing from ₹999.",
+  keywords: [
+    "Indian wedding invitation",
+    "digital wedding card",
+    "Kalash",
+    "कलश",
+    "online wedding website",
+    "RSVP",
+  ],
+  openGraph: {
+    title: "Kalash · कलश",
+    description:
+      "Premium Indian wedding invitation websites — live in minutes, from ₹999.",
+    locale: "en_IN",
+    type: "website",
+  },
+};
+
+export default function RootLayout({
+  children,
+}: Readonly<{
+  children: React.ReactNode;
+}>) {
+  return (
+    <html lang="en">
+      <body
+        className={`${greatVibes.variable} ${cinzel.variable} ${playfair.variable} ${cormorant.variable} ${lora.variable} ${montserrat.variable} antialiased`}
+      >
+        {children}
+      </body>
+    </html>
+  );
+}
