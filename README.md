@@ -1,36 +1,93 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Kalash · कलश
 
-## Getting Started
+Premium animated Indian wedding invitation websites — **₹999** per site.
 
-First, run the development server:
+Built for Abhinav (India). Runs on free tiers: local JSON store out of the box, optional Supabase + Razorpay + Vercel.
+
+## Quick start (local, zero cloud cost)
 
 ```bash
+npm install
+cp .env.example .env.local
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Open [http://localhost:3000](http://localhost:3000).
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+### Demo flow
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+1. Landing → **Templates** → **View live demo** (`/demo/royal-temple`, etc.)
+2. **Login** → **Continue with demo**
+3. Dashboard → create wedding → edit with live preview
+4. Template & Pay → **Pay with Razorpay (test)** (auto-marks paid when keys are empty)
+5. Open `/w/your-slug` — watermark gone when paid
+6. Submit RSVP on the live site → Dashboard → RSVPs → CSV export
+7. Admin: login magic-link as `ADMIN_EMAIL` (default `abhinav.soni@inchbrick.com`) → `/admin`
 
-## Learn More
+Seeded demos: `/w/demo-royal-temple`, `/w/demo-peacock-garden`, `/w/demo-rajasthani-palace`, `/w/demo-kerala-temple`, `/w/demo-minimal-floral`, `/w/demo-anand-karaj`.
 
-To learn more about Next.js, take a look at the following resources:
+## Scripts
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+- `npm run dev` — development server
+- `npm run build` / `npm start` — production
+- `npm run lint` / `npm run typecheck`
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+## Stack
 
-## Deploy on Vercel
+- Next.js App Router + Tailwind + Framer Motion
+- Local `.data/db.json` store (no monthly fee)
+- Optional Supabase (schema in `supabase/migrations/001_init.sql`)
+- Razorpay test mode + manual UPI/UTR admin approval
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+## Free deployment (solo founder)
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+### 1. Supabase (optional)
+
+1. Create a free project at [supabase.com](https://supabase.com)
+2. SQL Editor → paste `supabase/migrations/001_init.sql`
+3. Auth → enable Email magic link (and Google if desired)
+4. Storage → create public bucket `wedding-photos`
+5. Copy URL + anon key + service role into Vercel env vars
+
+Until Supabase is wired, the app uses the local JSON store (fine for Vercel only if you attach a durable store — prefer Supabase for production).
+
+### 2. Razorpay
+
+1. Create account → **Test mode** keys
+2. Set `RAZORPAY_KEY_ID`, `RAZORPAY_KEY_SECRET`, `NEXT_PUBLIC_RAZORPAY_KEY_ID`
+3. Webhook URL: `https://YOUR_DOMAIN/api/payments/razorpay/webhook` with `RAZORPAY_WEBHOOK_SECRET`
+4. Without keys, Pay button auto-publishes in test stub mode (local demos)
+
+### 3. UPI manual path
+
+Set `NEXT_PUBLIC_UPI_ID` (and optional QR image later). Customers submit UTR → you approve in `/admin`.
+
+### 4. Vercel
+
+1. Push this repo to GitHub
+2. Import on [vercel.com](https://vercel.com) (Hobby free)
+3. Add env vars from `.env.example`
+4. Deploy
+
+Netlify: same Next.js app via `@netlify/plugin-nextjs` or OpenNext.
+
+### 5. Admin
+
+Set `ADMIN_EMAIL` to your email. Sign in via magic link (local mode prints the link on the login page).
+
+## Templates (6)
+
+| ID | Name |
+| ---- | ---- |
+| `royal-temple` | Royal Temple |
+| `peacock-garden` | Peacock Garden |
+| `rajasthani-palace` | Rajasthani Palace |
+| `kerala-temple` | Kerala Temple |
+| `minimal-floral` | Minimal Floral |
+| `anand-karaj` | Anand Karaj (Punjabi/Sikh-friendly) |
+
+All share one `WeddingData` schema — switch templates anytime.
+
+## License notes
+
+See `ASSETS_LICENSES.md`.
