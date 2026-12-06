@@ -1,82 +1,70 @@
-import { createHmac, timingSafeEqual } from "crypto";
 import { NextRequest } from "next/server";
-import { markPaid, listWeddings } from "@/lib/store";
+import { finalizeWeddingPayment } from "@/lib/checkout";
 import { jsonError, jsonOk } from "@/lib/http";
-
-function verifySignature(body: string, signature: string, secret: string) {
-  const expected = createHmac("sha256", secret).update(body).digest("hex");
-  const a = Buffer.from(expected);
-  const b = Buffer.from(signature);
-  if (a.length !== b.length) return false;
-  return timingSafeEqual(a, b);
-}
+import {
+  amountsMatch,
+  isCaptureEvent,
+  isRefundEvent,
+  parseRazorpayWebhook,
+  verifyWebhookSignature,
+} from "@/lib/payments";
+import { getWeddingById, listWeddings, refundWedding } from "@/lib/store";
 
 export async function POST(req: NextRequest) {
   try {
     const raw = await req.text();
-    const secret = process.env.RAZORPAY_WEBHOOK_SECRET;
+    const secret = process.env.RAZORPAY_WEBHOOK_SECRET || "";
     const signature = req.headers.get("x-razorpay-signature") || "";
 
-    if (secret) {
-      if (!signature || !verifySignature(raw, signature, secret)) {
-        return jsonError("Invalid signature", 401);
+    if (!secret) {
+      if (process.env.NODE_ENV === "production") {
+        return jsonError("Webhook secret is not configured", 503);
       }
+    } else if (!verifyWebhookSignature(raw, signature, secret)) {
+      return jsonError("Invalid signature", 401);
     }
 
-    const payload = JSON.parse(raw) as {
-      event?: string;
-      payload?: {
-        payment?: {
-          entity?: {
-            id?: string;
-            order_id?: string;
-            notes?: { weddingId?: string };
-          };
-        };
-        order?: {
-          entity?: {
-            id?: string;
-            notes?: { weddingId?: string };
-          };
-        };
-      };
-    };
+    const payload = JSON.parse(raw) as unknown;
+    const parsed = parseRazorpayWebhook(payload);
+    if (!parsed) return jsonOk({ ok: true, accepted: true, marked: false });
 
-    const payment = payload.payload?.payment?.entity;
-    const order = payload.payload?.order?.entity;
-    let weddingId =
-      payment?.notes?.weddingId || order?.notes?.weddingId || "";
-
-    if (!weddingId && (payment?.order_id || order?.id)) {
-      const orderId = payment?.order_id || order?.id || "";
+    let weddingId = parsed.weddingId;
+    if (!weddingId && parsed.orderId) {
       const weddings = await listWeddings();
-      const match = weddings.find((w) => w.razorpayOrderId === orderId);
-      weddingId = match?.id || "";
+      weddingId = weddings.find((wedding) => wedding.razorpayOrderId === parsed.orderId)?.id || "";
     }
-
     if (!weddingId) {
-      // Accept test webhooks without a resolvable wedding.
-      return jsonOk({
-        ok: true,
-        accepted: true,
-        marked: false,
-        testMode: !secret,
-        message: "Webhook accepted; no wedding matched.",
-      });
+      return jsonOk({ ok: true, accepted: true, marked: false, message: "No wedding matched." });
     }
 
-    await markPaid(weddingId, {
-      method: "razorpay",
-      paymentId: payment?.id,
-      orderId: payment?.order_id || order?.id,
-    });
+    const wedding = await getWeddingById(weddingId);
+    if (!wedding) return jsonOk({ ok: true, accepted: true, marked: false });
 
+    if (isRefundEvent(parsed.event)) {
+      await refundWedding(weddingId, parsed.event);
+      return jsonOk({ ok: true, accepted: true, refunded: true, weddingId });
+    }
+
+    if (!isCaptureEvent(parsed.event)) {
+      return jsonOk({ ok: true, accepted: true, ignored: parsed.event });
+    }
+
+    if (!amountsMatch(wedding.amountPaise, parsed.amountPaise)) {
+      return jsonError("Amount does not match the order", 400);
+    }
+
+    const result = await finalizeWeddingPayment(weddingId, {
+      method: "razorpay",
+      paymentId: parsed.paymentId,
+      orderId: parsed.orderId,
+      amountPaise: wedding.amountPaise || parsed.amountPaise,
+    });
     return jsonOk({
       ok: true,
       accepted: true,
-      marked: true,
+      marked: Boolean(result?.fresh),
+      duplicate: result ? !result.fresh : false,
       weddingId,
-      testMode: !secret,
     });
   } catch {
     return jsonError("Webhook processing failed", 500);

@@ -182,6 +182,22 @@ export const TEMPLATE_META: Record<
     accent: "#C45C26",
     previewGradient: "from-[#FFF8F0] via-[#F5D9B8] to-[#E8B57A]",
   },
+  "lotus-pond": {
+    id: "lotus-pond",
+    name: "Lotus Pond",
+    hindiName: "कमल सरोवर",
+    blurb: "An elephant in a lotus pond, a pavilion, and pink water lilies.",
+    accent: "#3E6B58",
+    previewGradient: "from-[#F8FBFC] via-[#E5F2EE] to-[#F3D5DF]",
+  },
+  "mughal-marble": {
+    id: "mughal-marble",
+    name: "Mughal Marble",
+    hindiName: "संगमरमर",
+    blurb: "White marble, jaali screens, and a charbagh garden in pietra dura.",
+    accent: "#1F6B5A",
+    previewGradient: "from-[#F7F4EF] via-[#EFE6DA] to-[#E4EFE9]",
+  },
 };
 
 export const TEMPLATE_LIST = Object.values(TEMPLATE_META);

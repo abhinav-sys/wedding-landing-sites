@@ -78,7 +78,9 @@ function LoginForm() {
           <p className="mt-4 border border-red-400/30 bg-red-950/30 px-4 py-3 text-sm text-red-200">
             {error === "invalid_token"
               ? "That magic link is invalid or expired."
-              : "Sign-in link problem. Please try again."}
+              : error === "google_unconfigured"
+                ? "Google sign-in needs Supabase Auth to be configured."
+                : "Sign-in link problem. Please try again."}
           </p>
         )}
 
@@ -107,6 +109,10 @@ function LoginForm() {
             {magicUrl}
           </a>
         )}
+
+        <a href="/api/auth/google" className="btn-ghost mt-4 w-full text-center">
+          Continue with Google
+        </a>
 
         <div className="my-8 flex items-center gap-4 text-xs uppercase tracking-[0.2em] text-gold/50">
           <span className="h-px flex-1 bg-gold/20" />

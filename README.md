@@ -1,93 +1,153 @@
 # Kalash · कलश
 
-Premium animated Indian wedding invitation websites — **₹999** per site.
+Premium Indian wedding invitation websites. **₹999 once per site.** No monthly fee if you stay on the free tiers below.
 
-Built for Abhinav (India). Runs on free tiers: local JSON store out of the box, optional Supabase + Razorpay + Vercel.
+Abhinav can run this alone: Supabase (database, magic-link and Google login, photo storage), Razorpay (card/UPI checkout), Resend (receipts), and Vercel or Netlify (hosting). Until those keys exist, the app still runs on a local JSON file so you can click through the whole product.
 
-## Quick start (local, zero cloud cost)
+## What a couple gets
+
+- Eight templates (temple, peacock garden, Rajasthani palace, Kerala, floral, Anand Karaj, lotus pond, Mughal marble)
+- Envelope opening, falling petals, parallax, countdown, timeline, 3D photo gallery, RSVP, map, WhatsApp, music toggle
+- Live editor with a preview beside the form
+- Razorpay Checkout popup, or a UPI QR plus UTR that an admin approves
+
+## What a referrer gets
+
+Everyone has a code and a link. When a new customer pays ₹999 through that code, the referrer earns a commission. See [docs/REFERRALS.md](docs/REFERRALS.md).
+
+- Phase 1: **₹299** per paid referral
+- Phase 2: **₹499** per paid referral
+- Default rule: Phase 1 for a referrer’s first 10 paid referrals, Phase 2 after that
+- An admin can force every new sale onto Phase 1 or Phase 2
+- Earnings sit as pending for 7 days (refund window), then become approved
+- The referrer requests a payout to a UPI ID. Admin approves it and marks it paid
+- No self-referral. One commission per paid wedding. A refund reverses the commission
+
+## Scripts
 
 ```bash
-npm install
+npm ci          # or npm install
+npm run dev     # http://localhost:3000
+npm run test
+npm run typecheck
+npm run lint
+npm run build
+```
+
+## Try it locally (no accounts)
+
+```bash
 cp .env.example .env.local
 npm run dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000).
+1. Open `/templates` and a `/demo/...` page. The first screen is an envelope. Press **Open invitation**.
+2. `/login` → **Continue with demo**.
+3. Dashboard → edit a site. The preview updates as you type.
+4. Template & Pay → **Pay ₹999 with Razorpay**. Without keys, a test popup uses the same publish path as a real payment.
+5. Open `/w/<slug>`, send an RSVP, then Dashboard → RSVPs.
+6. Dashboard → Referrals. The demo user’s code is `DEMO01` after the first boot.
+7. In a private window, open `/?ref=DEMO01`, sign in with a **new email** (the magic link is shown on the page when Resend is empty), create a site, and pay.
+8. Back as the demo user, the ledger shows **₹299 pending**.
+9. Admin: on `/login`, email `ADMIN_EMAIL` (see `.env.example`). The page shows the magic link. Open it, then `/admin`. Set the refund window to `0` days and save if you want to unlock earnings immediately, approve the payout, then set the window back to `7`.
 
-### Demo flow
+Seeded public demos (created on first local boot): `/w/demo-royal-temple` and the same pattern for every template, including `lotus-pond` and `mughal-marble`.
 
-1. Landing → **Templates** → **View live demo** (`/demo/royal-temple`, etc.)
-2. **Login** → **Continue with demo**
-3. Dashboard → create wedding → edit with live preview
-4. Template & Pay → **Pay with Razorpay (test)** (auto-marks paid when keys are empty)
-5. Open `/w/your-slug` — watermark gone when paid
-6. Submit RSVP on the live site → Dashboard → RSVPs → CSV export
-7. Admin: login magic-link as `ADMIN_EMAIL` (default `abhinav.soni@inchbrick.com`) → `/admin`
+The local database is `.data/db.json`. It is not safe for more than one server. Use Supabase before real customers.
 
-Seeded demos: `/w/demo-royal-temple`, `/w/demo-peacock-garden`, `/w/demo-rajasthani-palace`, `/w/demo-kerala-temple`, `/w/demo-minimal-floral`, `/w/demo-anand-karaj`.
+## Free deployment for one founder
 
-## Scripts
+You do not need a paid plan on any of these to launch. Stay inside each product’s free quota.
 
-- `npm run dev` — development server
-- `npm run build` / `npm start` — production
-- `npm run lint` / `npm run typecheck`
+### 1. Supabase
 
-## Stack
+1. Create a project at [supabase.com](https://supabase.com) (free).
+2. SQL editor: run `supabase/migrations/001_init.sql`, then `supabase/migrations/002_referrals_rls.sql`.
+3. Storage: the second migration creates a public bucket named `wedding-media`.
+4. Authentication → Providers → Email. Turn on email magic links. Add your site URL to **Redirect URLs**, including `https://YOUR_DOMAIN/api/auth/supabase/callback`.
+5. Authentication → Providers → Google. Create a Google OAuth client and paste the client id and secret. Authorized redirect URI is the one Supabase shows (it ends with `/auth/v1/callback`).
+6. Project settings → API: copy the project URL, the `anon` key, and the `service_role` key.
 
-- Next.js App Router + Tailwind + Framer Motion
-- Local `.data/db.json` store (no monthly fee)
-- Optional Supabase (schema in `supabase/migrations/001_init.sql`)
-- Razorpay test mode + manual UPI/UTR admin approval
+Put them in the host’s environment (never commit the service role key):
 
-## Free deployment (solo founder)
+```
+NEXT_PUBLIC_SUPABASE_URL=
+NEXT_PUBLIC_SUPABASE_ANON_KEY=
+SUPABASE_SERVICE_ROLE_KEY=
+```
 
-### 1. Supabase (optional)
-
-1. Create a free project at [supabase.com](https://supabase.com)
-2. SQL Editor → paste `supabase/migrations/001_init.sql`
-3. Auth → enable Email magic link (and Google if desired)
-4. Storage → create public bucket `wedding-photos`
-5. Copy URL + anon key + service role into Vercel env vars
-
-Until Supabase is wired, the app uses the local JSON store (fine for Vercel only if you attach a durable store — prefer Supabase for production).
+When all three are set, the app stops using `.data/db.json`. If only some are set, the app refuses to boot so you do not silently split data.
 
 ### 2. Razorpay
 
-1. Create account → **Test mode** keys
-2. Set `RAZORPAY_KEY_ID`, `RAZORPAY_KEY_SECRET`, `NEXT_PUBLIC_RAZORPAY_KEY_ID`
-3. Webhook URL: `https://YOUR_DOMAIN/api/payments/razorpay/webhook` with `RAZORPAY_WEBHOOK_SECRET`
-4. Without keys, Pay button auto-publishes in test stub mode (local demos)
+1. Create a Razorpay account and finish KYC before live payments. Test mode works before KYC.
+2. Settings → API keys. Generate **test** keys first (`rzp_test_...`).
+3. Settings → Webhooks. URL: `https://YOUR_DOMAIN/api/payments/razorpay/webhook`. Events: `payment.captured` and `refund.processed`. Copy the webhook secret.
+4. Env:
 
-### 3. UPI manual path
+```
+RAZORPAY_KEY_ID=
+RAZORPAY_KEY_SECRET=
+RAZORPAY_WEBHOOK_SECRET=
+NEXT_PUBLIC_RAZORPAY_KEY_ID=   # same as RAZORPAY_KEY_ID, safe to expose
+```
 
-Set `NEXT_PUBLIC_UPI_ID` (and optional QR image later). Customers submit UTR → you approve in `/admin`.
+Checkout is the Razorpay popup. The server creates the order, the browser pays, then `/api/weddings/[id]/pay/razorpay/verify` checks the signature. The webhook does the same job if the browser closes early. The same payment id cannot mark a wedding paid twice.
 
-### 4. Vercel
+Without keys, local dev shows a labelled test popup. A production deploy without keys will not auto-mark sites as paid. Couples can still pay by UPI and wait for admin approval.
 
-1. Push this repo to GitHub
-2. Import on [vercel.com](https://vercel.com) (Hobby free)
-3. Add env vars from `.env.example`
-4. Deploy
+Manual UPI uses `NEXT_PUBLIC_UPI_ID` and shows a QR.
 
-Netlify: same Next.js app via `@netlify/plugin-nextjs` or OpenNext.
+### 3. Resend (receipts and, if you are not on Supabase, magic links)
+
+1. [resend.com](https://resend.com) free tier.
+2. Verify a domain when you have one. Until then, Resend’s onboarding sender only delivers to your own address.
+3. Env: `RESEND_API_KEY` and `EMAIL_FROM` (for example `Kalash <hello@yourdomain.com>`).
+
+Supabase sends its own magic-link and Google emails. Resend sends the payment receipt either way.
+
+### 4. Vercel or Netlify
+
+**Vercel**
+
+1. Import the GitHub repo.
+2. Framework preset: Next.js. Node 22 (`.nvmrc`).
+3. Add every variable from `.env.example` that you use. Set `NEXT_PUBLIC_APP_URL` to the real `https://` URL. Set `AUTH_SECRET` to a long random string (`openssl rand -base64 32`).
+4. Deploy. After the first URL exists, add it in Supabase redirect URLs and in the Razorpay webhook.
+
+**Netlify**
+
+1. New site from Git. Build command `npm run build`. Publish directory `.next` is handled by the Next.js runtime on Netlify (use the Next.js plugin / OpenNext if Netlify asks).
+2. Same environment variables as Vercel.
+3. Node version 22.
+
+Custom domain: add it in the host, point DNS, then change `NEXT_PUBLIC_APP_URL`, Supabase redirects, and the Razorpay webhook to that domain.
 
 ### 5. Admin
 
-Set `ADMIN_EMAIL` to your email. Sign in via magic link (local mode prints the link on the login page).
+`ADMIN_EMAIL` is the address that becomes `admin` on first sign-in. Sign in with that email, open `/admin`, and you can approve UPI, refund (which reverses commission and unpublishes), edit phase settings, and mark payouts paid.
 
-## Templates (6)
+## Environment
 
-| ID | Name |
-| ---- | ---- |
-| `royal-temple` | Royal Temple |
-| `peacock-garden` | Peacock Garden |
-| `rajasthani-palace` | Rajasthani Palace |
-| `kerala-temple` | Kerala Temple |
-| `minimal-floral` | Minimal Floral |
-| `anand-karaj` | Anand Karaj (Punjabi/Sikh-friendly) |
+Every variable is listed in `.env.example`.
 
-All share one `WeddingData` schema — switch templates anytime.
+| Variable | Needed for |
+| --- | --- |
+| `AUTH_SECRET` | Session cookie. Required in production. |
+| `ADMIN_EMAIL` | Who can open `/admin` |
+| `NEXT_PUBLIC_APP_URL` | Links in emails, sitemap, Razorpay return |
+| `NEXT_PUBLIC_UPI_ID` | Manual UPI QR |
+| Supabase trio | Real database, auth, storage |
+| Razorpay trio + public key | Real checkout and webhooks |
+| `RESEND_API_KEY`, `EMAIL_FROM` | Receipts |
 
-## License notes
+## Cloud agent
 
-See `ASSETS_LICENSES.md`.
+`.cursor/environment.json` installs dependencies and starts the dev server on port 3000. Node is pinned in `.nvmrc`.
+
+## Notes
+
+- Research on starters and the ₹999 market: [docs/RESEARCH.md](docs/RESEARCH.md)
+- Referral rules: [docs/REFERRALS.md](docs/REFERRALS.md)
+- Licences for art, fonts, and photos: [ASSETS_LICENSES.md](ASSETS_LICENSES.md)
+- Do not commit `.env.local` or `.data/`

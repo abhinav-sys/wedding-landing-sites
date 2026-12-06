@@ -3,6 +3,7 @@ import { notFound, redirect } from "next/navigation";
 import { WeddingEditor } from "@/components/dashboard/WeddingEditor";
 import { SiteHeader } from "@/components/marketing/SiteHeader";
 import { getSession } from "@/lib/auth";
+import { readReferralCookie } from "@/lib/referral-cookie";
 import { getWeddingById } from "@/lib/store";
 
 export default async function WeddingEditPage({
@@ -13,7 +14,10 @@ export default async function WeddingEditPage({
   const session = await getSession();
   if (!session) redirect("/login?next=/dashboard");
   const { id } = await params;
-  const wedding = await getWeddingById(id);
+  const [wedding, suggestedReferralCode] = await Promise.all([
+    getWeddingById(id),
+    readReferralCookie(),
+  ]);
   if (!wedding) notFound();
   if (wedding.userId !== session.id && session.role !== "admin") {
     redirect("/dashboard");
@@ -27,7 +31,7 @@ export default async function WeddingEditPage({
           ← Back to dashboard
         </Link>
         <div className="mt-4">
-          <WeddingEditor wedding={wedding} />
+          <WeddingEditor wedding={wedding} suggestedReferralCode={suggestedReferralCode} />
         </div>
       </main>
     </div>

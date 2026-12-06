@@ -2,15 +2,29 @@ import Link from "next/link";
 import { redirect } from "next/navigation";
 import { AdminActions } from "@/components/admin/AdminActions";
 import { SiteHeader } from "@/components/marketing/SiteHeader";
+import { ReferralAdmin } from "@/components/admin/ReferralAdmin";
 import { getSession } from "@/lib/auth";
-import { listRsvps, listUsers, listWeddings } from "@/lib/store";
+import {
+  adminRevenue,
+  getReferralSettings,
+  listPayouts,
+  listRsvps,
+  listUsers,
+  listWeddings,
+} from "@/lib/store";
 
 export default async function AdminPage() {
   const session = await getSession();
   if (!session) redirect("/login?next=/admin");
   if (session.role !== "admin") redirect("/dashboard");
 
-  const [users, weddings] = await Promise.all([listUsers(), listWeddings()]);
+  const [users, weddings, revenue, settings, payouts] = await Promise.all([
+    listUsers(),
+    listWeddings(),
+    adminRevenue(),
+    getReferralSettings(),
+    listPayouts(),
+  ]);
   const pending = weddings.filter((w) => w.paymentStatus === "upi_pending");
 
   const rsvpCounts = await Promise.all(
@@ -25,8 +39,16 @@ export default async function AdminPage() {
         <p className="section-label">Owner · Abhinav</p>
         <h1 className="font-playfair text-4xl text-ivory">Admin</h1>
         <p className="mt-2 text-sm text-gold-soft/70">
-          {users.length} users · {weddings.length} weddings · {pending.length} UPI pending
+          {revenue.users} users · {revenue.weddings} weddings · {pending.length} UPI pending · gross ₹
+          {Math.round(revenue.grossPaise / 100).toLocaleString("en-IN")} · commissions pending ₹
+          {Math.round(revenue.pendingCommissionPaise / 100)} · approved ₹
+          {Math.round(revenue.approvedCommissionPaise / 100)} · paid out ₹
+          {Math.round(revenue.paidCommissionPaise / 100)}
         </p>
+
+        <div className="mt-8">
+          <ReferralAdmin settings={settings} payouts={payouts} users={users} />
+        </div>
 
         <section className="panel mt-8 p-5">
           <h2 className="font-display text-xs uppercase tracking-[0.25em] text-gold">
@@ -97,7 +119,8 @@ export default async function AdminPage() {
           <ul className="mt-3 space-y-2 text-sm text-ivory/85">
             {users.map((u) => (
               <li key={u.id}>
-                {u.email} · {u.role} · {u.name || "—"}
+                {u.email} · {u.role} · {u.name || "—"} · code {u.referralCode || "—"} · referred{" "}
+                {u.referredByUserId || "—"}
               </li>
             ))}
           </ul>

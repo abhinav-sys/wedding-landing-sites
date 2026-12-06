@@ -9,8 +9,10 @@ import {
 import { Petals } from "@/components/effects/Petals";
 import { Reveal } from "@/components/effects/Reveal";
 import { Countdown } from "@/components/wedding/Countdown";
+import { EnvelopeIntro } from "@/components/wedding/EnvelopeIntro";
 import { MusicToggle } from "@/components/wedding/MusicToggle";
 import { PhotoCarousel } from "@/components/wedding/PhotoCarousel";
+import { ScrollStage } from "@/components/wedding/ScrollStage";
 import { RsvpForm } from "@/components/wedding/RsvpForm";
 import { Timeline } from "@/components/wedding/Timeline";
 import type { TemplateId, WeddingData, WeddingRecord } from "@/lib/schema";
@@ -56,6 +58,13 @@ export default function WeddingSite({
   const liveSlug = slug || wedding?.slug;
 
   return (
+    <EnvelopeIntro
+      theme={theme}
+      groom={data.groomName}
+      bride={data.brideName}
+      preview={preview}
+    >
+    <ScrollStage disabled={preview}>
     <div
       className="relative min-h-screen overflow-x-hidden"
       style={{
@@ -130,8 +139,39 @@ export default function WeddingSite({
           </p>
         </Reveal>
 
-        <div className="relative z-10 mt-6">
+        <div className="relative z-10 mt-6" data-parallax data-speed="-8">
           <HeroArt theme={theme} />
+        </div>
+        <div
+          className="pointer-events-none absolute inset-x-0 bottom-0 h-24"
+          data-parallax
+          data-speed="6"
+          style={{
+            background: `linear-gradient(transparent, ${theme.ivory})`,
+          }}
+        />
+      </section>
+
+      <section className="px-4 py-10">
+        <div className="mx-auto max-w-xl text-center">
+          <p className="text-[11px] uppercase tracking-[0.32em]" style={{ color: theme.gold }}>
+            Under the golden arch
+          </p>
+          <svg viewBox="0 0 640 180" className="mx-auto mt-3 w-full" aria-hidden>
+            <path
+              d="M40 170 V70 Q320 -10 600 70 V170"
+              fill="none"
+              stroke={theme.gold}
+              strokeWidth="3"
+            />
+            <path d="M250 150 V90 H270 V150" fill={theme.brown} opacity="0.75" />
+            <path d="M360 150 V90 H380 V150" fill={theme.terracotta} opacity="0.8" />
+            <circle cx="260" cy="82" r="10" fill={theme.gold} />
+            <circle cx="370" cy="82" r="10" fill={theme.pink} />
+          </svg>
+          <p className="text-sm opacity-70">
+            {data.groomName} and {data.brideName} walk in together.
+          </p>
         </div>
       </section>
 
@@ -370,7 +410,9 @@ export default function WeddingSite({
 
       {/* FOOTER ART */}
       <footer className="pt-6">
-        <ThemeFooter theme={theme} />
+        <div data-parallax data-speed="-4">
+          <ThemeFooter theme={theme} />
+        </div>
         <p
           className="bg-[#3E2723] py-4 text-center text-xs tracking-[0.2em] text-[#FDFBF7]/80"
         >
@@ -378,5 +420,7 @@ export default function WeddingSite({
         </p>
       </footer>
     </div>
+    </ScrollStage>
+    </EnvelopeIntro>
   );
 }

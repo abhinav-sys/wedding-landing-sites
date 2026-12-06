@@ -36,7 +36,7 @@ export default async function PublishedWeddingPage({ params }: Props) {
 
   // Allow draft preview via direct slug for owners in unpaid state with watermark.
   // Unpublished + unpaid still renders with watermark for share-before-pay flows.
-  const showWatermark = wedding.paymentStatus !== "paid";
+  const showWatermark = wedding.paymentStatus !== "paid" || wedding.refunded;
 
   return (
     <WeddingSite

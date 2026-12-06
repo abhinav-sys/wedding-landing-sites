@@ -16,9 +16,9 @@ export type ThemeTokens = {
   fontScript: string;
   fontBody: string;
   motifs: {
-    hero: "temple" | "peacock" | "palace" | "kerala" | "floral" | "anand";
-    footer: "elephant" | "lotus" | "diya" | "palms" | "rose" | "marigold";
-    ornaments: "bells" | "toran" | "jharokha" | "lamps" | "petals" | "phulkari";
+    hero: "temple" | "peacock" | "palace" | "kerala" | "floral" | "anand" | "lotus" | "mughal";
+    footer: "elephant" | "lotus" | "diya" | "palms" | "rose" | "marigold" | "jaali";
+    ornaments: "bells" | "toran" | "jharokha" | "lamps" | "petals" | "phulkari" | "pond" | "marble";
   };
 };
 
@@ -124,5 +124,39 @@ export const THEMES: Record<TemplateId, ThemeTokens> = {
     fontScript: "var(--font-great-vibes)",
     fontBody: "var(--font-lora)",
     motifs: { hero: "anand", footer: "marigold", ornaments: "phulkari" },
+  },
+  "lotus-pond": {
+    id: "lotus-pond",
+    ivory: "#F8FBFC",
+    brown: "#1E3330",
+    gold: "#C6A15B",
+    terracotta: "#C47A8A",
+    green: "#3E6B58",
+    pink: "#E7A0B4",
+    heroOverlay: "linear-gradient(180deg,#e7f3f6 0%,#d5ebe4 42%,#f3d5df 100%)",
+    accentSoft: "#E5F2EE",
+    frame: "#3E6B58",
+    cta: "#1E3330",
+    fontDisplay: "var(--font-playfair)",
+    fontScript: "var(--font-great-vibes)",
+    fontBody: "var(--font-cormorant)",
+    motifs: { hero: "lotus", footer: "elephant", ornaments: "pond" },
+  },
+  "mughal-marble": {
+    id: "mughal-marble",
+    ivory: "#F7F4EF",
+    brown: "#2C2420",
+    gold: "#B08D57",
+    terracotta: "#8C3A3A",
+    green: "#1F6B5A",
+    pink: "#D7A3A3",
+    heroOverlay: "linear-gradient(180deg,#fbf8f3 0%,#f0e6d8 48%,#e4efe9 100%)",
+    accentSoft: "#EFE6DA",
+    frame: "#1F6B5A",
+    cta: "#8C3A3A",
+    fontDisplay: "var(--font-cinzel)",
+    fontScript: "var(--font-great-vibes)",
+    fontBody: "var(--font-cormorant)",
+    motifs: { hero: "mughal", footer: "jaali", ornaments: "marble" },
   },
 };

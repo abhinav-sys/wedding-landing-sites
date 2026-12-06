@@ -224,46 +224,106 @@ export function HeroArt({ theme }: { theme: ThemeTokens }) {
       return <FloralHeroArt theme={theme} />;
     case "anand":
       return <AnandHeroArt theme={theme} />;
+    case "lotus":
+      return <LotusHeroArt theme={theme} />;
+    case "mughal":
+      return <MughalHeroArt theme={theme} />;
     default:
       return <TempleHeroArt theme={theme} />;
   }
 }
 
+export function LotusHeroArt({ theme }: { theme: ThemeTokens }) {
+  return (
+    <svg viewBox="0 0 800 360" className="mx-auto w-full max-w-3xl" aria-hidden>
+      <rect width="800" height="360" fill={theme.accentSoft} />
+      <ellipse cx="400" cy="250" rx="280" ry="46" fill="#8ec4cf" opacity="0.55" />
+      <g fill={theme.pink}>
+        <ellipse cx="250" cy="240" rx="28" ry="14" />
+        <ellipse cx="330" cy="255" rx="22" ry="11" />
+        <ellipse cx="470" cy="248" rx="26" ry="12" />
+        <ellipse cx="540" cy="258" rx="18" ry="9" />
+      </g>
+      <path d="M120 220 Q150 140 190 210" fill="none" stroke={theme.green} strokeWidth="8" />
+      <path d="M620 230 Q660 150 700 220" fill="none" stroke={theme.green} strokeWidth="8" />
+      <g transform="translate(330 120)">
+        <path d="M70 130 C40 70 20 40 70 20 C120 40 100 70 70 130 Z" fill="#d5dbdf" />
+        <path d="M40 70 Q10 100 48 120" fill="none" stroke="#b7bec4" strokeWidth="8" strokeLinecap="round" />
+        <circle cx="58" cy="58" r="3" fill={theme.brown} />
+        <path d="M20 40 Q70 10 120 40 L100 55 H40 Z" fill={theme.terracotta} />
+      </g>
+    </svg>
+  );
+}
+
+export function MughalHeroArt({ theme }: { theme: ThemeTokens }) {
+  return (
+    <svg viewBox="0 0 800 360" className="mx-auto w-full max-w-3xl" aria-hidden>
+      <rect width="800" height="360" fill={theme.ivory} />
+      <path d="M180 300 V120 Q400 20 620 120 V300 Z" fill={theme.accentSoft} stroke={theme.green} strokeWidth="3" />
+      <path d="M250 300 V150 Q400 80 550 150 V300" fill={theme.ivory} stroke={theme.gold} strokeWidth="2" />
+      <circle cx="400" cy="150" r="16" fill="none" stroke={theme.terracotta} strokeWidth="2" />
+      <path d="M400 110 V70" stroke={theme.gold} strokeWidth="3" />
+      <circle cx="400" cy="64" r="5" fill={theme.gold} />
+      <g fill={theme.green} opacity="0.35">
+        <circle cx="300" cy="250" r="18" />
+        <circle cx="500" cy="250" r="18" />
+        <rect x="370" y="210" width="60" height="90" fill={theme.brown} opacity="0.25" />
+      </g>
+    </svg>
+  );
+}
+
 export function ElephantFooter({ theme }: { theme: ThemeTokens }) {
   return (
-    <svg viewBox="0 0 900 260" className="mx-auto w-full max-w-4xl" aria-hidden>
-      <rect width="900" height="260" fill={theme.accentSoft} />
-      <ellipse cx="450" cy="210" rx="320" ry="28" fill="#7aa0b5" opacity="0.35" />
-      <g fill={theme.pink}>
-        <ellipse cx="280" cy="200" rx="30" ry="16" />
-        <ellipse cx="340" cy="210" rx="24" ry="12" />
-        <ellipse cx="520" cy="205" rx="28" ry="14" />
-        <ellipse cx="580" cy="215" rx="22" ry="11" />
+    <svg viewBox="0 0 900 280" className="mx-auto w-full max-w-5xl" role="img" aria-label="Elephant standing in a lotus pond">
+      <rect width="900" height="280" fill={theme.accentSoft} />
+      <path d="M0 150 C140 120 220 180 360 150 C500 120 620 190 900 140 L900 280 L0 280 Z" fill={theme.green} opacity="0.18" />
+      <ellipse cx="450" cy="210" rx="340" ry="36" fill="#7eb0c4" opacity="0.45" />
+      <g fill={theme.pink} opacity="0.9">
+        <ellipse cx="180" cy="205" rx="26" ry="12" />
+        <ellipse cx="250" cy="218" rx="18" ry="9" />
+        <ellipse cx="620" cy="208" rx="24" ry="11" />
+        <ellipse cx="700" cy="220" rx="16" ry="8" />
       </g>
-      <g transform="translate(480 40)">
-        <ellipse cx="80" cy="120" rx="70" ry="50" fill="#8a8f86" />
-        <rect x="40" y="70" width="100" height="50" fill={theme.terracotta} />
-        <path d="M40 70 Q90 40 140 70" fill={theme.gold} />
-        <circle cx="30" cy="110" r="22" fill="#8a8f86" />
-        <path d="M18 120 Q0 160 30 170" fill="none" stroke="#8a8f86" strokeWidth="14" strokeLinecap="round" />
-        <circle cx="22" cy="104" r="3" fill={theme.brown} />
+      <g transform="translate(70 70)" fill="none" stroke={theme.gold} strokeWidth="2">
+        <path d="M40 120 V40 Q70 10 100 40 V120" />
+        <path d="M55 120 V55 Q70 35 85 55 V120" />
+        <circle cx="70" cy="28" r="4" fill={theme.gold} />
       </g>
-      <path d="M80 120 Q160 40 200 120" fill="none" stroke={theme.gold} strokeWidth="2" opacity="0.5" />
+      <g transform="translate(520 78)">
+        <ellipse cx="90" cy="110" rx="78" ry="48" fill="#9aa097" />
+        <path d="M30 78 Q90 40 150 78 L140 98 H40 Z" fill={theme.terracotta} />
+        <path d="M36 78 Q90 52 144 78" fill="none" stroke={theme.gold} strokeWidth="4" />
+        <circle cx="48" cy="55" r="8" fill={theme.pink} />
+        <circle cx="70" cy="48" r="7" fill={theme.gold} />
+        <circle cx="92" cy="50" r="7" fill={theme.pink} />
+        <circle cx="18" cy="100" r="26" fill="#9aa097" />
+        <circle cx="10" cy="96" r="3" fill={theme.brown} />
+        <path d="M8 112 Q-16 150 18 168" fill="none" stroke="#9aa097" strokeWidth="12" strokeLinecap="round" />
+        <path d="M18 150 Q36 168 28 180" fill="none" stroke={theme.pink} strokeWidth="3" />
+        <path d="M40 150 V190 M70 155 V195 M110 150 V190 M140 148 V188" stroke="#8d938a" strokeWidth="8" strokeLinecap="round" />
+      </g>
+      <text x="450" y="268" textAnchor="middle" fill={theme.brown} fontSize="13" opacity="0.55">
+        शुभ विवाह
+      </text>
     </svg>
   );
 }
 
 export function ThemeFooter({ theme }: { theme: ThemeTokens }) {
-  if (theme.motifs.footer === "elephant") return <ElephantFooter theme={theme} />;
+  if (theme.motifs.footer === "elephant" || theme.motifs.footer === "lotus") {
+    return <ElephantFooter theme={theme} />;
+  }
   const label =
-    theme.motifs.footer === "lotus"
-      ? "lotus pond"
-      : theme.motifs.footer === "diya"
-        ? "diya glow"
-        : theme.motifs.footer === "palms"
-          ? "palm dusk"
-          : theme.motifs.footer === "rose"
-            ? "rose garden"
+    theme.motifs.footer === "diya"
+      ? "diya glow"
+      : theme.motifs.footer === "palms"
+        ? "palm dusk"
+        : theme.motifs.footer === "rose"
+          ? "rose garden"
+          : theme.motifs.footer === "jaali"
+            ? "marble jaali"
             : "marigold path";
   return (
     <svg viewBox="0 0 900 200" className="mx-auto w-full max-w-4xl" aria-hidden>

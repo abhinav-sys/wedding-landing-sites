@@ -24,6 +24,9 @@ export default async function DashboardPage() {
               Namaste {session.name || session.email.split("@")[0]} — edit anytime, publish when ready.
             </p>
           </div>
+          <Link href="/dashboard/referrals" className="btn-ghost">
+            Referrals
+          </Link>
           {session.role === "admin" && (
             <Link href="/admin" className="btn-ghost">
               Admin panel

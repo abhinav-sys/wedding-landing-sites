@@ -19,7 +19,19 @@ Demo gallery/hero URLs point at [Unsplash](https://unsplash.com/license) images 
 
 ## Music
 
-No copyrighted audio is bundled. Customers may upload/link their own tracks. Leave `musicUrl` empty to hide the music toggle.
+No copyrighted audio is bundled. Customers may upload or paste their own track (stored in Supabase `wedding-media` when configured, or `public/uploads` locally).
+
+If no track is set, the music button plays a quiet sine drone generated in the browser (`MusicToggle`). That tone is original and not a recording of a song.
+
+## Motion libraries
+
+- GSAP and ScrollTrigger are used as the published npm package (`gsap`). Webflow’s GSAP licence allows free use, including the plugins, as of their “GSAP is now 100% free” change. We do not vendor GSAP source.
+- Lenis (`lenis`) is MIT.
+- Framer Motion is MIT.
+
+## Reference reel
+
+`reel_small.mp4` was a visual brief (temple, arch, garden, mandap, gallery, elephant pond). It is not shipped in the app, and no frame was traced into the SVG.
 
 ## Icons
 

@@ -52,6 +52,16 @@ export function AdminActions({
           Mark paid
         </button>
       )}
+      {paid && (
+        <button
+          type="button"
+          disabled={busy}
+          className="btn-ghost !px-3 !py-2 text-xs"
+          onClick={() => void call(`/api/admin/weddings/${weddingId}/refund`)}
+        >
+          Refund
+        </button>
+      )}
       {published && (
         <button
           type="button"

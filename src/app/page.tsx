@@ -4,12 +4,13 @@ import { SiteFooter } from "@/components/marketing/SiteFooter";
 import { SiteHeader } from "@/components/marketing/SiteHeader";
 import { TemplatePreviewArt } from "@/components/marketing/TemplatePreviewArt";
 import { TEMPLATE_LIST } from "@/lib/demo-data";
-import { PREMIUM_PRICE_INR, PRICE_INR, whatsappLink } from "@/lib/utils";
+import { recordReferralClick } from "@/lib/store";
+import { PRICE_INR, whatsappLink } from "@/lib/utils";
 
 const FEATURES = [
   {
     title: "Ceremony-ready templates",
-    body: "Temple, peacock, palace, Kerala, floral, and Anand Karaj — each with its own colour story.",
+    body: "Temple, peacock, palace, Kerala, floral, Anand Karaj, lotus pond, and Mughal marble — each with its own colour story.",
   },
   {
     title: "Live editor + preview",
@@ -64,7 +65,13 @@ const TESTIMONIALS = [
   },
 ];
 
-export default function HomePage() {
+export default async function HomePage({
+  searchParams,
+}: {
+  searchParams: Promise<{ ref?: string }>;
+}) {
+  const params = await searchParams;
+  if (params.ref) await recordReferralClick(params.ref, "/");
   const wa = process.env.NEXT_PUBLIC_WHATSAPP || "919999999999";
   const waHref = whatsappLink(
     wa,
@@ -179,17 +186,17 @@ export default function HomePage() {
         <div className="mt-12 grid gap-6 lg:grid-cols-2">
           <div className="panel p-8">
             <p className="font-display text-xs uppercase tracking-[0.25em] text-gold">
-              Standard
+              One wedding website
             </p>
             <p className="mt-4 font-playfair text-5xl text-ivory">
               ₹{PRICE_INR}
               <span className="ml-2 text-base text-gold-soft/60">one-time</span>
             </p>
             <ul className="mt-6 space-y-3 text-sm text-gold-soft/80">
-              <li>Full invitation website</li>
-              <li>All templates unlock</li>
-              <li>RSVP + CSV export</li>
+              <li>All 8 templates, parallax and music toggle</li>
+              <li>Events, gallery, map, countdown, RSVP + CSV</li>
               <li>WhatsApp-ready share link</li>
+              <li>Razorpay or UPI. No monthly fee.</li>
             </ul>
             <Link href="/login" className="btn-gold mt-8 w-full sm:w-auto">
               Start free draft
@@ -198,21 +205,18 @@ export default function HomePage() {
           <div className="panel relative overflow-hidden border-gold/40 p-8">
             <div className="pointer-events-none absolute inset-0 bg-gold-sheen opacity-60" />
             <p className="relative font-display text-xs uppercase tracking-[0.25em] text-gold-bright">
-              Premium · optional
+              Refer a couple
             </p>
-            <p className="relative mt-4 font-playfair text-5xl text-ivory">
-              ₹{PREMIUM_PRICE_INR}
-              <span className="ml-2 text-base text-gold-soft/60">one-time</span>
-            </p>
+            <p className="relative mt-4 font-playfair text-4xl text-ivory">₹299 then ₹499</p>
             <ul className="relative mt-6 space-y-3 text-sm text-gold-soft/80">
-              <li>Everything in Standard</li>
-              <li>Priority WhatsApp setup help</li>
-              <li>Extra gallery polish guidance</li>
-              <li>Faster publish review</li>
+              <li>Your first 10 paid referrals earn ₹299 each</li>
+              <li>After that, each paid referral earns ₹499</li>
+              <li>Abhinav can switch the whole programme to one phase</li>
+              <li>Withdraw approved earnings to your UPI ID</li>
             </ul>
-            <a href={waHref} target="_blank" rel="noopener noreferrer" className="btn-ghost relative mt-8 w-full sm:w-auto">
-              Ask about Premium
-            </a>
+            <Link href="/dashboard/referrals" className="btn-ghost relative mt-8">
+              Open referral desk
+            </Link>
           </div>
         </div>
       </section>

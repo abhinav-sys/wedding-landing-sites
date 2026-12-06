@@ -6,7 +6,25 @@ import browserImageCompression from "browser-image-compression";
 import { LivePreview } from "@/components/dashboard/LivePreview";
 import { TEMPLATE_LIST } from "@/lib/demo-data";
 import type { TemplateId, WeddingData, WeddingRecord } from "@/lib/schema";
-import { PREMIUM_PRICE_INR, PRICE_INR } from "@/lib/utils";
+import { PRICE_INR } from "@/lib/utils";
+
+declare global {
+  interface Window {
+    Razorpay?: new (options: Record<string, unknown>) => { open: () => void };
+  }
+}
+
+function loadRazorpayScript() {
+  return new Promise<boolean>((resolve) => {
+    if (typeof window === "undefined") return resolve(false);
+    if (window.Razorpay) return resolve(true);
+    const script = document.createElement("script");
+    script.src = "https://checkout.razorpay.com/v1/checkout.js";
+    script.onload = () => resolve(true);
+    script.onerror = () => resolve(false);
+    document.body.appendChild(script);
+  });
+}
 
 const STEPS = [
   "Basics",
@@ -29,7 +47,13 @@ function emptyEvent() {
   };
 }
 
-export function WeddingEditor({ wedding }: { wedding: WeddingRecord }) {
+export function WeddingEditor({
+  wedding,
+  suggestedReferralCode = "",
+}: {
+  wedding: WeddingRecord;
+  suggestedReferralCode?: string;
+}) {
   const [step, setStep] = useState(0);
   const [data, setData] = useState<WeddingData>(wedding.data);
   const [templateId, setTemplateId] = useState<TemplateId>(wedding.templateId);
@@ -38,6 +62,12 @@ export function WeddingEditor({ wedding }: { wedding: WeddingRecord }) {
   const [published, setPublished] = useState(wedding.published);
   const [plan, setPlan] = useState(wedding.plan);
   const [utr, setUtr] = useState("");
+  const [referralCode, setReferralCode] = useState(
+    wedding.referralCode || suggestedReferralCode,
+  );
+  const [qr, setQr] = useState<string | null>(null);
+  const [testOpen, setTestOpen] = useState(false);
+  const [testOrderId, setTestOrderId] = useState("");
   const [saveState, setSaveState] = useState<"saved" | "saving" | "error">("saved");
   const [message, setMessage] = useState("");
   const [showPreview, setShowPreview] = useState(true);
@@ -110,36 +140,100 @@ export function WeddingEditor({ wedding }: { wedding: WeddingRecord }) {
     }
   }
 
+  useEffect(() => {
+    if (step !== 4) return;
+    void fetch("/api/payments/upi-qr")
+      .then((res) => res.json())
+      .then((json) => {
+        if (json.qrDataUrl) setQr(json.qrDataUrl);
+      })
+      .catch(() => setQr(null));
+  }, [step]);
+
+  async function markPublished(text: string) {
+    setPaymentStatus("paid");
+    setPublished(true);
+    setMessage(text);
+    setTestOpen(false);
+  }
+
   async function payRazorpay() {
     setMessage("");
-    await patch({ plan });
     const res = await fetch(`/api/weddings/${wedding.id}/pay/razorpay`, {
       method: "POST",
       headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ plan }),
+      body: JSON.stringify({ referralCode }),
     });
     const json = await res.json();
     if (!res.ok) {
       setMessage(json.error || "Payment init failed");
       return;
     }
-    if (json.testMode && json.autoPaid) {
-      setPaymentStatus("paid");
-      setPublished(true);
-      setMessage("Test mode: marked paid and published.");
+    if (json.alreadyPaid) {
+      await markPublished("This site is already paid.");
       return;
     }
-    setMessage(
-      json.message ||
-        "Razorpay order created. Complete checkout in production with Razorpay Checkout.js.",
-    );
+    if (json.testMode) {
+      setTestOrderId(json.order?.id || "");
+      setTestOpen(true);
+      return;
+    }
+    const ready = await loadRazorpayScript();
+    if (!ready || !window.Razorpay) {
+      setMessage("Could not load Razorpay Checkout. Check your connection and try again.");
+      return;
+    }
+    const checkout = new window.Razorpay({
+      key: json.keyId,
+      amount: json.order.amount,
+      currency: json.order.currency || "INR",
+      name: "Kalash",
+      description: "Wedding website · ₹999",
+      order_id: json.order.id,
+      theme: { color: "#C5A059" },
+      handler: async (response: {
+        razorpay_order_id: string;
+        razorpay_payment_id: string;
+        razorpay_signature: string;
+      }) => {
+        const verify = await fetch(`/api/weddings/${wedding.id}/pay/razorpay/verify`, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify(response),
+        });
+        const verified = await verify.json();
+        if (!verify.ok) {
+          setMessage(verified.error || "Payment could not be verified");
+          return;
+        }
+        await markPublished("Paid and published. A receipt is emailed when Resend is configured.");
+      },
+      modal: {
+        ondismiss: () => setMessage("Checkout closed before payment."),
+      },
+    });
+    checkout.open();
+  }
+
+  async function confirmTestPayment() {
+    const res = await fetch(`/api/weddings/${wedding.id}/pay/razorpay/verify`, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ test: true, razorpay_order_id: testOrderId }),
+    });
+    const json = await res.json();
+    if (!res.ok) {
+      setMessage(json.error || "Test payment failed");
+      return;
+    }
+    await markPublished("Test checkout complete — site is paid and published.");
   }
 
   async function submitUtr() {
     const res = await fetch(`/api/weddings/${wedding.id}/pay/upi`, {
       method: "POST",
       headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ utr }),
+      body: JSON.stringify({ utr, referralCode }),
     });
     const json = await res.json();
     if (!res.ok) {
@@ -342,25 +436,49 @@ export function WeddingEditor({ wedding }: { wedding: WeddingRecord }) {
             </div>
 
             <div className="border border-gold/20 p-4">
-              <p className="font-display text-xs uppercase tracking-[0.25em] text-gold">Payment</p>
-              <div className="mt-3 flex gap-3 text-sm">
-                <label className="flex items-center gap-2">
-                  <input type="radio" checked={plan === "standard"} onChange={() => setPlan("standard")} />
-                  Standard ₹{PRICE_INR}
-                </label>
-                <label className="flex items-center gap-2">
-                  <input type="radio" checked={plan === "premium"} onChange={() => setPlan("premium")} />
-                  Premium ₹{PREMIUM_PRICE_INR}
-                </label>
-              </div>
+              <p className="font-display text-xs uppercase tracking-[0.25em] text-gold">
+                Pay ₹{PRICE_INR} once
+              </p>
+              <p className="mt-2 text-xs text-gold-soft/70">
+                Plan on file: {plan}. Every site is ₹{PRICE_INR}. A referral code is optional.
+              </p>
+              <label className="mt-3 block text-xs uppercase tracking-[0.16em] text-gold">
+                Referral code
+                <input
+                  className={`${field} mt-2 uppercase`}
+                  value={referralCode}
+                  onChange={(e) => setReferralCode(e.target.value.toUpperCase())}
+                  placeholder="FRIEND CODE"
+                />
+              </label>
               <button type="button" className="btn-gold mt-4" onClick={() => void payRazorpay()}>
-                Pay with Razorpay (test)
+                Pay ₹{PRICE_INR} with Razorpay
               </button>
+              {testOpen && (
+                <div className="mt-4 border border-gold/30 bg-forest-deep/80 p-4">
+                  <p className="text-sm text-ivory">Razorpay test checkout</p>
+                  <p className="mt-1 text-xs text-gold-soft/70">
+                    No Razorpay keys are configured, so this local popup uses the same paid-and-publish path as a real payment.
+                  </p>
+                  <div className="mt-3 flex gap-2">
+                    <button type="button" className="btn-gold !py-2 text-xs" onClick={() => void confirmTestPayment()}>
+                      Pay ₹{PRICE_INR}
+                    </button>
+                    <button type="button" className="btn-ghost !py-2 text-xs" onClick={() => setTestOpen(false)}>
+                      Cancel
+                    </button>
+                  </div>
+                </div>
+              )}
               <div className="mt-5 border-t border-gold/15 pt-4">
                 <p className="text-sm text-gold-soft">Manual UPI</p>
                 <p className="mt-1 font-mono text-ivory">{upiId}</p>
+                {qr && (
+                  // eslint-disable-next-line @next/next/no-img-element
+                  <img src={qr} alt="UPI QR code" className="mt-3 h-40 w-40 bg-white p-2" />
+                )}
                 <p className="mt-1 text-xs text-gold-soft/60">
-                  Pay and paste UTR below. Abhinav will approve in Admin.
+                  Pay ₹{PRICE_INR} and paste the UTR. Abhinav approves it in Admin.
                 </p>
                 <div className="mt-3 flex gap-2">
                   <input className={field} value={utr} onChange={(e) => setUtr(e.target.value)} placeholder="UTR / reference" />

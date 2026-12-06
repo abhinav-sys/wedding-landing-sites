@@ -7,6 +7,8 @@ export const TEMPLATE_IDS = [
   "kerala-temple",
   "minimal-floral",
   "anand-karaj",
+  "lotus-pond",
+  "mughal-marble",
 ] as const;
 
 export type TemplateId = (typeof TEMPLATE_IDS)[number];
@@ -104,6 +106,11 @@ export const weddingRecordSchema = z.object({
   utr: z.string().optional().default(""),
   razorpayOrderId: z.string().optional().default(""),
   razorpayPaymentId: z.string().optional().default(""),
+  referralCode: z.string().optional().default(""),
+  amountPaise: z.number().int().nonnegative().optional().default(0),
+  discountPaise: z.number().int().nonnegative().optional().default(0),
+  paidAt: z.string().optional().default(""),
+  refunded: z.boolean().optional().default(false),
   createdAt: z.string(),
   updatedAt: z.string(),
 });
@@ -128,8 +135,65 @@ export const userSchema = z.object({
   email: z.string().email(),
   name: z.string().optional().default(""),
   role: z.enum(["customer", "admin"]).default("customer"),
+  referralCode: z.string().optional().default(""),
+  referredByUserId: z.string().optional().default(""),
+  attributedAt: z.string().optional().default(""),
+  upiId: z.string().optional().default(""),
   createdAt: z.string(),
 });
+
+export const commissionSchema = z.object({
+  id: z.string(),
+  referrerUserId: z.string(),
+  referredUserId: z.string(),
+  weddingId: z.string(),
+  paymentId: z.string().optional().default(""),
+  amountPaise: z.number().int(),
+  phase: z.union([z.literal(1), z.literal(2)]),
+  status: z.enum(["pending", "approved", "paid", "reversed"]),
+  createdAt: z.string(),
+  approvedAt: z.string().optional().default(""),
+  paidAt: z.string().optional().default(""),
+  payoutId: z.string().optional().default(""),
+  reversalReason: z.string().optional().default(""),
+});
+
+export type CommissionRecord = z.infer<typeof commissionSchema>;
+
+export const payoutSchema = z.object({
+  id: z.string(),
+  userId: z.string(),
+  upiId: z.string(),
+  amountPaise: z.number().int(),
+  status: z.enum(["requested", "approved", "paid", "rejected"]),
+  adminNote: z.string().optional().default(""),
+  createdAt: z.string(),
+  processedAt: z.string().optional().default(""),
+});
+
+export type PayoutRecord = z.infer<typeof payoutSchema>;
+
+export const paymentLedgerSchema = z.object({
+  id: z.string(),
+  weddingId: z.string(),
+  provider: z.enum(["razorpay", "upi", "manual", "test"]),
+  paymentId: z.string(),
+  orderId: z.string().optional().default(""),
+  amountPaise: z.number().int().optional().default(0),
+  status: z.enum(["captured", "refunded", "duplicate"]),
+  createdAt: z.string(),
+});
+
+export type PaymentLedgerRecord = z.infer<typeof paymentLedgerSchema>;
+
+export const referralClickSchema = z.object({
+  id: z.string(),
+  code: z.string(),
+  path: z.string().optional().default(""),
+  createdAt: z.string(),
+});
+
+export type ReferralClick = z.infer<typeof referralClickSchema>;
 
 export type UserRecord = z.infer<typeof userSchema>;
 

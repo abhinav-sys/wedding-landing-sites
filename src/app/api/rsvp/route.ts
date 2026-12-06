@@ -2,6 +2,7 @@ import { NextRequest } from "next/server";
 import { z } from "zod";
 import { createRsvp, getWeddingById, getWeddingBySlug } from "@/lib/store";
 import { jsonError, jsonOk, notFound } from "@/lib/http";
+import { clientIp, rateLimit } from "@/lib/rate-limit";
 
 const bodySchema = z.object({
   weddingId: z.string().optional(),
@@ -27,6 +28,14 @@ export async function POST(req: NextRequest) {
     if (!wedding) return notFound("Wedding not found");
     if (!wedding.data.rsvpEnabled) {
       return jsonError("RSVP is disabled for this wedding", 403);
+    }
+    const limited = await rateLimit(
+      `rsvp:${clientIp(req.headers)}:${wedding.id}`,
+      8,
+      60 * 60 * 1000,
+    );
+    if (!limited.ok) {
+      return jsonError("Too many RSVPs from this network. Please try again later.", 429);
     }
 
     const rsvp = await createRsvp({

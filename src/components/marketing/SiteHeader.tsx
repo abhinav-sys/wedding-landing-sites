@@ -28,6 +28,9 @@ export async function SiteHeader({ solid = false }: { solid?: boolean }) {
             <Link href="/dashboard" className="btn-ghost !px-4 !py-2 text-xs sm:text-sm">
               Dashboard
             </Link>
+            <Link href="/dashboard/referrals" className="hidden hover:text-gold sm:inline">
+              Referrals
+            </Link>
             {session.role === "admin" && (
               <Link href="/admin" className="hidden text-gold-soft hover:text-gold sm:inline">
                 Admin

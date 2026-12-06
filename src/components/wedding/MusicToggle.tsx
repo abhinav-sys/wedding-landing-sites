@@ -3,6 +3,10 @@
 import { useEffect, useRef, useState } from "react";
 import type { ThemeTokens } from "@/lib/themes";
 
+/**
+ * Plays an uploaded track when one is set.
+ * Otherwise plays a quiet original sine drone generated in the browser (not a recorded song).
+ */
 export function MusicToggle({
   src,
   title,
@@ -13,6 +17,7 @@ export function MusicToggle({
   theme: ThemeTokens;
 }) {
   const audioRef = useRef<HTMLAudioElement | null>(null);
+  const droneRef = useRef<{ stop: () => void } | null>(null);
   const [on, setOn] = useState(false);
 
   useEffect(() => {
@@ -27,28 +32,55 @@ export function MusicToggle({
     };
   }, [src]);
 
-  if (!src) return null;
+  useEffect(() => {
+    return () => droneRef.current?.stop();
+  }, []);
+
+  async function toggle() {
+    if (src && audioRef.current) {
+      if (on) {
+        audioRef.current.pause();
+        setOn(false);
+      } else {
+        try {
+          await audioRef.current.play();
+          setOn(true);
+        } catch {
+          setOn(false);
+        }
+      }
+      return;
+    }
+    if (on) {
+      droneRef.current?.stop();
+      droneRef.current = null;
+      setOn(false);
+      return;
+    }
+    const ctx = new AudioContext();
+    const osc = ctx.createOscillator();
+    const gain = ctx.createGain();
+    osc.type = "sine";
+    osc.frequency.value = 196;
+    gain.gain.value = 0.045;
+    osc.connect(gain);
+    gain.connect(ctx.destination);
+    osc.start();
+    droneRef.current = {
+      stop: () => {
+        osc.stop();
+        void ctx.close();
+      },
+    };
+    setOn(true);
+  }
 
   return (
     <button
       type="button"
       aria-label={on ? "Mute music" : "Play music"}
-      title={title || "Music"}
-      onClick={async () => {
-        const audio = audioRef.current;
-        if (!audio) return;
-        if (on) {
-          audio.pause();
-          setOn(false);
-        } else {
-          try {
-            await audio.play();
-            setOn(true);
-          } catch {
-            setOn(false);
-          }
-        }
-      }}
+      title={title || (src ? "Music" : "Original Kalash drone")}
+      onClick={() => void toggle()}
       className="fixed right-4 top-4 z-40 rounded-full border px-3 py-2 text-xs tracking-wide shadow-sm backdrop-blur"
       style={{
         borderColor: `${theme.gold}99`,
