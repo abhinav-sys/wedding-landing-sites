@@ -33,6 +33,15 @@ export const submitUtr = (id: string, utr: string) => api().submitUtr(id, utr);
 export const refundWedding = (id: string, reason?: string) => api().refundWedding(id, reason);
 export const listRsvps = (weddingId: string) => api().listRsvps(weddingId);
 export const createRsvp: typeof local.createRsvp = (input) => api().createRsvp(input);
+export const listBlessings = (weddingId: string, publicOnly?: boolean) =>
+  api().listBlessings(weddingId, publicOnly);
+export const createBlessing: typeof local.createBlessing = (input) => api().createBlessing(input);
+export const setBlessingHidden = (id: string, hidden: boolean) => api().setBlessingHidden(id, hidden);
+export const listGuestPhotos = (weddingId: string, publicOnly?: boolean) =>
+  api().listGuestPhotos(weddingId, publicOnly);
+export const createGuestPhoto: typeof local.createGuestPhoto = (input) => api().createGuestPhoto(input);
+export const setGuestPhotoStatus: typeof local.setGuestPhotoStatus = (id, status) =>
+  api().setGuestPhotoStatus(id, status);
 export const recordReferralClick = (code: string, pathName?: string) =>
   api().recordReferralClick(code, pathName);
 export const attributeReferral = (userId: string, rawCode: string | null | undefined) =>

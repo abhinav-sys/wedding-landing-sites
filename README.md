@@ -62,8 +62,12 @@ You do not need a paid plan on any of these to launch. Stay inside each product�
 ### 1. Supabase
 
 1. Create a project at [supabase.com](https://supabase.com) (free).
-2. SQL editor: run `supabase/migrations/001_init.sql`, then `supabase/migrations/002_referrals_rls.sql`.
-3. Storage: the second migration creates a public bucket named `wedding-media`.
+2. SQL editor, in this order:
+   - `supabase/migrations/001_init.sql`
+   - `supabase/migrations/002_referrals_rls.sql`
+   - `supabase/migrations/003_rsvp_functions.sql`
+   - `supabase/migrations/004_shagun_photos.sql`
+3. Storage: migration 002 creates a public bucket named `wedding-media`. Migration 004 uses that same bucket. The server uploads guest photos to `guests/<weddingId>/<random file>` with the service role. Guests never get a storage key. The public invitation only lists photos you have approved. Blessings the couple hides stay off the page. Pending files use random names, so they are not linked until you approve them. Without Supabase, the same flow saves files under `.data/guest-photos` and serves them at `/media/guests/...`, so a single machine still works with no keys.
 4. Authentication → Providers → Email. Turn on email magic links. Add your site URL to **Redirect URLs**, including `https://YOUR_DOMAIN/api/auth/supabase/callback`.
 5. Authentication → Providers → Google. Create a Google OAuth client and paste the client id and secret. Authorized redirect URI is the one Supabase shows (it ends with `/auth/v1/callback`).
 6. Project settings → API: copy the project URL, the `anon` key, and the `service_role` key.

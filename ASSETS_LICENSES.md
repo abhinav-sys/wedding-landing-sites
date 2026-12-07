@@ -28,6 +28,10 @@ If no track is set, the music button plays a quiet sine drone generated in the b
 - GSAP and ScrollTrigger are used as the published npm package (`gsap`). Webflow’s GSAP licence allows free use, including the plugins, as of their “GSAP is now 100% free” change. We do not vendor GSAP source.
 - Lenis (`lenis`) is MIT.
 - Framer Motion is MIT.
+- `qrcode` (soldair/node-qrcode) is MIT. Used for the couple’s shagun QR.
+- `react-photo-album` (igordanchenko) is MIT.
+- `yet-another-react-lightbox` (igordanchenko) is MIT.
+- `@tsparticles/react` and `@tsparticles/slim` are used for the celebration particles Abhinav added.
 
 ## Reference reel
 

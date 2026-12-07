@@ -272,6 +272,12 @@ export function WeddingEditor({
             >
               RSVPs
             </Link>
+            <Link
+              href={`/dashboard/${wedding.id}/wall`}
+              className="btn-ghost !px-3 !py-2 text-xs"
+            >
+              Shagun & photos
+            </Link>
             <button
               type="button"
               className="btn-ghost !px-3 !py-2 text-xs lg:hidden"
@@ -385,6 +391,17 @@ export function WeddingEditor({
               <input type="checkbox" checked={data.rsvpEnabled} onChange={(e) => update("rsvpEnabled", e.target.checked)} />
               RSVP enabled
             </label>
+            <label className="flex items-center gap-2 text-sm text-gold-soft">
+              <input type="checkbox" checked={data.shagunEnabled} onChange={(e) => update("shagunEnabled", e.target.checked)} />
+              Shagun page
+            </label>
+            <label className="flex items-center gap-2 text-sm text-gold-soft">
+              <input type="checkbox" checked={data.photoWallEnabled} onChange={(e) => update("photoWallEnabled", e.target.checked)} />
+              Guest photo wall
+            </label>
+            <input className={field} value={data.shagunUpiId} onChange={(e) => update("shagunUpiId", e.target.value.trim())} placeholder="Couple UPI ID (name@bank)" />
+            <input className={field} value={data.shagunPayeeName} onChange={(e) => update("shagunPayeeName", e.target.value)} placeholder="Name on the UPI account" />
+            <textarea className={`${field} sm:col-span-2`} rows={2} value={data.shagunNote} onChange={(e) => update("shagunNote", e.target.value)} placeholder="Shagun note" />
             <div className="sm:col-span-2 space-y-2">
               <p className="text-xs text-gold-soft/70">FAQ</p>
               {data.faqs.map((faq, idx) => (

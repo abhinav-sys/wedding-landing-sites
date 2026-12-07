@@ -14,12 +14,16 @@ import {
   type ReferralSettings,
 } from "@/lib/referral";
 import {
+  type BlessingRecord,
   type CommissionRecord,
+  type GuestPhotoRecord,
   type PayoutRecord,
   type RsvpRecord,
   type UserRecord,
   type WeddingRecord,
+  blessingSchema,
   commissionSchema,
+  guestPhotoSchema,
   payoutSchema,
   referralClickSchema,
   rsvpSchema,
@@ -897,6 +901,136 @@ export async function listCommissions() {
     .order("created_at", { ascending: false });
   fail(error, "Could not list commissions");
   return (data || []).map((row) => toCommission(row as Record<string, unknown>));
+}
+
+function toBlessing(row: Record<string, unknown>): BlessingRecord {
+  return blessingSchema.parse({
+    id: row.id,
+    weddingId: row.wedding_id,
+    name: row.name,
+    message: row.message,
+    sentShagun: Boolean(row.sent_shagun),
+    amountNote: row.amount_note || "",
+    hidden: Boolean(row.hidden),
+    createdAt: row.created_at,
+  });
+}
+
+function toGuestPhoto(row: Record<string, unknown>): GuestPhotoRecord {
+  return guestPhotoSchema.parse({
+    id: row.id,
+    weddingId: row.wedding_id,
+    url: row.url,
+    guestName: row.guest_name,
+    caption: row.caption || "",
+    width: row.width || 1200,
+    height: row.height || 900,
+    status: row.status,
+    createdAt: row.created_at,
+  });
+}
+
+export async function listBlessings(weddingId: string, publicOnly = false) {
+  let query = client().from("blessings").select("*").eq("wedding_id", weddingId);
+  if (publicOnly) query = query.eq("hidden", false);
+  const { data, error } = await query.order("created_at", { ascending: false });
+  fail(error, "Could not list blessings");
+  return (data || []).map((row) => toBlessing(row as Record<string, unknown>));
+}
+
+export async function createBlessing(input: {
+  weddingId: string;
+  name: string;
+  message: string;
+  sentShagun?: boolean;
+  amountNote?: string;
+}) {
+  const blessing = blessingSchema.parse({
+    id: `bless_${nanoid(10)}`,
+    weddingId: input.weddingId,
+    name: input.name.trim(),
+    message: input.message.trim(),
+    sentShagun: Boolean(input.sentShagun),
+    amountNote: (input.amountNote || "").trim().slice(0, 40),
+    hidden: false,
+    createdAt: now(),
+  });
+  const { error } = await client().from("blessings").insert({
+    id: blessing.id,
+    wedding_id: blessing.weddingId,
+    name: blessing.name,
+    message: blessing.message,
+    sent_shagun: blessing.sentShagun,
+    amount_note: blessing.amountNote,
+    hidden: blessing.hidden,
+    created_at: blessing.createdAt,
+  });
+  fail(error, "Could not save blessing");
+  return blessing;
+}
+
+export async function setBlessingHidden(id: string, hidden: boolean) {
+  const { data, error } = await client()
+    .from("blessings")
+    .update({ hidden })
+    .eq("id", id)
+    .select("*")
+    .maybeSingle();
+  fail(error, "Could not update blessing");
+  return data ? toBlessing(data as Record<string, unknown>) : null;
+}
+
+export async function listGuestPhotos(weddingId: string, publicOnly = false) {
+  let query = client().from("guest_photos").select("*").eq("wedding_id", weddingId);
+  if (publicOnly) query = query.eq("status", "approved");
+  const { data, error } = await query.order("created_at", { ascending: false });
+  fail(error, "Could not list guest photos");
+  return (data || []).map((row) => toGuestPhoto(row as Record<string, unknown>));
+}
+
+export async function createGuestPhoto(input: {
+  weddingId: string;
+  url: string;
+  guestName: string;
+  caption?: string;
+  width?: number;
+  height?: number;
+}) {
+  const photo = guestPhotoSchema.parse({
+    id: `gphoto_${nanoid(10)}`,
+    weddingId: input.weddingId,
+    url: input.url,
+    guestName: input.guestName.trim(),
+    caption: (input.caption || "").trim().slice(0, 140),
+    width: input.width || 1200,
+    height: input.height || 900,
+    status: "pending",
+    createdAt: now(),
+  });
+  const { error } = await client().from("guest_photos").insert({
+    id: photo.id,
+    wedding_id: photo.weddingId,
+    url: photo.url,
+    guest_name: photo.guestName,
+    caption: photo.caption,
+    width: photo.width,
+    height: photo.height,
+    status: photo.status,
+    created_at: photo.createdAt,
+  });
+  fail(error, "Could not save guest photo");
+  return photo;
+}
+
+export async function setGuestPhotoStatus(id: string, status: GuestPhotoRecord["status"]) {
+  const { data, error } = await client()
+    .from("guest_photos")
+    .update({ status })
+    .eq("id", id)
+    .select("*")
+    .maybeSingle();
+  fail(error, "Could not update guest photo");
+  return data ? toGuestPhoto(data as Record<string, unknown>) : null;
 }
 
 export async function resetSeed() {

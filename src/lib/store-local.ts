@@ -16,7 +16,9 @@ import {
   type ReferralSettings,
 } from "@/lib/referral";
 import {
+  type BlessingRecord,
   type CommissionRecord,
+  type GuestPhotoRecord,
   type PaymentLedgerRecord,
   type PaymentStatus,
   type PayoutRecord,
@@ -26,7 +28,9 @@ import {
   type UserRecord,
   type WeddingData,
   type WeddingRecord,
+  blessingSchema,
   commissionSchema,
+  guestPhotoSchema,
   paymentLedgerSchema,
   payoutSchema,
   referralClickSchema,
@@ -54,6 +58,8 @@ type DbShape = {
   users: UserRecord[];
   weddings: WeddingRecord[];
   rsvps: RsvpRecord[];
+  blessings: BlessingRecord[];
+  guestPhotos: GuestPhotoRecord[];
   magicLinks: { token: string; email: string; expiresAt: string }[];
   clicks: ReferralClick[];
   commissions: CommissionRecord[];
@@ -157,13 +163,23 @@ function freshCode(used: Set<string>) {
 
 function hydrate(raw: Partial<DbShape>): { db: DbShape; dirty: boolean } {
   let dirty = false;
-  if (!raw.clicks || !raw.commissions || !raw.payouts || !raw.payments || !raw.settings) {
+  if (
+    !raw.clicks ||
+    !raw.commissions ||
+    !raw.payouts ||
+    !raw.payments ||
+    !raw.settings ||
+    !raw.blessings ||
+    !raw.guestPhotos
+  ) {
     dirty = true;
   }
   const db: DbShape = {
     users: (raw.users || []).map((user) => userSchema.parse(user)),
     weddings: (raw.weddings || []).map((wedding) => weddingRecordSchema.parse(wedding)),
     rsvps: raw.rsvps || [],
+    blessings: (raw.blessings || []).map((row) => blessingSchema.parse(row)),
+    guestPhotos: (raw.guestPhotos || []).map((row) => guestPhotoSchema.parse(row)),
     magicLinks: raw.magicLinks || [],
     clicks: (raw.clicks || []).map((click) => referralClickSchema.parse(click)),
     commissions: (raw.commissions || []).map((row) => commissionSchema.parse(row)),
@@ -255,6 +271,8 @@ function createSeed(): DbShape {
     ],
     weddings,
     rsvps: [],
+    blessings: [],
+    guestPhotos: [],
     magicLinks: [],
     clicks: [],
     commissions: [],
@@ -603,6 +621,97 @@ export async function createRsvp(input: {
     db.rsvps.push(rsvp);
     await saveDb(db);
     return rsvp;
+  });
+}
+
+export async function listBlessings(weddingId: string, publicOnly = false) {
+  return withLock(async () => {
+    const rows = (await readDb()).blessings.filter((row) => row.weddingId === weddingId);
+    return (publicOnly ? rows.filter((row) => !row.hidden) : rows).slice().reverse();
+  });
+}
+
+export async function createBlessing(input: {
+  weddingId: string;
+  name: string;
+  message: string;
+  sentShagun?: boolean;
+  amountNote?: string;
+}) {
+  return withLock(async () => {
+    const db = await readDb();
+    const blessing = blessingSchema.parse({
+      id: `bless_${nanoid(10)}`,
+      weddingId: input.weddingId,
+      name: input.name.trim(),
+      message: input.message.trim(),
+      sentShagun: Boolean(input.sentShagun),
+      amountNote: (input.amountNote || "").trim().slice(0, 40),
+      hidden: false,
+      createdAt: now(),
+    });
+    db.blessings.push(blessing);
+    await saveDb(db);
+    return blessing;
+  });
+}
+
+export async function setBlessingHidden(id: string, hidden: boolean) {
+  return withLock(async () => {
+    const db = await readDb();
+    const row = db.blessings.find((item) => item.id === id);
+    if (!row) return null;
+    row.hidden = hidden;
+    await saveDb(db);
+    return row;
+  });
+}
+
+export async function listGuestPhotos(weddingId: string, publicOnly = false) {
+  return withLock(async () => {
+    const rows = (await readDb()).guestPhotos.filter((row) => row.weddingId === weddingId);
+    return (publicOnly ? rows.filter((row) => row.status === "approved") : rows).slice().reverse();
+  });
+}
+
+export async function createGuestPhoto(input: {
+  weddingId: string;
+  url: string;
+  guestName: string;
+  caption?: string;
+  width?: number;
+  height?: number;
+}) {
+  return withLock(async () => {
+    const db = await readDb();
+    const photo = guestPhotoSchema.parse({
+      id: `gphoto_${nanoid(10)}`,
+      weddingId: input.weddingId,
+      url: input.url,
+      guestName: input.guestName.trim(),
+      caption: (input.caption || "").trim().slice(0, 140),
+      width: input.width || 1200,
+      height: input.height || 900,
+      status: "pending",
+      createdAt: now(),
+    });
+    db.guestPhotos.push(photo);
+    await saveDb(db);
+    return photo;
+  });
+}
+
+export async function setGuestPhotoStatus(
+  id: string,
+  status: GuestPhotoRecord["status"],
+) {
+  return withLock(async () => {
+    const db = await readDb();
+    const row = db.guestPhotos.find((item) => item.id === id);
+    if (!row) return null;
+    row.status = status;
+    await saveDb(db);
+    return row;
   });
 }
 

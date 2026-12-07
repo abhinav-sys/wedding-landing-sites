@@ -121,6 +121,11 @@ export const DEMO_COUPLE: WeddingData = {
     "celebrate our love, share our joy, eat till you can’t move and help us make this day a beautiful, laughter-filled blur we’ll never forget!",
   lookingForwardText: "Looking forward to see you",
   thingsToKnowIntro: "Things to know",
+  shagunEnabled: true,
+  shagunUpiId: "ananya@upi",
+  shagunPayeeName: "Ananya Sharma",
+  shagunNote: "Your presence is the real gift. If you wish to send shagun, this QR pays us directly.",
+  photoWallEnabled: true,
 };
 
 export const TEMPLATE_META: Record<

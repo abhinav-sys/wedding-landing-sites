@@ -16,7 +16,9 @@ import { EnvelopeIntro } from "@/components/wedding/EnvelopeIntro";
 import { MusicToggle } from "@/components/wedding/MusicToggle";
 import { PhotoCarousel } from "@/components/wedding/PhotoCarousel";
 import { ScrollStage } from "@/components/wedding/ScrollStage";
+import { GuestPhotoWall } from "@/components/wedding/GuestPhotoWall";
 import { RsvpForm } from "@/components/wedding/RsvpForm";
+import { ShagunSection } from "@/components/wedding/ShagunSection";
 import { Timeline } from "@/components/wedding/Timeline";
 import type { TemplateId, WeddingData, WeddingRecord } from "@/lib/schema";
 import { THEMES } from "@/lib/themes";
@@ -391,6 +393,22 @@ export default function WeddingSite({
           </Reveal>
         </div>
       </section>
+
+      {data.shagunEnabled && data.shagunUpiId && (
+        <ShagunSection
+          weddingId={id}
+          slug={liveSlug}
+          theme={theme}
+          upiId={data.shagunUpiId}
+          payeeName={data.shagunPayeeName || `${data.brideName} & ${data.groomName}`}
+          note={data.shagunNote}
+          preview={preview}
+        />
+      )}
+
+      {data.photoWallEnabled && (
+        <GuestPhotoWall weddingId={id} slug={liveSlug} theme={theme} preview={preview} />
+      )}
 
       {/* FAQ */}
       {data.faqs.length > 0 && (

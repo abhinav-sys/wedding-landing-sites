@@ -79,6 +79,14 @@ export const weddingDataSchema = z.object({
     .optional()
     .default("Looking forward to see you"),
   thingsToKnowIntro: z.string().optional().default("Things to know"),
+  shagunEnabled: z.boolean().optional().default(false),
+  shagunUpiId: z.string().optional().default(""),
+  shagunPayeeName: z.string().optional().default(""),
+  shagunNote: z
+    .string()
+    .optional()
+    .default("Your presence is the real gift. Shagun, if you wish, can travel by UPI."),
+  photoWallEnabled: z.boolean().optional().default(true),
 });
 
 export type WeddingData = z.infer<typeof weddingDataSchema>;
@@ -144,6 +152,36 @@ export const rsvpSchema = z.object({
 });
 
 export type RsvpRecord = z.infer<typeof rsvpSchema>;
+
+export const blessingSchema = z.object({
+  id: z.string(),
+  weddingId: z.string(),
+  name: z.string().min(1).max(80),
+  message: z.string().min(1).max(500),
+  sentShagun: z.boolean().optional().default(false),
+  amountNote: z.string().max(40).optional().default(""),
+  hidden: z.boolean().optional().default(false),
+  createdAt: z.string(),
+});
+
+export type BlessingRecord = z.infer<typeof blessingSchema>;
+
+export const GUEST_PHOTO_STATUS = ["pending", "approved", "rejected"] as const;
+export type GuestPhotoStatus = (typeof GUEST_PHOTO_STATUS)[number];
+
+export const guestPhotoSchema = z.object({
+  id: z.string(),
+  weddingId: z.string(),
+  url: z.string().min(1),
+  guestName: z.string().min(1).max(80),
+  caption: z.string().max(140).optional().default(""),
+  width: z.number().int().positive().optional().default(1200),
+  height: z.number().int().positive().optional().default(900),
+  status: z.enum(GUEST_PHOTO_STATUS),
+  createdAt: z.string(),
+});
+
+export type GuestPhotoRecord = z.infer<typeof guestPhotoSchema>;
 
 export const userSchema = z.object({
   id: z.string(),
