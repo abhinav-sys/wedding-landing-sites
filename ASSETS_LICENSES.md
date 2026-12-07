@@ -40,3 +40,16 @@ If no track is set, the music button plays a quiet sine drone generated in the b
 ## Icons
 
 Decorative shapes are inline SVG. Lucide React icons (ISC License) may be used in marketing/dashboard UI.
+
+## Royal temple painted art (planned)
+
+Flagship template `royal-temple` is moving from hand-coded SVG motifs to layered painted raster art under `public/templates/royal-temple/` (see `docs/ART_SPEC.md`).
+
+Current files in that tree (and matching `art-src/royal-temple/` sources) are **generated grey placeholders** created for layout work only. They are original project utilities, not photographic or painted artwork, and must be replaced before customer-facing ship with either:
+
+- original painted art created for Kalash, or
+- third-party assets with a documented commercial licence (append the licence and attribution here when real art lands).
+
+Placeholder audio (`audio/shehnai-loop.mp3`, `audio/temple-bell.mp3`) is silent stub MP3 data for pipeline/budget checks only — not a musical recording. Replace with licensed or original audio before ship.
+
+Placeholder SVG (`layers/s3-ganesh-lineart.svg`) is a labelled single-colour stub. Replace with our own drawing or a licensed line-art source and record that licence here.
