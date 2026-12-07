@@ -13,9 +13,11 @@ import { Reveal } from "@/components/effects/Reveal";
 import { AddAllToCalendar } from "@/components/wedding/AddToCalendar";
 import { Countdown } from "@/components/wedding/Countdown";
 import { EnvelopeIntro } from "@/components/wedding/EnvelopeIntro";
+import { DarshanIntro } from "@/components/cinematic/DarshanIntro";
 import { MusicToggle } from "@/components/wedding/MusicToggle";
 import { PhotoCarousel } from "@/components/wedding/PhotoCarousel";
 import { ScrollStage } from "@/components/wedding/ScrollStage";
+import { SceneStage } from "@/components/cinematic/SceneStage";
 import { GuestPhotoWall } from "@/components/wedding/GuestPhotoWall";
 import { RsvpForm } from "@/components/wedding/RsvpForm";
 import { ShagunSection } from "@/components/wedding/ShagunSection";
@@ -62,14 +64,7 @@ export default function WeddingSite({
   const id = weddingId || wedding?.id;
   const liveSlug = slug || wedding?.slug;
 
-  return (
-    <EnvelopeIntro
-      theme={theme}
-      groom={data.groomName}
-      bride={data.brideName}
-      preview={preview}
-    >
-    <ScrollStage disabled={preview}>
+  const page = (
     <div
       className="relative min-h-screen overflow-x-hidden"
       style={{
@@ -473,7 +468,28 @@ export default function WeddingSite({
         </p>
       </footer>
     </div>
-    </ScrollStage>
+  );
+
+  if (templateId === "royal-temple") {
+    return (
+      <DarshanIntro
+        theme={theme}
+        groom={data.groomName}
+        bride={data.brideName}
+        preview={preview}
+        weddingDate={data.weddingDate}
+        venueName={data.venueName}
+      >
+        <SceneStage templateId={templateId} disabled={preview}>
+          {page}
+        </SceneStage>
+      </DarshanIntro>
+    );
+  }
+
+  return (
+    <EnvelopeIntro theme={theme} groom={data.groomName} bride={data.brideName} preview={preview}>
+      <ScrollStage disabled={preview}>{page}</ScrollStage>
     </EnvelopeIntro>
   );
 }

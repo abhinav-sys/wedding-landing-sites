@@ -148,6 +148,24 @@ async function ensurePlaceholders() {
   }
 }
 
+async function verifyRequiredSourcesExist() {
+  for (const slot of SLOTS) {
+    const srcPath =
+      slot.format === "svg"
+        ? path.join(SRC_DIR, `${slot.id}.svg`)
+        : slot.format === "mp3"
+          ? path.join(SRC_DIR, `${slot.id}.mp3`)
+          : path.join(SRC_DIR, `${slot.id}.png`);
+    if (!(await exists(srcPath))) {
+      throw new Error(
+        `Missing input for ${slot.id}: ${path.relative(ROOT, srcPath)}.\n` +
+          `If you want the placeholder pipeline, re-run with: node scripts/optimize-art.mjs --placeholders\n` +
+          `Otherwise, provide real sources in art-src/royal-temple/.`,
+      );
+    }
+  }
+}
+
 async function emitRaster(slot) {
   const srcPath = path.join(SRC_DIR, `${slot.id}.png`);
   if (!(await exists(srcPath))) {
@@ -201,7 +219,13 @@ function formatRow(cols, widths) {
 
 async function main() {
   await ensureDirs();
-  await ensurePlaceholders();
+  if (forcePlaceholders) {
+    await ensurePlaceholders();
+  } else {
+    // Important: the app already ships real assets for royal-temple; we only generate placeholders
+    // when explicitly requested.
+    await verifyRequiredSourcesExist();
+  }
 
   /** @type {{ path: string, bytes: number, maxKb: number, ok: boolean }[]} */
   const rows = [];
