@@ -1,19 +1,17 @@
+import { tz } from "@date-fns/tz";
+import { format } from "date-fns";
 import { clsx, type ClassValue } from "clsx";
 import { twMerge } from "tailwind-merge";
+import { WEDDING_TZ } from "@/lib/calendar";
 
 export function cn(...inputs: ClassValue[]) {
   return twMerge(clsx(inputs));
 }
 
+/** Deterministic IST date label — avoid Intl en-IN SSR/client mismatches. */
 export function formatWeddingDate(iso: string) {
   try {
-    return new Intl.DateTimeFormat("en-IN", {
-      weekday: "long",
-      day: "numeric",
-      month: "long",
-      year: "numeric",
-      timeZone: "Asia/Kolkata",
-    }).format(new Date(iso));
+    return format(new Date(iso), "EEEE, d MMMM yyyy", { in: tz(WEDDING_TZ) });
   } catch {
     return iso;
   }
