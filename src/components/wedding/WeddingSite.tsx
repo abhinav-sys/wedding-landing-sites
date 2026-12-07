@@ -22,6 +22,9 @@ import { GuestPhotoWall } from "@/components/wedding/GuestPhotoWall";
 import { RsvpForm } from "@/components/wedding/RsvpForm";
 import { ShagunSection } from "@/components/wedding/ShagunSection";
 import { Timeline } from "@/components/wedding/Timeline";
+import { FoilText } from "@/components/royal-temple/FoilText";
+import { OrnamentDivider } from "@/components/royal-temple/OrnamentDivider";
+import { PaperGrain } from "@/components/royal-temple/PaperGrain";
 import type { TemplateId, WeddingData, WeddingRecord } from "@/lib/schema";
 import { THEMES } from "@/lib/themes";
 import { formatWeddingDate } from "@/lib/utils";
@@ -59,6 +62,7 @@ export default function WeddingSite({
   }
 
   const theme = THEMES[templateId];
+  const isRoyalTemple = templateId === "royal-temple";
   const watermark =
     showWatermark || (wedding ? wedding.paymentStatus !== "paid" : false);
   const id = weddingId || wedding?.id;
@@ -66,13 +70,14 @@ export default function WeddingSite({
 
   const page = (
     <div
-      className="relative min-h-screen overflow-x-hidden"
+      className={`relative min-h-screen overflow-x-hidden${isRoyalTemple ? " theme-royal-temple" : ""}`}
       style={{
         background: theme.ivory,
         color: theme.brown,
         fontFamily: theme.fontBody,
       }}
     >
+      {isRoyalTemple && <PaperGrain />}
       <MusicToggle src={data.musicUrl || undefined} title={data.musicTitle} theme={theme} />
 
       {watermark && (
@@ -112,34 +117,71 @@ export default function WeddingSite({
 
         <Reveal className="relative z-10 mx-auto max-w-3xl text-center">
           <p
-            className="mb-3 text-[11px] uppercase tracking-[0.35em]"
-            style={{ fontFamily: theme.fontDisplay, color: theme.gold }}
+            className={
+              isRoyalTemple
+                ? "rt-eyebrow mb-3"
+                : "mb-3 text-[11px] uppercase tracking-[0.35em]"
+            }
+            style={
+              isRoyalTemple
+                ? undefined
+                : { fontFamily: theme.fontDisplay, color: theme.gold }
+            }
           >
             {preview ? "Live preview" : " शुभ विवाह · You are invited"}
           </p>
           <h1 className="leading-none">
             <span
-              className="block text-5xl sm:text-7xl"
-              style={{ fontFamily: theme.fontDisplay, color: theme.brown }}
+              className={
+                isRoyalTemple ? "rt-name block" : "block text-5xl sm:text-7xl"
+              }
+              style={
+                isRoyalTemple
+                  ? undefined
+                  : { fontFamily: theme.fontDisplay, color: theme.brown }
+              }
             >
               {data.groomName}
             </span>
             <span
-              className="my-2 block text-3xl sm:text-4xl"
-              style={{ fontFamily: theme.fontScript, color: theme.terracotta }}
+              className={
+                isRoyalTemple
+                  ? "rt-script my-2 block text-[clamp(2rem,5vw,3.25rem)]"
+                  : "my-2 block text-3xl sm:text-4xl"
+              }
+              style={
+                isRoyalTemple
+                  ? { color: theme.highlightGold ?? theme.gold }
+                  : { fontFamily: theme.fontScript, color: theme.terracotta }
+              }
             >
               weds
             </span>
             <span
-              className="block text-5xl sm:text-7xl"
-              style={{ fontFamily: theme.fontDisplay, color: theme.brown }}
+              className={
+                isRoyalTemple ? "rt-name block" : "block text-5xl sm:text-7xl"
+              }
+              style={
+                isRoyalTemple
+                  ? undefined
+                  : { fontFamily: theme.fontDisplay, color: theme.brown }
+              }
             >
               {data.brideName}
             </span>
           </h1>
+          {isRoyalTemple && <OrnamentDivider className="mt-6" glyph="lotus" />}
           <p
-            className="mt-6 text-sm uppercase tracking-[0.28em]"
-            style={{ fontFamily: theme.fontDisplay, color: theme.green }}
+            className={
+              isRoyalTemple
+                ? "rt-eyebrow mt-6"
+                : "mt-6 text-sm uppercase tracking-[0.28em]"
+            }
+            style={
+              isRoyalTemple
+                ? { color: theme.green }
+                : { fontFamily: theme.fontDisplay, color: theme.green }
+            }
           >
             {formatWeddingDate(data.weddingDate)}
           </p>
@@ -160,9 +202,13 @@ export default function WeddingSite({
 
       <section className="px-4 py-10">
         <div className="mx-auto max-w-xl text-center">
-          <p className="text-[11px] uppercase tracking-[0.32em]" style={{ color: theme.gold }}>
+          <p
+            className={isRoyalTemple ? "rt-eyebrow" : "text-[11px] uppercase tracking-[0.32em]"}
+            style={{ color: theme.gold }}
+          >
             Under the golden arch
           </p>
+          {isRoyalTemple && <OrnamentDivider className="mt-4" glyph="kalash" />}
           <svg viewBox="0 0 640 180" className="mx-auto mt-3 w-full" aria-hidden>
             <path
               d="M40 170 V70 Q320 -10 600 70 V170"
@@ -225,18 +271,33 @@ export default function WeddingSite({
         <section className="px-4 py-12" style={{ background: theme.accentSoft }}>
           <Reveal className="mx-auto max-w-2xl text-center">
             <h2
-              className="text-xs uppercase tracking-[0.3em]"
-              style={{ fontFamily: theme.fontDisplay, color: theme.gold }}
+              className={isRoyalTemple ? "rt-eyebrow" : "text-xs uppercase tracking-[0.3em]"}
+              style={
+                isRoyalTemple
+                  ? undefined
+                  : { fontFamily: theme.fontDisplay, color: theme.gold }
+              }
             >
               Meet the Bride & Groom
             </h2>
+            {isRoyalTemple && <OrnamentDivider className="mt-4" />}
             <p
-              className="mt-4 text-3xl"
-              style={{ fontFamily: theme.fontScript, color: theme.brown }}
+              className={isRoyalTemple ? "rt-title mt-4" : "mt-4 text-3xl"}
+              style={
+                isRoyalTemple
+                  ? undefined
+                  : { fontFamily: theme.fontScript, color: theme.brown }
+              }
             >
               {data.groomName} & {data.brideName}
             </p>
-            <p className="mt-6 text-lg leading-relaxed opacity-90">
+            <p
+              className={
+                isRoyalTemple
+                  ? "rt-body mt-6 opacity-90"
+                  : "mt-6 text-lg leading-relaxed opacity-90"
+              }
+            >
               {data.coupleBio || data.loveStory}
             </p>
             {data.coupleBio && data.loveStory && (
@@ -261,13 +322,20 @@ export default function WeddingSite({
             </div>
           </div>
           <Reveal className="mx-auto mb-8 max-w-3xl text-center">
-            <h2
-              className="text-3xl sm:text-4xl kalash-foil"
-              style={{ fontFamily: theme.fontDisplay, color: theme.brown }}
-            >
-              Wedding Celebration Timeline
-            </h2>
-            <p className="mt-3 text-sm opacity-70">
+            {isRoyalTemple ? (
+              <FoilText as="h2" className="rt-title">
+                Wedding Celebration Timeline
+              </FoilText>
+            ) : (
+              <h2
+                className="text-3xl sm:text-4xl kalash-foil"
+                style={{ fontFamily: theme.fontDisplay, color: theme.brown }}
+              >
+                Wedding Celebration Timeline
+              </h2>
+            )}
+            {isRoyalTemple && <OrnamentDivider className="mt-4" />}
+            <p className={`mt-3 text-sm opacity-70${isRoyalTemple ? " rt-body" : ""}`}>
               Mark your calendars, we can&apos;t wait to celebrate.
             </p>
             {liveSlug && <AddAllToCalendar slug={liveSlug} theme={theme} />}
@@ -319,8 +387,12 @@ export default function WeddingSite({
       <section className="px-4 py-12 text-center">
         <Reveal>
           <p
-            className="text-3xl sm:text-4xl"
-            style={{ fontFamily: theme.fontScript, color: theme.brown }}
+            className={isRoyalTemple ? "rt-title" : "text-3xl sm:text-4xl"}
+            style={
+              isRoyalTemple
+                ? undefined
+                : { fontFamily: theme.fontScript, color: theme.brown }
+            }
           >
             {data.lookingForwardText}
           </p>
@@ -333,14 +405,25 @@ export default function WeddingSite({
           <Reveal>
             <div
               className="border p-6 backdrop-blur"
-              style={{ borderColor: `${theme.gold}55`, background: `${theme.ivory}ee` }}
+              style={{
+                borderColor: `${theme.gold}55`,
+                background: isRoyalTemple
+                  ? (theme.parchment ?? theme.accentSoft)
+                  : `${theme.ivory}ee`,
+              }}
             >
-              <h2
-                className="mb-4 text-xl"
-                style={{ fontFamily: theme.fontDisplay, color: theme.brown }}
-              >
-                RSVP
-              </h2>
+              {isRoyalTemple ? (
+                <FoilText as="h2" className="rt-title mb-4">
+                  RSVP
+                </FoilText>
+              ) : (
+                <h2
+                  className="mb-4 text-xl"
+                  style={{ fontFamily: theme.fontDisplay, color: theme.brown }}
+                >
+                  RSVP
+                </h2>
+              )}
               {data.rsvpEnabled ? (
                 <RsvpForm
                   weddingId={id}
@@ -410,11 +493,18 @@ export default function WeddingSite({
         <section className="px-4 py-16" style={{ background: theme.accentSoft }}>
           <Reveal className="mx-auto max-w-2xl">
             <h2
-              className="mb-8 text-center text-3xl"
-              style={{ fontFamily: theme.fontDisplay, color: theme.brown }}
+              className={
+                isRoyalTemple ? "rt-title mb-8 text-center" : "mb-8 text-center text-3xl"
+              }
+              style={
+                isRoyalTemple
+                  ? undefined
+                  : { fontFamily: theme.fontDisplay, color: theme.brown }
+              }
             >
               {data.thingsToKnowIntro || "Things to know"}
             </h2>
+            {isRoyalTemple && <OrnamentDivider className="mb-8" />}
             <div className="space-y-4">
               {data.faqs.map((faq) => (
                 <details
@@ -434,16 +524,28 @@ export default function WeddingSite({
       {/* COUNTDOWN */}
       <section className="px-4 py-16">
         <Reveal className="mx-auto mb-8 max-w-2xl text-center">
-          <h2
-            className="text-3xl sm:text-4xl"
-            style={{ fontFamily: theme.fontDisplay, color: theme.brown }}
-          >
-            The countdown begins
-          </h2>
-          <div
-            className="mx-auto mt-4 h-px w-40"
-            style={{ background: `linear-gradient(90deg, transparent, ${theme.pink}, transparent)` }}
-          />
+          {isRoyalTemple ? (
+            <FoilText as="h2" className="rt-title">
+              The countdown begins
+            </FoilText>
+          ) : (
+            <h2
+              className="text-3xl sm:text-4xl"
+              style={{ fontFamily: theme.fontDisplay, color: theme.brown }}
+            >
+              The countdown begins
+            </h2>
+          )}
+          {isRoyalTemple ? (
+            <OrnamentDivider className="mt-4" glyph="kalash" />
+          ) : (
+            <div
+              className="mx-auto mt-4 h-px w-40"
+              style={{
+                background: `linear-gradient(90deg, transparent, ${theme.pink}, transparent)`,
+              }}
+            />
+          )}
         </Reveal>
         <Countdown date={data.weddingDate} theme={theme} />
       </section>

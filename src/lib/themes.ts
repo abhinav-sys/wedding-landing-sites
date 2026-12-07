@@ -15,6 +15,16 @@ export type ThemeTokens = {
   fontDisplay: string;
   fontScript: string;
   fontBody: string;
+  /** Royal-temple: Marcellus SC eyebrows */
+  fontEyebrow?: string;
+  /** Royal-temple: Tiro Devanagari Hindi */
+  fontHindi?: string;
+  /** Royal-temple parchment panel fill */
+  parchment?: string;
+  /** Royal-temple deep maroon (CTA / ink emphasis) */
+  deepMaroon?: string;
+  /** Royal-temple highlight gold (#F1D27A) */
+  highlightGold?: string;
   motifs: {
     hero: "temple" | "peacock" | "palace" | "kerala" | "floral" | "anand" | "lotus" | "mughal";
     footer: "elephant" | "lotus" | "diya" | "palms" | "rose" | "marigold" | "jaali";
@@ -25,19 +35,24 @@ export type ThemeTokens = {
 export const THEMES: Record<TemplateId, ThemeTokens> = {
   "royal-temple": {
     id: "royal-temple",
-    ivory: "#FDFBF7",
-    brown: "#3E2723",
-    gold: "#C5A059",
-    terracotta: "#CC7755",
-    green: "#4A5D4E",
+    ivory: "#FBF6EC",
+    brown: "#6E1F2A",
+    gold: "#B8893B",
+    terracotta: "#E0752D",
+    green: "#3F5B3A",
     pink: "#D48C9A",
-    heroOverlay: "linear-gradient(180deg,#f7efe3 0%,#f3e0c8 45%,#e8c9a0 100%)",
-    accentSoft: "#F3E4D0",
-    frame: "#C5A059",
-    cta: "#4A5D4E",
-    fontDisplay: "var(--font-cinzel)",
-    fontScript: "var(--font-great-vibes)",
-    fontBody: "var(--font-lora)",
+    heroOverlay: "linear-gradient(180deg,#FBF6EC 0%,#F3E7D3 48%,#E8D4B0 100%)",
+    accentSoft: "#F3E7D3",
+    frame: "#B8893B",
+    cta: "#4A1018",
+    fontDisplay: "var(--font-cormorant)",
+    fontScript: "var(--font-pinyon)",
+    fontBody: "var(--font-jost)",
+    fontEyebrow: "var(--font-marcellus-sc)",
+    fontHindi: "var(--font-tiro)",
+    parchment: "#F3E7D3",
+    deepMaroon: "#4A1018",
+    highlightGold: "#F1D27A",
     motifs: { hero: "temple", footer: "elephant", ornaments: "bells" },
   },
   "peacock-garden": {

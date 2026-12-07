@@ -343,8 +343,8 @@ export function DarshanIntro({
                 >
                   <div
                     style={{
-                      fontFamily: '"Tiro Devanagari Hindi", serif',
-                      color: "#F1D27A",
+                      fontFamily: "var(--font-tiro), serif",
+                      color: theme.highlightGold ?? "#F1D27A",
                       fontSize: "clamp(18px, 5vw, 26px)",
                       lineHeight: 1.2,
                       marginBottom: 10,
@@ -356,9 +356,9 @@ export function DarshanIntro({
                   </div>
                   <div
                     style={{
-                      fontFamily: '"Cormorant Garamond", serif',
+                      fontFamily: "var(--font-cormorant), serif",
                       fontStyle: "italic",
-                      color: "#F3E7D3",
+                      color: theme.parchment ?? "#F3E7D3",
                       fontSize: 16,
                       opacity: 0.95,
                       marginBottom: 18,
@@ -595,20 +595,20 @@ export function DarshanIntro({
                 >
                   <div
                     style={{
-                      fontFamily: '"Cormorant Garamond", serif',
+                      fontFamily: "var(--font-cormorant), serif",
                       fontWeight: 600,
                       color: theme.brown,
-                      fontSize: "clamp(34px, 8vw, 64px)",
-                      lineHeight: 1.05,
+                      fontSize: "clamp(3.2rem, 9vw, 7.5rem)",
+                      lineHeight: 0.95,
                     }}
                   >
                     <AnimatedLetters text={groom} startDelay={2.2} />
                   </div>
                   <div
                     style={{
-                      fontFamily: '"Pinyon Script", cursive',
-                      color: "#F1D27A",
-                      fontSize: "clamp(34px, 7vw, 56px)",
+                      fontFamily: "var(--font-pinyon), cursive",
+                      color: theme.highlightGold ?? "#F1D27A",
+                      fontSize: "clamp(2rem, 7vw, 3.5rem)",
                       marginTop: -8,
                       lineHeight: 1.0,
                     }}
@@ -617,11 +617,11 @@ export function DarshanIntro({
                   </div>
                   <div
                     style={{
-                      fontFamily: '"Cormorant Garamond", serif',
+                      fontFamily: "var(--font-cormorant), serif",
                       fontWeight: 600,
-                      color: "#6E1F2A",
-                      fontSize: "clamp(34px, 8vw, 64px)",
-                      lineHeight: 1.05,
+                      color: theme.brown,
+                      fontSize: "clamp(3.2rem, 9vw, 7.5rem)",
+                      lineHeight: 0.95,
                     }}
                   >
                     <AnimatedLetters
@@ -660,8 +660,8 @@ export function DarshanIntro({
                 >
                   <div
                     style={{
-                      fontFamily: '"Tiro Devanagari Hindi", serif',
-                      color: "#F1D27A",
+                      fontFamily: "var(--font-tiro), serif",
+                      color: theme.highlightGold ?? "#F1D27A",
                       fontSize: 18,
                       marginBottom: 10,
                     }}
@@ -670,8 +670,8 @@ export function DarshanIntro({
                   </div>
                   <div
                     style={{
-                      fontFamily: '"Cormorant Garamond", serif',
-                      color: "#F3E7D3",
+                      fontFamily: "var(--font-cormorant), serif",
+                      color: theme.parchment ?? "#F3E7D3",
                       fontSize: 16,
                       opacity: 0.9,
                     }}
@@ -689,14 +689,15 @@ export function DarshanIntro({
                     bottom: "6%",
                     textAlign: "center",
                     color: "#FFF1C1",
-                    fontFamily: '"Marcellus SC", serif',
-                    letterSpacing: "0.02em",
+                    fontFamily: "var(--font-marcellus-sc), serif",
+                    letterSpacing: "0.28em",
+                    textTransform: "uppercase",
                   }}
                   initial={{ opacity: 0 }}
                   animate={{ opacity: 1 }}
                   transition={{ duration: 0.4, delay: 4.2 }}
                 >
-                  <div style={{ fontSize: 12, opacity: 0.95 }}>
+                  <div style={{ fontSize: "0.72rem", opacity: 0.95 }}>
                     Scroll to begin the journey
                   </div>
                   <div

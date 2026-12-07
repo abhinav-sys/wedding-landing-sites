@@ -3,9 +3,13 @@ import {
   Cinzel_Decorative,
   Cormorant_Garamond,
   Great_Vibes,
+  Jost,
   Lora,
+  Marcellus_SC,
   Montserrat,
+  Pinyon_Script,
   Playfair_Display,
+  Tiro_Devanagari_Hindi,
 } from "next/font/google";
 import "./globals.css";
 
@@ -48,6 +52,34 @@ const montserrat = Montserrat({
   display: "swap",
 });
 
+const pinyon = Pinyon_Script({
+  weight: "400",
+  subsets: ["latin"],
+  variable: "--font-pinyon",
+  display: "swap",
+});
+
+const marcellusSc = Marcellus_SC({
+  weight: "400",
+  subsets: ["latin"],
+  variable: "--font-marcellus-sc",
+  display: "swap",
+});
+
+const jost = Jost({
+  weight: ["300", "400"],
+  subsets: ["latin"],
+  variable: "--font-jost",
+  display: "swap",
+});
+
+const tiro = Tiro_Devanagari_Hindi({
+  weight: "400",
+  subsets: ["devanagari", "latin"],
+  variable: "--font-tiro",
+  display: "swap",
+});
+
 export const metadata: Metadata = {
   metadataBase: new URL(process.env.NEXT_PUBLIC_APP_URL || "http://localhost:3000"),
   title: {
@@ -81,7 +113,7 @@ export default function RootLayout({
   return (
     <html lang="en">
       <body
-        className={`${greatVibes.variable} ${cinzel.variable} ${playfair.variable} ${cormorant.variable} ${lora.variable} ${montserrat.variable} antialiased`}
+        className={`${greatVibes.variable} ${cinzel.variable} ${playfair.variable} ${cormorant.variable} ${lora.variable} ${montserrat.variable} ${pinyon.variable} ${marcellusSc.variable} ${jost.variable} ${tiro.variable} antialiased`}
       >
         {children}
       </body>

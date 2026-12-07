@@ -32,6 +32,10 @@ export default {
         cormorant: ["var(--font-cormorant)", "serif"],
         lora: ["var(--font-lora)", "serif"],
         sans: ["var(--font-montserrat)", "sans-serif"],
+        pinyon: ["var(--font-pinyon)", "cursive"],
+        marcellus: ["var(--font-marcellus-sc)", "serif"],
+        jost: ["var(--font-jost)", "sans-serif"],
+        tiro: ["var(--font-tiro)", "serif"],
       },
       backgroundImage: {
         "forest-glow":
