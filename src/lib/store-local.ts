@@ -30,6 +30,7 @@ import {
   paymentLedgerSchema,
   payoutSchema,
   referralClickSchema,
+  rsvpSchema,
   slugifyCouple,
   userSchema,
   weddingDataSchema,
@@ -569,7 +570,9 @@ export async function refundWedding(id: string, reason = "refund") {
 
 export async function listRsvps(weddingId: string) {
   return withLock(async () =>
-    (await readDb()).rsvps.filter((rsvp) => rsvp.weddingId === weddingId),
+    (await readDb()).rsvps
+      .filter((rsvp) => rsvp.weddingId === weddingId)
+      .map((rsvp) => rsvpSchema.parse(rsvp)),
   );
 }
 
@@ -580,10 +583,12 @@ export async function createRsvp(input: {
   phone?: string;
   message?: string;
   attending?: boolean;
+  mealChoice?: RsvpRecord["mealChoice"];
+  functions?: RsvpRecord["functions"];
 }) {
   return withLock(async () => {
     const db = await readDb();
-    const rsvp: RsvpRecord = {
+    const rsvp = rsvpSchema.parse({
       id: `rsvp_${nanoid(10)}`,
       weddingId: input.weddingId,
       name: input.name.trim(),
@@ -591,8 +596,10 @@ export async function createRsvp(input: {
       phone: input.phone || "",
       message: input.message || "",
       attending: input.attending ?? true,
+      mealChoice: input.mealChoice ?? "veg",
+      functions: input.functions ?? [],
       createdAt: now(),
-    };
+    });
     db.rsvps.push(rsvp);
     await saveDb(db);
     return rsvp;

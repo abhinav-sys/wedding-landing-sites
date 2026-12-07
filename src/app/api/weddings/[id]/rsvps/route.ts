@@ -2,20 +2,30 @@ import { NextRequest } from "next/server";
 import { requireSession } from "@/lib/auth";
 import { getWeddingById, listRsvps } from "@/lib/store";
 import { forbidden, jsonError, jsonOk, notFound, unauthorized } from "@/lib/http";
+import {
+  formatFunctionsList,
+  formatPerFunctionGuests,
+  formatPerFunctionMeals,
+  mealChoiceLabels,
+  summarizeRsvpFunctions,
+} from "@/lib/rsvp";
+import type { RsvpRecord } from "@/lib/schema";
 
 type Ctx = { params: Promise<{ id: string }> };
 
-function toCsv(
-  rows: {
-    name: string;
-    guests: number;
-    phone: string;
-    attending: boolean;
-    message: string;
-    createdAt: string;
-  }[],
-) {
-  const header = ["name", "guests", "phone", "attending", "message", "createdAt"];
+function toCsv(rows: RsvpRecord[]) {
+  const header = [
+    "name",
+    "guests",
+    "mealChoice",
+    "phone",
+    "attending",
+    "functions",
+    "perFunctionGuests",
+    "perFunctionMeals",
+    "message",
+    "createdAt",
+  ];
   const escape = (v: string | number | boolean) => {
     const s = String(v);
     if (/[",\n]/.test(s)) return `"${s.replace(/"/g, '""')}"`;
@@ -24,7 +34,18 @@ function toCsv(
   const lines = [
     header.join(","),
     ...rows.map((r) =>
-      [r.name, r.guests, r.phone, r.attending, r.message, r.createdAt]
+      [
+        r.name,
+        r.guests,
+        mealChoiceLabels[r.mealChoice],
+        r.phone,
+        r.attending,
+        formatFunctionsList(r),
+        formatPerFunctionGuests(r),
+        formatPerFunctionMeals(r),
+        r.message,
+        r.createdAt,
+      ]
         .map(escape)
         .join(","),
     ),
@@ -59,6 +80,7 @@ export async function GET(req: NextRequest, ctx: Ctx) {
     const attending = rsvps.filter((r) => r.attending);
     const declined = rsvps.filter((r) => !r.attending);
     const guestCount = attending.reduce((sum, r) => sum + r.guests, 0);
+    const byEvent = summarizeRsvpFunctions(rsvps, wedding.data.events);
 
     return jsonOk({
       ok: true,
@@ -68,6 +90,7 @@ export async function GET(req: NextRequest, ctx: Ctx) {
         attending: attending.length,
         declined: declined.length,
         guests: guestCount,
+        byEvent,
       },
     });
   } catch (err) {

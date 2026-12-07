@@ -22,6 +22,7 @@ import {
   commissionSchema,
   payoutSchema,
   referralClickSchema,
+  rsvpSchema,
   slugifyCouple,
   userSchema,
   weddingDataSchema,
@@ -184,7 +185,7 @@ function toPayout(row: Record<string, unknown>): PayoutRecord {
 }
 
 function toRsvp(row: Record<string, unknown>): RsvpRecord {
-  return {
+  return rsvpSchema.parse({
     id: String(row.id),
     weddingId: String(row.wedding_id),
     name: String(row.name),
@@ -192,8 +193,10 @@ function toRsvp(row: Record<string, unknown>): RsvpRecord {
     phone: String(row.phone || ""),
     message: String(row.message || ""),
     attending: Boolean(row.attending),
+    mealChoice: row.meal_choice || "veg",
+    functions: Array.isArray(row.functions) ? row.functions : [],
     createdAt: String(row.created_at),
-  };
+  });
 }
 
 async function loadSettings(): Promise<ReferralSettings> {
@@ -553,8 +556,10 @@ export async function createRsvp(input: {
   phone?: string;
   message?: string;
   attending?: boolean;
+  mealChoice?: RsvpRecord["mealChoice"];
+  functions?: RsvpRecord["functions"];
 }) {
-  const rsvp: RsvpRecord = {
+  const rsvp = rsvpSchema.parse({
     id: `rsvp_${nanoid(10)}`,
     weddingId: input.weddingId,
     name: input.name.trim(),
@@ -562,8 +567,10 @@ export async function createRsvp(input: {
     phone: input.phone || "",
     message: input.message || "",
     attending: input.attending ?? true,
+    mealChoice: input.mealChoice ?? "veg",
+    functions: input.functions ?? [],
     createdAt: now(),
-  };
+  });
   const { error } = await client().from("rsvps").insert({
     id: rsvp.id,
     wedding_id: rsvp.weddingId,
@@ -572,6 +579,8 @@ export async function createRsvp(input: {
     phone: rsvp.phone,
     message: rsvp.message,
     attending: rsvp.attending,
+    meal_choice: rsvp.mealChoice,
+    functions: rsvp.functions,
     created_at: rsvp.createdAt,
   });
   fail(error, "Could not save RSVP");

@@ -123,11 +123,72 @@
   animation-iteration-count: infinite;
 }
 
+@keyframes kalash-foil-shine {
+  0% {
+    background-position: 0% 50%;
+  }
+  100% {
+    background-position: 200% 50%;
+  }
+}
+
+.kalash-foil {
+  background-image: linear-gradient(
+    105deg,
+    #3e2723 0%,
+    #3e2723 36%,
+    #f3e2b0 47%,
+    #c5a059 52%,
+    #3e2723 63%,
+    #3e2723 100%
+  );
+  background-size: 220% 100%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent !important;
+  animation: kalash-foil-shine 5.5s linear infinite;
+}
+
+@keyframes kalash-flame-flicker {
+  0%,
+  100% {
+    transform: scaleY(1) translateY(0);
+    opacity: 0.95;
+  }
+  40% {
+    transform: scaleY(1.08) translateY(-1px);
+    opacity: 1;
+  }
+  70% {
+    transform: scaleY(0.94) translateY(1px);
+    opacity: 0.85;
+  }
+}
+
+.kalash-flame {
+  transform-origin: 32px 48px;
+  animation: kalash-flame-flicker 1.6s ease-in-out infinite;
+}
+
+.kalash-diya .kalash-flame:nth-of-type(2) {
+  animation-duration: 1.15s;
+  animation-delay: 0.2s;
+}
+
 @media (prefers-reduced-motion: reduce) {
   .kalash-petal,
+  .kalash-foil,
+  .kalash-flame,
   .animate-floaty,
   .animate-fade-up,
   .animate-shimmer {
     animation: none !important;
+  }
+
+  .kalash-foil {
+    background: none;
+    color: inherit;
+    -webkit-background-clip: unset;
+    background-clip: unset;
   }
 }

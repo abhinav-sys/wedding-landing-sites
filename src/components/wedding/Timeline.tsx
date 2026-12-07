@@ -1,10 +1,21 @@
 "use client";
 
+import { AddToCalendar } from "@/components/wedding/AddToCalendar";
+import { Reveal } from "@/components/effects/Reveal";
 import type { WeddingEvent } from "@/lib/schema";
 import type { ThemeTokens } from "@/lib/themes";
-import { Reveal } from "@/components/effects/Reveal";
 
-export function Timeline({ events, theme }: { events: WeddingEvent[]; theme: ThemeTokens }) {
+export function Timeline({
+  events,
+  theme,
+  coupleTitle,
+  slug,
+}: {
+  events: WeddingEvent[];
+  theme: ThemeTokens;
+  coupleTitle: string;
+  slug?: string;
+}) {
   return (
     <div className="relative">
       <div
@@ -28,7 +39,7 @@ export function Timeline({ events, theme }: { events: WeddingEvent[]; theme: The
                 }}
               >
                 <h3
-                  className="text-lg"
+                  className="text-lg kalash-foil"
                   style={{ fontFamily: theme.fontDisplay, color: theme.brown }}
                 >
                   {event.name}
@@ -43,6 +54,12 @@ export function Timeline({ events, theme }: { events: WeddingEvent[]; theme: The
                     {event.dressCode}
                   </p>
                 )}
+                <AddToCalendar
+                  event={event}
+                  coupleTitle={coupleTitle}
+                  slug={slug}
+                  theme={theme}
+                />
               </div>
             </div>
           </Reveal>

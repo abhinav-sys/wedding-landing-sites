@@ -2,8 +2,14 @@
 
 import { useEffect, useRef } from "react";
 
+const LAYER_SPEED: Record<string, number> = {
+  bg: -14,
+  mid: -8,
+  fg: 7,
+};
+
 /**
- * Lenis smooth scroll + a few GSAP ScrollTrigger parallax layers.
+ * Lenis smooth scroll + GSAP ScrollTrigger parallax layers.
  * Skipped for the editor preview and for prefers-reduced-motion.
  */
 export function ScrollStage({
@@ -41,7 +47,11 @@ export function ScrollStage({
 
       const ctx = gsap.context(() => {
         node.querySelectorAll<HTMLElement>("[data-parallax]").forEach((el) => {
-          const speed = Number(el.dataset.speed || 8);
+          const layer = el.dataset.parallaxLayer || "";
+          const speed =
+            el.dataset.speed !== undefined
+              ? Number(el.dataset.speed)
+              : LAYER_SPEED[layer] ?? 8;
           gsap.to(el, {
             yPercent: speed,
             ease: "none",

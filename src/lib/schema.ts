@@ -117,6 +117,19 @@ export const weddingRecordSchema = z.object({
 
 export type WeddingRecord = z.infer<typeof weddingRecordSchema>;
 
+export const MEAL_CHOICES = ["veg", "non_veg", "jain"] as const;
+export type MealChoice = (typeof MEAL_CHOICES)[number];
+
+export const rsvpFunctionSchema = z.object({
+  eventId: z.string().min(1),
+  eventName: z.string().min(1),
+  attending: z.boolean(),
+  guests: z.number().int().min(1).max(50),
+  mealChoice: z.enum(MEAL_CHOICES),
+});
+
+export type RsvpFunction = z.infer<typeof rsvpFunctionSchema>;
+
 export const rsvpSchema = z.object({
   id: z.string(),
   weddingId: z.string(),
@@ -125,6 +138,8 @@ export const rsvpSchema = z.object({
   phone: z.string().optional().default(""),
   message: z.string().optional().default(""),
   attending: z.boolean().default(true),
+  mealChoice: z.enum(MEAL_CHOICES).default("veg"),
+  functions: z.array(rsvpFunctionSchema).default([]),
   createdAt: z.string(),
 });
 

@@ -2,12 +2,15 @@
 
 import {
   CornerToran,
+  DiyaFlame,
   HangingBells,
   HeroArt,
+  MarigoldBloom,
   ThemeFooter,
 } from "@/components/art/Motifs";
-import { Petals } from "@/components/effects/Petals";
+import { CelebrateParticles } from "@/components/effects/CelebrateParticles";
 import { Reveal } from "@/components/effects/Reveal";
+import { AddAllToCalendar } from "@/components/wedding/AddToCalendar";
 import { Countdown } from "@/components/wedding/Countdown";
 import { EnvelopeIntro } from "@/components/wedding/EnvelopeIntro";
 import { MusicToggle } from "@/components/wedding/MusicToggle";
@@ -91,12 +94,18 @@ export default function WeddingSite({
         className="relative overflow-hidden px-4 pb-10 pt-8 sm:pt-12"
         style={{ background: theme.heroOverlay }}
       >
-        <Petals color={theme.pink} count={templateId === "minimal-floral" ? 18 : 10} />
-        <div className="pointer-events-none absolute left-0 top-0">
+        <CelebrateParticles theme={theme} disabled={preview} />
+        <div className="pointer-events-none absolute left-0 top-0" data-parallax data-speed="-12" data-parallax-layer="bg">
           <CornerToran color={theme.gold} />
         </div>
-        <div className="pointer-events-none absolute right-0 top-0 -scale-x-100">
+        <div className="pointer-events-none absolute right-0 top-0 -scale-x-100" data-parallax data-speed="-10" data-parallax-layer="bg">
           <CornerToran color={theme.gold} />
+        </div>
+        <div className="pointer-events-none absolute bottom-8 left-4 sm:left-10" data-parallax data-speed="6" data-parallax-layer="fg">
+          <DiyaFlame color={theme.gold} flame={theme.terracotta} />
+        </div>
+        <div className="pointer-events-none absolute bottom-10 right-4 sm:right-12" data-parallax data-speed="8" data-parallax-layer="fg">
+          <MarigoldBloom color={theme.gold} accent={theme.terracotta} />
         </div>
         {(theme.motifs.ornaments === "bells" || theme.motifs.ornaments === "toran") && (
           <div className="mb-2">
@@ -242,10 +251,21 @@ export default function WeddingSite({
 
       {/* TIMELINE */}
       {data.events.length > 0 && (
-        <section className="px-4 py-16">
+        <section className="relative px-4 py-16">
+          <div
+            className="pointer-events-none absolute inset-x-0 top-8 opacity-40"
+            data-parallax
+            data-speed="-6"
+            data-parallax-layer="mid"
+          >
+            <div className="mx-auto flex max-w-4xl justify-between px-6">
+              <DiyaFlame color={theme.gold} flame={theme.terracotta} size={48} />
+              <MarigoldBloom color={theme.gold} accent={theme.pink} size={56} />
+            </div>
+          </div>
           <Reveal className="mx-auto mb-8 max-w-3xl text-center">
             <h2
-              className="text-3xl sm:text-4xl"
+              className="text-3xl sm:text-4xl kalash-foil"
               style={{ fontFamily: theme.fontDisplay, color: theme.brown }}
             >
               Wedding Celebration Timeline
@@ -253,8 +273,14 @@ export default function WeddingSite({
             <p className="mt-3 text-sm opacity-70">
               Mark your calendars, we can&apos;t wait to celebrate.
             </p>
+            {liveSlug && <AddAllToCalendar slug={liveSlug} theme={theme} />}
           </Reveal>
-          <Timeline events={data.events} theme={theme} />
+          <Timeline
+            events={data.events}
+            theme={theme}
+            coupleTitle={`${data.groomName} & ${data.brideName}`}
+            slug={liveSlug}
+          />
         </section>
       )}
 
@@ -325,6 +351,7 @@ export default function WeddingSite({
                   theme={theme}
                   whatsappNumber={data.whatsappNumber}
                   message={data.rsvpMessage}
+                  events={data.events}
                 />
               ) : (
                 <p className="text-sm opacity-70">RSVP is closed for this invitation.</p>
@@ -409,8 +436,16 @@ export default function WeddingSite({
       </section>
 
       {/* FOOTER ART */}
-      <footer className="pt-6">
-        <div data-parallax data-speed="-4">
+      <footer className="relative pt-6">
+        <div
+          className="pointer-events-none absolute bottom-16 left-1/2 -translate-x-1/2 opacity-50"
+          data-parallax
+          data-speed="5"
+          data-parallax-layer="fg"
+        >
+          <DiyaFlame color={theme.gold} flame={theme.terracotta} size={40} />
+        </div>
+        <div data-parallax data-speed="-4" data-parallax-layer="mid">
           <ThemeFooter theme={theme} />
         </div>
         <p

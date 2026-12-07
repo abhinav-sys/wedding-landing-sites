@@ -2,6 +2,73 @@
 
 import type { ThemeTokens } from "@/lib/themes";
 
+export function DiyaFlame({
+  color = "#C5A059",
+  flame = "#CC7755",
+  size = 64,
+}: {
+  color?: string;
+  flame?: string;
+  size?: number;
+}) {
+  return (
+    <svg
+      viewBox="0 0 64 72"
+      width={size}
+      height={size * 1.12}
+      className="kalash-diya"
+      aria-hidden
+    >
+      <ellipse cx="32" cy="58" rx="18" ry="6" fill={color} opacity="0.35" />
+      <path
+        d="M14 46c4 10 14 16 18 16s14-6 18-16c-6 4-12 5-18 5s-12-1-18-5z"
+        fill={color}
+      />
+      <path
+        d="M32 12c6 8 12 14 12 22 0 8-5 14-12 14s-12-6-12-14c0-8 6-14 12-22z"
+        fill={flame}
+        className="kalash-flame"
+        opacity="0.95"
+      />
+      <path
+        d="M32 22c3 4 6 8 6 12 0 4-2.5 7-6 7s-6-3-6-7c0-4 3-8 6-12z"
+        fill="#FDFBF7"
+        opacity="0.55"
+        className="kalash-flame"
+      />
+    </svg>
+  );
+}
+
+export function MarigoldBloom({
+  color = "#C5A059",
+  accent = "#CC7755",
+  size = 56,
+}: {
+  color?: string;
+  accent?: string;
+  size?: number;
+}) {
+  return (
+    <svg viewBox="0 0 64 64" width={size} height={size} aria-hidden>
+      {[0, 45, 90, 135].map((deg) => (
+        <ellipse
+          key={deg}
+          cx="32"
+          cy="32"
+          rx="8"
+          ry="20"
+          fill={color}
+          opacity="0.75"
+          transform={`rotate(${deg} 32 32)`}
+        />
+      ))}
+      <circle cx="32" cy="32" r="8" fill={accent} />
+      <circle cx="32" cy="32" r="3.5" fill="#FDFBF7" opacity="0.8" />
+    </svg>
+  );
+}
+
 export function CornerToran({ color = "#C5A059" }: { color?: string }) {
   return (
     <svg viewBox="0 0 160 120" className="h-24 w-28 sm:h-32 sm:w-40" aria-hidden>
