@@ -91,7 +91,9 @@ export default function WeddingSite({
         </div>
       )}
 
-      {/* HERO */}
+      {/* HERO — omitted for royal-temple (DarshanIntro + Approach scenes) */}
+      {!isRoyalTemple && (
+      <>
       <section
         className="relative overflow-hidden px-4 pb-10 pt-8 sm:pt-12"
         style={{ background: theme.heroOverlay }}
@@ -226,8 +228,11 @@ export default function WeddingSite({
           </p>
         </div>
       </section>
+      </>
+      )}
 
-      {/* FORMAL INVITE */}
+      {/* FORMAL INVITE — omitted for royal-temple (Invitation scene) */}
+      {!isRoyalTemple && (
       <section className="px-4 py-16">
         <Reveal className="relative mx-auto max-w-2xl overflow-hidden px-6 py-12 text-center sm:px-12">
           <div
@@ -265,6 +270,7 @@ export default function WeddingSite({
           )}
         </Reveal>
       </section>
+      )}
 
       {/* MEET / STORY */}
       {(data.coupleBio || data.loveStory) && (
@@ -307,8 +313,8 @@ export default function WeddingSite({
         </section>
       )}
 
-      {/* TIMELINE */}
-      {data.events.length > 0 && (
+      {/* TIMELINE — omitted for royal-temple (Celebrations scene flip cards) */}
+      {!isRoyalTemple && data.events.length > 0 && (
         <section className="relative px-4 py-16">
           <div
             className="pointer-events-none absolute inset-x-0 top-8 opacity-40"
@@ -322,20 +328,13 @@ export default function WeddingSite({
             </div>
           </div>
           <Reveal className="mx-auto mb-8 max-w-3xl text-center">
-            {isRoyalTemple ? (
-              <FoilText as="h2" className="rt-title">
-                Wedding Celebration Timeline
-              </FoilText>
-            ) : (
-              <h2
-                className="text-3xl sm:text-4xl kalash-foil"
-                style={{ fontFamily: theme.fontDisplay, color: theme.brown }}
-              >
-                Wedding Celebration Timeline
-              </h2>
-            )}
-            {isRoyalTemple && <OrnamentDivider className="mt-4" />}
-            <p className={`mt-3 text-sm opacity-70${isRoyalTemple ? " rt-body" : ""}`}>
+            <h2
+              className="text-3xl sm:text-4xl kalash-foil"
+              style={{ fontFamily: theme.fontDisplay, color: theme.brown }}
+            >
+              Wedding Celebration Timeline
+            </h2>
+            <p className="mt-3 text-sm opacity-70">
               Mark your calendars, we can&apos;t wait to celebrate.
             </p>
             {liveSlug && <AddAllToCalendar slug={liveSlug} theme={theme} />}
@@ -582,7 +581,11 @@ export default function WeddingSite({
         weddingDate={data.weddingDate}
         venueName={data.venueName}
       >
-        <SceneStage templateId={templateId} disabled={preview}>
+        <SceneStage
+          templateId={templateId}
+          wedding={data}
+          slug={liveSlug}
+        >
           {page}
         </SceneStage>
       </DarshanIntro>

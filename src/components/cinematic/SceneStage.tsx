@@ -2,21 +2,30 @@
 
 import type { ReactNode } from "react";
 import { useEffect, useMemo, useRef } from "react";
-import type { TemplateId } from "@/lib/schema";
+import type { TemplateId, WeddingData } from "@/lib/schema";
 import { getScenesForTemplate } from "@/lib/scenes";
 import { usePerfTier } from "@/lib/perf";
+import { THEMES } from "@/lib/themes";
+import { ApproachScene } from "./ApproachScene";
+import { CelebrationsScene } from "./CelebrationsScene";
+import { InvitationScene } from "./InvitationScene";
 import { Scene } from "./Scene";
 
 export function SceneStage({
   templateId,
   disabled,
+  wedding,
+  slug,
   children,
 }: {
   templateId: TemplateId;
   disabled?: boolean;
+  wedding?: WeddingData;
+  slug?: string;
   children: ReactNode;
 }) {
   const tier = usePerfTier();
+  const theme = THEMES[templateId];
   const scenes = useMemo(
     () => getScenesForTemplate(templateId) ?? [],
     [templateId],
@@ -39,49 +48,60 @@ export function SceneStage({
     let cleanup = () => {};
 
     (async () => {
-      const [{ default: Lenis }, { default: gsap }, { ScrollTrigger }] =
-        await Promise.all([
-          import("lenis"),
-          import("gsap"),
-          import("gsap/ScrollTrigger"),
-        ]);
+      const [{ default: gsap }, { ScrollTrigger }] = await Promise.all([
+        import("gsap"),
+        import("gsap/ScrollTrigger"),
+      ]);
 
       if (cancelled) return;
       gsap.registerPlugin(ScrollTrigger);
 
-      const lenis = new Lenis({
-        lerp: 0.085,
-        smoothWheel: true,
-        syncTouch: false,
-      });
-      lenisRef.current = lenis as unknown as NonNullable<
-        typeof lenisRef.current
-      >;
+      // Skip Lenis under Playwright so window.scrollTo is deterministic for visual tests.
+      const isWebdriver =
+        typeof navigator !== "undefined" &&
+        Boolean((navigator as Navigator & { webdriver?: boolean }).webdriver);
 
-      lenis.on("scroll", () => ScrollTrigger.update());
+      if (!isWebdriver) {
+        const { default: Lenis } = await import("lenis");
+        if (cancelled) return;
 
-      const onTick = (time: number) => {
-        lenis.raf(time * 1000);
-      };
+        const lenis = new Lenis({
+          lerp: 0.085,
+          smoothWheel: true,
+          syncTouch: false,
+        });
+        lenisRef.current = lenis as unknown as NonNullable<
+          typeof lenisRef.current
+        >;
 
-      gsap.ticker.add(onTick);
-      gsap.ticker.lagSmoothing(0);
+        lenis.on("scroll", () => ScrollTrigger.update());
 
-      const onVis = () => {
-        if (!lenisRef.current) return;
-        if (document.hidden) lenisRef.current.stop?.();
-        else lenisRef.current.start?.();
-      };
+        const onTick = (time: number) => {
+          lenis.raf(time * 1000);
+        };
 
-      document.addEventListener("visibilitychange", onVis);
+        gsap.ticker.add(onTick);
+        gsap.ticker.lagSmoothing(0);
 
-      cleanup = () => {
-        document.removeEventListener("visibilitychange", onVis);
-        gsap.ticker.remove(onTick);
-        lenis.destroy();
-      };
+        const onVis = () => {
+          if (!lenisRef.current) return;
+          if (document.hidden) lenisRef.current.stop?.();
+          else lenisRef.current.start?.();
+        };
 
-      // Ensure initial ScrollTrigger measurements are correct.
+        document.addEventListener("visibilitychange", onVis);
+
+        cleanup = () => {
+          document.removeEventListener("visibilitychange", onVis);
+          gsap.ticker.remove(onTick);
+          lenis.destroy();
+        };
+      } else {
+        const onScroll = () => ScrollTrigger.update();
+        window.addEventListener("scroll", onScroll, { passive: true });
+        cleanup = () => window.removeEventListener("scroll", onScroll);
+      }
+
       ScrollTrigger.refresh();
     })();
 
@@ -98,12 +118,46 @@ export function SceneStage({
   return (
     <div ref={rootRef}>
       <div style={{ position: "relative" }}>
-        {scenes.map((scene, index) => (
-          <Scene key={scene.id} scene={scene} index={index} tier={tier} />
-        ))}
+        {scenes.map((scene, index) => {
+          if (scene.id === "approach" && wedding) {
+            return (
+              <ApproachScene
+                key={scene.id}
+                scene={scene}
+                theme={theme}
+                tier={tier}
+              />
+            );
+          }
+          if (scene.id === "invitation" && wedding) {
+            return (
+              <InvitationScene
+                key={scene.id}
+                scene={scene}
+                wedding={wedding}
+                theme={theme}
+                tier={tier}
+              />
+            );
+          }
+          if (scene.id === "celebrations" && wedding) {
+            return (
+              <CelebrationsScene
+                key={scene.id}
+                scene={scene}
+                wedding={wedding}
+                theme={theme}
+                tier={tier}
+                slug={slug}
+              />
+            );
+          }
+          return (
+            <Scene key={scene.id} scene={scene} index={index} tier={tier} />
+          );
+        })}
       </div>
       {children}
     </div>
   );
 }
-

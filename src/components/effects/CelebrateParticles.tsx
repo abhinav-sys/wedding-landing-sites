@@ -10,9 +10,12 @@ import type { ThemeTokens } from "@/lib/themes";
 export function CelebrateParticles({
   theme,
   disabled,
+  maxCount = 22,
 }: {
   theme: ThemeTokens;
   disabled?: boolean;
+  /** Cap particle count (Approach uses 14 on high tier). */
+  maxCount?: number;
 }) {
   const reduce = useReducedMotion();
   const [hidden, setHidden] = useState(false);
@@ -35,7 +38,7 @@ export function CelebrateParticles({
       pauseOnBlur: true,
       pauseOnOutsideViewport: true,
       particles: {
-        number: { value: 22, density: { enable: true, width: 900, height: 700 } },
+        number: { value: maxCount, density: { enable: true, width: 900, height: 700 } },
         color: {
           value: [theme.gold, theme.terracotta, theme.pink, "#F4C430"],
         },
@@ -66,7 +69,7 @@ export function CelebrateParticles({
       },
       interactivity: { detectsOn: "canvas", events: { resize: { enable: true } } },
     }),
-    [theme.gold, theme.terracotta, theme.pink],
+    [maxCount, theme.gold, theme.terracotta, theme.pink],
   );
 
   if (disabled || reduce || hidden) return null;
@@ -74,7 +77,11 @@ export function CelebrateParticles({
   return (
     <div className="pointer-events-none absolute inset-0 z-[1] overflow-hidden" aria-hidden>
       <ParticlesProvider init={init}>
-        <Particles id={`kalash-particles-${theme.id}`} className="h-full w-full" options={options} />
+        <Particles
+          id={`kalash-particles-${theme.id}-${maxCount}`}
+          className="h-full w-full"
+          options={options}
+        />
       </ParticlesProvider>
     </div>
   );

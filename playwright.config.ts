@@ -1,0 +1,55 @@
+import { defineConfig, devices } from "@playwright/test";
+
+export default defineConfig({
+  testDir: "./tests/visual",
+  fullyParallel: false,
+  forbidOnly: !!process.env.CI,
+  retries: process.env.CI ? 1 : 0,
+  workers: 1,
+  reporter: [["list"]],
+  timeout: 90_000,
+  expect: {
+    toHaveScreenshot: {
+      // Cinematic scrub + image decode still varies a little across runs.
+      maxDiffPixelRatio: 0.12,
+      animations: "disabled",
+    },
+  },
+  use: {
+    baseURL: process.env.PLAYWRIGHT_BASE_URL || "http://127.0.0.1:3000",
+    trace: "on-first-retry",
+  },
+  webServer: {
+    command: "npx next start -p 3000",
+    url: "http://127.0.0.1:3000/demo/royal-temple",
+    reuseExistingServer: !process.env.CI,
+    timeout: 120_000,
+    env: {
+      ...process.env,
+      // next start runs NODE_ENV=production; ensure auth boot check passes for visual suite.
+      AUTH_SECRET:
+        process.env.AUTH_SECRET ||
+        "playwright-visual-test-auth-secret-key-32",
+    },
+  },
+  projects: [
+    {
+      name: "mobile-390",
+      use: {
+        ...devices["Desktop Chrome"],
+        browserName: "chromium",
+        viewport: { width: 390, height: 844 },
+        isMobile: true,
+        hasTouch: true,
+      },
+    },
+    {
+      name: "desktop-1440",
+      use: {
+        ...devices["Desktop Chrome"],
+        browserName: "chromium",
+        viewport: { width: 1440, height: 900 },
+      },
+    },
+  ],
+});
