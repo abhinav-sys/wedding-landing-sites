@@ -208,21 +208,30 @@ export function Scene({
       data-cinematic-scene={scene.id}
     >
       {sceneLayers.map(({ layer, src, w, h }, i) => {
+        const isPlate = layer.src.includes("/scenes/");
         const pos = anchorPosition(layer.anchor);
-        const objectFit = layer.src.includes("/scenes/") ? "cover" : "contain";
-        return (
-          <div
-            key={layer.src + layer.z}
-            style={{
-              position: "absolute",
+        const isMandapForeground =
+          isNarrow && scene.id === "mandap" && !isPlate;
+        const boxStyle = isPlate
+          ? { inset: 0, width: "100%", height: "100%", zIndex: layer.z, pointerEvents: "none" as const }
+          : {
+              position: "absolute" as const,
               width: `${w}px`,
               height: `${h}px`,
               zIndex: layer.z,
               left: pos.left,
-              top: pos.top,
+              top: isMandapForeground ? "64%" : pos.top,
               transform: pos.transform,
-              pointerEvents: "none",
-            }}
+              pointerEvents: "none" as const,
+            };
+        return (
+          <div
+            key={layer.src + layer.z}
+            style={
+              isPlate
+                ? { position: "absolute", ...boxStyle }
+                : boxStyle
+            }
           >
             <div
               ref={(el) => {
@@ -242,9 +251,10 @@ export function Scene({
                 sizes="100vw"
                 priority={false}
                 lazy
-                width={Math.max(1, Math.round(w))}
-                height={Math.max(1, Math.round(h))}
-                objectFit={objectFit}
+                fill={isPlate}
+                width={isPlate ? undefined : Math.max(1, Math.round(w))}
+                height={isPlate ? undefined : Math.max(1, Math.round(h))}
+                objectFit={isPlate ? "cover" : "contain"}
               />
             </div>
           </div>
@@ -255,8 +265,8 @@ export function Scene({
         <div
           className="pointer-events-none absolute left-0 right-0 z-20 px-6 text-center"
           style={{
-            top: "max(114px, 14svh)",
-            textShadow: "0 1px 14px rgba(255, 246, 229, 0.92), 0 0 24px rgba(255, 246, 229, 0.8)",
+            top: isNarrow ? "max(106px, 12.5svh)" : "max(114px, 14svh)",
+            textShadow: "0 1px 16px rgba(255, 246, 229, 0.96), 0 0 28px rgba(255, 246, 229, 0.9)",
           }}
         >
           <p

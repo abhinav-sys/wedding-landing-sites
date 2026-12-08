@@ -114,10 +114,11 @@ export function HeroChrome() {
           aria-label={music.state === "on" ? t("invite.music.pause") : t("invite.music.play")}
           aria-pressed={music.state === "on"}
           onClick={() => void music.toggle()}
-          className="fixed z-[60] flex h-[46px] w-[46px] items-center justify-center rounded-full border border-[rgba(242,196,90,.7)] bg-[var(--kt-maroon-deep)]"
+          className="fixed z-[60] flex h-[46px] w-[46px] items-center justify-center rounded-full border border-[rgba(242,196,90,.7)]"
           style={{
             right: 14,
-            bottom: "var(--kt-chrome-bottom)",
+            bottom: "var(--kt-chrome-bottom, calc(16px + env(safe-area-inset-bottom)))",
+            backgroundColor: "var(--kt-maroon-deep, #4A0E1E)",
           }}
         >
           {music.state === "on" ? (

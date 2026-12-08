@@ -102,8 +102,10 @@ async function phoneFlatRatio(pngBuf, rect) {
   const scaleX = (meta.width || 1) / (rect.vpW || meta.width || 1);
   const left = Math.max(0, Math.round(rect.x * scaleX));
   const top = Math.max(0, Math.round(rect.y * scaleX));
-  const width = Math.max(20, Math.min((meta.width || 1) - left, Math.round(rect.width * scaleX)));
-  const height = Math.max(20, Math.min((meta.height || 1) - top, Math.round(rect.height * scaleX)));
+  if (left >= (meta.width || 1) - 20 || top >= (meta.height || 1) - 20) return 0;
+  const width = Math.min((meta.width || 1) - left, Math.round(rect.width * scaleX));
+  const height = Math.min((meta.height || 1) - top, Math.round(rect.height * scaleX));
+  if (width < 20 || height < 20) return 0;
   const crop = await sharp(pngBuf).extract({ left, top, width, height }).resize(120, 220, { fit: "fill" }).removeAlpha().raw().toBuffer({ resolveWithObject: true });
   const counts = new Map();
   let maxCount = 0;
@@ -588,6 +590,9 @@ async function run() {
           sheetTiles.push({ label: `${r} ${vp.key}`, route: r, viewport: vp.key, buf: shot });
         } else {
           if (r === "/templates" && vp.key === "1440x900") {
+            const posterImg = p.locator('img[src*="rt-poster-"]').first();
+            await posterImg.scrollIntoViewIfNeeded().catch(() => {});
+            await p.waitForTimeout(200);
             const phoneRect = await p.evaluate(() => {
               const img = document.querySelector('img[src*="rt-poster-"]');
               const rect = img?.getBoundingClientRect();

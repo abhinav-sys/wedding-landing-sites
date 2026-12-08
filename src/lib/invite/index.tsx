@@ -49,6 +49,7 @@ export type {
 } from "@/lib/invite/contracts";
 
 const InviteContext = createContext<InviteContextValue | null>(null);
+const MusicContext = createContext<MusicHook | null>(null);
 const LANG_KEY = "kalash-invite-lang";
 const SESSION_KEY = "kalash-session";
 const RSVP_EDIT_KEY = "kalash-rsvp-edit";
@@ -172,7 +173,13 @@ export function InviteProvider({
     [value, lang, setLang, t],
   );
 
-  return <InviteContext.Provider value={ctx}>{children}</InviteContext.Provider>;
+  const music = useMusicController(ctx);
+
+  return (
+    <InviteContext.Provider value={ctx}>
+      <MusicContext.Provider value={music}>{children}</MusicContext.Provider>
+    </InviteContext.Provider>
+  );
 }
 
 export function useInvite(): InviteContextValue {
@@ -500,8 +507,7 @@ export function useShare(): ShareHook {
   return { url: payload.url, whatsappHref: payload.whatsappHref, share };
 }
 
-export function useMusic(): MusicHook {
-  const ctx = useInvite();
+function useMusicController(ctx: InviteContextValue): MusicHook {
   const { wedding, preview } = ctx;
   // Editor / ?preview=1: never load or play music.
   const src = preview ? undefined : wedding.data.musicUrl || undefined;
@@ -575,7 +581,18 @@ export function useMusic(): MusicHook {
     setState("off");
   }, [persistConsent, preview]);
 
-  return { src, state, hasConsent, enable, toggle, decline };
+  return useMemo(
+    () => ({ src, state, hasConsent, enable, toggle, decline }),
+    [src, state, hasConsent, enable, toggle, decline],
+  );
+}
+
+export function useMusic(): MusicHook {
+  const music = useContext(MusicContext);
+  if (!music) {
+    throw new Error("useMusic must be used within InviteProvider");
+  }
+  return music;
 }
 
 export function useCalendar(): CalendarHook {

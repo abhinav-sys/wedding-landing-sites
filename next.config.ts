@@ -8,6 +8,7 @@ const appRoot = path.dirname(fileURLToPath(import.meta.url));
 
 const nextConfig: NextConfig = {
   outputFileTracingRoot: appRoot,
+  ...(process.env.KALASH_DIST_DIR ? { distDir: process.env.KALASH_DIST_DIR } : {}),
 };
 
 export default nextConfig;

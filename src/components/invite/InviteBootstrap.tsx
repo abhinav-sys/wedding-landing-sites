@@ -7,12 +7,12 @@ import { MusicConsent } from "@/components/invite/MusicConsent";
 /** Mount analytics + audio engine once per invite. */
 export function InviteBootstrap() {
   useTrack();
-  const { lang } = useInvite();
+  const { lang, templateId } = useInvite();
 
   return (
   <>
     <MusicEngine />
-    <MusicConsent />
+    {templateId !== "royal-temple" && <MusicConsent />}
     <span className="sr-only" aria-hidden>
       {lang}
     </span>
