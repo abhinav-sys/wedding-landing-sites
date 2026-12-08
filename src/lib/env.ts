@@ -29,6 +29,14 @@ export function isProductionRuntime() {
   );
 }
 
+const OPTIONAL_ENV_NAMES = [
+  "RAZORPAY_KEY_ID",
+  "RAZORPAY_KEY_SECRET",
+  "RAZORPAY_WEBHOOK_SECRET",
+  "RESEND_API_KEY",
+  "EMAIL_FROM",
+] as const;
+
 /** Fail closed in a running production server when the session secret is still the sample value. */
 export function assertEnv() {
   if (!isProductionRuntime()) return;
@@ -38,10 +46,23 @@ export function assertEnv() {
       "AUTH_SECRET must be a long random string in production. See .env.example.",
     );
   }
+  if (dataBackend() === "local") {
+    throw new Error(
+      "Production requires Supabase. Set NEXT_PUBLIC_SUPABASE_URL, NEXT_PUBLIC_SUPABASE_ANON_KEY, and SUPABASE_SERVICE_ROLE_KEY.",
+    );
+  }
+
+  const missing: string[] = [];
+  for (const name of OPTIONAL_ENV_NAMES) {
+    if (!process.env[name]) missing.push(name);
+  }
   const appUrl = process.env.NEXT_PUBLIC_APP_URL || "";
   if (!appUrl.startsWith("https://")) {
+    missing.push("NEXT_PUBLIC_APP_URL");
+  }
+  if (missing.length > 0) {
     console.warn(
-      "NEXT_PUBLIC_APP_URL should be the https URL of the live site so magic links and Razorpay callbacks resolve.",
+      `Optional production env missing or incomplete (names only): ${missing.join(", ")}`,
     );
   }
 }

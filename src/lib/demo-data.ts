@@ -18,30 +18,30 @@ export const DEMO_COUPLE: WeddingData = {
     "Ananya and Vihaan met over shared playlists and late-night chai. What began as friendship turned into a promise — to keep choosing each other, every season.",
   loveStory:
     "From college corridors to temple courtyards, their story is stitched with quiet glances, loud laughter, and a family that grew around them.",
-  heroPhotoUrl:
-    "https://images.unsplash.com/photo-1519741497674-611481863552?auto=format&fit=crop&w=1600&q=80",
+  heroPhotoUrl: "/templates/royal-temple/layers/s2-couple-700w.webp",
   gallery: [
     {
       id: "g1",
-      url: "https://images.unsplash.com/photo-1465495976277-4387d4b0b4c6?auto=format&fit=crop&w=900&q=80",
+      url: "/templates/royal-temple/scenes/s1-sky-m-1080w.webp",
       caption: "Golden hour",
     },
     {
       id: "g2",
-      url: "https://images.unsplash.com/photo-1520854221256-17451cc331bf?auto=format&fit=crop&w=900&q=80",
+      url: "/templates/royal-temple/layers/s2-couple-700w.webp",
       caption: "Together",
     },
     {
       id: "g3",
-      url: "https://images.unsplash.com/photo-1511285560929-80b4565780ec?auto=format&fit=crop&w=900&q=80",
+      url: "/templates/royal-temple/scenes/s4-garden-pavilion-m-1080w.webp",
       caption: "Promise",
     },
     {
       id: "g4",
-      url: "https://images.unsplash.com/photo-1460978812857-470ed1c77af0?auto=format&fit=crop&w=900&q=80",
+      url: "/templates/royal-temple/scenes/s5-courtyard-m-1080w.webp",
       caption: "Celebration",
     },
   ],
+
   events: [
     {
       id: "e1",
