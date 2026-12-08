@@ -65,7 +65,7 @@ export function AmbientRise({
         const drift = i % 2 === 0 ? 24 : -24;
         gsap.fromTo(
           el,
-          { y: "110vh", x: 0, autoAlpha: 0.85 },
+          { y: "110vh", x: 0, autoAlpha: 0.42 },
           {
             y: "-20vh",
             x: drift,
@@ -130,12 +130,14 @@ export function AmbientRise({
             left: s.left,
             bottom: 0,
             width: s.size,
-            height: s.size,
-            borderRadius: s.kind === "diya" ? "40% 40% 45% 45%" : "60% 40% 60% 40%",
+            height: s.kind === "diya" ? s.size * 1.15 : s.size * 0.8,
+            opacity: 0.42,
+            filter: s.kind === "diya" ? "blur(1.2px)" : "blur(1.8px)",
+            borderRadius: s.kind === "diya" ? "50% 50% 45% 45%" : "70% 30% 70% 30%",
             background:
               s.kind === "diya"
-                ? "radial-gradient(circle at 50% 30%, #F2C45A, #B8801A 70%)"
-                : "radial-gradient(circle at 40% 40%, #F29A1F, #D9788A)",
+                ? "radial-gradient(circle at 50% 35%, rgba(255,242,214,0.9), rgba(242,196,90,0.65) 55%, rgba(184,128,26,0) 90%)"
+                : "radial-gradient(circle at 40% 40%, rgba(242,154,31,0.75), rgba(217,120,138,0.45) 70%, rgba(217,120,138,0) 100%)",
             willChange: "transform",
             display: "none",
           }}

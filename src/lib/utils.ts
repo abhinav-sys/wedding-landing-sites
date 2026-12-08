@@ -40,3 +40,58 @@ export function coupleDisplayName(data: { groomName?: string; brideName?: string
   const b = data.brideName?.trim() || "Bride";
   return `${g} & ${b}`;
 }
+
+export function formatEventsSummary(
+  events: Array<{ date?: string }>,
+  fallbackDate: string,
+  lang: "en" | "hi" = "en",
+): string {
+  const count = events.length;
+  const countLabel =
+    lang === "hi"
+      ? `${count} समारोह`
+      : `${count} ${count === 1 ? "event" : "events"}`;
+
+  const parsed = events
+    .map((e) => e.date?.trim() || "")
+    .filter(Boolean)
+    .map((raw) => new Date(raw.includes("T") ? raw : `${raw}T12:00:00`))
+    .filter((d) => !Number.isNaN(d.getTime()))
+    .sort((a, b) => a.getTime() - b.getTime());
+
+  if (parsed.length === 0) {
+    return count > 0
+      ? `${formatWeddingDate(fallbackDate)} · ${countLabel}`
+      : formatWeddingDate(fallbackDate);
+  }
+
+  const locale = lang === "hi" ? "hi-IN" : "en-IN";
+  const first = parsed[0];
+  const last = parsed[parsed.length - 1];
+  const monthYear = (d: Date) =>
+    d.toLocaleDateString(locale, { month: "long", year: "numeric" });
+  const dayMonth = (d: Date) =>
+    d.toLocaleDateString(locale, { day: "numeric", month: "long" });
+  const full = (d: Date) =>
+    d.toLocaleDateString(locale, { day: "numeric", month: "long", year: "numeric" });
+
+  let datePart: string;
+  if (
+    first.getFullYear() === last.getFullYear() &&
+    first.getMonth() === last.getMonth() &&
+    first.getDate() === last.getDate()
+  ) {
+    datePart = full(first);
+  } else if (
+    first.getFullYear() === last.getFullYear() &&
+    first.getMonth() === last.getMonth()
+  ) {
+    datePart = `${first.getDate()}–${last.getDate()} ${monthYear(first)}`;
+  } else if (first.getFullYear() === last.getFullYear()) {
+    datePart = `${dayMonth(first)}–${full(last)}`;
+  } else {
+    datePart = `${full(first)}–${full(last)}`;
+  }
+
+  return `${datePart} · ${countLabel}`;
+}

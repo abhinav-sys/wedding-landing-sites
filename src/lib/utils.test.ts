@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { whatsappLink } from "@/lib/utils";
+import { formatEventsSummary, whatsappLink } from "@/lib/utils";
 
 const WA_RE = /^https:\/\/wa\.me\/(\d{10,15})?\?text=/;
 
@@ -20,5 +20,29 @@ describe("whatsappLink", () => {
     const href = whatsappLink("+91 98765-43210", "RSVP yes");
     expect(href).toBe("https://wa.me/919876543210?text=RSVP%20yes");
     expect(href).toMatch(WA_RE);
+  });
+});
+
+describe("formatEventsSummary", () => {
+  it("formats multi-day same-month schedule with event count", () => {
+    const out = formatEventsSummary(
+      [
+        { date: "2027-02-12" },
+        { date: "2027-02-13" },
+        { date: "2027-02-14" },
+        { date: "2027-02-15" },
+      ],
+      "2027-02-14",
+    );
+    expect(out).toBe("12–15 February 2027 · 4 events");
+  });
+
+  it("handles single event and cross-month ranges", () => {
+    expect(formatEventsSummary([{ date: "2027-02-14" }], "2027-02-14")).toBe(
+      "14 February 2027 · 1 event",
+    );
+    expect(
+      formatEventsSummary([{ date: "2027-01-30" }, { date: "2027-02-02" }], "2027-02-02"),
+    ).toBe("30 January–2 February 2027 · 2 events");
   });
 });

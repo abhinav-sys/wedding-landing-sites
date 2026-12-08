@@ -4,7 +4,7 @@ import Image from "next/image";
 import { useMemo, useState } from "react";
 import { useCalendar, useInvite } from "@/lib/invite";
 import { useReveal } from "@/components/effects/useReveal";
-import { formatWeddingDate } from "@/lib/utils";
+import { formatEventsSummary } from "@/lib/utils";
 import type { WeddingEvent } from "@/lib/schema";
 
 const ACCENTS: Record<string, string> = {
@@ -53,14 +53,8 @@ export function EventsSection() {
 
   const range = useMemo(() => {
     if (!events.length) return "";
-    const dates = events.map((e) => e.date).filter(Boolean);
-    if (!dates.length) return formatWeddingDate(wedding.data.weddingDate);
-    const first = dates[0];
-    const last = dates[dates.length - 1];
-    const a = formatWeddingDate(first.includes("T") ? first : `${first}T12:00:00`);
-    if (first === last) return `${a} · ${wedding.data.venueAddress || wedding.data.venueName}`;
-    return `${a.split(",")[0]} – ${formatWeddingDate(last.includes("T") ? last : `${last}T12:00:00`)} · ${wedding.data.venueAddress || "Jaipur"}`;
-  }, [events, wedding.data]);
+    return formatEventsSummary(events, wedding.data.weddingDate, lang);
+  }, [events, lang, wedding.data.weddingDate]);
 
   if (!events.length) return null;
 
