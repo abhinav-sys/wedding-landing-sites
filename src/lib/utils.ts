@@ -19,8 +19,12 @@ export function formatWeddingDate(iso: string) {
 
 export function whatsappLink(phone: string, text: string) {
   const digits = phone.replace(/\D/g, "");
-  const normalized = digits.startsWith("91") ? digits : `91${digits}`;
-  return `https://wa.me/${normalized}?text=${encodeURIComponent(text)}`;
+  const encoded = encodeURIComponent(text);
+  if (digits.length < 10) {
+    return `https://wa.me/?text=${encoded}`;
+  }
+  const normalized = digits.length === 10 ? `91${digits}` : digits.slice(0, 15);
+  return `https://wa.me/${normalized}?text=${encoded}`;
 }
 
 export const PRICE_INR = 999;

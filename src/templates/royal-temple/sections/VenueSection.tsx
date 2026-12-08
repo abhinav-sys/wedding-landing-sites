@@ -146,7 +146,7 @@ export function VenueSection() {
             {active?.mapLink && (
               <a
                 href={whatsappLink(
-                  data.whatsappNumber || "",
+                  "",
                   `Venue: ${active.name} ${active.mapLink}`,
                 )}
                 className="rt-pill-secondary"

@@ -14,10 +14,15 @@ type Props = {
 const RT_COUPLE = "/templates/royal-temple/layers/s2-couple-700w.webp";
 
 function demoDataFor(templateId: TemplateId): WeddingData {
-  if (templateId !== "royal-temple") return DEMO_COUPLE;
+  if (templateId !== "royal-temple") {
+    return {
+      ...DEMO_COUPLE,
+      whatsappNumber: "919876543210",
+    };
+  }
   return {
     ...DEMO_COUPLE,
-    whatsappNumber: DEMO_COUPLE.whatsappNumber || "919876543210",
+    whatsappNumber: "919876543210",
     heroPhotoUrl: RT_COUPLE,
     gallery: DEMO_COUPLE.gallery.map((item, i) => ({
       ...item,

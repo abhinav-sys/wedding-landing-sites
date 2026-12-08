@@ -299,11 +299,15 @@ export function useRsvp(): RsvpHook {
     );
   }, []);
 
+  const hostDigits = (wedding.data.whatsappNumber || "").replace(/\D/g, "");
   const coupleName = `${wedding.data.groomName} & ${wedding.data.brideName}`;
-  const whatsappHref = whatsappLink(
-    wedding.data.whatsappNumber || "",
-    `RSVP for ${coupleName}: ${fields.name || "Guest"} — ${attending ? "attending" : "declining"}`,
-  );
+  const whatsappHref =
+    hostDigits.length >= 10
+      ? whatsappLink(
+          hostDigits,
+          `RSVP for ${coupleName}: ${fields.name || "Guest"} — ${attending ? "attending" : "declining"}`,
+        )
+      : "";
 
   const submit = useCallback(async () => {
     if (closed && !editToken) {
