@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
-import Link from "next/link";
 import { notFound } from "next/navigation";
+import { DemoChrome } from "@/components/demo/DemoChrome";
 import WeddingSite from "@/components/wedding/WeddingSite";
 import { DEMO_COUPLE, TEMPLATE_META } from "@/lib/demo-data";
 import { TEMPLATE_IDS, type TemplateId, type WeddingData } from "@/lib/schema";
@@ -41,31 +41,15 @@ export default async function DemoTemplatePage({ params }: Props) {
   const { templateId } = await params;
   if (!TEMPLATE_IDS.includes(templateId as TemplateId)) notFound();
   const id = templateId as TemplateId;
-  const meta = TEMPLATE_META[id];
+  const isRoyal = id === "royal-temple";
 
   return (
-    <div className="min-h-screen bg-forest-deep">
-      <div className="sticky top-0 z-30 flex items-center justify-between gap-3 border-b border-gold/20 bg-forest-deep/95 px-4 py-3 backdrop-blur">
-        <div>
-          <p className="font-display text-[10px] uppercase tracking-[0.25em] text-gold">
-            Kalash demo
-          </p>
-          <p className="font-cormorant text-lg text-ivory">
-            {meta.name} · {meta.hindiName}
-          </p>
-        </div>
-        <div className="flex gap-2">
-          <Link href="/templates" className="btn-ghost !px-3 !py-2 text-xs">
-            All templates
-          </Link>
-          <Link
-            href={`/login?template=${id}`}
-            className="btn-gold !px-3 !py-2 text-xs whitespace-nowrap"
-          >
-            Use this
-          </Link>
-        </div>
-      </div>
+    <div
+      className="min-h-screen"
+      style={{ background: isRoyal ? "var(--kt-cream, #FFF6E5)" : undefined }}
+      data-demo-template={id}
+    >
+      <DemoChrome templateId={id} />
       <WeddingSite
         data={demoDataFor(id)}
         templateId={id}

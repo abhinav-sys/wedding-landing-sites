@@ -1,0 +1,102 @@
+"use client";
+
+import { useEffect, useState } from "react";
+import { useInvite, useMusic } from "@/lib/invite";
+
+/** Glass header + music button (M01 chrome). Demo pill lives in DemoChrome. */
+export function HeroChrome() {
+  const { wedding, t, demo } = useInvite();
+  const music = useMusic();
+  const [pastHero, setPastHero] = useState(false);
+  const data = wedding.data;
+  const mono = data.monogram || `${data.groomName[0]} ❖ ${data.brideName[0]}`;
+
+  useEffect(() => {
+    const onScroll = () => setPastHero(window.scrollY > window.innerHeight * 0.85);
+    onScroll();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => window.removeEventListener("scroll", onScroll);
+  }, []);
+
+  return (
+    <>
+      <header
+        className="fixed left-3 right-3 z-[55] flex items-center justify-between px-4"
+        style={{
+          top: "calc(12px + env(safe-area-inset-top))",
+          height: pastHero ? 40 : 48,
+          borderRadius: 999,
+          background: "rgba(255,246,229,.78)",
+          backdropFilter: "blur(14px) saturate(1.2)",
+          border: "1px solid rgba(184,128,26,.35)",
+          maxWidth: pastHero ? 420 : undefined,
+          marginInline: pastHero ? "auto" : undefined,
+          transition: "height .25s var(--kt-ease-out), max-width .25s",
+        }}
+      >
+        <span
+          className="text-[14px] font-semibold tracking-wide text-[var(--kt-maroon-deep)]"
+          style={{ fontFamily: "var(--font-cinzel-label), serif" }}
+        >
+          {mono.replace("❖", " ❖ ")}
+        </span>
+        <a
+          href="#rsvp"
+          className="inline-flex h-7 items-center rounded-full px-3 text-[11px] font-semibold tracking-[0.18em] text-[#F2C45A]"
+          style={{
+            background: "linear-gradient(180deg,#7A1F2B,#4A0E1E)",
+            fontFamily: "var(--font-cinzel-label), serif",
+          }}
+        >
+          {t("rt.hero.rsvp")}
+        </a>
+      </header>
+
+      {!demo && data.rsvpEnabled && (
+        <a
+          href="#rsvp"
+          className="rt-pill-primary fixed left-[13px] right-[74px] z-[60]"
+          style={{
+            bottom: "var(--kt-chrome-bottom)",
+            height: 46,
+          }}
+        >
+          {t("rt.hero.rsvp")}
+        </a>
+      )}
+
+      <button
+        type="button"
+        aria-label={music.state === "on" ? "Mute music" : "Play music"}
+        onClick={() => void music.toggle()}
+        className="fixed z-[60] flex h-[46px] w-[46px] items-center justify-center rounded-full border border-[rgba(242,196,90,.7)] bg-[var(--kt-maroon-deep)]"
+        style={{
+          right: 14,
+          bottom: "var(--kt-chrome-bottom)",
+        }}
+      >
+        <span className="flex items-end gap-[3px]" aria-hidden>
+          {[0, 1, 2].map((i) => (
+            <span
+              key={i}
+              className="w-[3px] rounded-sm bg-[#F2C45A]"
+              style={{
+                height: 14,
+                transformOrigin: "bottom",
+                transform: music.state === "on" ? undefined : "scaleY(.4)",
+                animation:
+                  music.state === "on"
+                    ? `rt-wave .9s ease-in-out ${i * 0.15}s infinite alternate`
+                    : undefined,
+              }}
+            />
+          ))}
+        </span>
+      </button>
+
+      {music.src && music.state === "on" && (
+        <audio src={music.src} autoPlay loop preload="none" />
+      )}
+    </>
+  );
+}
