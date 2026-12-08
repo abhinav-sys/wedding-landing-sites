@@ -45,7 +45,7 @@ function anchorPosition(anchor: SceneLayer["anchor"]) {
 }
 
 function useViewport() {
-  const [viewport, setViewport] = useState({ w: 1280, h: 720 });
+  const [viewport, setViewport] = useState({ w: 390, h: 844 });
 
   useEffect(() => {
     const onResize = () => setViewport({ w: window.innerWidth, h: window.innerHeight });
@@ -252,7 +252,12 @@ export function Scene({
               <ResponsiveArt
                 src={src}
                 alt={layer.alt}
-                widths={shouldUseMobileVariant ? [640, 1080] : [1080, 1600]}
+                // Only advertise the on-disk width token — do not invent missing *-640w paths.
+                widths={(() => {
+                  const m = src.match(/-(\d+)w\./);
+                  const wTok = m ? Number(m[1]) : shouldUseMobileVariant ? 1080 : 1600;
+                  return [wTok, wTok] as [number, number];
+                })()}
                 sizes="100vw"
                 priority={false}
                 lazy

@@ -2,7 +2,7 @@
 
 import { useEffect, useRef } from "react";
 
-/** GSAP reveal helper — transform/opacity only; respects reduced motion. */
+/** GSAP reveal helper — opacity/transform only (never visibility:hidden). */
 export function useReveal<T extends HTMLElement>(opts?: {
   y?: number;
   duration?: number;
@@ -24,15 +24,45 @@ export function useReveal<T extends HTMLElement>(opts?: {
     let cancelled = false;
     let cleanup = () => {};
 
-    const targets = (): Element[] =>
-      childSelector ? Array.from(root.querySelectorAll(childSelector)) : [root];
+    const targets = (): HTMLElement[] => {
+      const list = childSelector
+        ? Array.from(root.querySelectorAll(childSelector))
+        : [root];
+      return list as HTMLElement[];
+    };
 
-    // Progressive enhancement: never leave content fully hidden while GSAP loads.
-    const initial = targets();
-    for (const el of initial) {
-      const html = el as HTMLElement;
-      if (!html.style.opacity) html.style.opacity = "0.45";
-    }
+    const showFloor = (els: HTMLElement[], opacity = 0.45) => {
+      for (const el of els) {
+        el.style.visibility = "visible";
+        if (!el.style.opacity || Number.parseFloat(el.style.opacity) < opacity) {
+          el.style.opacity = String(opacity);
+        }
+      }
+    };
+
+    const showFull = (els: HTMLElement[]) => {
+      for (const el of els) {
+        el.style.opacity = "1";
+        el.style.visibility = "visible";
+        el.style.transform = "none";
+      }
+    };
+
+    // Progressive enhancement: content stays readable before GSAP arms.
+    showFloor(targets(), 0.45);
+
+    // IO fallback — if JS/GSAP is slow, still reveal when the section enters view.
+    const io = new IntersectionObserver(
+      (entries) => {
+        for (const entry of entries) {
+          if (entry.isIntersecting && entry.intersectionRatio > 0.05) {
+            showFull(targets());
+          }
+        }
+      },
+      { threshold: [0.05, 0.2], rootMargin: "10% 0px" },
+    );
+    io.observe(root);
 
     (async () => {
       let gsapMod: typeof import("gsap");
@@ -43,12 +73,7 @@ export function useReveal<T extends HTMLElement>(opts?: {
           import("gsap/ScrollTrigger"),
         ]);
       } catch {
-        for (const el of targets()) {
-          const html = el as HTMLElement;
-          html.style.opacity = "1";
-          html.style.visibility = "visible";
-          html.style.transform = "";
-        }
+        showFull(targets());
         return;
       }
       if (cancelled) return;
@@ -62,7 +87,8 @@ export function useReveal<T extends HTMLElement>(opts?: {
       if (els.length === 0) return;
 
       const revealNow = () => {
-        gsap.set(els, { autoAlpha: 1, y: 0, clearProps: "visibility" });
+        // opacity only — never autoAlpha (avoids visibility:hidden blank frames)
+        gsap.set(els, { opacity: 1, y: 0, visibility: "visible" });
       };
 
       const ctx = gsap.context(() => {
@@ -75,11 +101,9 @@ export function useReveal<T extends HTMLElement>(opts?: {
         const fromY = isMobile ? Math.min(y, 28) : y;
         const fromAlpha = 0.4;
 
-        // If already in (or past) the trigger zone, show immediately — covers
-        // scrollIntoView / late GSAP mount without a blank frame.
         const rect = root.getBoundingClientRect();
         const vh = window.innerHeight || 1;
-        const alreadyInView = rect.top < vh * 0.95 && rect.bottom > 0;
+        const alreadyInView = rect.top < vh * 0.98 && rect.bottom > vh * 0.05;
 
         if (alreadyInView) {
           revealNow();
@@ -88,10 +112,10 @@ export function useReveal<T extends HTMLElement>(opts?: {
 
         gsap.fromTo(
           els,
-          { y: fromY, autoAlpha: fromAlpha },
+          { y: fromY, opacity: fromAlpha, visibility: "visible" },
           {
             y: 0,
-            autoAlpha: 1,
+            opacity: 1,
             duration: isMobile ? Math.min(duration, 0.7) : duration,
             ease: "power3.out",
             stagger,
@@ -107,11 +131,17 @@ export function useReveal<T extends HTMLElement>(opts?: {
 
       ScrollTrigger.refresh();
 
-      cleanup = () => ctx.revert();
+      cleanup = () => {
+        io.disconnect();
+        ctx.revert();
+        // After revert, keep content visible (never leave a blank section).
+        showFull(targets());
+      };
     })();
 
     return () => {
       cancelled = true;
+      io.disconnect();
       cleanup();
     };
   }, [childSelector, duration, stagger, start, y]);

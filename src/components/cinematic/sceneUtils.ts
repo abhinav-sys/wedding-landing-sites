@@ -45,7 +45,8 @@ export function anchorPosition(anchor: SceneLayer["anchor"]) {
 }
 
 export function useViewport() {
-  const [viewport, setViewport] = useState({ w: 1280, h: 720 });
+  // Mobile-first default so first paint never requests 2560w plates before measure.
+  const [viewport, setViewport] = useState({ w: 390, h: 844 });
 
   useEffect(() => {
     const onResize = () => setViewport({ w: window.innerWidth, h: window.innerHeight });
