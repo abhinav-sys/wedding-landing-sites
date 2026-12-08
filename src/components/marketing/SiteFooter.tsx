@@ -1,9 +1,9 @@
 import Link from "next/link";
+import { whatsAppDigits } from "@/lib/business";
 import { whatsappLink } from "@/lib/utils";
 
 export function SiteFooter() {
-  const wa =
-    process.env.NEXT_PUBLIC_WHATSAPP || "919999999999";
+  const wa = whatsAppDigits();
 
   return (
     <footer className="border-t border-gold/15 bg-forest-deep/80">
@@ -16,7 +16,25 @@ export function SiteFooter() {
             want elegance without the hassle.
           </p>
         </div>
-        <div className="flex flex-col gap-3 text-sm text-gold-soft/80">
+        <div className="flex flex-col gap-3 text-sm text-gold-soft/80 sm:items-end">
+          <Link href="/about" className="hover:text-gold">
+            About
+          </Link>
+          <Link href="/contact" className="hover:text-gold">
+            Contact
+          </Link>
+          <Link href="/#pricing" className="hover:text-gold">
+            Pricing
+          </Link>
+          <Link href="/terms" className="hover:text-gold">
+            Terms
+          </Link>
+          <Link href="/privacy" className="hover:text-gold">
+            Privacy
+          </Link>
+          <Link href="/refunds" className="hover:text-gold">
+            Refunds
+          </Link>
           <Link href="/templates" className="hover:text-gold">
             Templates
           </Link>

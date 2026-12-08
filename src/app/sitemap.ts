@@ -5,7 +5,16 @@ import { appUrl } from "@/lib/http";
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const now = new Date();
-  const staticPaths = ["/", "/templates", "/login"];
+  const staticPaths = [
+    "/",
+    "/templates",
+    "/login",
+    "/about",
+    "/contact",
+    "/terms",
+    "/privacy",
+    "/refunds",
+  ];
   let weddingPaths: MetadataRoute.Sitemap = [];
   try {
     const weddings = await listWeddings();
