@@ -5,11 +5,12 @@ import { useInvite, useMusic } from "@/lib/invite";
 
 /** Glass header + music button (M01 chrome). Demo pill lives in DemoChrome. */
 export function HeroChrome() {
-  const { wedding, t, demo, preview } = useInvite();
+  const { wedding, t, demo, preview, lang, setLang } = useInvite();
   const music = useMusic();
   const [pastHero, setPastHero] = useState(false);
   const data = wedding.data;
   const mono = data.monogram || `${data.groomName[0]} ❖ ${data.brideName[0]}`;
+  const showLangPill = (data.language || "both") === "both";
 
   useEffect(() => {
     const onScroll = () => setPastHero(window.scrollY > window.innerHeight * 0.85);
@@ -47,16 +48,51 @@ export function HeroChrome() {
         >
           {mono.replace("❖", " ❖ ")}
         </span>
-        <a
-          href="#rsvp"
-          className="inline-flex h-7 items-center rounded-full px-3 text-[11px] font-semibold tracking-[0.18em] text-[#F2C45A]"
-          style={{
-            background: "linear-gradient(180deg,#7A1F2B,#4A0E1E)",
-            fontFamily: "var(--font-cinzel-label), serif",
-          }}
-        >
-          {t("rt.hero.rsvp")}
-        </a>
+        <div className="flex items-center gap-1.5">
+          {showLangPill && (
+            <div
+              className="inline-flex h-7 items-center rounded-full border border-[rgba(184,128,26,.4)] bg-[rgba(255,246,229,.9)] p-0.5 text-[11px] font-semibold"
+              role="group"
+              aria-label="Language"
+            >
+              <button
+                type="button"
+                aria-pressed={lang === "en"}
+                onClick={() => setLang("en")}
+                className="inline-flex h-6 items-center rounded-full px-2 transition"
+                style={{
+                  background: lang === "en" ? "#4A0E1E" : "transparent",
+                  color: lang === "en" ? "#F2C45A" : "#4A0E1E",
+                }}
+              >
+                EN
+              </button>
+              <button
+                type="button"
+                lang="hi"
+                aria-pressed={lang === "hi"}
+                onClick={() => setLang("hi")}
+                className="inline-flex h-6 items-center rounded-full px-2 transition"
+                style={{
+                  background: lang === "hi" ? "#4A0E1E" : "transparent",
+                  color: lang === "hi" ? "#F2C45A" : "#4A0E1E",
+                }}
+              >
+                हि
+              </button>
+            </div>
+          )}
+          <a
+            href="#rsvp"
+            className="inline-flex h-7 items-center rounded-full px-3 text-[11px] font-semibold tracking-[0.18em] text-[#F2C45A]"
+            style={{
+              background: "linear-gradient(180deg,#7A1F2B,#4A0E1E)",
+              fontFamily: "var(--font-cinzel-label), serif",
+            }}
+          >
+            {t("rt.hero.rsvp")}
+          </a>
+        </div>
       </header>
 
       {!demo && data.rsvpEnabled && (

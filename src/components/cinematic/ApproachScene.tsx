@@ -4,6 +4,7 @@ import { useEffect, useMemo, useRef, useState } from "react";
 import Image from "next/image";
 import { useReducedMotion } from "framer-motion";
 import { CelebrateParticles } from "@/components/effects/CelebrateParticles";
+import { useInvite } from "@/lib/invite";
 import type { PerfTier } from "@/lib/perf";
 import type { WeddingData } from "@/lib/schema";
 import type { SceneConfig } from "@/lib/scenes";
@@ -34,6 +35,7 @@ export function ApproachScene({
   disabledParticles?: boolean;
 }) {
   const viewport = useViewport();
+  const { t } = useInvite();
   const reduce = useReducedMotion();
   const [loadS2, setLoadS2] = useState(false);
   const loadS2Ref = useRef(false);
@@ -334,7 +336,7 @@ export function ApproachScene({
             marginBottom: 8,
           }}
         >
-          ॥ श्री गणेशाय नमः ॥
+          {t("rt.hero.shri")}
         </p>
         <p
           className="rt-eyebrow"
@@ -345,7 +347,7 @@ export function ApproachScene({
             marginBottom: 6,
           }}
         >
-          {isNarrow ? "Together with our families" : "Together with their families"}
+          {t("rt.hero.together")}
         </p>
         <p
           style={{
@@ -368,7 +370,7 @@ export function ApproachScene({
             marginTop: -2,
           }}
         >
-          weds
+          {t("rt.hero.weds")}
         </p>
         <p
           style={{
@@ -474,7 +476,7 @@ export function ApproachScene({
             : { top: "30%", left: "4%", textAlign: "left", maxWidth: "38%" }),
         }}
       >
-        Two families, one journey
+        {t("rt.approach.subtitle")}
       </p>
 
       {tier === "high" &&

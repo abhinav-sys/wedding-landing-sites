@@ -2,6 +2,7 @@
 
 import { useEffect, useMemo, useRef } from "react";
 import Image from "next/image";
+import { useInvite } from "@/lib/invite";
 import type { PerfTier } from "@/lib/perf";
 import type { WeddingData } from "@/lib/schema";
 import type { SceneConfig } from "@/lib/scenes";
@@ -30,6 +31,7 @@ export function CelebrationsScene({
   void _wedding;
   void _slug;
   const viewport = useViewport();
+  const { t } = useInvite();
   const pinRef = useRef<HTMLElement | null>(null);
   const leftRef = useRef<HTMLDivElement | null>(null);
   const rightRef = useRef<HTMLDivElement | null>(null);
@@ -220,7 +222,7 @@ export function CelebrationsScene({
             }}
           >
             <p className="rt-eyebrow" style={{ color: "#8A5F0E" }}>
-              The Celebrations
+              {t("rt.events.eyebrow")}
             </p>
             <p
               className="mt-2"
@@ -232,7 +234,7 @@ export function CelebrationsScene({
                 color: "#4A0E1E",
               }}
             >
-              Mehendi, Sangeet &amp; the Pheras
+              {t("rt.celebrations.subtitle")}
             </p>
           </div>
         </div>

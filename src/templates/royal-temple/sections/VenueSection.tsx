@@ -135,7 +135,7 @@ export function VenueSection() {
               }
             }}
           >
-            {copied ? "Copied" : t("rt.venue.copy")}
+            {copied ? t("rt.venue.copied") : t("rt.venue.copy")}
           </button>
           <div className="mt-4 flex flex-wrap gap-2">
             {active?.mapLink && (
@@ -151,7 +151,7 @@ export function VenueSection() {
                 )}
                 className="rt-pill-secondary"
               >
-                Share on WhatsApp
+                {t("rt.venue.whatsapp")}
               </a>
             )}
           </div>

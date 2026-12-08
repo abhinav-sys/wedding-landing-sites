@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useMemo, useRef, useState } from "react";
+import { useInvite } from "@/lib/invite";
 import type { PerfTier } from "@/lib/perf";
 import type { WeddingData } from "@/lib/schema";
 import type { SceneConfig, SceneLayer } from "@/lib/scenes";
@@ -60,6 +61,7 @@ export function Scene({
   wedding?: WeddingData;
 }) {
   const viewport = useViewport();
+  const { t } = useInvite();
   const sceneRef = useRef<HTMLElement | null>(null);
   const layerInnerRefs = useRef<Array<HTMLDivElement | null>>([]);
   const triggerRef = useRef<{ kill: () => void } | null>(null);
@@ -261,7 +263,7 @@ export function Scene({
             className="rt-eyebrow"
             style={{ color: "#4A0E1E", fontSize: isNarrow ? 10 : 12 }}
           >
-            The Sacred Seven Vows
+            {t("rt.mandap.eyebrow")}
           </p>
           <p
             style={{
@@ -274,7 +276,7 @@ export function Scene({
               textShadow: "0 1px 12px rgba(255,246,229,.8)",
             }}
           >
-            Saat Phere
+            {t("rt.mandap.title")}
           </p>
           {dateLine && (
             <p
@@ -301,7 +303,7 @@ export function Scene({
             className="rt-eyebrow pointer-events-none"
             style={{ color: "#4A0E1E", fontSize: isNarrow ? 10 : 12 }}
           >
-            With Love, We Await You
+            {t("rt.lotus.eyebrow")}
           </p>
           <p
             className="pointer-events-none"
@@ -315,7 +317,7 @@ export function Scene({
               textShadow: "0 1px 12px rgba(255,246,229,.8)",
             }}
           >
-            Will you bless us?
+            {t("rt.lotus.title")}
           </p>
           <a
             href="#rsvp"
@@ -328,7 +330,7 @@ export function Scene({
               boxShadow: "0 6px 18px rgba(110,31,42,.35)",
             }}
           >
-            RSVP · Kindly Reply
+            {t("rt.lotus.cta")}
           </a>
         </div>
       )}

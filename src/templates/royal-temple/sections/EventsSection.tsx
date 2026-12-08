@@ -29,13 +29,14 @@ function isFeatured(event: WeddingEvent) {
   return /phere|vivah|wedding|nikah|anand/i.test(event.name);
 }
 
-function chipParts(iso: string) {
+function chipParts(iso: string, lang: "en" | "hi" = "en") {
   try {
     const d = new Date(iso.includes("T") ? iso : `${iso}T12:00:00`);
+    const locale = lang === "hi" ? "hi-IN" : "en-IN";
     return {
-      weekday: d.toLocaleDateString("en-IN", { weekday: "short" }).toUpperCase(),
+      weekday: d.toLocaleDateString(locale, { weekday: "short" }).toUpperCase(),
       day: String(d.getDate()),
-      month: d.toLocaleDateString("en-IN", { month: "short" }).toUpperCase(),
+      month: d.toLocaleDateString(locale, { month: "short" }).toUpperCase(),
       datetime: iso,
     };
   } catch {
@@ -89,7 +90,7 @@ export function EventsSection() {
       >
         {events.map((event, i) => {
           const featured = isFeatured(event);
-          const chip = chipParts(event.date);
+          const chip = chipParts(event.date, lang);
           const links = calendar.eventLinks(event.id);
           const map = event.mapLink || wedding.data.mapLink;
           const darkChip = !/haldi/i.test(event.accent || event.name);
@@ -141,7 +142,7 @@ export function EventsSection() {
                   </span>
                 </time>
                 <div className="min-w-0 flex-1">
-                  <p className="rt-eyebrow text-[9.5px]">{`DAY ${i + 1}`}</p>
+                  <p className="rt-eyebrow text-[9.5px]">{t("rt.events.day", { n: i + 1 })}</p>
                   <h3
                     id={`ev-${event.id}`}
                     className="text-[34px] font-semibold leading-none text-[var(--kt-maroon-deep)] xl:text-[40px]"

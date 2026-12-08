@@ -97,9 +97,7 @@ export function RsvpSection() {
                 {t("rt.rsvp.thanks", { name: rsvp.fields.name || "friend" })}
               </h3>
               <p className="rt-body mx-auto mt-2">
-                {rsvp.attending
-                  ? "See you at the celebrations."
-                  : "We'll miss you — thank you for letting us know."}
+                {rsvp.attending ? t("rt.rsvp.confirmedBody") : t("rt.rsvp.declinedBody")}
               </p>
               <button
                 type="button"
@@ -172,7 +170,7 @@ export function RsvpSection() {
                 <div className="space-y-4">
                   {rsvp.events.length > 0 && (
                     <div>
-                      <p className="rt-eyebrow mb-2">Events</p>
+                      <p className="rt-eyebrow mb-2">{t("rt.rsvp.events")}</p>
                       <div className="flex flex-wrap gap-2" role="group" aria-label="Events">
                         {rsvp.events.map((ev) => (
                           <EventChip
@@ -187,7 +185,7 @@ export function RsvpSection() {
                   )}
 
                   <div>
-                    <p className="rt-eyebrow mb-2">Guests</p>
+                    <p className="rt-eyebrow mb-2">{t("rt.rsvp.guests")}</p>
                     <div className="flex items-center justify-center gap-4">
                       <button
                         type="button"
@@ -212,7 +210,7 @@ export function RsvpSection() {
                   </div>
 
                   <div>
-                    <p className="rt-eyebrow mb-2">Meal</p>
+                    <p className="rt-eyebrow mb-2">{t("rt.rsvp.meal")}</p>
                     <div className="flex flex-wrap gap-2">
                       {(["veg", "non_veg", "jain"] as const).map((meal) => (
                         <button
@@ -227,7 +225,11 @@ export function RsvpSection() {
                           }}
                           onClick={() => syncMeal(meal)}
                         >
-                          {meal === "non_veg" ? "Non-veg" : meal === "jain" ? "Jain" : "Veg"}
+                          {meal === "non_veg"
+                            ? t("rt.rsvp.mealNonVeg")
+                            : meal === "jain"
+                              ? t("rt.rsvp.mealJain")
+                              : t("rt.rsvp.mealVeg")}
                         </button>
                       ))}
                     </div>

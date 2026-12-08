@@ -136,8 +136,8 @@ export function ShagunBlock() {
             }
           }}
         >
-          {data.shagunUpiId} {copied ? "✓" : "Copy"}
-          <span className="kt-visually-hidden">{copied ? "UPI id copied" : ""}</span>
+          {data.shagunUpiId} {copied ? "✓" : t("rt.shagun.copy")}
+          <span className="kt-visually-hidden">{copied ? t("rt.shagun.copied") : ""}</span>
         </button>
         <p className="mt-4 text-[12px] text-[var(--kt-muted)]">{t("rt.shagun.fine")}</p>
       </div>

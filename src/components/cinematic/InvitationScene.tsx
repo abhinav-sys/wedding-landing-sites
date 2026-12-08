@@ -4,6 +4,7 @@ import { useEffect, useMemo, useRef, useState } from "react";
 import Image from "next/image";
 import { FoilText } from "@/components/royal-temple/FoilText";
 import { OrnamentDivider } from "@/components/royal-temple/OrnamentDivider";
+import { useInvite } from "@/lib/invite";
 import type { PerfTier } from "@/lib/perf";
 import type { WeddingData } from "@/lib/schema";
 import type { SceneConfig } from "@/lib/scenes";
@@ -55,6 +56,7 @@ export function InvitationScene({
   tier: PerfTier;
 }) {
   const viewport = useViewport();
+  const { t } = useInvite();
   const rootRef = useRef<HTMLElement | null>(null);
   const frameRef = useRef<HTMLDivElement | null>(null);
   const riseRef = useRef<HTMLDivElement | null>(null);
@@ -255,7 +257,7 @@ export function InvitationScene({
           </StaggerItem>
 
           <StaggerItem show={cardReveal} delay={0.24} className="mt-2 sm:mt-3">
-            <p className="rt-eyebrow">With the blessings of</p>
+            <p className="rt-eyebrow">{t("rt.invitation.withBlessings")}</p>
             <p className="rt-body mt-1.5 text-sm opacity-90">
               {wedding.groomParents || "—"}
             </p>
@@ -278,7 +280,7 @@ export function InvitationScene({
             >
               {wedding.groomName}
             </p>
-            <p className="rt-script my-1 text-2xl">and</p>
+            <p className="rt-script my-1 text-2xl">{t("rt.invitation.and")}</p>
             <FoilText
               as="p"
               className="leading-none"
