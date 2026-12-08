@@ -34,7 +34,7 @@ export default async function AdminPage() {
 
   return (
     <div className="kalash-shell min-h-screen">
-      <SiteHeader />
+      <SiteHeader variant="console" />
       <main className="mx-auto max-w-6xl px-5 py-10">
         <p className="section-label">Owner · Abhinav</p>
         <h1 className="font-playfair text-4xl text-ivory">Admin</h1>

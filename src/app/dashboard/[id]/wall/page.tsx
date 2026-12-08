@@ -19,7 +19,7 @@ export default async function WallPage({ params }: { params: Promise<{ id: strin
 
   return (
     <div className="kalash-shell min-h-screen">
-      <SiteHeader />
+      <SiteHeader variant="console" />
       <main className="mx-auto max-w-5xl px-5 py-10">
         <Link href={`/dashboard/${id}`} className="text-xs text-gold-soft/70 hover:text-gold">
           ← Back to editor

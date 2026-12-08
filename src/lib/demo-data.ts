@@ -1,5 +1,5 @@
 import type { WeddingData } from "@/lib/schema";
-import { TEMPLATE_META_SYNC } from "@/templates/registry";
+import { TEMPLATE_META_SYNC, listedTemplateMeta } from "@/templates/registry";
 
 export const DEMO_COUPLE: WeddingData = {
   brideName: "Ananya",
@@ -268,4 +268,8 @@ export const DEMO_COUPLE: WeddingData = {
 
 /** Sync re-export from the template registry (foundation ownership). */
 export const TEMPLATE_META = TEMPLATE_META_SYNC;
+/** All templates (lookups for existing weddings). */
 export const TEMPLATE_LIST = Object.values(TEMPLATE_META);
+/** Public gallery and new-site pickers. */
+export const LISTED_TEMPLATE_LIST = listedTemplateMeta();
+export { isTemplateListed, listedTemplateMeta } from "@/templates/registry";

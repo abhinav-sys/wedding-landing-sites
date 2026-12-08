@@ -13,6 +13,8 @@ export type TemplateMeta = {
   ogBase?: string;
   supportsHindi: boolean;
   status?: "ready" | "preview";
+  /** Public gallery / picker visibility; defaults to true when omitted. */
+  listed?: boolean;
   /** Legacy marketing fields kept for existing consumers. */
   accent: string;
   previewGradient: string;

@@ -26,6 +26,7 @@ export const TEMPLATE_META_SYNC: Record<TemplateId, TemplateMeta> = {
     status: "ready",
     accent: "#C5A059",
     previewGradient: "from-[#FDFBF7] via-[#F3E4D0] to-[#E8C9A0]",
+    listed: true,
   },
   "peacock-garden": {
     id: "peacock-garden",
@@ -39,6 +40,7 @@ export const TEMPLATE_META_SYNC: Record<TemplateId, TemplateMeta> = {
     status: "preview",
     accent: "#4A5D4E",
     previewGradient: "from-[#F7FBF8] via-[#DCE9DF] to-[#B7CFC0]",
+    listed: false,
   },
   "rajasthani-palace": {
     id: "rajasthani-palace",
@@ -52,6 +54,7 @@ export const TEMPLATE_META_SYNC: Record<TemplateId, TemplateMeta> = {
     status: "preview",
     accent: "#CC7755",
     previewGradient: "from-[#FDF8F3] via-[#F0D7C4] to-[#E2B089]",
+    listed: false,
   },
   "kerala-temple": {
     id: "kerala-temple",
@@ -65,6 +68,7 @@ export const TEMPLATE_META_SYNC: Record<TemplateId, TemplateMeta> = {
     status: "preview",
     accent: "#8B4513",
     previewGradient: "from-[#FBF8F2] via-[#E6D7B8] to-[#C4A574]",
+    listed: false,
   },
   "minimal-floral": {
     id: "minimal-floral",
@@ -78,6 +82,7 @@ export const TEMPLATE_META_SYNC: Record<TemplateId, TemplateMeta> = {
     status: "preview",
     accent: "#D48C9A",
     previewGradient: "from-[#FFF9FB] via-[#F5E4E8] to-[#E8C9D1]",
+    listed: false,
   },
   "anand-karaj": {
     id: "anand-karaj",
@@ -91,6 +96,7 @@ export const TEMPLATE_META_SYNC: Record<TemplateId, TemplateMeta> = {
     status: "preview",
     accent: "#C45C26",
     previewGradient: "from-[#FFF8F0] via-[#F5D9B8] to-[#E8B57A]",
+    listed: false,
   },
   "lotus-pond": {
     id: "lotus-pond",
@@ -104,6 +110,7 @@ export const TEMPLATE_META_SYNC: Record<TemplateId, TemplateMeta> = {
     status: "preview",
     accent: "#3E6B58",
     previewGradient: "from-[#F8FBFC] via-[#E5F2EE] to-[#F3D5DF]",
+    listed: false,
   },
   "mughal-marble": {
     id: "mughal-marble",
@@ -117,5 +124,14 @@ export const TEMPLATE_META_SYNC: Record<TemplateId, TemplateMeta> = {
     status: "preview",
     accent: "#1F6B5A",
     previewGradient: "from-[#F7F4EF] via-[#EFE6DA] to-[#E4EFE9]",
+    listed: false,
   },
 };
+
+export function isTemplateListed(meta: TemplateMeta): boolean {
+  return meta.listed !== false;
+}
+
+export function listedTemplateMeta(): TemplateMeta[] {
+  return Object.values(TEMPLATE_META_SYNC).filter(isTemplateListed);
+}

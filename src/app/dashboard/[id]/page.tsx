@@ -25,7 +25,7 @@ export default async function WeddingEditPage({
 
   return (
     <div className="kalash-shell min-h-screen">
-      <SiteHeader />
+      <SiteHeader variant="console" />
       <main className="mx-auto max-w-7xl px-4 py-8 sm:px-6">
         <Link href="/dashboard" className="text-xs tracking-wide text-gold-soft/70 hover:text-gold">
           ← Back to dashboard

@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { redirect } from "next/navigation";
 import { getSession } from "@/lib/auth";
-import { TEMPLATE_LIST } from "@/lib/demo-data";
+import { LISTED_TEMPLATE_LIST, TEMPLATE_LIST } from "@/lib/demo-data";
 import { listWeddingsForUser } from "@/lib/store";
 import { SiteHeader } from "@/components/marketing/SiteHeader";
 import { CreateWeddingForm } from "@/components/dashboard/CreateWeddingForm";
@@ -14,7 +14,7 @@ export default async function DashboardPage() {
 
   return (
     <div className="kalash-shell min-h-screen">
-      <SiteHeader />
+      <SiteHeader variant="console" />
       <main className="mx-auto max-w-6xl px-5 py-10 sm:px-8">
         <div className="mb-10 flex flex-wrap items-end justify-between gap-4">
           <div>
@@ -87,7 +87,7 @@ export default async function DashboardPage() {
             <p className="mt-2 text-sm text-gold-soft/70">
               Choose a theme — you can switch later without losing details.
             </p>
-            <CreateWeddingForm templates={TEMPLATE_LIST} />
+            <CreateWeddingForm templates={LISTED_TEMPLATE_LIST} />
           </section>
         </div>
       </main>

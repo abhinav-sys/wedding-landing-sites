@@ -4,7 +4,7 @@ import Link from "next/link";
 import { useCallback, useEffect, useState, useTransition } from "react";
 import browserImageCompression from "browser-image-compression";
 import { LivePreview } from "@/components/dashboard/LivePreview";
-import { TEMPLATE_LIST } from "@/lib/demo-data";
+import { LISTED_TEMPLATE_LIST } from "@/lib/demo-data";
 import type { TemplateId, WeddingData, WeddingRecord } from "@/lib/schema";
 import { PRICE_INR } from "@/lib/utils";
 
@@ -437,7 +437,7 @@ export function WeddingEditor({
         {step === 4 && (
           <div className="space-y-5">
             <div className="grid gap-2 sm:grid-cols-2">
-              {TEMPLATE_LIST.map((t) => (
+              {LISTED_TEMPLATE_LIST.map((t) => (
                 <button
                   key={t.id}
                   type="button"

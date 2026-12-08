@@ -15,7 +15,7 @@ export default async function ReferralsPage() {
 
   return (
     <div className="kalash-shell min-h-screen">
-      <SiteHeader />
+      <SiteHeader variant="console" />
       <main className="mx-auto max-w-5xl px-5 py-10">
         <Link href="/dashboard" className="text-xs text-gold-soft/70 hover:text-gold">
           ← Your weddings

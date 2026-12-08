@@ -29,7 +29,7 @@ export default function ContactPage() {
           href={waHref}
           target="_blank"
           rel="noopener noreferrer"
-          className="text-gold hover:text-gold-bright"
+          className="text-kt-maroon hover:text-kt-crimson"
         >
           Chat on WhatsApp
         </a>

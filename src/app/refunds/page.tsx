@@ -16,14 +16,14 @@ export default function RefundsPage() {
         paid wedding invitation websites.
       </p>
       <p>
-        <strong className="font-semibold text-ivory">Eligibility.</strong> You
+        <strong className="font-semibold text-kt-maroon-deep">Eligibility.</strong> You
         may request a full refund within 7 days of payment if the invitation has
         not been published or otherwise delivered as a live shareable site. Once
         the invitation is published or delivered, the fee is generally
         non-refundable, except where Indian consumer law requires otherwise.
       </p>
       <p>
-        <strong className="font-semibold text-ivory">How to request.</strong>{" "}
+        <strong className="font-semibold text-kt-maroon-deep">How to request.</strong>{" "}
         Contact us through the{" "}
         <Link href="/contact" className="text-gold hover:text-gold-bright">
           Contact
@@ -33,13 +33,13 @@ export default function RefundsPage() {
         can match the order.
       </p>
       <p>
-        <strong className="font-semibold text-ivory">How refunds are paid.</strong>{" "}
+        <strong className="font-semibold text-kt-maroon-deep">How refunds are paid.</strong>{" "}
         Approved refunds are returned to the original payment method. Bank or
         card timelines vary; please allow 5–7 working days after we process the
         refund for the amount to appear.
       </p>
       <p>
-        <strong className="font-semibold text-ivory">Referrals.</strong> If a
+        <strong className="font-semibold text-kt-maroon-deep">Referrals.</strong> If a
         referred sale is refunded, any referral commission tied to that sale is
         reversed and will not be payable.
       </p>
