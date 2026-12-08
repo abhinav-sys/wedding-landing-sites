@@ -17,9 +17,10 @@ export function GallerySection() {
 
   return (
     <section
+      id="gallery"
       ref={ref}
       data-section="gallery"
-      className="px-0 py-10 sm:py-16"
+      className="scroll-mt-28 px-0 pt-28 pb-10 sm:pt-32 sm:pb-16"
       style={{ background: "linear-gradient(180deg,#FFF6E5,#F6EEDB)" }}
     >
       <div className="px-4 text-center">
@@ -29,14 +30,7 @@ export function GallerySection() {
       </div>
 
       <div
-        className="mt-8 flex snap-x snap-mandatory gap-3.5 overflow-x-auto px-[65px] pb-4 xl:mx-auto xl:grid xl:max-w-[1200px] xl:grid-cols-3 xl:gap-6 xl:overflow-visible xl:px-20"
-        style={{ scrollPaddingInline: 65 }}
-        onScroll={(e) => {
-          const el = e.currentTarget;
-          const card = 260 + 14;
-          const idx = Math.round((el.scrollLeft - 0) / card);
-          setActive(Math.max(0, Math.min(items.length - 1, idx)));
-        }}
+        className="mt-8 grid grid-cols-2 gap-3.5 px-4 pb-4 xl:mx-auto xl:max-w-[1200px] xl:grid-cols-4 xl:gap-6 xl:px-20"
       >
         {items.map((item, i) => (
           <button
@@ -46,11 +40,11 @@ export function GallerySection() {
               setActive(i);
               setLightbox(true);
             }}
-            className="relative h-[360px] w-[260px] shrink-0 snap-center overflow-hidden border-2 border-[#B8801A] bg-[#FFF6E5] xl:h-auto xl:w-auto xl:aspect-[3/4]"
+            className="relative aspect-[3/4] w-full overflow-hidden border-2 border-[#B8801A] bg-[#FFF6E5]"
             style={{
               borderRadius: i % 2 === 0 ? "130px 130px 20px 20px" : "20px",
               boxShadow: "var(--kt-shadow-card)",
-              transform: i === active ? "rotate(0deg)" : `rotate(${i % 2 ? 2 : -2}deg)`,
+              transform: i === active ? "rotate(0deg)" : `rotate(${i % 2 ? 1.5 : -1.5}deg)`,
               transition: "transform .5s var(--kt-ease-out)",
             }}
             aria-label={item.caption || `Photo ${i + 1}`}

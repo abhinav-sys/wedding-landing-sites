@@ -10,8 +10,14 @@ type Props = {
   searchParams: Promise<{ preview?: string }>;
 };
 
-/** Local couple plate — avoids Unsplash ORB blocks on royal-temple demo. */
+/** Local couple plate & distinct demo gallery crops (see docs/ASSET_LICENSES.md). */
 const RT_COUPLE = "/templates/royal-temple/layers/s2-couple-700w.webp";
+const RT_GALLERY = [
+  "/templates/royal-temple/demo/gallery-1.webp",
+  "/templates/royal-temple/demo/gallery-2.webp",
+  "/templates/royal-temple/demo/gallery-3.webp",
+  "/templates/royal-temple/demo/gallery-4.webp",
+];
 
 function demoDataFor(templateId: TemplateId): WeddingData {
   if (templateId !== "royal-temple") {
@@ -27,7 +33,7 @@ function demoDataFor(templateId: TemplateId): WeddingData {
     heroPhotoUrl: RT_COUPLE,
     gallery: DEMO_COUPLE.gallery.map((item, i) => ({
       ...item,
-      url: RT_COUPLE,
+      url: RT_GALLERY[i % RT_GALLERY.length],
       caption: item.caption || `Moment ${i + 1}`,
     })),
   };
