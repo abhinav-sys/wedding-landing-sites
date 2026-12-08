@@ -23,6 +23,7 @@ function demoDataFor(templateId: TemplateId): WeddingData {
   return {
     ...DEMO_COUPLE,
     whatsappNumber: "919876543210",
+    musicUrl: DEMO_COUPLE.musicUrl || "/templates/royal-temple/audio/shehnai-loop.mp3",
     heroPhotoUrl: RT_COUPLE,
     gallery: DEMO_COUPLE.gallery.map((item, i) => ({
       ...item,

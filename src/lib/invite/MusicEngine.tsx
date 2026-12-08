@@ -43,10 +43,12 @@ export function MusicEngine() {
     };
 
     if (music.state === "on" && music.hasConsent) {
-      audio.volume = 0;
-      void audio.play().catch(() => {
-        /* blocked — hook sets state */
-      });
+      if (audio.paused) {
+        audio.volume = 0;
+        void audio.play().catch(() => {
+          /* blocked — hook sets state */
+        });
+      }
       fadeTo(VOLUME, FADE_IN_MS);
     } else if (music.state === "off") {
       fadeTo(0, FADE_OUT_MS, () => audio.pause());
@@ -54,6 +56,20 @@ export function MusicEngine() {
 
     return clearFade;
   }, [music.hasConsent, music.src, music.state, preview]);
+
+  useEffect(() => {
+    if (preview) return;
+    const onUnlock = () => {
+      const audio = audioRef.current;
+      if (!audio || !music.src) return;
+      if (audio.paused) {
+        audio.volume = 0.05;
+        void audio.play().catch(() => {});
+      }
+    };
+    window.addEventListener("kalash:music-unlock", onUnlock);
+    return () => window.removeEventListener("kalash:music-unlock", onUnlock);
+  }, [music.src, preview]);
 
   useEffect(() => {
     if (preview) return;

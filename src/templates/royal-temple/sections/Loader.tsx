@@ -28,8 +28,6 @@ export function Loader({ children }: { children: ReactNode }) {
   const [guestName, setGuestName] = useState("");
   const [reduce, setReduce] = useState(false);
   const ctaRef = useRef<HTMLButtonElement | null>(null);
-  const bellRef = useRef<HTMLAudioElement | null>(null);
-  const shehnaiRef = useRef<HTMLAudioElement | null>(null);
   const started = useRef(false);
 
   useEffect(() => {
@@ -121,16 +119,12 @@ export function Loader({ children }: { children: ReactNode }) {
   const onTap = useCallback(() => {
     if (started.current || preview) return;
     started.current = true;
-    const bell = bellRef.current;
-    const shehnai = shehnaiRef.current;
-    if (bell) {
-      bell.currentTime = 0;
+    try {
+      const bell = new Audio(`${RT}/audio/temple-bell.mp3`);
+      bell.volume = 0.5;
       void bell.play().catch(() => {});
-    }
-    if (shehnai) {
-      shehnai.loop = true;
-      shehnai.volume = 0.35;
-      void shehnai.play().catch(() => {});
+    } catch {
+      /* ignore audio unlock fallback */
     }
     void music.enable();
     if (reduce) {
@@ -159,9 +153,6 @@ export function Loader({ children }: { children: ReactNode }) {
 
   return (
     <div className="relative">
-      <audio ref={bellRef} src={`${RT}/audio/temple-bell.mp3`} preload="none" />
-      <audio ref={shehnaiRef} src={`${RT}/audio/shehnai-loop.mp3`} preload="none" />
-
       {mode !== "done" && (
         <div
           role="dialog"

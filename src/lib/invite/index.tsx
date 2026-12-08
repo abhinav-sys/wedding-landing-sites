@@ -543,6 +543,9 @@ export function useMusic(): MusicHook {
     if (preview) return;
     persistConsent(true);
     setState("on");
+    if (typeof window !== "undefined") {
+      window.dispatchEvent(new Event("kalash:music-unlock"));
+    }
     postTrackEvent(ctx, "music_on");
   }, [ctx, persistConsent, preview]);
 
@@ -554,7 +557,12 @@ export function useMusic(): MusicHook {
     }
     setState((prev) => {
       const next = prev === "on" ? "off" : "on";
-      if (next === "on") postTrackEvent(ctx, "music_on");
+      if (next === "on") {
+        if (typeof window !== "undefined") {
+          window.dispatchEvent(new Event("kalash:music-unlock"));
+        }
+        postTrackEvent(ctx, "music_on");
+      }
       return next;
     });
   }, [ctx, enable, hasConsent, preview]);

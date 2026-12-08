@@ -5,7 +5,7 @@ import { useInvite, useMusic } from "@/lib/invite";
 
 /** Glass header + music button (M01 chrome). Demo pill lives in DemoChrome. */
 export function HeroChrome() {
-  const { wedding, t, demo } = useInvite();
+  const { wedding, t, demo, preview } = useInvite();
   const music = useMusic();
   const [pastHero, setPastHero] = useState(false);
   const data = wedding.data;
@@ -18,14 +18,15 @@ export function HeroChrome() {
     return () => window.removeEventListener("scroll", onScroll);
   }, []);
 
-  // Demo chrome owns the top-left back link; keep invite header clear of it.
-  const headerTop = demo
-    ? "calc(48px + env(safe-area-inset-top))"
-    : "calc(12px + env(safe-area-inset-top))";
+  // Demo chrome owns the top-left back link; keep invite header clear of it outside preview iframe.
+  const headerTop =
+    demo && !preview
+      ? "calc(48px + env(safe-area-inset-top))"
+      : "calc(12px + env(safe-area-inset-top))";
 
   return (
     <>
-      <style>{`:root{--kt-chrome-top:${demo ? "56px" : "60px"};}`}</style>
+      <style>{`:root{--kt-chrome-top:${demo && !preview ? "56px" : "60px"};}`}</style>
       <header
         className="fixed left-3 right-3 z-[55] flex items-center justify-between px-4"
         style={{
@@ -71,35 +72,51 @@ export function HeroChrome() {
         </a>
       )}
 
-      <button
-        type="button"
-        aria-label={music.state === "on" ? t("invite.music.pause") : t("invite.music.play")}
-        aria-pressed={music.state === "on"}
-        onClick={() => void music.toggle()}
-        className="fixed z-[60] flex h-[46px] w-[46px] items-center justify-center rounded-full border border-[rgba(242,196,90,.7)] bg-[var(--kt-maroon-deep)]"
-        style={{
-          right: 14,
-          bottom: "var(--kt-chrome-bottom)",
-        }}
-      >
-        <span className="flex items-end gap-[3px]" aria-hidden>
-          {[0, 1, 2].map((i) => (
-            <span
-              key={i}
-              className="w-[3px] rounded-sm bg-[#F2C45A]"
-              style={{
-                height: 14,
-                transformOrigin: "bottom",
-                transform: music.state === "on" ? undefined : "scaleY(.4)",
-                animation:
-                  music.state === "on"
-                    ? `rt-wave .9s ease-in-out ${i * 0.15}s infinite alternate`
-                    : undefined,
-              }}
-            />
-          ))}
-        </span>
-      </button>
+      {!preview && (
+        <button
+          type="button"
+          aria-label={music.state === "on" ? t("invite.music.pause") : t("invite.music.play")}
+          aria-pressed={music.state === "on"}
+          onClick={() => void music.toggle()}
+          className="fixed z-[60] flex h-[46px] w-[46px] items-center justify-center rounded-full border border-[rgba(242,196,90,.7)] bg-[var(--kt-maroon-deep)]"
+          style={{
+            right: 14,
+            bottom: "var(--kt-chrome-bottom)",
+          }}
+        >
+          {music.state === "on" ? (
+            <span className="flex items-end gap-[3px]" aria-hidden>
+              {[0, 1, 2].map((i) => (
+                <span
+                  key={i}
+                  className="w-[3px] rounded-sm bg-[#F2C45A]"
+                  style={{
+                    height: 14,
+                    transformOrigin: "bottom",
+                    animation: `rt-wave .9s ease-in-out ${i * 0.15}s infinite alternate`,
+                  }}
+                />
+              ))}
+            </span>
+          ) : (
+            <svg
+              width="20"
+              height="20"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="#F2C45A"
+              strokeWidth="2"
+              strokeLinecap="round"
+              strokeLinejoin="round"
+              aria-hidden
+            >
+              <path d="M9 18V5l12-2v13" />
+              <circle cx="6" cy="18" r="3" />
+              <circle cx="18" cy="16" r="3" />
+            </svg>
+          )}
+        </button>
+      )}
 
     </>
   );
