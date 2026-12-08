@@ -288,7 +288,12 @@ export function ApproachScene({
                 <ResponsiveArt
                   src={src}
                   alt={layer.alt}
-                  widths={isTemple ? (useMobile ? [540, 540] : [820, 1100]) : useMobile ? [640, 640] : [1080, 1600]}
+                  widths={(() => {
+                    if (isTemple) return useMobile ? [540, 540] : [820, 1100];
+                    const m = src.match(/-(\d+)w\./);
+                    const wTok = m ? Number(m[1]) : useMobile ? 640 : 1080;
+                    return [wTok, wTok] as [number, number];
+                  })()}
                   sizes={isTemple ? (isNarrow ? "400px" : "42vw") : "40vw"}
                   priority={false}
                   lazy
