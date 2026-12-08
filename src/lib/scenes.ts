@@ -119,7 +119,7 @@ const s1DollyLayers: SceneLayer[] = [
   }),
   layer({
     src: `${RT}/layers/s1-fg-left-900w.avif`,
-    srcMobile: `${RT}/layers/s1-fg-left-500w.avif`,
+    srcMobile: `${RT}/layers/s1-fg-left-640w.avif`,
     depth: 0.8,
     anchor: "bottom-left",
     z: 5,
@@ -132,7 +132,7 @@ const s1DollyLayers: SceneLayer[] = [
   }),
   layer({
     src: `${RT}/layers/s1-fg-right-900w.avif`,
-    srcMobile: `${RT}/layers/s1-fg-right-500w.avif`,
+    srcMobile: `${RT}/layers/s1-fg-right-640w.avif`,
     depth: 0.8,
     anchor: "bottom-right",
     z: 5,
@@ -145,7 +145,7 @@ const s1DollyLayers: SceneLayer[] = [
   }),
   layer({
     src: `${RT}/layers/s1-toran-left-380w.avif`,
-    srcMobile: `${RT}/layers/s1-toran-left-240w.avif`,
+    srcMobile: `${RT}/layers/s1-toran-left-640w.avif`,
     depth: 0.9,
     anchor: "top-left",
     z: 6,
@@ -153,12 +153,12 @@ const s1DollyLayers: SceneLayer[] = [
     refW: 380,
     refH: 922,
     refWMobile: 240,
-    refHMobile: 582,
+    refHMobile: 190,
     group: "s1",
   }),
   layer({
     src: `${RT}/layers/s1-toran-right-380w.avif`,
-    srcMobile: `${RT}/layers/s1-toran-right-240w.avif`,
+    srcMobile: `${RT}/layers/s1-toran-right-640w.avif`,
     depth: 0.9,
     anchor: "top-right",
     z: 6,
@@ -166,7 +166,7 @@ const s1DollyLayers: SceneLayer[] = [
     refW: 380,
     refH: 971,
     refWMobile: 240,
-    refHMobile: 613,
+    refHMobile: 190,
     group: "s1",
   }),
 ];

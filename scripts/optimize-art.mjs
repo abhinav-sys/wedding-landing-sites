@@ -18,6 +18,7 @@ const WIDTHS = [640, 1080, 1600, 2560];
 const AVIF_QUALITY = 50;
 const WEBP_QUALITY = 72;
 const forcePlaceholders = process.argv.includes("--placeholders");
+const buildMobileHero = process.argv.includes("--mobile-hero");
 
 /** @typedef {{ id: string, folder: 'scenes'|'layers'|'ui'|'audio', w: number, h: number, format: 'avif'|'webp'|'svg'|'mp3', transparent: boolean, maxKb: number, label: string }} Slot */
 
@@ -217,7 +218,45 @@ function formatRow(cols, widths) {
   return cols.map((c, i) => String(c).padEnd(widths[i])).join("  ");
 }
 
+async function emitMobileHeroCrops() {
+  const MAX_BYTES = 29 * 1024;
+  const jobs = [
+    { src: "layers/s1-fg-left-900w.webp", out: "layers/s1-fg-left-640w" },
+    { src: "layers/s1-fg-right-900w.webp", out: "layers/s1-fg-right-640w" },
+    { src: "layers/s1-toran-left-380w.webp", out: "layers/s1-toran-left-640w", cropH: 300 },
+    { src: "layers/s1-toran-right-380w.webp", out: "layers/s1-toran-right-640w", cropH: 300 },
+  ];
+  for (const job of jobs) {
+    const srcPath = path.join(OUT_ROOT, job.src);
+    const meta = await sharp(srcPath).metadata();
+    let pipe = sharp(srcPath);
+    if (job.cropH && meta.width && meta.height) {
+      pipe = pipe.extract({ left: 0, top: 0, width: meta.width, height: Math.min(meta.height, job.cropH) });
+    }
+    const baseBuf = await pipe.resize(640).toBuffer();
+    for (const q of [48, 42, 36, 30, 24]) {
+      const avif = await sharp(baseBuf).avif({ quality: q, effort: 6 }).toBuffer();
+      if (avif.length <= MAX_BYTES || q === 24) {
+        await writeFile(path.join(OUT_ROOT, `${job.out}.avif`), avif);
+        break;
+      }
+    }
+    for (const q of [60, 48, 38, 28, 20]) {
+      const webp = await sharp(baseBuf).webp({ quality: q, alphaQuality: 55, effort: 6 }).toBuffer();
+      if (webp.length <= MAX_BYTES || q === 20) {
+        await writeFile(path.join(OUT_ROOT, `${job.out}.webp`), webp);
+        break;
+      }
+    }
+  }
+}
+
 async function main() {
+  if (buildMobileHero) {
+    await emitMobileHeroCrops();
+    console.log("mobile hero 640w crops updated.");
+    return;
+  }
   await ensureDirs();
   if (forcePlaceholders) {
     await ensurePlaceholders();

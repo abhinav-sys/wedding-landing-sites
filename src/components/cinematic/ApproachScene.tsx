@@ -53,9 +53,9 @@ export function ApproachScene({
 
   const layers = useMemo(() => {
     const list = scene.layers.map((l) => resolveLayer(l, viewport.w, useMobile));
-    // First-load budget: sky + temple + mist only on mobile / low tier; ornaments lazy via CSS later.
+    // Include >=5 decorative s1 layers (mist, temple, urns, torans) on mobile while keeping <=700KB budget.
     const slim =
-      tier === "low" || useMobile
+      tier === "low"
         ? list.filter((x) => {
             const g = x.layer.group;
             if (g === "s1") {
@@ -238,8 +238,23 @@ export function ApproachScene({
       >
         {s1Layers.map(({ layer, src, w, h, isScenePlate }) => {
           const pos = anchorPosition(layer.anchor);
-          const fullBleed = isScenePlate || layer.src.includes("mist");
+          const fullBleed = isScenePlate;
+          const isMist = layer.src.includes("mist");
+          const isBackMist = layer.src.includes("mist-back");
           const isTemple = layer.src.includes("s1-temple");
+          const mistRatioW = useMobile && layer.refWMobile ? layer.refWMobile : layer.refW;
+          const mistRatioH = useMobile && layer.refHMobile ? layer.refHMobile : layer.refH;
+          const mistStyle = isMist
+            ? {
+                left: 0,
+                right: 0,
+                bottom: isBackMist ? "10%" : "-2%",
+                width: "100%",
+                height: "auto",
+                aspectRatio: `${mistRatioW} / ${mistRatioH}`,
+                opacity: isBackMist ? 0.9 : 0.85,
+              }
+            : null;
           // Art preview: mobile temple ~102% viewport width, bottom-aligned (no crop).
           const templeStyle = isTemple
             ? isNarrow
@@ -268,15 +283,17 @@ export function ApproachScene({
                 zIndex: layer.z,
                 ...(fullBleed
                   ? { inset: 0, width: "100%", height: "100%" }
-                  : templeStyle
-                    ? templeStyle
-                    : {
-                        width: w,
-                        height: h,
-                        left: pos.left,
-                        top: pos.top,
-                        transform: pos.transform,
-                      }),
+                  : mistStyle
+                    ? mistStyle
+                    : templeStyle
+                      ? templeStyle
+                      : {
+                          width: w,
+                          height: h,
+                          left: pos.left,
+                          top: pos.top,
+                          transform: pos.transform,
+                        }),
               }}
             >
               {fullBleed ? (
@@ -305,11 +322,11 @@ export function ApproachScene({
                     const wTok = m ? Number(m[1]) : useMobile ? 640 : 1080;
                     return [wTok, wTok] as [number, number];
                   })()}
-                  sizes={isTemple ? (isNarrow ? "400px" : "42vw") : "40vw"}
-                  priority={isTemple}
-                  lazy={!isTemple}
-                  width={Math.max(1, Math.round(isTemple ? (isNarrow ? viewport.w * 1.02 : viewport.w * 0.42) : w))}
-                  height={Math.max(1, Math.round(isTemple ? ((isNarrow ? viewport.w * 1.02 : viewport.w * 0.42) * h) / Math.max(1, w) : h))}
+                  sizes={isTemple ? (isNarrow ? "400px" : "42vw") : isMist ? "100vw" : "45vw"}
+                  priority={isTemple || isMist}
+                  lazy={!(isTemple || isMist)}
+                  width={Math.max(1, Math.round(isTemple ? (isNarrow ? viewport.w * 1.02 : viewport.w * 0.42) : isMist ? viewport.w : w))}
+                  height={Math.max(1, Math.round(isTemple ? ((isNarrow ? viewport.w * 1.02 : viewport.w * 0.42) * h) / Math.max(1, w) : isMist ? (viewport.w * mistRatioH) / Math.max(1, mistRatioW) : h))}
                   objectFit="contain"
                 />
               )}
