@@ -12,8 +12,17 @@ import path from "node:path";
 const baseUrl = (
   process.argv[2] || `http://127.0.0.1:${process.env.KALASH_PORT || 3000}`
 ).replace(/\/$/, "");
+const shotDirArg = process.argv.find((a) => a.startsWith("--shotDir="));
+const shotOutDir = shotDirArg ? path.resolve(process.cwd(), shotDirArg.split("=")[1]) : null;
+if (shotOutDir) fs.mkdirSync(shotOutDir, { recursive: true });
 const outDir = path.join(process.cwd(), "qa", "visual");
 fs.mkdirSync(outDir, { recursive: true });
+
+function saveRouteShot(route, vp, buf) {
+  if (!shotOutDir) return;
+  const slug = route === "/" ? "home" : route.replace(/^\/+/, "").replace(/[^a-zA-Z0-9_-]+/g, "_");
+  fs.writeFileSync(path.join(shotOutDir, `${slug}__${vp}.png`), buf);
+}
 
 const P0_IDS = new Set(["D01", "D02", "D03", "D04", "D05", "D06", "D07", "D08", "D09", "D10", "IMG", "OVR"]);
 const defects = [];
@@ -412,6 +421,9 @@ async function run() {
         sawFlatBand = true;
         addDefect("D12", "/demo/royal-temple", "390x844", "flat-band-detector", `Flat band ${band.height}px at y=${band.top} (sd=${band.sd}) on scroll y=${Math.round(state.y)}`);
       }
+      if (step === 0) {
+        saveRouteShot("/demo/royal-temple", "390x844", shot);
+      }
       if (step % 2 === 0) {
         sheetTiles.push({ label: `demo m y=${Math.round(state.y)}`, route: "/demo/royal-temple", viewport: "390x844", buf: shot });
       }
@@ -507,7 +519,9 @@ async function run() {
     const dCta = dPage.getByRole("button", { name: /blessing|आशीर्वाद/i });
     await dCta.click();
     await dPage.waitForTimeout(1000);
-    sheetTiles.push({ label: "demo d hero", route: "/demo/royal-temple", viewport: "1440x900", buf: await dPage.screenshot() });
+    const dHeroShot = await dPage.screenshot();
+    saveRouteShot("/demo/royal-temple", "1440x900", dHeroShot);
+    sheetTiles.push({ label: "demo d hero", route: "/demo/royal-temple", viewport: "1440x900", buf: dHeroShot });
 
     // Scroll to Invitation & Countdown & Gallery on desktop
     await dPage.evaluate(() => document.querySelector('[data-section="countdown"]')?.scrollIntoView({ behavior: "instant", block: "center" }));
@@ -554,7 +568,7 @@ async function run() {
     await checkCommon(dPage, "/demo/royal-temple", "1440x900");
 
     // ================= 3. PUBLIC PRODUCT & LEGAL ROUTES =================
-    const publicRoutes = ["/", "/templates", "/login", "/privacy", "/terms", "/refunds"];
+    const publicRoutes = ["/", "/templates", "/about", "/contact", "/login", "/privacy", "/terms", "/refunds"];
     for (const r of publicRoutes) {
       for (const vp of [{ key: "390x844", w: 390, h: 844, mob: true }, { key: "1440x900", w: 1440, h: 900, mob: false }]) {
         const ctx = await browser.newContext({ viewport: { width: vp.w, height: vp.h }, isMobile: vp.mob });
@@ -581,6 +595,7 @@ async function run() {
             return rect ? { x: rect.x, y: rect.y, width: rect.width, height: rect.height, vpW: window.innerWidth } : null;
           });
           const shot = await p.screenshot();
+          saveRouteShot(r, vp.key, shot);
           if (phoneRect && phoneRect.width > 40) {
             const flat = await phoneFlatRatio(shot, phoneRect);
             if (flat > 0.8) {
@@ -588,26 +603,29 @@ async function run() {
             }
           }
           sheetTiles.push({ label: `${r} ${vp.key}`, route: r, viewport: vp.key, buf: shot });
-        } else {
-          if (r === "/templates" && vp.key === "1440x900") {
-            const posterImg = p.locator('img[src*="rt-poster-"]').first();
-            await posterImg.scrollIntoViewIfNeeded().catch(() => {});
-            await p.waitForTimeout(200);
-            const phoneRect = await p.evaluate(() => {
-              const img = document.querySelector('img[src*="rt-poster-"]');
-              const rect = img?.getBoundingClientRect();
-              return rect ? { x: rect.x, y: rect.y, width: rect.width, height: rect.height, vpW: window.innerWidth } : null;
-            });
-            const shot = await p.screenshot();
-            if (phoneRect && phoneRect.width > 40) {
-              const flat = await phoneFlatRatio(shot, phoneRect);
-              if (flat > 0.8) {
-                addDefect("D16+D17", "/templates", "1440x900", "templates-phone-poster", `Phone mock is ${(flat * 100).toFixed(1)}% flat (>80%)`);
-              }
+        } else if (r === "/templates" && vp.key === "1440x900") {
+          const posterImg = p.locator('img[src*="rt-poster-"]').first();
+          await posterImg.scrollIntoViewIfNeeded().catch(() => {});
+          await p.waitForTimeout(200);
+          const phoneRect = await p.evaluate(() => {
+            const img = document.querySelector('img[src*="rt-poster-"]');
+            const rect = img?.getBoundingClientRect();
+            return rect ? { x: rect.x, y: rect.y, width: rect.width, height: rect.height, vpW: window.innerWidth } : null;
+          });
+          const shot = await p.screenshot();
+          saveRouteShot(r, vp.key, shot);
+          if (phoneRect && phoneRect.width > 40) {
+            const flat = await phoneFlatRatio(shot, phoneRect);
+            if (flat > 0.8) {
+              addDefect("D16+D17", "/templates", "1440x900", "templates-phone-poster", `Phone mock is ${(flat * 100).toFixed(1)}% flat (>80%)`);
             }
+          }
+          sheetTiles.push({ label: `${r} ${vp.key}`, route: r, viewport: vp.key, buf: shot });
+        } else {
+          const shot = await p.screenshot();
+          saveRouteShot(r, vp.key, shot);
+          if (vp.key === "390x844") {
             sheetTiles.push({ label: `${r} ${vp.key}`, route: r, viewport: vp.key, buf: shot });
-          } else if (vp.key === "390x844") {
-            sheetTiles.push({ label: `${r} ${vp.key}`, route: r, viewport: vp.key, buf: await p.screenshot() });
           }
         }
         await ctx.close();
@@ -615,21 +633,26 @@ async function run() {
     }
 
     // ================= 4. D21 OPENGRAPH CHECK =================
-    const demoOgRes = await dPage.request.get(`${baseUrl}/demo/royal-temple/opengraph-image`);
-    metrics.ogStatus["/demo/royal-temple/opengraph-image"] = demoOgRes.status();
-    if (!demoOgRes.ok()) {
-      addDefect("D21", "/demo/royal-temple/opengraph-image", "api", "og-image-response", `Status ${demoOgRes.status()}`);
-    } else {
-      const buf = await demoOgRes.body();
-      const ogMeta = await sharp(buf).metadata();
-      const rawOg = await sharp(buf).ensureAlpha().raw().toBuffer();
-      let hasTransparent = false;
-      for (let i = 3; i < rawOg.length; i += 400) {
-        if (rawOg[i] < 250) { hasTransparent = true; break; }
+    try {
+      const demoOgRes = await dPage.request.get(`${baseUrl}/demo/royal-temple/opengraph-image`);
+      metrics.ogStatus["/demo/royal-temple/opengraph-image"] = demoOgRes.status();
+      if (!demoOgRes.ok()) {
+        addDefect("D21", "/demo/royal-temple/opengraph-image", "api", "og-image-response", `Status ${demoOgRes.status()}`);
+      } else {
+        const buf = await demoOgRes.body();
+        const ogMeta = await sharp(buf).metadata();
+        const rawOg = await sharp(buf).ensureAlpha().raw().toBuffer();
+        let hasTransparent = false;
+        for (let i = 3; i < rawOg.length; i += 400) {
+          if (rawOg[i] < 250) { hasTransparent = true; break; }
+        }
+        if (ogMeta.width !== 1200 || ogMeta.height !== 630 || hasTransparent) {
+          addDefect("D21", "/demo/royal-temple/opengraph-image", "api", "og-image-opaque-1200x630", `${ogMeta.width}x${ogMeta.height}, transparent=${hasTransparent}`);
+        }
       }
-      if (ogMeta.width !== 1200 || ogMeta.height !== 630 || hasTransparent) {
-        addDefect("D21", "/demo/royal-temple/opengraph-image", "api", "og-image-opaque-1200x630", `${ogMeta.width}x${ogMeta.height}, transparent=${hasTransparent}`);
-      }
+    } catch (ogErr) {
+      metrics.ogStatus["/demo/royal-temple/opengraph-image"] = "error";
+      addDefect("D21", "/demo/royal-temple/opengraph-image", "api", "og-image-response", String(ogErr).slice(0, 120));
     }
 
     // ================= 5. AUTHENTICATED DASHBOARD ROUTES =================
@@ -686,8 +709,10 @@ async function run() {
             }
           }
 
+          const authShot = await p.screenshot();
+          saveRouteShot(r, vp.key, authShot);
           if (vp.key === "390x844" || r === `/dashboard/${weddingInfo.id}`) {
-            sheetTiles.push({ label: `${r} ${vp.key}`, route: r, viewport: vp.key, buf: await p.screenshot() });
+            sheetTiles.push({ label: `${r} ${vp.key}`, route: r, viewport: vp.key, buf: authShot });
           }
           await ctx.close();
         }

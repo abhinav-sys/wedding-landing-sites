@@ -78,6 +78,7 @@ export async function renderWeddingOgCard({
           >
             <div
               style={{
+                display: "flex",
                 fontSize: 20,
                 letterSpacing: 6,
                 textTransform: "uppercase",
@@ -89,6 +90,7 @@ export async function renderWeddingOgCard({
             </div>
             <div
               style={{
+                display: "flex",
                 fontSize: 72,
                 lineHeight: 1.04,
                 fontWeight: 600,
@@ -96,10 +98,11 @@ export async function renderWeddingOgCard({
                 color: "#4A0E1E",
               }}
             >
-              {groomName} &amp; {brideName}
+              {`${groomName} & ${brideName}`}
             </div>
             <div
               style={{
+                display: "flex",
                 fontSize: 30,
                 marginTop: 22,
                 color: "#7A1F2B",
@@ -110,6 +113,7 @@ export async function renderWeddingOgCard({
             {venueName && (
               <div
                 style={{
+                  display: "flex",
                   fontSize: 22,
                   marginTop: 10,
                   color: "#57403B",
