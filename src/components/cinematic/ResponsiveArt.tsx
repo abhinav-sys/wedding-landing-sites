@@ -1,19 +1,19 @@
 "use client";
 
 import { useState, type CSSProperties } from "react";
+import {
+  handleArtImageError,
+  toWebp,
+  withWidth,
+  type ArtErrorPhase,
+} from "./art-fallback";
 
-/** Rewrite `…-1080w.avif` → `…-640w.avif` (or any width token). */
-export function withWidth(src: string, width: number): string {
-  return src.replace(/-(\d+)w\.(avif|webp|png|jpe?g)$/i, `-${width}w.$2`);
-}
-
-export function toWebp(src: string): string {
-  return src.replace(/\.(avif|png|jpe?g)$/i, ".webp");
-}
+export { toWebp, withWidth };
 
 /**
- * Responsive AVIF + WebP picture with blur-up transition and graceful fallback.
- * Never invents missing `-Nw` srcset variants when w1 === w2 or no token exists.
+ * Responsive AVIF + WebP picture with blur-up transition and two-stage error fallback.
+ * On first load error, drops `<source>` elements and retries plain `.webp`.
+ * On second error, marks failed and logs `[art-404]`.
  */
 export function ResponsiveArt({
   src,
@@ -32,7 +32,6 @@ export function ResponsiveArt({
 }: {
   src: string;
   alt: string;
-  /** Ascending widths available on disk, e.g. [1080, 2560] or [540, 540]. */
   widths: [number, number];
   sizes?: string;
   priority?: boolean;
@@ -46,7 +45,7 @@ export function ResponsiveArt({
   fallbackColor?: string;
 }) {
   const [loaded, setLoaded] = useState(priority);
-  const [failed, setFailed] = useState(false);
+  const [errorPhase, setErrorPhase] = useState<ArtErrorPhase>("initial");
 
   const [w1, w2] = widths;
   const hasToken = /-\d+w\.(avif|webp|png|jpe?g)$/i.test(src);
@@ -58,6 +57,8 @@ export function ResponsiveArt({
   const fallback = hasToken ? withWidth(toWebp(asAvif(src)), w2) : toWebp(src);
 
   const singleWidth = !hasToken || w1 === w2;
+  const failed = errorPhase === "failed";
+  const dropSources = errorPhase !== "initial";
 
   const imgStyle: CSSProperties = {
     ...(fill
@@ -73,18 +74,20 @@ export function ResponsiveArt({
 
   return (
     <picture className={fill ? "contents" : undefined}>
-      {singleWidth ? (
-        <>
-          <source type="image/avif" srcSet={avif2} />
-          <source type="image/webp" srcSet={webp2} />
-        </>
-      ) : (
-        <>
-          <source type="image/avif" srcSet={`${avif1} ${w1}w, ${avif2} ${w2}w`} sizes={sizes} />
-          <source type="image/webp" srcSet={`${webp1} ${w1}w, ${webp2} ${w2}w`} sizes={sizes} />
-        </>
-      )}
+      {!dropSources &&
+        (singleWidth ? (
+          <>
+            <source type="image/avif" srcSet={avif2} />
+            <source type="image/webp" srcSet={webp2} />
+          </>
+        ) : (
+          <>
+            <source type="image/avif" srcSet={`${avif1} ${w1}w, ${avif2} ${w2}w`} sizes={sizes} />
+            <source type="image/webp" srcSet={`${webp1} ${w1}w, ${webp2} ${w2}w`} sizes={sizes} />
+          </>
+        ))}
       <img
+        key={dropSources ? "webp-retry" : "initial"}
         src={fallback}
         alt={alt}
         className={className}
@@ -95,7 +98,7 @@ export function ResponsiveArt({
         width={width}
         height={height}
         onLoad={() => setLoaded(true)}
-        onError={() => setFailed(true)}
+        onError={() => setErrorPhase((prev) => handleArtImageError(prev, fallback))}
       />
     </picture>
   );
