@@ -1,9 +1,22 @@
 import Link from "next/link";
 import { redirect } from "next/navigation";
+import {
+  Check,
+  Clock,
+  ExternalLink,
+  Eye,
+  HeartHandshake,
+  MessageCircle,
+  Plus,
+  Sparkles,
+  Users,
+} from "lucide-react";
+import { Badge, Button, Card, EmptyState, Stat } from "@/components/ui";
 import { getSession } from "@/lib/auth";
 import { TEMPLATE_LIST } from "@/lib/demo-data";
-import { canUseReferrals } from "@/lib/referral-access";
 import { appUrl } from "@/lib/http";
+import { canUseReferrals } from "@/lib/referral-access";
+import type { WeddingRecord } from "@/lib/schema";
 import {
   analyticsSummary,
   listGuests,
@@ -12,19 +25,18 @@ import {
   referralDashboard,
 } from "@/lib/store";
 import { PRICE_INR } from "@/lib/utils";
-import type { WeddingRecord } from "@/lib/schema";
 
 function statusBadge(w: WeddingRecord) {
   if (w.published && w.paymentStatus === "paid" && !w.refunded) {
-    return <span className="dash-badge-live">● Live</span>;
+    return <Badge tone="success">Live</Badge>;
   }
   if (w.paymentStatus === "upi_pending") {
-    return <span className="dash-badge-pay">Awaiting UPI</span>;
+    return <Badge tone="warning">Awaiting UPI</Badge>;
   }
   if (w.paymentStatus !== "paid") {
-    return <span className="dash-badge-pay">Publish — ₹{PRICE_INR}</span>;
+    return <Badge tone="gold">Draft · ₹{PRICE_INR} to publish</Badge>;
   }
-  return <span className="dash-badge-draft">Draft</span>;
+  return <Badge tone="neutral">Draft</Badge>;
 }
 
 function pickFeatured(weddings: WeddingRecord[]) {
@@ -70,21 +82,38 @@ export default async function DashboardPage() {
   const shareUrl = featured ? appUrl(`/w/${featured.slug}`) : "";
 
   return (
-    <>
-      <header className="mb-6 flex flex-wrap items-end justify-between gap-4">
+    <div className="space-y-6">
+      <header className="flex flex-wrap items-center justify-between gap-4">
         <div>
-          <p className="dash-eyebrow">Namaste, {firstName}</p>
-          <h1 className="dash-h1 mt-1">Your wedding desk</h1>
+          <p className="product-eyebrow">Welcome back, {firstName}</p>
+          <h1 className="mt-1 font-serif text-3xl font-semibold tracking-tight text-[var(--p-ink)]">
+            Wedding Dashboard
+          </h1>
         </div>
-        {featured && pendingRsvps > 0 && (
-          <Link href={`/dashboard/${featured.id}/rsvps`} className="dash-btn-ghost !min-h-9 !text-sm">
-            {pendingRsvps} pending RSVPs
-          </Link>
-        )}
+        <div className="flex items-center gap-2.5">
+          {featured && pendingRsvps > 0 && (
+            <Button href={`/dashboard/${featured.id}/rsvps`} variant="secondary" size="sm">
+              {pendingRsvps} pending RSVPs
+            </Button>
+          )}
+          <Button href="/dashboard/new" variant="primary" size="sm">
+            <Plus className="h-4 w-4" aria-hidden />
+            New invite
+          </Button>
+        </div>
       </header>
 
       {weddings.length === 0 ? (
-        <UnpaidEmpty />
+        <EmptyState
+          icon={<Sparkles className="h-5 w-5" />}
+          title="Create your first animated invite"
+          description={`Start with Royal Temple, add your names and events, preview it live, and publish for ₹${PRICE_INR} when you're ready.`}
+          action={
+            <Button href="/dashboard/new" variant="primary" size="md">
+              Create your invite
+            </Button>
+          }
+        />
       ) : hasPaidWedding && featured ? (
         <PaidHome
           featured={featured}
@@ -100,22 +129,6 @@ export default async function DashboardPage() {
       ) : (
         <UnpaidHome weddings={weddings} featured={featured} />
       )}
-    </>
-  );
-}
-
-function UnpaidEmpty() {
-  return (
-    <div className="dash-card p-6 sm:p-8">
-      <p className="dash-eyebrow">Get started</p>
-      <h2 className="dash-h2 mt-2">Create your first animated invite</h2>
-      <p className="dash-muted mt-3 max-w-md">
-        Pick Royal Temple, add your names, preview live, then publish for ₹{PRICE_INR} when you are
-        ready.
-      </p>
-      <Link href="/dashboard/new" className="dash-btn-gold mt-6 inline-flex">
-        Start onboarding
-      </Link>
     </div>
   );
 }
@@ -127,44 +140,48 @@ function UnpaidHome({
   weddings: WeddingRecord[];
   featured?: WeddingRecord;
 }) {
-  const meta = featured ? TEMPLATE_LIST.find((t) => t.id === featured.templateId) : null;
+  const checklist = [
+    { label: "Pick Royal Temple template", done: true },
+    { label: "Add couple names & events", done: Boolean(featured?.data.events?.length) },
+    { label: "Preview live on mobile", done: false },
+    { label: `Pay ₹${PRICE_INR} to publish`, done: false },
+  ];
+
   return (
     <div className="space-y-6">
-      <div className="dash-card p-6">
-        <p className="dash-eyebrow">Setup checklist</p>
-        <h2 className="dash-h2 mt-2">Almost there — publish when ready</h2>
-        <ul className="mt-4 grid gap-3 sm:grid-cols-2">
-          {[
-            "Pick your template",
-            "Add names & events",
-            "Preview on your phone",
-            `Pay ₹${PRICE_INR} to go live`,
-          ].map((item, i) => (
-            <li key={item} className="flex items-center gap-2 text-sm text-kt-muted">
-              <span
-                className={`inline-flex h-6 w-6 items-center justify-center rounded-full border text-xs ${
-                  i < 2 ? "border-kt-maroon bg-kt-maroon text-kt-on-dark" : "border-kt-gold/50"
-                }`}
-              >
-                {i < 2 ? "✓" : i + 1}
-              </span>
-              {item}
-            </li>
-          ))}
-        </ul>
-        {featured && (
-          <Link href={`/dashboard/${featured.id}`} className="dash-btn-gold mt-6 inline-flex">
-            Continue editing — {featured.data.groomName} & {featured.data.brideName}
-          </Link>
-        )}
-      </div>
+      <Card variant="default" padding="lg">
+        <div className="flex flex-col justify-between gap-6 lg:flex-row lg:items-center">
+          <div>
+            <p className="product-eyebrow">Launch checklist</p>
+            <h2 className="mt-2 font-serif text-2xl font-semibold text-[var(--p-ink)]">
+              Finish personalising your invite
+            </h2>
+            <ul className="mt-4 grid gap-2.5 sm:grid-cols-2">
+              {checklist.map((item, i) => (
+                <li key={item.label} className="flex items-center gap-2.5 text-sm text-[var(--p-ink-secondary)]">
+                  <span
+                    className={`inline-flex h-6 w-6 shrink-0 items-center justify-center rounded-full text-xs font-semibold ${
+                      item.done
+                        ? "bg-[var(--p-accent)] text-white"
+                        : "border border-[var(--p-border-strong)] bg-[var(--p-surface-subtle)] text-[var(--p-muted)]"
+                    }`}
+                  >
+                    {item.done ? <Check className="h-3.5 w-3.5" aria-hidden /> : i + 1}
+                  </span>
+                  <span>{item.label}</span>
+                </li>
+              ))}
+            </ul>
+          </div>
+          {featured && (
+            <Button href={`/dashboard/${featured.id}`} variant="primary" size="md">
+              Continue editing — {featured.data.groomName} &amp; {featured.data.brideName}
+            </Button>
+          )}
+        </div>
+      </Card>
 
       <InviteList weddings={weddings} />
-      {featured && (
-        <p className="dash-muted text-sm">
-          {meta?.name || featured.templateId} · /w/{featured.slug} · {featured.paymentStatus}
-        </p>
-      )}
     </div>
   );
 }
@@ -187,90 +204,103 @@ function PaidHome({
   attendingGuests: number;
   pendingRsvps: number;
   shareUrl: string;
-  refStats: Awaited<ReturnType<typeof referralDashboard>>;
+  refStats: Awaited<ReturnType<typeof referralDashboard>> | null;
   referralsEligible: boolean;
 }) {
   const meta = TEMPLATE_LIST.find((t) => t.id === featured.templateId);
+
   return (
     <div className="space-y-6">
-      <div className="dash-hero">
-        <div className="dash-hero-art" aria-hidden />
-        <div className="relative z-[1]">
-          <div className="flex flex-wrap items-center gap-2">
-            {statusBadge(featured)}
-            <span className="text-sm opacity-80">{meta?.name || featured.templateId}</span>
+      {/* Featured Live Banner */}
+      <Card
+        variant="elevated"
+        padding="lg"
+        className="border-[var(--p-border-strong)] bg-gradient-to-br from-[#2B1418] to-[#581623] text-white"
+      >
+        <div className="flex flex-col justify-between gap-6 lg:flex-row lg:items-center">
+          <div>
+            <div className="flex flex-wrap items-center gap-2.5">
+              {statusBadge(featured)}
+              <span className="text-xs text-white/75">{meta?.name || featured.templateId}</span>
+            </div>
+            <h2 className="mt-3 font-serif text-3xl font-semibold tracking-tight text-white">
+              {featured.data.brideName} &amp; {featured.data.groomName}
+            </h2>
+            <p className="mt-1 text-sm text-white/80">
+              {featured.data.venueAddress || "Your wedding venue"} · /w/{featured.slug}
+            </p>
           </div>
-          <h2 className="mt-2 font-kt-display text-3xl font-semibold text-kt-on-dark sm:text-4xl">
-            {featured.data.brideName}{" "}
-            <span className="font-kt-display italic text-kt-gold-light">&amp;</span>{" "}
-            {featured.data.groomName}
-          </h2>
-          <p className="mt-1 text-sm opacity-80">
-            {featured.data.venueAddress || "Your city"} · /w/{featured.slug}
-          </p>
+          <div className="flex flex-wrap gap-2.5">
+            <Button
+              href={`https://wa.me/?text=${encodeURIComponent(`You're invited! ${shareUrl}`)}`}
+              external
+              variant="secondary"
+              size="md"
+              className="!border-white/20 !bg-white !text-[#1C1917]"
+            >
+              <MessageCircle className="h-4 w-4 text-[var(--p-accent)]" aria-hidden />
+              Share on WhatsApp
+            </Button>
+            <Button
+              href={`/w/${featured.slug}`}
+              external
+              variant="ghost"
+              size="md"
+              className="!border !border-white/30 !text-white hover:!bg-white/10"
+            >
+              View live
+              <ExternalLink className="h-4 w-4" aria-hidden />
+            </Button>
+          </div>
         </div>
-        <div className="relative z-[1] flex flex-wrap gap-2">
-          <a
-            href={`https://wa.me/?text=${encodeURIComponent(`You're invited! ${shareUrl}`)}`}
-            className="dash-btn-gold !text-sm"
-            target="_blank"
-            rel="noreferrer"
-          >
-            Share on WhatsApp
-          </a>
-          <Link href={`/w/${featured.slug}`} className="dash-btn-ghost !border-kt-on-dark/60 !text-kt-on-dark" target="_blank">
-            View live
-          </Link>
-        </div>
+      </Card>
+
+      {/* Readable Stats */}
+      <div className="grid grid-cols-2 gap-3 lg:grid-cols-4 lg:gap-4">
+        <Stat label="Page views" value={views} hint="All time" icon={<Eye className="h-4 w-4" />} />
+        <Stat label="Guest opens" value={opens} hint="Unique links" icon={<HeartHandshake className="h-4 w-4" />} />
+        <Stat label="Attending" value={attendingGuests} hint="Confirmed guests" icon={<Users className="h-4 w-4" />} />
+        <Stat label="Pending RSVPs" value={pendingRsvps} hint="Awaiting reply" icon={<Clock className="h-4 w-4" />} />
       </div>
 
-      <div className="grid grid-cols-2 gap-3 lg:grid-cols-4 lg:gap-5">
-        {[
-          { label: "Views", value: views, hint: "all time" },
-          { label: "Visitors", value: opens, hint: "unique sessions" },
-          { label: "Attending", value: attendingGuests, hint: "guest headcount" },
-          { label: "Pending", value: pendingRsvps, hint: "awaiting RSVP" },
-        ].map((kpi) => (
-          <div key={kpi.label} className="dash-card p-4">
-            <p className="dash-eyebrow !text-[9px]">{kpi.label}</p>
-            <p className="dash-kpi mt-1">{kpi.value}</p>
-            <p className="dash-muted text-xs">{kpi.hint}</p>
-          </div>
-        ))}
-      </div>
-
-      <div className="grid gap-4 lg:grid-cols-[1.25fr_1fr] lg:gap-5">
+      <div className="grid gap-6 lg:grid-cols-[1.3fr_0.9fr]">
         <InviteList weddings={weddings} />
+
         <div className="space-y-4">
-          <div className="dash-card p-5">
-            <h3 className="dash-h2 text-xl">Share your invite</h3>
-            <p className="mt-3 break-all rounded-xl border border-dashed border-kt-gold/50 bg-[#fffdf6] px-3 py-2 font-mono text-sm text-kt-muted">
+          <Card variant="default" padding="md">
+            <h3 className="text-base font-semibold text-[var(--p-ink)]">Share your invite</h3>
+            <p className="mt-3 break-all rounded-[var(--p-r-sm)] border border-[var(--p-border)] bg-[var(--p-surface-subtle)] px-3 py-2 font-mono text-xs text-[var(--p-ink-secondary)]">
               {shareUrl.replace(/^https?:\/\//, "")}
             </p>
-            <div className="mt-3 flex flex-wrap gap-2">
-              <a
+            <div className="mt-3 flex flex-wrap items-center gap-2">
+              <Button
                 href={`https://wa.me/?text=${encodeURIComponent(shareUrl)}`}
-                className="dash-btn-primary !text-sm"
-                target="_blank"
-                rel="noreferrer"
+                external
+                variant="primary"
+                size="sm"
               >
-                WhatsApp
-              </a>
-              <span className="dash-muted self-center text-xs">Copy from the live invite URL</span>
+                Share via WhatsApp
+              </Button>
+              <Button href={`/dashboard/${featured.id}/rsvps`} variant="secondary" size="sm">
+                Manage guests
+              </Button>
             </div>
-          </div>
+          </Card>
 
           {referralsEligible && refStats && (
-            <div className="dash-ref-card">
-              <p className="dash-eyebrow !text-kt-gold-light">Refer &amp; earn</p>
-              <h3 className="mt-2 font-kt-display text-2xl font-semibold text-kt-on-dark">
+            <Card variant="subtle" padding="md">
+              <p className="product-eyebrow">Refer &amp; earn</p>
+              <h3 className="mt-2 text-base font-semibold text-[var(--p-ink)]">
                 Earn on every couple you refer
               </h3>
-              <p className="mt-2 text-sm text-kt-on-dark/85">{refStats.phaseDescription}</p>
-              <Link href="/dashboard/referrals" className="mt-4 inline-flex text-sm font-semibold text-kt-gold-light">
+              <p className="mt-1 text-sm text-[var(--p-muted)]">{refStats.phaseDescription}</p>
+              <Link
+                href="/dashboard/referrals"
+                className="mt-3 inline-flex items-center text-sm font-medium text-[var(--p-accent)] hover:underline"
+              >
                 Open referral dashboard →
               </Link>
-            </div>
+            </Card>
           )}
         </div>
       </div>
@@ -280,40 +310,45 @@ function PaidHome({
 
 function InviteList({ weddings }: { weddings: WeddingRecord[] }) {
   return (
-    <div className="dash-card p-5">
-      <div className="flex flex-wrap items-center justify-between gap-3">
-        <h3 className="dash-h2 text-xl">My invites</h3>
-        <Link href="/dashboard/new" className="dash-btn-ghost !min-h-9 !text-sm">
-          + New invite
-        </Link>
+    <Card variant="default" padding="md">
+      <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[var(--p-border)] pb-4">
+        <h3 className="text-base font-semibold text-[var(--p-ink)]">My invitations</h3>
+        <Button href="/dashboard/new" variant="secondary" size="sm">
+          <Plus className="h-3.5 w-3.5" aria-hidden />
+          New invite
+        </Button>
       </div>
-      <ul className="mt-4 divide-y divide-kt-gold/20">
+      <ul className="divide-y divide-[var(--p-border)]">
         {weddings.map((w) => {
           const meta = TEMPLATE_LIST.find((t) => t.id === w.templateId);
           return (
-            <li key={w.id} className="flex flex-wrap items-center justify-between gap-3 py-4 first:pt-2">
+            <li key={w.id} className="flex flex-wrap items-center justify-between gap-3 py-4">
               <div>
                 <div className="flex flex-wrap items-center gap-2">
-                  <p className="font-kt-display text-xl text-kt-maroon-deep">
-                    {w.data.groomName} & {w.data.brideName}
+                  <p className="text-base font-semibold text-[var(--p-ink)]">
+                    {w.data.groomName} &amp; {w.data.brideName}
                   </p>
                   {statusBadge(w)}
                 </div>
-                <p className="dash-muted text-sm">
+                <p className="mt-0.5 text-xs text-[var(--p-muted)]">
                   {meta?.name || w.templateId} · /w/{w.slug}
                 </p>
               </div>
-              <div className="flex flex-wrap gap-3 text-sm font-semibold text-kt-maroon">
-                <Link href={`/dashboard/${w.id}`}>Edit</Link>
-                <Link href={`/dashboard/${w.id}/rsvps`}>RSVPs</Link>
-                <Link href={`/w/${w.slug}`} target="_blank">
+              <div className="flex flex-wrap items-center gap-2">
+                <Button href={`/dashboard/${w.id}`} variant="secondary" size="sm">
+                  Edit
+                </Button>
+                <Button href={`/dashboard/${w.id}/rsvps`} variant="ghost" size="sm">
+                  RSVPs
+                </Button>
+                <Button href={`/w/${w.slug}`} external variant="ghost" size="sm">
                   View
-                </Link>
+                </Button>
               </div>
             </li>
           );
         })}
       </ul>
-    </div>
+    </Card>
   );
 }

@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { notFound, redirect } from "next/navigation";
+import { ArrowLeft } from "lucide-react";
 import { WeddingEditor } from "@/components/dashboard/WeddingEditor";
 import { getSession } from "@/lib/auth";
 import { readReferralCookie } from "@/lib/referral-cookie";
@@ -23,13 +24,17 @@ export default async function WeddingEditPage({
   }
 
   return (
-    <>
-      <Link href="/dashboard" className="text-sm font-semibold text-kt-maroon">
-        ← Overview
+    <div>
+      <Link
+        href="/dashboard"
+        className="inline-flex items-center gap-1.5 text-sm font-medium text-[var(--p-muted)] transition hover:text-[var(--p-ink)]"
+      >
+        <ArrowLeft className="h-4 w-4" aria-hidden />
+        Back to overview
       </Link>
       <div className="mt-4">
         <WeddingEditor wedding={wedding} suggestedReferralCode={suggestedReferralCode} />
       </div>
-    </>
+    </div>
   );
 }

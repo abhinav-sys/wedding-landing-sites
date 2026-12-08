@@ -1,9 +1,11 @@
 "use client";
 
+import Image from "next/image";
 import Link from "next/link";
 import { useRouter, useSearchParams } from "next/navigation";
 import { FormEvent, Suspense, useState } from "react";
-import "@/styles/dashboard-console.css";
+import { Lock, Mail, Sparkles } from "lucide-react";
+import { Button, Card, Input, Toast } from "@/components/ui";
 
 function LoginForm() {
   const router = useRouter();
@@ -65,122 +67,144 @@ function LoginForm() {
   }
 
   return (
-    <div className="dash-app grid min-h-screen bg-kt-cream lg:grid-cols-[1.1fr_0.9fr]">
-      <section className="relative flex min-h-[280px] items-end overflow-hidden rounded-b-kt-lg bg-gradient-to-br from-kt-maroon-deep via-kt-maroon to-kt-crimson p-6 text-kt-on-dark lg:min-h-screen lg:rounded-none lg:p-14">
-        <div
-          className="pointer-events-none absolute inset-0 opacity-30"
-          style={{
-            background:
-              "url(/templates/royal-temple/scenes/s4-garden-pavilion-m-1080w.webp) center 60% / cover",
-          }}
-          aria-hidden
-        />
-        <div className="relative z-[1]">
-          <p className="dash-eyebrow !text-kt-gold-light">Welcome to Kalash</p>
-          <h1 className="mt-3 max-w-xs font-kt-display text-4xl font-semibold leading-tight text-kt-on-dark lg:text-5xl">
-            Every great wedding begins with an invitation.
-          </h1>
-          <p className="mt-4 hidden max-w-md text-sm text-kt-on-dark/85 lg:block">
-            Sign in to design, preview and publish your animated invite. Your drafts are saved
-            automatically.
-          </p>
-        </div>
-      </section>
-
-      <section className="flex items-center justify-center px-5 py-12 lg:px-10">
-        <div className="w-full max-w-[420px]">
-          <Link href="/" className="mb-7 inline-flex items-baseline gap-2">
-            <span className="font-kt-display text-2xl font-semibold text-kt-maroon-deep">Kalash</span>
-            <span className="font-kt-hindi text-sm text-kt-gold-text">कलश</span>
-          </Link>
-
-          <h2 className="font-kt-display text-4xl font-semibold text-kt-maroon-deep">
-            Sign in or create an account
-          </h2>
-          <p className="mt-2 text-sm text-kt-muted">No password needed — we&apos;ll email you a secure link.</p>
-
-          {error && (
-            <p className="mt-4 rounded-kt-md border border-kt-crimson/30 bg-kt-blush px-4 py-3 text-sm text-kt-crimson">
-              {error === "invalid_token"
-                ? "That magic link is invalid or expired."
-                : error === "google_unconfigured"
-                  ? "Google sign-in needs Supabase Auth to be configured."
-                  : "Sign-in link problem. Please try again."}
-            </p>
-          )}
-
-          <a
-            href="/api/auth/google"
-            className="mt-6 flex h-[52px] w-full items-center justify-center gap-2 rounded-[14px] border border-kt-ink/15 bg-white text-sm font-semibold text-kt-ink"
+    <div className="product-shell flex min-h-screen flex-col justify-between bg-[var(--p-bg)] px-4 py-8 sm:px-6">
+      {/* Top minimal header */}
+      <header className="mx-auto flex w-full max-w-5xl items-center justify-between">
+        <Link href="/" className="inline-flex items-center gap-2.5">
+          <span
+            className="inline-flex h-8 w-8 items-center justify-center rounded-[10px] bg-[var(--p-accent)] text-sm font-semibold text-white"
+            aria-hidden
           >
-            Continue with Google
-          </a>
+            K
+          </span>
+          <span className="font-serif text-xl font-semibold tracking-tight text-[var(--p-ink)]">
+            Kalash
+          </span>
+        </Link>
+        <Button href="/demo/royal-temple" variant="ghost" size="sm">
+          Preview demo
+        </Button>
+      </header>
 
-          <div className="my-5 flex items-center gap-3 text-xs uppercase tracking-[0.2em] text-kt-muted">
-            <span className="h-px flex-1 bg-kt-gold/30" />
-            or
-            <span className="h-px flex-1 bg-kt-gold/30" />
+      {/* Centered auth card + small invite preview */}
+      <main className="mx-auto my-8 w-full max-w-md">
+        <Card variant="elevated" padding="lg">
+          {/* Small invite preview strip */}
+          <div className="mb-6 flex items-center gap-3.5 rounded-[var(--p-r-md)] border border-[var(--p-border)] bg-[var(--p-surface-subtle)] p-3">
+            <div className="h-14 w-11 shrink-0 overflow-hidden rounded-[8px] border border-[var(--p-border)] bg-[#FFF6E5]">
+              <Image
+                src="/templates/royal-temple/scenes/s1-sky-m-1080w.webp"
+                alt="Royal Temple invite preview"
+                width={88}
+                height={112}
+                className="h-full w-full object-cover"
+              />
+            </div>
+            <div className="min-w-0">
+              <p className="inline-flex items-center gap-1 text-xs font-medium text-[var(--p-accent)]">
+                <Sparkles className="h-3 w-3 text-[var(--p-gold)]" aria-hidden />
+                Royal Temple
+              </p>
+              <p className="truncate text-sm font-semibold text-[var(--p-ink)]">
+                Design &amp; preview free · ₹999 to publish
+              </p>
+            </div>
           </div>
 
-          <form onSubmit={onMagicLink} className="space-y-3">
-            <label className="block text-xs font-kt-label uppercase tracking-[0.24em] text-kt-gold-text">
-              Email address
-              <input
+          <h1 className="font-serif text-2xl font-semibold tracking-tight text-[var(--p-ink)] sm:text-3xl">
+            Sign in to Kalash
+          </h1>
+          <p className="mt-1.5 text-sm text-[var(--p-muted)]">
+            No password needed — sign in with Google or a magic link.
+          </p>
+
+          {error && (
+            <div className="mt-4">
+              <Toast
+                tone="error"
+                message={
+                  error === "invalid_token"
+                    ? "That magic link is invalid or expired."
+                    : error === "google_unconfigured"
+                      ? "Google sign-in needs Supabase Auth to be configured."
+                      : "Sign-in link problem. Please try again."
+                }
+              />
+            </div>
+          )}
+
+          <div className="mt-6 space-y-4">
+            <Button href="/api/auth/google" variant="secondary" size="lg" fullWidth>
+              Continue with Google
+            </Button>
+
+            <div className="flex items-center gap-3 text-xs font-medium uppercase tracking-wider text-[var(--p-subtle)]">
+              <span className="h-px flex-1 bg-[var(--p-border)]" />
+              or
+              <span className="h-px flex-1 bg-[var(--p-border)]" />
+            </div>
+
+            <form onSubmit={onMagicLink} className="space-y-3">
+              <Input
+                label="Email address"
                 type="email"
                 required
                 value={email}
                 onChange={(e) => setEmail(e.target.value)}
                 placeholder="you@family.com"
-                className="dash-input mt-2"
+                autoComplete="email"
               />
-            </label>
-            <button type="submit" disabled={loading} className="dash-btn-primary w-full !h-[52px]">
-              {loading ? "Sending…" : "Email me a sign-in link"}
-            </button>
-          </form>
+              <Button type="submit" variant="primary" size="lg" fullWidth loading={loading}>
+                <Mail className="h-4 w-4" aria-hidden />
+                {loading ? "Sending link…" : "Email me a sign-in link"}
+              </Button>
+            </form>
 
-          {magicUrl && (
-            <a
-              href={magicUrl}
-              className="mt-4 block break-all rounded-kt-md border border-kt-gold/40 bg-kt-peach/40 px-4 py-3 text-sm text-kt-maroon underline-offset-2 hover:underline"
+            {magicUrl && (
+              <a
+                href={magicUrl}
+                className="block break-all rounded-[var(--p-r-sm)] border border-[var(--p-border-strong)] bg-[var(--p-surface-subtle)] px-3.5 py-2.5 text-xs font-medium text-[var(--p-accent)] hover:underline"
+              >
+                {magicUrl}
+              </a>
+            )}
+
+            <Button
+              type="button"
+              variant="ghost"
+              size="md"
+              fullWidth
+              loading={demoLoading}
+              onClick={onDemo}
             >
-              {magicUrl}
-            </a>
-          )}
+              {demoLoading ? "Entering demo…" : "Continue with demo account"}
+            </Button>
 
-          <button
-            type="button"
-            onClick={onDemo}
-            disabled={demoLoading}
-            className="dash-btn-ghost mt-4 w-full !h-[52px]"
-          >
-            {demoLoading ? "Entering…" : "Continue with demo"}
-          </button>
-
-          {status && <p className="mt-5 text-center text-sm text-kt-muted">{status}</p>}
-
-          <div className="dash-card mt-6 flex items-start gap-3 rounded-2xl p-4">
-            <span className="text-kt-gold-text" aria-hidden>
-              🔒
-            </span>
-            <p className="text-sm text-kt-muted">
-              Private and secure. We never share your email or your guests&apos; details.
-            </p>
+            {status && <Toast tone="info" message={status} />}
           </div>
 
-          <p className="mt-6 text-center text-xs text-kt-muted">
-            By continuing you agree to our{" "}
-            <Link href="/terms" className="underline">
-              Terms
-            </Link>{" "}
-            and{" "}
-            <Link href="/privacy" className="underline">
-              Privacy Policy
-            </Link>
-            .
-          </p>
-        </div>
-      </section>
+          <div className="mt-6 flex items-start gap-2.5 rounded-[var(--p-r-sm)] bg-[var(--p-surface-subtle)] p-3 text-xs text-[var(--p-muted)]">
+            <Lock className="mt-0.5 h-3.5 w-3.5 shrink-0 text-[var(--p-accent)]" aria-hidden />
+            <span>Private and secure. We never share your email or guest details.</span>
+          </div>
+        </Card>
+
+        <p className="mt-5 text-center text-xs text-[var(--p-muted)]">
+          By continuing you agree to our{" "}
+          <Link href="/terms" className="underline hover:text-[var(--p-ink)]">
+            Terms
+          </Link>{" "}
+          and{" "}
+          <Link href="/privacy" className="underline hover:text-[var(--p-ink)]">
+            Privacy Policy
+          </Link>
+          .
+        </p>
+      </main>
+
+      <footer className="text-center text-xs text-[var(--p-subtle)]">
+        © {new Date().getFullYear()} Kalash · Made in India
+      </footer>
     </div>
   );
 }
@@ -189,7 +213,7 @@ export default function LoginPage() {
   return (
     <Suspense
       fallback={
-        <div className="flex min-h-screen items-center justify-center bg-kt-cream text-kt-muted">
+        <div className="product-shell flex min-h-screen items-center justify-center text-sm text-[var(--p-muted)]">
           Loading…
         </div>
       }

@@ -1,105 +1,136 @@
+import Image from "next/image";
 import Link from "next/link";
+import {
+  ArrowRight,
+  CalendarCheck,
+  Check,
+  Languages,
+  MapPin,
+  MessageCircle,
+  Music,
+  ShieldCheck,
+  Sparkles,
+  UserCheck,
+} from "lucide-react";
 import { MarketingShell } from "@/components/marketing/MarketingShell";
 import { RoyalTemplePhonePreview } from "@/components/marketing/RoyalTemplePhonePreview";
 import { SiteFooter } from "@/components/marketing/SiteFooter";
 import { SiteHeader } from "@/components/marketing/SiteHeader";
-import { LISTED_TEMPLATE_LIST } from "@/lib/demo-data";
+import { Badge, Button, Card } from "@/components/ui";
 import { recordReferralClick } from "@/lib/store";
 import { PRICE_INR, whatsappLink } from "@/lib/utils";
 
 const STEPS = [
   {
-    n: "i.",
-    title: "Pick a template",
-    body: "Royal Temple is our art-directed launch world — hand-illustrated scenes that scroll like a film. Preview it live with your names.",
+    step: "01",
+    title: "Preview Royal Temple live",
+    body: "Explore our hand-illustrated, scroll-animated invitation world on mobile and desktop before you sign up.",
   },
   {
-    n: "ii.",
-    title: "Add your story",
-    body: "Names, events, venues, family, photos and music. Watch your invite update as you type in the editor.",
+    step: "02",
+    title: "Add your story & events",
+    body: "Fill in your names, Haldi, Sangeet, Pheras, venue maps, family hosts, and photos — watch it update live.",
   },
   {
-    n: "iii.",
-    title: "Share & track",
-    body: `Pay ₹${PRICE_INR} once, publish, send personal WhatsApp links, and watch RSVPs arrive.`,
+    step: "03",
+    title: "Publish & share on WhatsApp",
+    body: `Pay ₹${PRICE_INR} once to unlock your custom link, send personalised guest invites, and track every RSVP.`,
   },
 ];
 
 const FEATURES = [
   {
-    title: "Personal WhatsApp links",
-    body: "“Dear Sharma family” — every guest gets their own link when you share.",
+    icon: MessageCircle,
+    title: "Personalised WhatsApp links",
+    body: "Greet every household by name (“Dear Sharma family”) with a unique link and preview card.",
+    preview: "kalash.site/w/vihaan-ananya?to=Sharma+Family",
   },
   {
-    title: "RSVP per event",
-    body: "Haldi, sangeet, pheras — headcounts broken down by event.",
+    icon: CalendarCheck,
+    title: "Event-wise RSVP tracking",
+    body: "Know exact headcounts for Haldi, Mehendi, Sangeet, Pheras, and Reception — plus dietary preferences.",
+    preview: "Haldi · 142 confirmed  |  Pheras · 218 confirmed",
   },
   {
-    title: "Views & insights",
-    body: "See who opened your invite and who still owes an RSVP.",
+    icon: Languages,
+    title: "Bilingual Hindi & English",
+    body: "Guests can switch between English and हिन्दी effortlessly, with authentic Devanagari typography.",
+    preview: "EN  /  हिन्दी  ·  Instant toggle",
   },
   {
-    title: "QR for print cards",
-    body: "Pair the website with your printed invitation card.",
+    icon: Music,
+    title: "Shehnai & ambient audio",
+    body: "Optional gentle instrumental music with a respectful, one-tap mute control for guests.",
+    preview: "♫ Shehnai Dawn · Tap to play",
   },
   {
-    title: "Hindi + English",
-    body: "Bilingual names, blessings and event titles in one site.",
+    icon: MapPin,
+    title: "Interactive venue maps",
+    body: "One-tap Google Maps directions, airport & station distances, and parking notes for outstation guests.",
+    preview: "Amer Heritage Haveli · Open in Maps",
   },
   {
-    title: "Private by default",
-    body: "Hidden from search engines unless you choose otherwise.",
+    icon: UserCheck,
+    title: "Guest photo wall & blessings",
+    body: "Collect warm wishes and candid photos from friends and family in one moderated gallery.",
+    preview: "28 blessings · 14 guest photos",
   },
+];
+
+const PRICING_INCLUDED = [
+  "Full Royal Temple animated invitation",
+  "Unlimited guests & personal WhatsApp links",
+  "Event-wise RSVP dashboard & CSV export",
+  "Bilingual Hindi & English support",
+  "Custom URL slug + print-ready QR code",
+  "12 months hosting · Zero hidden fees",
 ];
 
 const FAQS = [
   {
-    q: "Can I try before I pay?",
-    a: "Yes. Pick Royal Temple and fill everything in for free. You pay ₹999 only when you publish.",
+    q: "Can I design and preview my invite before paying?",
+    a: `Yes. You can sign in, customise every section, and preview your invitation for free. You only pay ₹${PRICE_INR} once when you are ready to publish and remove the preview watermark.`,
   },
   {
-    q: "Can guests RSVP without an app?",
-    a: "Yes — the invitation is mobile-first. RSVP works in WhatsApp browsers too.",
+    q: "Do guests need to download an app to RSVP?",
+    a: "No. Your invite opens instantly in WhatsApp's built-in browser, Safari, or Chrome on any phone.",
   },
   {
-    q: "Do you support Hindi?",
-    a: "Royal Temple is Hindi/English friendly. Mix languages in names, events, and story copy.",
+    q: "Can we include Hindi text and blessings?",
+    a: "Yes. Royal Temple supports both English and Hindi (Devanagari) with a built-in language toggle for guests.",
   },
   {
-    q: "What if I need help?",
-    a: "Message us on WhatsApp. We help with copy, photos, and go-live for Indian wedding timelines.",
-  },
-  {
-    q: "What is your refund policy?",
-    a: "See our refunds page — including the 7-day window if you have not published yet.",
-  },
-];
-
-const TESTIMONIALS = [
-  {
-    quote:
-      "We shared the link in the family WhatsApp group and everyone understood the schedule instantly.",
-    name: "Meera & Kabir",
-    place: "Jaipur",
-  },
-  {
-    quote: "Felt like a real invitation — not a Google Form dressed up as a website.",
-    name: "Simran family",
-    place: "Chandigarh",
-  },
-  {
-    quote: "From template pick to published site before our mehndi night.",
-    name: "Ananya's brother",
-    place: "Bengaluru",
+    q: "What if we need help setting up photos or events?",
+    a: "Message us directly on WhatsApp. Our team helps with copy, photo cropping, and getting your link live on time.",
   },
 ];
 
 const SHOWCASE_SCENES = [
-  { src: "/templates/royal-temple/scenes/s1-sky-m-1080w.avif", label: "Royal Temple" },
-  { src: "/templates/royal-temple/scenes/s2-approach-m-1080w.avif", label: "Royal Temple" },
-  { src: "/templates/royal-temple/scenes/s4-garden-pavilion-m-1080w.avif", label: "Royal Temple" },
-  { src: "/templates/royal-temple/scenes/s5-courtyard-m-1080w.avif", label: "Royal Temple" },
-  { src: "/templates/royal-temple/scenes/s6-lotus-pond-m-1080w.avif", label: "Royal Temple" },
+  {
+    src: "/templates/royal-temple/scenes/s1-sky-m-1080w.webp",
+    title: "Dawn Temple",
+    caption: "Hanging bells & floral torans",
+  },
+  {
+    src: "/templates/royal-temple/scenes/s2-approach-m-1080w.webp",
+    title: "The Approach",
+    caption: "Parallax courtyard walk",
+  },
+  {
+    src: "/templates/royal-temple/scenes/s4-garden-pavilion-m-1080w.webp",
+    title: "Garden Pavilion",
+    caption: "Peacock & marigold vistas",
+  },
+  {
+    src: "/templates/royal-temple/scenes/s5-courtyard-m-1080w.webp",
+    title: "Sacred Mandap",
+    caption: "Velvet drapes & ceremony",
+  },
+  {
+    src: "/templates/royal-temple/scenes/s6-lotus-pond-m-1080w.webp",
+    title: "Lotus Pond",
+    caption: "Evening celebration & RSVP",
+  },
 ];
 
 export default async function HomePage({
@@ -111,95 +142,152 @@ export default async function HomePage({
   if (params.ref) await recordReferralClick(params.ref, "/");
   const wa = process.env.NEXT_PUBLIC_WHATSAPP || "919999999999";
   const waHref = whatsappLink(wa, "Namaste Kalash! I'd like a wedding invitation website.");
-  const showcase = LISTED_TEMPLATE_LIST[0];
 
   return (
     <MarketingShell>
       <SiteHeader />
 
-      <section className="mkt-hero mkt-jaali">
-        <div className="mkt-wrap grid items-center gap-10 pb-16 pt-14 lg:grid-cols-[1.05fr_0.95fr] lg:gap-12 lg:pb-28 lg:pt-24">
-          <div>
-            <p className="mkt-eyebrow mkt-eyebrow--light">Animated wedding websites · Made in India</p>
-            <h1 className="mkt-h1 mt-4">
-              Your invitation,
-              <br />
-              as grand as <em className="font-medium not-italic text-kt-gold-light">the wedding.</em>
+      {/* Hero */}
+      <section className="relative overflow-hidden border-b border-[var(--p-border)] bg-[var(--p-bg)] py-12 sm:py-16 lg:py-24">
+        <div className="product-container grid items-center gap-12 lg:grid-cols-[1.15fr_0.85fr] lg:gap-16">
+          <div className="max-w-xl">
+            <Badge tone="gold" className="mb-5">
+              <Sparkles className="h-3.5 w-3.5" aria-hidden />
+              Royal Temple Edition · ₹{PRICE_INR} one-time
+            </Badge>
+
+            <h1 className="product-display-hero">
+              An Indian wedding invite your guests actually remember.
             </h1>
-            <p className="mt-5 max-w-lg text-base text-[rgba(255,242,214,0.82)] lg:text-lg">
-              Cinematic, scroll-animated invites with RSVPs, events, maps and personalised
-              WhatsApp links for every guest. Ready in minutes.
+
+            <p className="mt-5 text-lg leading-relaxed text-[var(--p-muted)]">
+              Hand-illustrated scenes that unfold as your guests scroll — paired with personalised
+              WhatsApp links, bilingual Hindi &amp; English support, and effortless RSVP tracking.
             </p>
-            <div className="mt-7 flex flex-wrap gap-3">
-              <Link href="/login" className="mkt-btn mkt-btn-gold">
+
+            <div className="mt-8 flex flex-wrap items-center gap-3">
+              <Button href="/login?template=royal-temple" variant="primary" size="lg">
                 Create your invite — ₹{PRICE_INR}
-              </Link>
-              <Link href="/demo/royal-temple" className="mkt-btn mkt-btn-ghost mkt-btn-ghost--light">
-                See a live invite
-              </Link>
+                <ArrowRight className="h-4 w-4" aria-hidden />
+              </Button>
+              <Button href="/demo/royal-temple" variant="secondary" size="lg">
+                Preview live demo
+              </Button>
             </div>
-            <div className="mt-7 flex flex-wrap gap-6 text-[13px] text-[rgba(255,242,214,0.75)]">
-              <div>
-                <span className="block font-kt-display text-[1.35rem] font-semibold text-kt-gold-light">
-                  10 min
-                </span>
-                to publish
-              </div>
-              <div>
-                <span className="block font-kt-display text-[1.35rem] font-semibold text-kt-gold-light">
-                  ∞
-                </span>
-                guests & RSVPs
-              </div>
+
+            <div className="mt-8 flex flex-wrap items-center gap-x-6 gap-y-2 text-sm text-[var(--p-muted)]">
+              <span className="inline-flex items-center gap-1.5">
+                <Check className="h-4 w-4 text-[var(--p-accent)]" aria-hidden />
+                Free to build &amp; preview
+              </span>
+              <span className="inline-flex items-center gap-1.5">
+                <Check className="h-4 w-4 text-[var(--p-accent)]" aria-hidden />
+                Live in 10 minutes
+              </span>
+              <span className="inline-flex items-center gap-1.5">
+                <Check className="h-4 w-4 text-[var(--p-accent)]" aria-hidden />
+                No guest app needed
+              </span>
             </div>
           </div>
-          <RoyalTemplePhonePreview />
+
+          <div className="flex justify-center lg:justify-end">
+            <RoyalTemplePhonePreview />
+          </div>
         </div>
       </section>
 
-      <section className="mkt-section">
-        <div className="mkt-wrap text-center">
-          <p className="mkt-eyebrow">How it works</p>
-          <h2 className="mkt-h2 mt-3">Three steps. No designer needed.</h2>
-          <div className="mt-10 grid gap-4 text-left lg:mt-14 lg:grid-cols-3 lg:gap-6">
-            {STEPS.map((step) => (
-              <div key={step.title} className="mkt-card p-6 lg:p-8">
-                <p className="font-kt-display text-5xl italic text-kt-gold">{step.n}</p>
-                <h3 className="mkt-h3 mt-2">{step.title}</h3>
-                <p className="mt-2 text-sm text-kt-muted">{step.body}</p>
-              </div>
+      {/* How it works */}
+      <section id="how-it-works" className="border-b border-[var(--p-border)] bg-[var(--p-surface)] py-16 sm:py-24">
+        <div className="product-container">
+          <div className="max-w-2xl">
+            <p className="product-eyebrow">How it works</p>
+            <h2 className="product-display-section mt-3">
+              From blank draft to WhatsApp-ready in three steps.
+            </h2>
+          </div>
+
+          <div className="mt-12 grid gap-6 md:grid-cols-3">
+            {STEPS.map((item) => (
+              <Card key={item.step} variant="subtle" padding="lg" className="relative">
+                <span className="text-xs font-semibold tracking-wider text-[var(--p-accent)]">
+                  STEP {item.step}
+                </span>
+                <h3 className="mt-3 text-xl font-semibold text-[var(--p-ink)]">{item.title}</h3>
+                <p className="mt-2 text-sm leading-relaxed text-[var(--p-muted)]">{item.body}</p>
+              </Card>
             ))}
           </div>
         </div>
       </section>
 
-      <section className="mkt-section bg-kt-parchment">
-        <div className="mkt-wrap">
-          <div className="flex flex-wrap items-end justify-between gap-4">
-            <div>
-              <p className="mkt-eyebrow">The collection</p>
-              <h2 className="mkt-h2 mt-3">Worlds, not templates.</h2>
-            </div>
-            {showcase ? (
-              <Link href="/demo/royal-temple" className="mkt-btn mkt-btn-ghost !h-9 !text-xs">
-                Preview Royal Temple →
-              </Link>
-            ) : null}
+      {/* Feature Grid with UI previews */}
+      <section className="border-b border-[var(--p-border)] bg-[var(--p-bg)] py-16 sm:py-24">
+        <div className="product-container">
+          <div className="max-w-2xl">
+            <p className="product-eyebrow">Built for Indian weddings</p>
+            <h2 className="product-display-section mt-3">
+              Every detail guests ask for, in one calm link.
+            </h2>
           </div>
-          <div className="mt-8 grid auto-cols-[62%] grid-flow-col gap-3.5 overflow-x-auto pb-4 lg:grid-flow-row lg:grid-cols-5 lg:overflow-visible">
+
+          <div className="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+            {FEATURES.map((feat) => {
+              const Icon = feat.icon;
+              return (
+                <Card key={feat.title} variant="default" padding="md" className="flex flex-col">
+                  <div className="flex h-10 w-10 items-center justify-center rounded-[10px] bg-[var(--p-accent-soft)] text-[var(--p-accent)]">
+                    <Icon className="h-5 w-5" aria-hidden />
+                  </div>
+                  <h3 className="mt-4 text-lg font-semibold text-[var(--p-ink)]">{feat.title}</h3>
+                  <p className="mt-1.5 flex-1 text-sm leading-relaxed text-[var(--p-muted)]">
+                    {feat.body}
+                  </p>
+                  <div className="mt-4 rounded-[10px] border border-[var(--p-border)] bg-[var(--p-surface-subtle)] px-3 py-2 font-mono text-[11px] text-[var(--p-ink-secondary)]">
+                    {feat.preview}
+                  </div>
+                </Card>
+              );
+            })}
+          </div>
+        </div>
+      </section>
+
+      {/* Invite Showcase */}
+      <section className="border-b border-[var(--p-border)] bg-[var(--p-surface)] py-16 sm:py-24">
+        <div className="product-container">
+          <div className="flex flex-col justify-between gap-6 sm:flex-row sm:items-end">
+            <div className="max-w-2xl">
+              <p className="product-eyebrow">Inside Royal Temple</p>
+              <h2 className="product-display-section mt-3">
+                Five illustrated chapters that move with your scroll.
+              </h2>
+            </div>
+            <Button href="/templates" variant="secondary" size="md">
+              Explore template details
+            </Button>
+          </div>
+
+          <div className="mt-10 grid grid-cols-2 gap-4 sm:grid-cols-3 lg:grid-cols-5">
             {SHOWCASE_SCENES.map((scene) => (
               <Link
                 key={scene.src}
                 href="/demo/royal-temple"
-                className="mkt-card overflow-hidden border-[rgba(184,128,26,0.3)]"
+                className="group overflow-hidden rounded-[var(--p-r-md)] border border-[var(--p-border)] bg-[var(--p-surface-subtle)] shadow-[var(--p-shadow-xs)] transition hover:-translate-y-0.5 hover:shadow-[var(--p-shadow-md)]"
               >
-                {/* eslint-disable-next-line @next/next/no-img-element */}
-                <img src={scene.src} alt="" className="aspect-[9/12] w-full object-cover" />
-                <div className="flex items-center justify-between px-3.5 py-3">
-                  <span className="font-kt-display text-lg font-semibold text-kt-maroon-deep">
-                    {scene.label}
-                  </span>
-                  <span className="text-xs text-kt-muted">Hindu</span>
+                <div className="aspect-[9/14] w-full overflow-hidden bg-[#F4EFE6]">
+                  <Image
+                    src={scene.src}
+                    alt={`${scene.title} — ${scene.caption}`}
+                    width={360}
+                    height={560}
+                    loading="lazy"
+                    className="h-full w-full object-cover transition duration-500 group-hover:scale-[1.03]"
+                  />
+                </div>
+                <div className="p-3">
+                  <p className="text-sm font-semibold text-[var(--p-ink)]">{scene.title}</p>
+                  <p className="text-xs text-[var(--p-muted)]">{scene.caption}</p>
                 </div>
               </Link>
             ))}
@@ -207,129 +295,92 @@ export default async function HomePage({
         </div>
       </section>
 
-      <section className="mkt-section">
-        <div className="mkt-wrap text-center">
-          <p className="mkt-eyebrow">Everything included</p>
-          <h2 className="mkt-h2 mt-3">Built for Indian weddings.</h2>
-          <div className="mt-9 grid grid-cols-2 gap-3 text-left lg:mt-12 lg:grid-cols-3 lg:gap-5">
-            {FEATURES.map((f) => (
-              <div key={f.title} className="mkt-card p-4 lg:p-5">
-                <div className="mb-3 flex h-[2.625rem] w-[2.625rem] items-center justify-center rounded-[14px] bg-gradient-to-b from-kt-blush to-kt-peach text-kt-maroon">
-                  ✦
-                </div>
-                <h4 className="font-kt-display text-xl font-semibold leading-tight text-kt-maroon-deep">
-                  {f.title}
-                </h4>
-                <p className="mt-1.5 text-[13px] text-kt-muted">{f.body}</p>
-              </div>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      <section
-        id="pricing"
-        className="mkt-section bg-gradient-to-b from-kt-blush to-kt-cream"
-      >
-        <div className="mkt-wrap text-center">
-          <p className="mkt-eyebrow">Pricing</p>
-          <h2 className="mkt-h2 mt-3">One price. Everything.</h2>
-          <div className="mkt-card relative mx-auto mt-10 max-w-lg border-[1.5px] border-kt-gold bg-gradient-to-b from-[#fff9ee] to-[#fff3dc] p-8 text-center shadow-kt-lift">
-            <p className="mkt-eyebrow">Per wedding · one-time</p>
-            <p className="font-kt-display text-[5.25rem] font-semibold leading-none text-kt-maroon-deep">
-              ₹{PRICE_INR}
+      {/* Pricing */}
+      <section id="pricing" className="border-b border-[var(--p-border)] bg-[var(--p-bg)] py-16 sm:py-24">
+        <div className="product-container grid items-center gap-10 lg:grid-cols-[1fr_1.05fr]">
+          <div>
+            <p className="product-eyebrow">Simple pricing</p>
+            <h2 className="product-display-section mt-3">
+              One celebration, one price.
+            </h2>
+            <p className="mt-4 max-w-md text-base leading-relaxed text-[var(--p-muted)]">
+              Build your entire wedding website and share drafts with family for free. Pay once
+              when you are ready to go live.
             </p>
-            <p className="text-sm text-kt-muted">One-time payment · no subscription</p>
-            <ul className="mt-6 grid gap-2.5 text-left text-[14.5px] text-kt-ink lg:grid-cols-2">
-              {[
-                "Royal Temple template + updates",
-                "Unlimited guests & RSVPs",
-                "Personal WhatsApp links",
-                "Events, maps & travel",
-                "Photo gallery & music",
-                "QR code + insights",
-                "Hindi + English",
-                "7-day refund if not published",
-              ].map((item) => (
-                <li key={item} className="flex gap-2">
-                  <span className="text-[#2f6b2a]">✓</span>
-                  {item}
+            <div className="mt-6 flex items-center gap-3 text-sm text-[var(--p-muted)]">
+              <ShieldCheck className="h-5 w-5 text-[var(--p-accent)]" aria-hidden />
+              <span>UPI, cards &amp; netbanking supported · 7-day refund before publish</span>
+            </div>
+          </div>
+
+          <Card variant="elevated" padding="lg" className="border-[var(--p-border-strong)]">
+            <div className="flex items-baseline justify-between gap-4 border-b border-[var(--p-border)] pb-6">
+              <div>
+                <Badge tone="accent">Royal Temple</Badge>
+                <h3 className="mt-3 text-2xl font-semibold text-[var(--p-ink)]">
+                  Complete Wedding Site
+                </h3>
+              </div>
+              <div className="text-right">
+                <p className="font-serif text-4xl font-semibold text-[var(--p-ink)]">
+                  ₹{PRICE_INR}
+                </p>
+                <p className="text-xs text-[var(--p-muted)]">one-time</p>
+              </div>
+            </div>
+
+            <ul className="mt-6 grid gap-3 sm:grid-cols-2">
+              {PRICING_INCLUDED.map((line) => (
+                <li key={line} className="flex items-start gap-2.5 text-sm text-[var(--p-ink-secondary)]">
+                  <Check className="mt-0.5 h-4 w-4 shrink-0 text-[var(--p-accent)]" aria-hidden />
+                  <span>{line}</span>
                 </li>
               ))}
             </ul>
-            <Link href="/login" className="mkt-btn mkt-btn-primary mt-6 w-full">
-              Start free — pay when you publish
-            </Link>
-            <p className="mt-2.5 text-xs text-kt-muted">
-              Design everything free. Pay only to go live.
-            </p>
-          </div>
+
+            <div className="mt-8 flex flex-wrap gap-3">
+              <Button href="/login?template=royal-temple" variant="primary" size="lg" className="flex-1">
+                Start building for free
+              </Button>
+              <Button href="/demo/royal-temple" variant="secondary" size="lg">
+                Live demo
+              </Button>
+            </div>
+          </Card>
         </div>
       </section>
 
-      <section className="mkt-section">
-        <div className="mkt-wrap text-center">
-          <p className="mkt-eyebrow">Love notes</p>
-          <h2 className="mkt-h2 mt-3">From our couples</h2>
-          <div className="mt-9 grid gap-4 text-left lg:grid-cols-3 lg:gap-6">
-            {TESTIMONIALS.map((t) => (
-              <blockquote key={t.name} className="mkt-card p-6">
-                <span className="inline-block rounded-md border border-dashed border-[rgba(107,74,69,0.5)] px-1.5 py-0.5 text-[10px] uppercase tracking-[0.14em] text-kt-muted">
-                  SAMPLE
-                </span>
-                <p className="mt-3 font-kt-display text-xl italic leading-snug text-kt-maroon-deep">
-                  &ldquo;{t.quote}&rdquo;
-                </p>
-                <footer className="mt-4 text-sm text-kt-muted">
-                  <span className="font-semibold text-kt-ink">{t.name}</span>
-                  <div>{t.place} · Royal Temple</div>
-                </footer>
-              </blockquote>
-            ))}
+      {/* FAQ + Trust */}
+      <section className="bg-[var(--p-surface)] py-16 sm:py-24">
+        <div className="product-container">
+          <div className="max-w-2xl">
+            <p className="product-eyebrow">Questions</p>
+            <h2 className="product-display-section mt-3">Frequently asked</h2>
           </div>
-        </div>
-      </section>
 
-      <section id="faq" className="mkt-section pt-6">
-        <div className="mkt-wrap max-w-[54rem]">
-          <div className="text-center">
-            <p className="mkt-eyebrow">FAQ</p>
-            <h2 className="mkt-h2 mt-3">Questions, answered</h2>
-          </div>
-          <div className="mt-6 border-t border-[rgba(184,128,26,0.32)]">
+          <div className="mt-10 grid gap-5 md:grid-cols-2">
             {FAQS.map((item) => (
-              <details
-                key={item.q}
-                className="group border-b border-[rgba(184,128,26,0.32)] py-4"
-              >
-                <summary className="flex cursor-pointer list-none items-center justify-between font-kt-display text-xl font-semibold text-kt-maroon-deep marker:content-none">
-                  {item.q}
-                  <span className="text-2xl text-kt-gold group-open:hidden">+</span>
-                  <span className="hidden text-2xl text-kt-gold group-open:inline">–</span>
-                </summary>
-                <p className="mt-2 text-sm text-kt-muted">{item.a}</p>
-              </details>
+              <Card key={item.q} variant="subtle" padding="md">
+                <h3 className="text-base font-semibold text-[var(--p-ink)]">{item.q}</h3>
+                <p className="mt-2 text-sm leading-relaxed text-[var(--p-muted)]">{item.a}</p>
+              </Card>
             ))}
           </div>
-        </div>
-      </section>
 
-      <section className="pb-16 lg:pb-24">
-        <div className="mkt-wrap">
-          <div className="mkt-cta-band">
-            <h2 className="mkt-h2 relative !text-kt-maroon-deep">Begin with a blessing.</h2>
-            <p className="relative mx-auto mt-2 max-w-md text-kt-maroon-deep">
-              Design free in minutes. Publish when it feels perfect.
-            </p>
-            <Link href="/login" className="mkt-btn mkt-btn-primary relative mt-5">
-              Create your invite
-            </Link>
-            <p className="relative mt-6 text-sm">
-              <a href={waHref} className="underline underline-offset-2" target="_blank" rel="noopener noreferrer">
-                Or chat on WhatsApp
-              </a>{" "}
-              — we help with copy and go-live.
-            </p>
+          {/* Trust bar */}
+          <div className="mt-12 flex flex-col items-start justify-between gap-4 rounded-[var(--p-r-lg)] border border-[var(--p-border)] bg-[var(--p-bg)] p-6 sm:flex-row sm:items-center sm:p-8">
+            <div>
+              <p className="text-base font-semibold text-[var(--p-ink)]">
+                Have questions before your wedding week?
+              </p>
+              <p className="mt-1 text-sm text-[var(--p-muted)]">
+                Made in India · Secure checkout · Real human support on WhatsApp.
+              </p>
+            </div>
+            <Button href={waHref} external variant="secondary" size="md">
+              <MessageCircle className="h-4 w-4 text-[var(--p-accent)]" aria-hidden />
+              Chat on WhatsApp
+            </Button>
           </div>
         </div>
       </section>

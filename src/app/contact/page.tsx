@@ -19,32 +19,24 @@ export default function ContactPage() {
   const waHref = whatsappLink(wa, `Hi ${brandName}! I have a question.`);
 
   return (
-    <PolicyPageShell title="CONTACT">
+    <PolicyPageShell title="Contact us" eyebrow="Support">
       <p>
-        Prefer a quick reply? Message us on WhatsApp — that is the fastest way to
-        reach {brandName}.
+        Prefer a quick reply? Message us on WhatsApp — that is the fastest way to reach{" "}
+        {brandName}.
       </p>
       <p>
-        <a
-          href={waHref}
-          target="_blank"
-          rel="noopener noreferrer"
-          className="text-kt-maroon hover:text-kt-crimson"
-        >
+        <a href={waHref} target="_blank" rel="noopener noreferrer">
           Chat on WhatsApp
         </a>
       </p>
       {email ? (
         <p>
-          Email:{" "}
-          <a href={`mailto:${email}`} className="text-gold hover:text-gold-bright">
-            {email}
-          </a>
+          Email: <a href={`mailto:${email}`}>{email}</a>
         </p>
       ) : (
         <p>
-          Email support is optional and may not be configured yet. Use WhatsApp
-          for the most reliable response.
+          Email support is optional and may not be configured yet. Use WhatsApp for the most
+          reliable response.
         </p>
       )}
       <p>{addressLine}</p>

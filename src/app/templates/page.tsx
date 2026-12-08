@@ -6,24 +6,24 @@ import { TemplatesGallery } from "@/components/marketing/TemplatesGallery";
 import { LISTED_TEMPLATE_LIST } from "@/lib/demo-data";
 
 export const metadata: Metadata = {
-  title: "Templates",
+  title: "Royal Temple Template",
   description:
-    "Browse the Kalash wedding invitation template — Royal Temple, hand-illustrated and animated on scroll.",
+    "Explore Royal Temple — our hand-illustrated, scroll-animated Indian wedding invitation template.",
 };
 
 export default function TemplatesPage() {
   return (
     <MarketingShell>
       <SiteHeader solid />
-      <section className="relative overflow-hidden bg-gradient-to-b from-kt-blush to-kt-cream pb-7 pt-11">
-        <div className="mkt-wrap relative">
-          <p className="mkt-eyebrow">The collection · Royal Temple</p>
-          <h1 className="mkt-h2 mt-3 text-[clamp(2.75rem,6vw,4.75rem)]">
-            Choose your <span className="font-kt-display italic text-kt-crimson">world.</span>
+      <section className="border-b border-[var(--p-border)] bg-[var(--p-surface)] py-12 sm:py-16">
+        <div className="product-container">
+          <p className="product-eyebrow">The Collection</p>
+          <h1 className="product-display-section mt-3 max-w-2xl">
+            Royal Temple — hand-illustrated for Indian weddings.
           </h1>
-          <p className="mkt-lead mt-3 !max-w-2xl">
-            Our launch template is hand-illustrated, animated on scroll and fully yours to
-            personalise. Preview it live with your own names.
+          <p className="mt-3 max-w-2xl text-base text-[var(--p-muted)]">
+            Every scene is illustrated from scratch and animated on scroll. Personalise your names,
+            events, venue map, and music for free — pay ₹999 only when you publish.
           </p>
         </div>
       </section>
