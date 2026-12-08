@@ -11,11 +11,25 @@
 }
 
 [data-template="royal-temple"] .rt-eyebrow {
-  font-family: var(--font-cinzel-label), var(--font-cinzel), serif;
+  font-family: var(--font-cinzel-label), serif;
   font-weight: 500;
   font-size: 10px;
   letter-spacing: 0.28em;
   text-transform: uppercase;
+  color: var(--kt-gold-text);
+}
+
+[data-template="royal-temple"] .rt-title {
+  font-family: var(--font-cormorant), serif;
+  font-weight: 500;
+  font-size: clamp(2rem, 5vw, 3.6rem);
+  line-height: 1.1;
+  color: var(--kt-maroon-deep);
+}
+
+[data-template="royal-temple"] .rt-script {
+  font-family: var(--font-pinyon), cursive;
+  font-weight: 400;
   color: var(--kt-gold-text);
 }
 
@@ -340,6 +354,44 @@
   height: 1.25rem;
 }
 
+@keyframes kalash-foil-shine {
+  0% { background-position: 0% 50%; }
+  100% { background-position: 200% 50%; }
+}
+
+[data-template="royal-temple"] .kalash-foil {
+  background-image: linear-gradient(
+    105deg,
+    #3e2723 0%,
+    #3e2723 36%,
+    #f3e2b0 47%,
+    #c5a059 52%,
+    #3e2723 63%,
+    #3e2723 100%
+  );
+  background-size: 220% 100%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent !important;
+  animation: kalash-foil-shine 5.5s linear infinite;
+}
+
+@keyframes kalash-flame-flicker {
+  0%, 100% { transform: scaleY(1) translateY(0); opacity: 0.95; }
+  40% { transform: scaleY(1.08) translateY(-1px); opacity: 1; }
+  70% { transform: scaleY(0.94) translateY(1px); opacity: 0.85; }
+}
+
+[data-template="royal-temple"] .kalash-flame {
+  transform-origin: 32px 48px;
+  animation: kalash-flame-flicker 1.6s ease-in-out infinite;
+}
+
+[data-template="royal-temple"] .kalash-diya .kalash-flame:nth-of-type(2) {
+  animation-duration: 1.15s;
+  animation-delay: 0.2s;
+}
+
 @keyframes kalash-fall {
   0% { transform: translateY(-10vh) rotate(0deg); opacity: 0; }
   10% { opacity: 0.8; }
@@ -354,9 +406,12 @@
 
 @media (prefers-reduced-motion: reduce) {
   [data-template="royal-temple"] .kalash-petal,
+  [data-template="royal-temple"] .kalash-foil,
+  [data-template="royal-temple"] .kalash-flame,
   [data-template="royal-temple"] .foil-sweep {
     animation: none !important;
   }
+  [data-template="royal-temple"] .kalash-foil,
   [data-template="royal-temple"] .foil,
   [data-template="royal-temple"] .foil-sweep {
     background: none;
