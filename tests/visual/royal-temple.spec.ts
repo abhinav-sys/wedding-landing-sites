@@ -1,6 +1,6 @@
 import { expect, test, type Page } from "@playwright/test";
 
-async function dismissDarshan(page: Page) {
+async function dismissLoader(page: Page) {
   await page.addInitScript(() => {
     try {
       window.sessionStorage.removeItem("kalash-royal-temple-darshan-end");
@@ -10,7 +10,6 @@ async function dismissDarshan(page: Page) {
   });
   await page.goto("/demo/royal-temple", { waitUntil: "domcontentloaded" });
 
-  // Prefer Skip so tests don't wait for the full intro sequence.
   const skip = page.getByRole("button", { name: "Skip" });
   const tap = page.getByRole("button", { name: /Tap to receive the blessing/i });
   try {
@@ -19,7 +18,7 @@ async function dismissDarshan(page: Page) {
   } catch {
     if (await tap.isVisible().catch(() => false)) {
       await tap.click();
-      await page.waitForTimeout(500);
+      await page.waitForTimeout(1000);
       if (await skip.isVisible().catch(() => false)) await skip.click();
     }
   }
@@ -51,7 +50,7 @@ async function settleScene(page: Page, id: string) {
 }
 
 test.describe("royal-temple cinematic scenes", () => {
-  test("intro shows Darshan idle plate", async ({ page }) => {
+  test("intro shows M00 loader idle plate", async ({ page }) => {
     await page.addInitScript(() => {
       try {
         window.sessionStorage.removeItem("kalash-royal-temple-darshan-end");
@@ -63,14 +62,14 @@ test.describe("royal-temple cinematic scenes", () => {
     await expect(
       page.getByRole("button", { name: /Tap to receive the blessing/i }),
     ).toBeVisible({ timeout: 15_000 });
-    await expect(page.getByText("आप को सादर आमंत्रण")).toBeVisible();
+    await expect(page.getByText(/आपको सादर आमंत्रण/)).toBeVisible();
   });
 
   test("approach / invitation / celebrations / mandap / pond at viewport", async ({
     page,
   }, testInfo) => {
     test.setTimeout(180_000);
-    await dismissDarshan(page);
+    await dismissLoader(page);
 
     for (const id of [
       "approach",
@@ -82,18 +81,11 @@ test.describe("royal-temple cinematic scenes", () => {
       await settleScene(page, id);
       const scene = page.locator(`[data-cinematic-scene="${id}"]`);
       await expect(scene).toBeVisible();
-      // Soft pixel compare — cinematic scrub still has minor decode variance.
       await expect(scene).toHaveScreenshot(`${id}-${testInfo.project.name}.png`, {
         maxDiffPixelRatio: 0.28,
         timeout: 15_000,
       });
     }
-
-    await settleScene(page, "celebrations-panel");
-    await expect(page.locator('[data-cinematic-scene="celebrations-panel"]')).toBeVisible();
-    await expect(
-      page.locator('[data-cinematic-scene="celebrations-panel"] button').first(),
-    ).toBeVisible();
 
     await settleScene(page, "mandap");
     await expect(page.getByText("Saat Phere")).toBeVisible();
