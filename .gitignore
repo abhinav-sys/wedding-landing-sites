@@ -16,6 +16,7 @@
 /playwright-report/
 /blob-report/
 /qa-out/
+/qa/visual/
 
 # next.js
 /.next/
