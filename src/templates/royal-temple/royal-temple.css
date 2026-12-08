@@ -213,14 +213,14 @@
 
 [data-template="royal-temple"] .rt-seam {
   position: relative;
-  height: 22svh;
-  min-height: 120px;
+  height: 72px;
+  min-height: 72px;
   pointer-events: none;
   overflow: hidden;
   background: linear-gradient(
     180deg,
     transparent 0%,
-    rgba(255, 246, 229, 0.65) 45%,
+    rgba(255, 246, 229, 0.7) 50%,
     var(--kt-cream) 100%
   );
 }

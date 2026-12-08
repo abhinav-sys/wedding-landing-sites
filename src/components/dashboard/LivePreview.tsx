@@ -12,22 +12,27 @@ type Props = {
 
 export function LivePreview({ data, templateId, paymentStatus, slug }: Props) {
   return (
-    <div className="h-full overflow-auto rounded-sm border border-gold/20 bg-ivory shadow-glow">
-      <WeddingSite
-        data={data}
-        templateId={templateId}
-        preview
-        showWatermark={paymentStatus !== "paid"}
-        slug={slug}
-        wedding={{
-          id: "preview",
-          data,
-          templateId,
-          slug,
-          paymentStatus,
-          published: false,
-        }}
-      />
+    <div
+      className="relative h-full w-full overflow-hidden bg-[#FFF6E5]"
+      style={{ transform: "translateZ(0)" }}
+    >
+      <div className="h-full w-full overflow-y-auto overflow-x-hidden">
+        <WeddingSite
+          data={data}
+          templateId={templateId}
+          preview
+          showWatermark={paymentStatus !== "paid"}
+          slug={slug}
+          wedding={{
+            id: "preview",
+            data,
+            templateId,
+            slug,
+            paymentStatus,
+            published: false,
+          }}
+        />
+      </div>
     </div>
   );
 }

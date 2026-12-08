@@ -79,3 +79,33 @@
 ### Remaining Notes
 - `next build` requires `--webpack` in this environment because Next.js 16.5.0 Turbopack hit a manifest `ENOENT` during static prerendering on Windows.
 - `public/templates/royal-temple/scenes/s2-approach-1080.webp` (and `.avif`) is a placeholder graphic on disk; `s2-approach-2560w.webp` is the illustrated scene and should be used if `1080` is ever regenerated.
+
+---
+
+## Round 2
+
+### 1. Landing, About & Contact Upgrades
+- **Hero & Phone Mockup (`src/components/marketing/RoyalTemplePhonePreview.tsx`, `src/app/page.tsx`)**: Upgraded desktop hero to a 2-column layout with a large ~560px primary phone mockup, a second tilted Garden Pavilion phone frame behind it, and soft maroon/gold radial glow.
+- **Feature Grid UI Crops (`src/components/marketing/FeatureMockups.tsx`)**: Replaced text-only mono boxes with real UI mini-cards for WhatsApp link preview, event-wise RSVP pills, Hindi/English toggle, Shehnai audio bar, venue map directions, and guest photo wall blessings.
+- **Dark Maroon Editorial Band, FAQ Accordion & GSAP Reveal**: Added a full-width dark maroon band with `s5-courtyard-2560w.webp`, quote, and CTA; replaced FAQ cards with an accessible `FaqAccordion`; added `LandingReveal` using GSAP + ScrollTrigger (respecting `prefers-reduced-motion`).
+- **About & Contact (`src/app/about/page.tsx`, `src/app/contact/page.tsx`)**: Redesigned with 2-column hero illustrations (`s4-garden-pavilion-2560w.webp`, `s6-lotus-pond-2560w.webp`) and 3 icon-backed cards (WhatsApp, Email, Hours & Location).
+
+### 2. Royal Temple Transitions & 5px-Step Flat-Colour Audit
+- **Root-Cause Fix (`src/components/cinematic/Scene.tsx`)**: Removed `root.style.transform = "none"` inside `ScrollTrigger` `onUpdate`, which had overridden ScrollTrigger's pin-spacer offset transform and caused a 94% flat-cream gap right above `<Seam />`.
+- **Seam & Lazy Mount (`src/templates/royal-temple/royal-temple.css`, `src/templates/royal-temple/sections/StorySection.tsx`, `src/components/cinematic/LazySceneGate.tsx`, `src/components/cinematic/ApproachScene.tsx`)**: Compacted `.rt-seam` to `72px`, upgraded `StorySection` to a 2-column framed layout on desktop (`lg:grid-cols-[320px_1fr]`) and removed initial `data-reveal` hiding on its header, expanded `LazySceneGate` `rootMargin` to `200% 0px`, and raised mobile hero name clearance to `max(112px, 14svh)`.
+- **5px-Step Audit (`scripts/qa-shots.mjs`)**: Added `--px=5` and `--flat-max=0.60` (5-bit quantized colour check + low-variance guard) to `qa-shots.mjs`. Passed **2,401 fine 5px-step frames** per viewport (`390×844` and `1440×900`) with **0 dark gaps** and **0 flat frames**.
+
+### 3. Dashboard, Editor & Policy Visual Review (`scripts/qa-auth-shots.mjs`)
+- Seeded a local demo wedding (`KALASH_FORCE_LOCAL=1`) and captured `390×844` and `1440×900` screenshots of `/dashboard`, `/dashboard/[id]`, `/privacy`, `/terms`, and `/refunds` into `qa-out/polish2/`.
+- **LivePreview Fix (`src/components/dashboard/LivePreview.tsx`)**: Caught and fixed `position: fixed` elements (`HeroChrome`, `.rt-garland`) escaping the editor's right-hand preview panel by adding a `transform: translateZ(0)` containing block.
+
+### 4. Round 2 Gate Results
+- `tsc --noEmit`: **0 errors**
+- `eslint src --max-warnings=0`: **0 errors, 0 warnings**
+- `vitest run`: **12 test files passed (53/53 tests)**
+- `next build --webpack`: **Passed (45/45 static pages)**
+- `scripts/audit-images.mjs`: **PASS (103 static assets, 0 runtime failures)**
+- `scripts/qa-weight.mjs`:
+  - `/`: **1.20 MB** first load (budget `1.20 MB`), **1.76 MB** journey, 0 hydration/console errors
+  - `/demo/royal-temple`: **1.25 MB** first load (budget `1.50 MB`), **1.95 MB** journey, 0 hydration/console errors
+- `scripts/qa-shots.mjs` (`qa-out/polish2/`): **PASS** across `/`, `/about`, `/contact`, `/demo/royal-temple` (5px-step flat-colour audit), plus `qa-auth-shots.mjs` for `/dashboard`, editor, `/privacy`, `/terms`, `/refunds`.

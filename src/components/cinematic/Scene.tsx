@@ -10,15 +10,6 @@ import { ResponsiveArt } from "./ResponsiveArt";
 const BASE_DESKTOP_W = 2560;
 const BASE_MOBILE_W = 1080;
 
-function clamp01(n: number): number {
-  return Math.max(0, Math.min(1, n));
-}
-
-function smoothstep01(t: number): number {
-  const x = clamp01(t);
-  return x * x * (3 - 2 * x);
-}
-
 function anchorPosition(anchor: SceneLayer["anchor"]) {
   switch (anchor) {
     case "center":
@@ -124,10 +115,8 @@ export function Scene({
       triggerRef.current?.kill?.();
 
       const applyProgress = (progress: number) => {
-        // Keep incoming scenes visible at all times — no clip-path blank frames.
-        const sceneScale = 1 + 0.06 * smoothstep01(progress);
+        // Keep pinned section visible; let ScrollTrigger own root's transform for pin positioning.
         root.style.opacity = "1";
-        root.style.transform = `scale(${sceneScale})`;
         root.style.clipPath = "none";
 
         sceneLayers.forEach((sl, i) => {

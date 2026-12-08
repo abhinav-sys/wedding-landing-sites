@@ -779,7 +779,7 @@ export function WeddingEditor({
         </Card>
 
         {/* Sticky Save & Step Navigation Bar */}
-        <div className="sticky bottom-16 z-20 flex flex-wrap items-center justify-between gap-3 rounded-[var(--p-r-md)] border border-[var(--p-border-strong)] bg-[var(--p-surface)]/95 px-4 py-3 shadow-[var(--p-shadow-md)] backdrop-blur-md lg:bottom-4">
+        <div className="sticky bottom-16 z-20 flex flex-wrap items-center justify-between gap-3 rounded-[var(--p-r-md)] border border-[var(--p-border-strong)] bg-[var(--p-surface)] px-4 py-3 shadow-[var(--p-shadow-md)] lg:bottom-4">
           <div className="flex items-center gap-2 text-xs font-medium text-[var(--p-muted)]">
             {saveState === "saving" ? (
               <>

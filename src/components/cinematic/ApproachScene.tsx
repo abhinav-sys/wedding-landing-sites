@@ -312,8 +312,8 @@ export function ApproachScene({
         ref={openingRef}
         className="pointer-events-none absolute left-0 right-0 z-20 px-4 text-center"
         style={{
-          top: "max(96px, 14svh)",
-          maxHeight: "25%",
+          top: "max(112px, 14svh)",
+          maxHeight: "28%",
           textShadow: "0 1px 12px rgba(255, 246, 229, 0.9), 0 0 24px rgba(255, 246, 229, 0.75)",
         }}
       >

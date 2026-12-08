@@ -12,6 +12,9 @@ import {
   Sparkles,
   UserCheck,
 } from "lucide-react";
+import { FaqAccordion } from "@/components/marketing/FaqAccordion";
+import { FeatureMockup, type FeatureKind } from "@/components/marketing/FeatureMockups";
+import { LandingReveal } from "@/components/marketing/LandingReveal";
 import { MarketingShell } from "@/components/marketing/MarketingShell";
 import { RoyalTemplePhonePreview } from "@/components/marketing/RoyalTemplePhonePreview";
 import { SiteFooter } from "@/components/marketing/SiteFooter";
@@ -38,42 +41,47 @@ const STEPS = [
   },
 ];
 
-const FEATURES = [
+const FEATURES: Array<{
+  kind: FeatureKind;
+  icon: typeof MessageCircle;
+  title: string;
+  body: string;
+}> = [
   {
+    kind: "whatsapp",
     icon: MessageCircle,
     title: "Personalised WhatsApp links",
     body: "Greet every household by name (“Dear Sharma family”) with a unique link and preview card.",
-    preview: "kalash.site/w/vihaan-ananya?to=Sharma+Family",
   },
   {
+    kind: "rsvp",
     icon: CalendarCheck,
     title: "Event-wise RSVP tracking",
     body: "Know exact headcounts for Haldi, Mehendi, Sangeet, Pheras, and Reception — plus dietary preferences.",
-    preview: "Haldi · 142 confirmed  |  Pheras · 218 confirmed",
   },
   {
+    kind: "bilingual",
     icon: Languages,
     title: "Bilingual Hindi & English",
     body: "Guests can switch between English and हिन्दी effortlessly, with authentic Devanagari typography.",
-    preview: "EN  /  हिन्दी  ·  Instant toggle",
   },
   {
+    kind: "music",
     icon: Music,
     title: "Shehnai & ambient audio",
     body: "Optional gentle instrumental music with a respectful, one-tap mute control for guests.",
-    preview: "♫ Shehnai Dawn · Tap to play",
   },
   {
+    kind: "maps",
     icon: MapPin,
     title: "Interactive venue maps",
     body: "One-tap Google Maps directions, airport & station distances, and parking notes for outstation guests.",
-    preview: "Amer Heritage Haveli · Open in Maps",
   },
   {
+    kind: "wall",
     icon: UserCheck,
     title: "Guest photo wall & blessings",
     body: "Collect warm wishes and candid photos from friends and family in one moderated gallery.",
-    preview: "28 blessings · 14 guest photos",
   },
 ];
 
@@ -145,13 +153,14 @@ export default async function HomePage({
 
   return (
     <MarketingShell>
+      <LandingReveal />
       <SiteHeader />
 
-      {/* Hero */}
-      <section className="relative overflow-hidden border-b border-[var(--p-border)] bg-[var(--p-bg)] py-12 sm:py-16 lg:py-24">
-        <div className="product-container grid items-center gap-12 lg:grid-cols-[1.15fr_0.85fr] lg:gap-16">
+      {/* Hero: 2-column with large ~560px phone mockup + tilted secondary phone */}
+      <section className="relative overflow-hidden border-b border-[var(--p-border)] bg-[var(--p-bg)] py-10 sm:py-14 lg:py-16">
+        <div className="product-container grid items-center gap-10 lg:grid-cols-[1.08fr_0.92fr] lg:gap-12">
           <div className="max-w-xl">
-            <Badge tone="gold" className="mb-5">
+            <Badge tone="gold" className="mb-4">
               <Sparkles className="h-3.5 w-3.5" aria-hidden />
               Royal Temple Edition · ₹{PRICE_INR} one-time
             </Badge>
@@ -165,7 +174,7 @@ export default async function HomePage({
               WhatsApp links, bilingual Hindi &amp; English support, and effortless RSVP tracking.
             </p>
 
-            <div className="mt-8 flex flex-wrap items-center gap-3">
+            <div className="mt-7 flex flex-wrap items-center gap-3">
               <Button href="/login?template=royal-temple" variant="primary" size="lg">
                 Create your invite — ₹{PRICE_INR}
                 <ArrowRight className="h-4 w-4" aria-hidden />
@@ -175,7 +184,7 @@ export default async function HomePage({
               </Button>
             </div>
 
-            <div className="mt-8 flex flex-wrap items-center gap-x-6 gap-y-2 text-sm text-[var(--p-muted)]">
+            <div className="mt-7 flex flex-wrap items-center gap-x-6 gap-y-2 text-sm text-[var(--p-muted)]">
               <span className="inline-flex items-center gap-1.5">
                 <Check className="h-4 w-4 text-[var(--p-accent)]" aria-hidden />
                 Free to build &amp; preview
@@ -198,18 +207,18 @@ export default async function HomePage({
       </section>
 
       {/* How it works */}
-      <section id="how-it-works" className="border-b border-[var(--p-border)] bg-[var(--p-surface)] py-16 sm:py-24">
+      <section id="how-it-works" className="border-b border-[var(--p-border)] bg-[var(--p-surface)] py-14 sm:py-20">
         <div className="product-container">
-          <div className="max-w-2xl">
+          <div className="max-w-2xl" data-reveal>
             <p className="product-eyebrow">How it works</p>
             <h2 className="product-display-section mt-3">
               From blank draft to WhatsApp-ready in three steps.
             </h2>
           </div>
 
-          <div className="mt-12 grid gap-6 md:grid-cols-3">
+          <div className="mt-10 grid gap-6 md:grid-cols-3">
             {STEPS.map((item) => (
-              <Card key={item.step} variant="subtle" padding="lg" className="relative">
+              <Card key={item.step} variant="subtle" padding="lg" className="relative" data-reveal>
                 <span className="text-xs font-semibold tracking-wider text-[var(--p-accent)]">
                   STEP {item.step}
                 </span>
@@ -221,31 +230,37 @@ export default async function HomePage({
         </div>
       </section>
 
-      {/* Feature Grid with UI previews */}
-      <section className="border-b border-[var(--p-border)] bg-[var(--p-bg)] py-16 sm:py-24">
+      {/* Feature Grid with real UI crops */}
+      <section className="border-b border-[var(--p-border)] bg-[var(--p-bg)] py-14 sm:py-20">
         <div className="product-container">
-          <div className="max-w-2xl">
+          <div className="max-w-2xl" data-reveal>
             <p className="product-eyebrow">Built for Indian weddings</p>
             <h2 className="product-display-section mt-3">
               Every detail guests ask for, in one calm link.
             </h2>
           </div>
 
-          <div className="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+          <div className="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
             {FEATURES.map((feat) => {
               const Icon = feat.icon;
               return (
-                <Card key={feat.title} variant="default" padding="md" className="flex flex-col">
-                  <div className="flex h-10 w-10 items-center justify-center rounded-[10px] bg-[var(--p-accent-soft)] text-[var(--p-accent)]">
-                    <Icon className="h-5 w-5" aria-hidden />
+                <Card
+                  key={feat.title}
+                  variant="default"
+                  padding="md"
+                  className="flex flex-col justify-between"
+                  data-reveal
+                >
+                  <div>
+                    <div className="flex h-10 w-10 items-center justify-center rounded-[10px] bg-[var(--p-accent-soft)] text-[var(--p-accent)]">
+                      <Icon className="h-5 w-5" aria-hidden />
+                    </div>
+                    <h3 className="mt-4 text-lg font-semibold text-[var(--p-ink)]">{feat.title}</h3>
+                    <p className="mt-1.5 text-sm leading-relaxed text-[var(--p-muted)]">
+                      {feat.body}
+                    </p>
                   </div>
-                  <h3 className="mt-4 text-lg font-semibold text-[var(--p-ink)]">{feat.title}</h3>
-                  <p className="mt-1.5 flex-1 text-sm leading-relaxed text-[var(--p-muted)]">
-                    {feat.body}
-                  </p>
-                  <div className="mt-4 rounded-[10px] border border-[var(--p-border)] bg-[var(--p-surface-subtle)] px-3 py-2 font-mono text-[11px] text-[var(--p-ink-secondary)]">
-                    {feat.preview}
-                  </div>
+                  <FeatureMockup kind={feat.kind} />
                 </Card>
               );
             })}
@@ -253,10 +268,60 @@ export default async function HomePage({
         </div>
       </section>
 
+      {/* Full-width dark maroon editorial band */}
+      <section className="relative overflow-hidden bg-gradient-to-br from-[#2B1418] via-[#4A0E1E] to-[#631822] py-14 text-white sm:py-20">
+        <div className="product-container grid items-center gap-10 lg:grid-cols-[1.05fr_0.95fr]">
+          <div data-reveal>
+            <p className="text-xs font-semibold uppercase tracking-[0.14em] text-[#F2C45A]">
+              Crafted for families
+            </p>
+            <blockquote className="mt-4 font-serif text-2xl font-medium leading-snug text-white sm:text-4xl">
+              &ldquo;Felt like opening a real ceremonial invitation — not a generic form dressed up
+              as a wedding website.&rdquo;
+            </blockquote>
+            <p className="mt-4 text-sm text-white/80">
+              Meera &amp; Kabir · Celebrated in Jaipur with 240+ guests via Kalash
+            </p>
+            <div className="mt-7 flex flex-wrap gap-3">
+              <Button
+                href="/login?template=royal-temple"
+                variant="secondary"
+                size="lg"
+                className="!border-white/20 !bg-[#F2C45A] !text-[#1C1917] hover:!bg-[#f6cf6b]"
+              >
+                Create your invite — ₹{PRICE_INR}
+                <ArrowRight className="h-4 w-4" aria-hidden />
+              </Button>
+              <Button
+                href="/demo/royal-temple"
+                variant="ghost"
+                size="lg"
+                className="!border !border-white/30 !text-white hover:!bg-white/10"
+              >
+                Explore live demo
+              </Button>
+            </div>
+          </div>
+
+          <div className="relative overflow-hidden rounded-[var(--p-r-lg)] border border-white/15 shadow-[var(--p-shadow-lg)]" data-reveal>
+            <div className="aspect-[16/10] w-full overflow-hidden bg-[#1C1917]">
+              <Image
+                src="/templates/royal-temple/scenes/s5-courtyard-2560w.webp"
+                alt="Royal Temple sacred mandap courtyard scene"
+                width={1080}
+                height={675}
+                loading="lazy"
+                className="h-full w-full object-cover"
+              />
+            </div>
+          </div>
+        </div>
+      </section>
+
       {/* Invite Showcase */}
-      <section className="border-b border-[var(--p-border)] bg-[var(--p-surface)] py-16 sm:py-24">
+      <section className="border-b border-[var(--p-border)] bg-[var(--p-surface)] py-14 sm:py-20">
         <div className="product-container">
-          <div className="flex flex-col justify-between gap-6 sm:flex-row sm:items-end">
+          <div className="flex flex-col justify-between gap-6 sm:flex-row sm:items-end" data-reveal>
             <div className="max-w-2xl">
               <p className="product-eyebrow">Inside Royal Temple</p>
               <h2 className="product-display-section mt-3">
@@ -273,6 +338,7 @@ export default async function HomePage({
               <Link
                 key={scene.src}
                 href="/demo/royal-temple"
+                data-reveal
                 className="group overflow-hidden rounded-[var(--p-r-md)] border border-[var(--p-border)] bg-[var(--p-surface-subtle)] shadow-[var(--p-shadow-xs)] transition hover:-translate-y-0.5 hover:shadow-[var(--p-shadow-md)]"
               >
                 <div className="aspect-[9/14] w-full overflow-hidden bg-[#F4EFE6]">
@@ -296,9 +362,9 @@ export default async function HomePage({
       </section>
 
       {/* Pricing */}
-      <section id="pricing" className="border-b border-[var(--p-border)] bg-[var(--p-bg)] py-16 sm:py-24">
+      <section id="pricing" className="border-b border-[var(--p-border)] bg-[var(--p-bg)] py-14 sm:py-20">
         <div className="product-container grid items-center gap-10 lg:grid-cols-[1fr_1.05fr]">
-          <div>
+          <div data-reveal>
             <p className="product-eyebrow">Simple pricing</p>
             <h2 className="product-display-section mt-3">
               One celebration, one price.
@@ -313,7 +379,7 @@ export default async function HomePage({
             </div>
           </div>
 
-          <Card variant="elevated" padding="lg" className="border-[var(--p-border-strong)]">
+          <Card variant="elevated" padding="lg" className="border-[var(--p-border-strong)]" data-reveal>
             <div className="flex items-baseline justify-between gap-4 border-b border-[var(--p-border)] pb-6">
               <div>
                 <Badge tone="accent">Royal Temple</Badge>
@@ -350,25 +416,28 @@ export default async function HomePage({
         </div>
       </section>
 
-      {/* FAQ + Trust */}
-      <section className="bg-[var(--p-surface)] py-16 sm:py-24">
+      {/* FAQ Accordion + Trust */}
+      <section className="bg-[var(--p-surface)] py-14 sm:py-20">
         <div className="product-container">
-          <div className="max-w-2xl">
-            <p className="product-eyebrow">Questions</p>
-            <h2 className="product-display-section mt-3">Frequently asked</h2>
-          </div>
+          <div className="grid gap-10 lg:grid-cols-[0.85fr_1.15fr]">
+            <div data-reveal>
+              <p className="product-eyebrow">Questions</p>
+              <h2 className="product-display-section mt-3">Frequently asked</h2>
+              <p className="mt-3 text-base text-[var(--p-muted)]">
+                Everything families ask before creating their wedding invitation.
+              </p>
+            </div>
 
-          <div className="mt-10 grid gap-5 md:grid-cols-2">
-            {FAQS.map((item) => (
-              <Card key={item.q} variant="subtle" padding="md">
-                <h3 className="text-base font-semibold text-[var(--p-ink)]">{item.q}</h3>
-                <p className="mt-2 text-sm leading-relaxed text-[var(--p-muted)]">{item.a}</p>
-              </Card>
-            ))}
+            <div data-reveal>
+              <FaqAccordion items={FAQS} />
+            </div>
           </div>
 
           {/* Trust bar */}
-          <div className="mt-12 flex flex-col items-start justify-between gap-4 rounded-[var(--p-r-lg)] border border-[var(--p-border)] bg-[var(--p-bg)] p-6 sm:flex-row sm:items-center sm:p-8">
+          <div
+            data-reveal
+            className="mt-12 flex flex-col items-start justify-between gap-4 rounded-[var(--p-r-lg)] border border-[var(--p-border)] bg-[var(--p-bg)] p-6 sm:flex-row sm:items-center sm:p-8"
+          >
             <div>
               <p className="text-base font-semibold text-[var(--p-ink)]">
                 Have questions before your wedding week?
