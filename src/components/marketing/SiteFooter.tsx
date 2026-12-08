@@ -3,94 +3,112 @@ import { whatsAppDigits } from "@/lib/business";
 import { whatsappLink } from "@/lib/utils";
 
 export function SiteFooter({ variant = "marketing" }: { variant?: "marketing" | "console" }) {
+  void variant;
   const wa = whatsAppDigits();
-
-  if (variant === "console") {
-    return (
-      <footer className="border-t border-gold/15 bg-forest-deep/80">
-        <div className="mx-auto flex max-w-6xl flex-col gap-6 px-5 py-12 sm:flex-row sm:items-end sm:justify-between sm:px-8">
-          <div>
-            <p className="brand-mark text-sm">Kalash</p>
-            <p className="brand-script mt-1 text-3xl">कलश</p>
-            <p className="mt-3 max-w-sm text-sm text-gold-soft/70">
-              Premium Indian wedding invitation websites — crafted for families who want elegance
-              without the hassle.
-            </p>
-          </div>
-          <div className="flex flex-col gap-3 text-sm text-gold-soft/80 sm:items-end">
-            <Link href="/about" className="hover:text-gold">
-              About
-            </Link>
-            <Link href="/contact" className="hover:text-gold">
-              Contact
-            </Link>
-            <Link href="/#pricing" className="hover:text-gold">
-              Pricing
-            </Link>
-            <Link href="/terms" className="hover:text-gold">
-              Terms
-            </Link>
-            <Link href="/privacy" className="hover:text-gold">
-              Privacy
-            </Link>
-            <Link href="/refunds" className="hover:text-gold">
-              Refunds
-            </Link>
-            <Link href="/templates" className="hover:text-gold">
-              Templates
-            </Link>
-            <Link href="/login" className="hover:text-gold">
-              Dashboard
-            </Link>
-            <a
-              href={whatsappLink(wa, "Hi Kalash! I want a wedding invitation site.")}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="hover:text-gold"
-            >
-              WhatsApp us
-            </a>
-          </div>
-        </div>
-        <div className="border-t border-gold/10 px-5 py-4 text-center text-xs text-gold-soft/50">
-          © {new Date().getFullYear()} Kalash · Made with care in India
-        </div>
-      </footer>
-    );
-  }
+  const year = new Date().getFullYear();
 
   return (
-    <footer className="mkt-footer">
-      <div className="mkt-wrap flex flex-col gap-8 sm:flex-row sm:items-start sm:justify-between">
-        <div>
-          <p className="font-kt-display text-2xl font-semibold text-kt-on-dark">Kalash</p>
-          <p className="font-kt-hindi text-sm text-kt-gold-light">कलश</p>
-          <p className="mt-3 max-w-sm text-sm text-[rgba(255,242,214,0.78)]">
-            Premium animated Indian wedding invitations — designed for families who want ceremony,
-            clarity, and a link everyone opens.
-          </p>
+    <footer className="border-t border-[var(--p-border)] bg-[var(--p-surface)] text-[var(--p-ink)]">
+      <div className="product-container py-12 sm:py-16">
+        <div className="grid gap-10 sm:grid-cols-2 lg:grid-cols-4">
+          <div className="lg:col-span-2">
+            <Link href="/" className="inline-flex items-center gap-2.5">
+              <span
+                className="inline-flex h-8 w-8 items-center justify-center rounded-[10px] bg-[var(--p-accent)] text-sm font-semibold text-white"
+                aria-hidden
+              >
+                K
+              </span>
+              <span className="font-serif text-xl font-semibold tracking-tight text-[var(--p-ink)]">
+                Kalash
+              </span>
+            </Link>
+            <p className="mt-3 max-w-sm text-sm leading-relaxed text-[var(--p-muted)]">
+              Illustrated, scroll-animated Indian wedding invitation websites — built for families
+              who want ceremony, clarity, and effortless RSVP tracking.
+            </p>
+            <p className="mt-4 inline-flex items-center gap-2 text-xs font-medium text-[var(--p-muted)]">
+              <span className="h-1.5 w-1.5 rounded-full bg-[var(--p-gold)]" aria-hidden />
+              Crafted in India · ₹999 one-time
+            </p>
+          </div>
+
+          <div>
+            <p className="text-xs font-semibold uppercase tracking-wider text-[var(--p-ink)]">
+              Product
+            </p>
+            <ul className="mt-3 space-y-2.5 text-sm text-[var(--p-muted)]">
+              <li>
+                <Link href="/templates" className="hover:text-[var(--p-ink)]">
+                  Royal Temple template
+                </Link>
+              </li>
+              <li>
+                <Link href="/demo/royal-temple" className="hover:text-[var(--p-ink)]">
+                  Live demo
+                </Link>
+              </li>
+              <li>
+                <Link href="/#pricing" className="hover:text-[var(--p-ink)]">
+                  Pricing
+                </Link>
+              </li>
+              <li>
+                <Link href="/login" className="hover:text-[var(--p-ink)]">
+                  Dashboard
+                </Link>
+              </li>
+            </ul>
+          </div>
+
+          <div>
+            <p className="text-xs font-semibold uppercase tracking-wider text-[var(--p-ink)]">
+              Company &amp; Support
+            </p>
+            <ul className="mt-3 space-y-2.5 text-sm text-[var(--p-muted)]">
+              <li>
+                <Link href="/about" className="hover:text-[var(--p-ink)]">
+                  About
+                </Link>
+              </li>
+              <li>
+                <Link href="/contact" className="hover:text-[var(--p-ink)]">
+                  Contact
+                </Link>
+              </li>
+              <li>
+                <Link href="/terms" className="hover:text-[var(--p-ink)]">
+                  Terms
+                </Link>
+              </li>
+              <li>
+                <Link href="/privacy" className="hover:text-[var(--p-ink)]">
+                  Privacy
+                </Link>
+              </li>
+              <li>
+                <Link href="/refunds" className="hover:text-[var(--p-ink)]">
+                  Refunds
+                </Link>
+              </li>
+              <li>
+                <a
+                  href={whatsappLink(wa, "Hi Kalash! I want a wedding invitation site.")}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="font-medium text-[var(--p-accent)] hover:underline"
+                >
+                  WhatsApp support
+                </a>
+              </li>
+            </ul>
+          </div>
         </div>
-        <div className="grid grid-cols-2 gap-x-10 gap-y-2 text-sm sm:text-right">
-          <Link href="/about">About</Link>
-          <Link href="/contact">Contact</Link>
-          <Link href="/#pricing">Pricing</Link>
-          <Link href="/templates">Templates</Link>
-          <Link href="/terms">Terms</Link>
-          <Link href="/privacy">Privacy</Link>
-          <Link href="/refunds">Refunds</Link>
-          <Link href="/login">Dashboard</Link>
-          <a
-            href={whatsappLink(wa, "Hi Kalash! I want a wedding invitation site.")}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="col-span-2 sm:col-span-1"
-          >
-            WhatsApp us
-          </a>
+
+        <div className="mt-10 flex flex-col items-center justify-between gap-3 border-t border-[var(--p-border)] pt-6 text-xs text-[var(--p-subtle)] sm:flex-row">
+          <p>© {year} Kalash. Made with care in India.</p>
+          <p>Private by default · No ads, no guest app required.</p>
         </div>
-      </div>
-      <div className="mkt-wrap mt-10 border-t border-[rgba(255,242,214,0.12)] pt-4 text-center text-xs text-[rgba(255,242,214,0.55)]">
-        © {new Date().getFullYear()} Kalash · Made with care in India
       </div>
     </footer>
   );

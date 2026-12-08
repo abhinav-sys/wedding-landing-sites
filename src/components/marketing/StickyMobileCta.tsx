@@ -1,14 +1,14 @@
-import Link from "next/link";
+import { Button } from "@/components/ui";
 
 export function StickyMobileCta({ href, label }: { href: string; label: string }) {
   return (
-    <div className="mkt-sticky-cta">
-      <Link href="/demo/royal-temple" className="mkt-btn mkt-btn-ghost flex-1 !text-sm">
+    <div className="fixed inset-x-0 bottom-0 z-40 flex items-center gap-2 border-t border-[var(--p-border)] bg-[var(--p-surface)]/95 px-4 py-2.5 backdrop-blur-md lg:hidden">
+      <Button href="/demo/royal-temple" variant="secondary" size="sm" className="flex-1">
         Live preview
-      </Link>
-      <Link href={href} className="mkt-btn mkt-btn-gold flex-[1.4] !text-sm">
+      </Button>
+      <Button href={href} variant="primary" size="sm" className="flex-[1.35]">
         {label}
-      </Link>
+      </Button>
     </div>
   );
 }

@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { getSession } from "@/lib/auth";
+import { Button } from "@/components/ui";
 
 export async function SiteHeader({
   solid = false,
@@ -8,101 +9,79 @@ export async function SiteHeader({
   solid?: boolean;
   variant?: "marketing" | "console";
 }) {
+  void variant;
   const session = await getSession();
 
-  if (variant === "console") {
-    return (
-      <header
-        className={`mx-auto flex w-full max-w-6xl items-center justify-between px-5 py-5 sm:px-8 ${
-          solid ? "border-b border-gold/15" : ""
-        }`}
-      >
-        <Link href="/" className="group flex flex-col">
-          <span className="brand-mark text-sm transition group-hover:text-gold-bright">
-            Kalash
-          </span>
-          <span className="brand-script text-2xl leading-none">कलश</span>
-        </Link>
-        <nav className="flex items-center gap-3 text-sm text-gold-soft/90 sm:gap-5">
-          <Link href="/templates" className="hidden hover:text-gold sm:inline">
-            Templates
-          </Link>
-          <Link href="/#pricing" className="hidden hover:text-gold sm:inline">
-            Pricing
-          </Link>
-          {session ? (
-            <>
-              <Link href="/dashboard" className="btn-ghost !px-4 !py-2 text-xs sm:text-sm">
-                Dashboard
-              </Link>
-              {session.role === "admin" && (
-                <Link href="/admin" className="hidden text-gold-soft hover:text-gold sm:inline">
-                  Admin
-                </Link>
-              )}
-              <form action="/api/auth/logout" method="post">
-                <button type="submit" className="btn-gold !px-4 !py-2 text-xs sm:text-sm">
-                  Sign out
-                </button>
-              </form>
-            </>
-          ) : (
-            <>
-              <Link href="/login" className="btn-ghost !px-4 !py-2 text-xs sm:text-sm">
-                Sign in
-              </Link>
-              <Link href="/login" className="btn-gold !px-4 !py-2 text-xs sm:text-sm">
-                Create yours
-              </Link>
-            </>
-          )}
-        </nav>
-      </header>
-    );
-  }
-
   return (
-    <header className={`mkt-nav ${solid ? "shadow-sm" : ""}`}>
-      <div className="mkt-wrap flex h-16 items-center justify-between lg:h-[4.75rem]">
-        <Link href="/" className="flex items-baseline gap-2.5">
-          <span className="font-kt-display text-[1.65rem] font-semibold tracking-wide text-kt-maroon-deep">
+    <header
+      className={`sticky top-0 z-40 border-b backdrop-blur-md transition ${
+        solid
+          ? "border-[var(--p-border)] bg-[var(--p-surface)]/95"
+          : "border-[var(--p-border)] bg-[var(--p-bg)]/85"
+      }`}
+    >
+      <div className="product-container flex h-16 items-center justify-between gap-4">
+        <Link href="/" className="flex items-center gap-2.5">
+          <span
+            className="inline-flex h-8 w-8 items-center justify-center rounded-[10px] bg-[var(--p-accent)] text-sm font-semibold text-white"
+            aria-hidden
+          >
+            K
+          </span>
+          <span className="font-serif text-xl font-semibold tracking-tight text-[var(--p-ink)]">
             Kalash
           </span>
-          <span className="font-kt-hindi text-sm text-kt-gold-text">कलश</span>
+          <span
+            className="hidden h-1.5 w-1.5 rounded-full bg-[var(--p-gold)] sm:inline-block"
+            aria-hidden
+          />
         </Link>
-        <nav className="flex items-center gap-2 sm:gap-4">
+
+        <nav className="flex items-center gap-2 sm:gap-5" aria-label="Main navigation">
           <Link
             href="/templates"
-            className="hidden font-kt-label text-xs uppercase tracking-[0.2em] text-kt-maroon-deep hover:text-kt-crimson sm:inline"
+            className="hidden text-sm font-medium text-[var(--p-muted)] transition hover:text-[var(--p-ink)] sm:inline-block"
           >
             Templates
+          </Link>
+          <Link
+            href="/#how-it-works"
+            className="hidden text-sm font-medium text-[var(--p-muted)] transition hover:text-[var(--p-ink)] md:inline-block"
+          >
+            How it works
           </Link>
           <Link
             href="/#pricing"
-            className="hidden font-kt-label text-xs uppercase tracking-[0.2em] text-kt-maroon-deep hover:text-kt-crimson sm:inline"
+            className="hidden text-sm font-medium text-[var(--p-muted)] transition hover:text-[var(--p-ink)] sm:inline-block"
           >
             Pricing
           </Link>
+
           {session ? (
-            <>
-              <Link href="/dashboard" className="mkt-btn mkt-btn-ghost !h-9 !px-4 !text-xs sm:!text-sm">
+            <div className="flex items-center gap-2">
+              <Button href="/dashboard" variant="secondary" size="sm">
                 Dashboard
-              </Link>
+              </Button>
+              {session.role === "admin" && (
+                <Button href="/admin" variant="ghost" size="sm" className="hidden sm:inline-flex">
+                  Admin
+                </Button>
+              )}
               <form action="/api/auth/logout" method="post">
-                <button type="submit" className="mkt-btn mkt-btn-primary !h-9 !px-4 !text-xs sm:!text-sm">
+                <Button type="submit" variant="primary" size="sm">
                   Sign out
-                </button>
+                </Button>
               </form>
-            </>
+            </div>
           ) : (
-            <>
-              <Link href="/login" className="mkt-btn mkt-btn-ghost !h-9 !px-4 !text-xs sm:!text-sm">
+            <div className="flex items-center gap-2">
+              <Button href="/login" variant="ghost" size="sm">
                 Sign in
-              </Link>
-              <Link href="/login" className="mkt-btn mkt-btn-gold !h-9 !px-4 !text-xs sm:!text-sm">
-                Create yours
-              </Link>
-            </>
+              </Button>
+              <Button href="/login?template=royal-temple" variant="primary" size="sm">
+                Create invite
+              </Button>
+            </div>
           )}
         </nav>
       </div>

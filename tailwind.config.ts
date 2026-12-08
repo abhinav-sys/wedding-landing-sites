@@ -10,21 +10,24 @@ export default {
   theme: {
     extend: {
       colors: {
-        background: "#0b1f18",
-        foreground: "#f7f1e6",
-        forest: {
-          DEFAULT: "#1a3c32",
-          deep: "#0b1f18",
-          soft: "#2a5246",
-          mist: "#dce9df",
+        background: "var(--p-bg)",
+        foreground: "var(--p-ink)",
+        surface: {
+          DEFAULT: "var(--p-surface)",
+          subtle: "var(--p-surface-subtle)",
+        },
+        ivory: "#FBF8F3",
+        ink: "#1C1917",
+        accent: {
+          DEFAULT: "#7A1F2B",
+          hover: "#631822",
         },
         gold: {
-          DEFAULT: "#c5a059",
-          soft: "#e8d5a8",
-          bright: "#dfc27a",
+          DEFAULT: "#C99A3B",
+          soft: "#E8D5A8",
+          bright: "#DFC27A",
         },
-        ivory: "#fdfbf7",
-        ink: "#1c1712",
+        /* Legacy/template-scoped tokens (resolved only inside [data-template="royal-temple"]) */
         kt: {
           "maroon-deep": "var(--kt-maroon-deep)",
           maroon: "var(--kt-maroon)",
@@ -49,6 +52,9 @@ export default {
         },
       },
       borderRadius: {
+        "p-sm": "var(--p-r-sm)",
+        "p-md": "var(--p-r-md)",
+        "p-lg": "var(--p-r-lg)",
         "kt-sm": "var(--kt-r-sm)",
         "kt-md": "var(--kt-r-md)",
         "kt-lg": "var(--kt-r-lg)",
@@ -60,12 +66,14 @@ export default {
         "kt-back": "var(--kt-ease-back)",
       },
       fontFamily: {
-        display: ["var(--font-cinzel)", "serif"],
+        sans: ["var(--font-inter)", "system-ui", "sans-serif"],
+        serif: ["var(--font-fraunces)", "Georgia", "serif"],
+        display: ["var(--font-fraunces)", "Georgia", "serif"],
+        /* Template-only font families */
         script: ["var(--font-great-vibes)", "cursive"],
         playfair: ["var(--font-playfair)", "serif"],
         cormorant: ["var(--font-cormorant)", "serif"],
         lora: ["var(--font-lora)", "serif"],
-        sans: ["var(--font-montserrat)", "sans-serif"],
         pinyon: ["var(--font-pinyon)", "cursive"],
         marcellus: ["var(--font-marcellus-sc)", "serif"],
         jost: ["var(--font-jost)", "sans-serif"],
@@ -75,19 +83,11 @@ export default {
         "kt-body": ["var(--font-jost)", "sans-serif"],
         "kt-hindi": ["var(--font-tiro)", "serif"],
       },
-      backgroundImage: {
-        "forest-glow":
-          "radial-gradient(ellipse 80% 60% at 20% 10%, rgba(197,160,89,0.18), transparent 55%), radial-gradient(ellipse 70% 50% at 90% 20%, rgba(74,93,78,0.35), transparent 50%), linear-gradient(165deg, #0b1f18 0%, #143028 42%, #1a3c32 100%)",
-        "gold-sheen":
-          "linear-gradient(120deg, transparent 20%, rgba(197,160,89,0.12) 45%, transparent 70%)",
-        "motif-dots":
-          "radial-gradient(circle at 1px 1px, rgba(197,160,89,0.14) 1px, transparent 0)",
-      },
-      backgroundSize: {
-        motif: "28px 28px",
-      },
       boxShadow: {
-        glow: "0 0 0 1px rgba(197,160,89,0.25), 0 24px 60px rgba(0,0,0,0.35)",
+        "p-xs": "var(--p-shadow-xs)",
+        "p-sm": "var(--p-shadow-sm)",
+        "p-md": "var(--p-shadow-md)",
+        "p-lg": "var(--p-shadow-lg)",
         "kt-card": "var(--kt-shadow-card)",
         "kt-lift": "var(--kt-shadow-lift)",
       },

@@ -1,6 +1,6 @@
 "use client";
 
-import "@/styles/royal-temple.css";
+import "./royal-temple.css";
 
 import { SceneStage } from "@/components/cinematic/SceneStage";
 import { AmbientRise } from "@/components/effects/AmbientRise";
@@ -56,7 +56,11 @@ export function Render({
 
   return (
     <Loader>
-      <div className="theme-royal-temple relative min-h-screen overflow-x-hidden" style={{ background: "var(--kt-cream)", color: theme.brown }}>
+      <div
+        data-template="royal-temple"
+        className="theme-royal-temple relative min-h-screen overflow-x-hidden"
+        style={{ background: "var(--kt-cream)", color: theme.brown }}
+      >
         <HeroChrome />
         <AmbientRise />
 

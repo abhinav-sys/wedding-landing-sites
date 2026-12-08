@@ -1,0 +1,128 @@
+/* ==========================================================================
+   Kalash Product Design System (SaaS Shell)
+   Warm ivory & crisp white surfaces, charcoal ink, deep maroon primary,
+   and restrained gold highlights. Zero wedding-invite textures or fonts.
+   ========================================================================== */
+
+:root {
+  /* Surfaces */
+  --p-bg: #fbf8f3;
+  --p-surface: #ffffff;
+  --p-surface-subtle: #f4efe6;
+  --p-surface-hover: #efe8dc;
+
+  /* Ink */
+  --p-ink: #1c1917;
+  --p-ink-secondary: #44403c;
+  --p-muted: #57534e;
+  --p-subtle: #78716c;
+
+  /* Borders */
+  --p-border: rgba(28, 25, 23, 0.1);
+  --p-border-strong: rgba(28, 25, 23, 0.18);
+
+  /* Brand accents */
+  --p-accent: #7a1f2b;
+  --p-accent-hover: #631822;
+  --p-accent-ink: #ffffff;
+  --p-accent-soft: rgba(122, 31, 43, 0.08);
+  --p-gold: #c99a3b;
+  --p-gold-soft: rgba(201, 154, 59, 0.14);
+
+  /* Semantic */
+  --p-success: #15803d;
+  --p-success-soft: #dcfce7;
+  --p-warning: #b45309;
+  --p-warning-soft: #fef3c7;
+  --p-danger: #b91c1c;
+  --p-danger-soft: #fee2e2;
+
+  /* Typography scale (12 / 14 / 16 / 20 / 24 / 32 / 48 / 64) */
+  --p-text-xs: 0.75rem;     /* 12px */
+  --p-text-sm: 0.875rem;    /* 14px */
+  --p-text-base: 1rem;      /* 16px */
+  --p-text-lg: 1.25rem;     /* 20px */
+  --p-text-xl: 1.5rem;      /* 24px */
+  --p-text-2xl: 2rem;       /* 32px */
+  --p-text-3xl: 3rem;       /* 48px */
+  --p-text-4xl: 4rem;       /* 64px */
+
+  /* 8-pt spacing scale */
+  --p-sp-1: 0.5rem;   /* 8px */
+  --p-sp-2: 1rem;     /* 16px */
+  --p-sp-3: 1.5rem;   /* 24px */
+  --p-sp-4: 2rem;     /* 32px */
+  --p-sp-6: 3rem;     /* 48px */
+  --p-sp-8: 4rem;     /* 64px */
+  --p-sp-12: 6rem;    /* 96px */
+
+  /* Radii (10 / 16 / 24) */
+  --p-r-sm: 10px;
+  --p-r-md: 16px;
+  --p-r-lg: 24px;
+  --p-r-pill: 9999px;
+
+  /* Single coherent shadow scale */
+  --p-shadow-xs: 0 1px 2px rgba(28, 25, 23, 0.05);
+  --p-shadow-sm: 0 2px 8px rgba(28, 25, 23, 0.06), 0 1px 2px rgba(28, 25, 23, 0.04);
+  --p-shadow-md: 0 10px 28px rgba(28, 25, 23, 0.08), 0 2px 6px rgba(28, 25, 23, 0.04);
+  --p-shadow-lg: 0 24px 56px rgba(28, 25, 23, 0.12), 0 4px 12px rgba(28, 25, 23, 0.05);
+
+  /* Motion */
+  --p-ease: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.product-shell {
+  min-height: 100vh;
+  background-color: var(--p-bg);
+  color: var(--p-ink);
+  font-family: var(--font-inter), system-ui, -apple-system, sans-serif;
+  font-size: var(--p-text-base);
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+}
+
+.product-container {
+  width: 100%;
+  max-width: 75rem; /* 1200px */
+  margin-inline: auto;
+  padding-inline: 1.25rem;
+}
+
+@media (min-width: 768px) {
+  .product-container {
+    padding-inline: 2rem;
+  }
+}
+
+/* Display serif — used ONLY for big hero & section headlines (max 2 sizes) */
+.product-display-hero {
+  font-family: var(--font-fraunces), Georgia, serif;
+  font-weight: 600;
+  font-size: clamp(2.375rem, 4.8vw, 4rem); /* up to 64px */
+  line-height: 1.06;
+  letter-spacing: -0.025em;
+  color: var(--p-ink);
+}
+
+.product-display-section {
+  font-family: var(--font-fraunces), Georgia, serif;
+  font-weight: 600;
+  font-size: clamp(1.875rem, 3.2vw, 3rem); /* up to 48px */
+  line-height: 1.1;
+  letter-spacing: -0.02em;
+  color: var(--p-ink);
+}
+
+/* Single restrained eyebrow style for product pages (clean sans, no Cinzel) */
+.product-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-family: var(--font-inter), system-ui, sans-serif;
+  font-size: var(--p-text-xs);
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--p-accent);
+}

@@ -17,15 +17,17 @@ export function PolicyPageShell({
   return (
     <MarketingShell stickyCta={{ href: "/contact", label: "Contact us" }}>
       <SiteHeader solid />
-      <section className="mkt-policy-hero">
-        <div className="mkt-wrap">
-          <p className="mkt-eyebrow">{eyebrow}</p>
-          <h1 className="mkt-h2 mt-3 !text-[clamp(2.5rem,5vw,4.25rem)]">{title}</h1>
-          {subtitle ? <p className="mt-3 text-sm text-kt-muted">{subtitle}</p> : null}
+      <section className="border-b border-[var(--p-border)] bg-[var(--p-surface)] py-12 sm:py-16">
+        <div className="mx-auto max-w-[680px] px-5">
+          <p className="product-eyebrow">{eyebrow}</p>
+          <h1 className="product-display-section mt-3">{title}</h1>
+          {subtitle ? <p className="mt-3 text-base text-[var(--p-muted)]">{subtitle}</p> : null}
         </div>
       </section>
-      <main className="mkt-wrap py-8 lg:py-14">
-        <div className="mkt-prose">{children}</div>
+      <main className="mx-auto max-w-[680px] px-5 py-10 sm:py-14">
+        <div className="space-y-6 text-base leading-relaxed text-[var(--p-ink-secondary)] [&_a]:font-medium [&_a]:text-[var(--p-accent)] [&_a]:underline [&_h2]:mt-8 [&_h2]:font-serif [&_h2]:text-2xl [&_h2]:font-semibold [&_h2]:text-[var(--p-ink)] [&_ul]:list-disc [&_ul]:space-y-2 [&_ul]:pl-5">
+          {children}
+        </div>
       </main>
       <SiteFooter />
     </MarketingShell>
