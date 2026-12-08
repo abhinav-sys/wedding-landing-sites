@@ -102,3 +102,6 @@ const hi: Record<string, string> = {
 export function registerRoyalTempleMessages() {
   registerMessages("royal-temple", { en, hi });
 }
+
+// Eager registration when the template module is imported (before first paint).
+registerRoyalTempleMessages();

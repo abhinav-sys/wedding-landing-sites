@@ -33,8 +33,10 @@ function interpolate(template: string, vars?: Record<string, string | number>) {
 
 export function createT(lang: Lang, templateId?: string) {
   void templateId;
-  const bag = collect(lang);
+  // Resolve against the live registry on every call so late registerMessages()
+  // (lazy template load) is visible without remounting InviteProvider.
   return (key: string, vars?: Record<string, string | number>) => {
+    const bag = collect(lang);
     const raw = bag[key] ?? key;
     return interpolate(raw, vars);
   };

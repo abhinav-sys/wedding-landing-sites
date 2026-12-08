@@ -125,14 +125,17 @@
 .theme-royal-temple .rt-garland {
   position: absolute;
   top: 0;
-  width: 54px;
-  height: 60%;
+  width: 28px;
+  height: 55%;
+  max-width: 7vw;
   pointer-events: none;
+  z-index: 0;
   transform-origin: top center;
+  opacity: 0.85;
   background:
-    radial-gradient(circle at 50% 12px, #f29a1f 10px, transparent 11px) 0 0 / 100% 36px,
-    radial-gradient(circle at 50% 12px, #d9788a 8px, transparent 9px) 0 18px / 100% 36px,
-    linear-gradient(180deg, rgba(184, 128, 26, 0.55), transparent);
+    radial-gradient(circle at 50% 10px, #f29a1f 7px, transparent 8px) 0 0 / 100% 28px,
+    radial-gradient(circle at 50% 10px, #d9788a 6px, transparent 7px) 0 14px / 100% 28px,
+    linear-gradient(180deg, rgba(184, 128, 26, 0.45), transparent);
   animation: rt-garland-sway 5s var(--kt-ease-inout) infinite alternate;
 }
 
@@ -142,6 +145,24 @@
 
 .theme-royal-temple .rt-garland--right {
   right: 0;
+}
+
+/* Content stacks above gutter garlands; do not force position on fixed chrome. */
+.theme-royal-temple [data-section],
+.theme-royal-temple .rt-card {
+  position: relative;
+  z-index: 2;
+}
+
+@media (max-width: 430px) {
+  .theme-royal-temple .rt-garland {
+    width: 18px;
+    max-width: 4.5vw;
+    opacity: 0.55;
+  }
+  .theme-royal-temple .rt-garland::after {
+    display: none;
+  }
 }
 
 .theme-royal-temple .rt-garland::after {
@@ -232,8 +253,10 @@
     max-width: 60ch;
   }
   .theme-royal-temple .rt-garland {
-    width: 120px;
+    width: 96px;
+    max-width: 96px;
     height: 70%;
+    opacity: 0.9;
   }
 }
 

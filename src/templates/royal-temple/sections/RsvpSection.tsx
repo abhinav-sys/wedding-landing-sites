@@ -1,11 +1,13 @@
 "use client";
 
 import Image from "next/image";
+import { useState } from "react";
 import { useInvite, useRsvp } from "@/lib/invite";
 import { CelebrateParticles } from "@/components/effects/CelebrateParticles";
 import { THEMES } from "@/lib/themes";
 import { formatWeddingDate } from "@/lib/utils";
 
+/** Compact RSVP: event chips + one guest count + one meal — never a block per event. */
 export function RsvpSection() {
   const { wedding, t } = useInvite();
   const rsvp = useRsvp();
@@ -20,9 +22,28 @@ export function RsvpSection() {
           : `${data.rsvpDeadline}T12:00:00`,
       )
     : "";
+  const maxGuests =
+    typeof data.maxGuestsDefault === "number" && data.maxGuestsDefault > 0
+      ? Math.min(data.maxGuestsDefault, 10)
+      : 10;
+
+  const syncGuestCount = (n: number) => {
+    const next = Math.max(1, Math.min(maxGuests, n));
+    rsvp.setField("guests", next);
+    for (const ev of rsvp.events) {
+      rsvp.setFunctionGuests(ev.id, next);
+    }
+  };
+
+  const syncMeal = (meal: "veg" | "non_veg" | "jain") => {
+    rsvp.setField("mealChoice", meal);
+    for (const ev of rsvp.events) {
+      rsvp.setFunctionMeal(ev.id, meal);
+    }
+  };
 
   return (
-    <section data-section="rsvp" className="relative pb-16" id="rsvp">
+    <section data-section="rsvp" className="relative z-[2] pb-16" id="rsvp">
       <div className="relative h-[260px] overflow-hidden">
         <Image
           src="/templates/royal-temple/scenes/s6-lotus-pond-m-1080w.avif"
@@ -40,7 +61,7 @@ export function RsvpSection() {
         />
         <div className="absolute inset-x-0 bottom-10 px-4 text-center">
           <p className="rt-eyebrow text-[var(--kt-maroon)]">{t("rt.rsvp.eyebrow")}</p>
-          <h2 className="rt-h2 mx-auto mt-2 max-w-[320px] text-[36px]">
+          <h2 className="rt-h2 mx-auto mt-2 max-w-[320px] text-[36px] text-[var(--kt-maroon-deep)]">
             {t("rt.rsvp.title")}
           </h2>
           {deadline && (
@@ -54,7 +75,7 @@ export function RsvpSection() {
         </div>
       </div>
 
-      <div className="relative z-[1] mx-auto -mt-12 max-w-[342px] xl:grid xl:max-w-[1200px] xl:grid-cols-12 xl:gap-8 xl:px-20">
+      <div className="relative z-[2] mx-auto -mt-12 max-w-[342px] px-4 xl:grid xl:max-w-[1200px] xl:grid-cols-12 xl:gap-8 xl:px-20">
         <div className="rt-card relative mx-auto w-full p-6 shadow-[var(--kt-shadow-lift)] xl:col-span-7 xl:max-w-[640px] xl:justify-self-end">
           {rsvp.status === "closed" ? (
             <p className="text-center text-[var(--kt-maroon-deep)]">
@@ -63,14 +84,15 @@ export function RsvpSection() {
           ) : rsvp.status === "success" ? (
             <div className="relative text-center">
               <CelebrateParticles theme={THEMES["royal-temple"]} maxCount={24} />
-              <Image
-                src="/templates/royal-temple/layers/motif-kalash.png"
-                alt=""
-                width={64}
-                height={64}
-                unoptimized
-                className="mx-auto"
-              />
+              <svg viewBox="0 0 64 72" width={56} height={64} className="mx-auto" aria-hidden>
+                <path
+                  d="M20 58c0 6 5 10 12 10s12-4 12-10c0-5-3-8-7-12 5-3 8-8 8-14 0-10-7-16-13-16s-13 6-13 16c0 6 3 11 8 14-4 4-7 7-7 12z"
+                  fill="#F2C45A"
+                  stroke="#B8801A"
+                  strokeWidth="1"
+                />
+                <circle cx="32" cy="16" r="4" fill="#FFF2D6" stroke="#B8801A" />
+              </svg>
               <h3
                 className="mt-3 text-[28px] font-semibold text-[var(--kt-maroon-deep)]"
                 style={{ fontFamily: "var(--font-cormorant), serif" }}
@@ -78,7 +100,9 @@ export function RsvpSection() {
                 {t("rt.rsvp.thanks", { name: rsvp.fields.name || "friend" })}
               </h3>
               <p className="rt-body mx-auto mt-2">
-                {rsvp.attending ? "See you at the celebrations." : "We'll miss you — thank you for letting us know."}
+                {rsvp.attending
+                  ? "See you at the celebrations."
+                  : "We'll miss you — thank you for letting us know."}
               </p>
               <button
                 type="button"
@@ -148,67 +172,70 @@ export function RsvpSection() {
               </div>
 
               {rsvp.attending && (
-                <ul className="space-y-3 xl:grid xl:grid-cols-2 xl:gap-3 xl:space-y-0">
-                  {rsvp.events.map((ev) => (
-                    <li key={ev.id} className="rounded-2xl border border-[rgba(184,128,26,.25)] p-3">
-                      <div className="flex items-center justify-between gap-2">
-                        <span className="text-[15px] font-medium text-[var(--kt-ink)]">{ev.name}</span>
-                        <button
-                          type="button"
-                          className="rounded-full border border-[var(--kt-maroon)] px-3 py-1 text-xs"
-                          onClick={() => rsvp.toggleFunction(ev.id, true)}
-                        >
-                          On
-                        </button>
-                      </div>
-                      <div className="mt-2 flex items-center gap-2">
-                        <button
-                          type="button"
-                          className="flex h-11 w-11 items-center justify-center rounded-full border"
-                          onClick={() =>
-                            rsvp.setFunctionGuests(ev.id, Math.max(1, (rsvp.fields.guests || 1) - 1))
-                          }
-                        >
-                          −
-                        </button>
-                        <span>{rsvp.fields.guests}</span>
-                        <button
-                          type="button"
-                          className="flex h-11 w-11 items-center justify-center rounded-full border"
-                          onClick={() =>
-                            rsvp.setFunctionGuests(
-                              ev.id,
-                              Math.min(data.maxGuestsDefault || 10, (rsvp.fields.guests || 1) + 1),
-                            )
-                          }
-                        >
-                          +
-                        </button>
-                      </div>
-                      <div className="mt-2 flex flex-wrap gap-2">
-                        {(["veg", "non_veg", "jain"] as const).map((meal) => (
-                          <button
-                            key={meal}
-                            type="button"
-                            className="h-10 rounded-full px-3 text-sm"
-                            style={{
-                              background:
-                                rsvp.fields.mealChoice === meal ? "#F2C45A" : "transparent",
-                              color: "#4A0E1E",
-                              border: "1px solid rgba(184,128,26,.45)",
-                            }}
-                            onClick={() => {
-                              rsvp.setField("mealChoice", meal);
-                              rsvp.setFunctionMeal(ev.id, meal);
-                            }}
-                          >
-                            {meal === "non_veg" ? "Non-veg" : meal === "jain" ? "Jain" : "Veg"}
-                          </button>
+                <div className="space-y-4">
+                  {rsvp.events.length > 0 && (
+                    <div>
+                      <p className="rt-eyebrow mb-2">Events</p>
+                      <div className="flex flex-wrap gap-2" role="group" aria-label="Events">
+                        {rsvp.events.map((ev) => (
+                          <EventChip
+                            key={ev.id}
+                            label={ev.name}
+                            eventId={ev.id}
+                            toggleFunction={rsvp.toggleFunction}
+                          />
                         ))}
                       </div>
-                    </li>
-                  ))}
-                </ul>
+                    </div>
+                  )}
+
+                  <div>
+                    <p className="rt-eyebrow mb-2">Guests</p>
+                    <div className="flex items-center justify-center gap-4">
+                      <button
+                        type="button"
+                        className="flex h-11 w-11 items-center justify-center rounded-full border border-[rgba(184,128,26,.45)] text-lg"
+                        aria-label="Fewer guests"
+                        onClick={() => syncGuestCount((rsvp.fields.guests || 1) - 1)}
+                      >
+                        −
+                      </button>
+                      <span className="min-w-[2ch] text-center text-[22px] font-semibold text-[var(--kt-maroon-deep)]">
+                        {rsvp.fields.guests || 1}
+                      </span>
+                      <button
+                        type="button"
+                        className="flex h-11 w-11 items-center justify-center rounded-full border border-[rgba(184,128,26,.45)] text-lg"
+                        aria-label="More guests"
+                        onClick={() => syncGuestCount((rsvp.fields.guests || 1) + 1)}
+                      >
+                        +
+                      </button>
+                    </div>
+                  </div>
+
+                  <div>
+                    <p className="rt-eyebrow mb-2">Meal</p>
+                    <div className="flex flex-wrap gap-2">
+                      {(["veg", "non_veg", "jain"] as const).map((meal) => (
+                        <button
+                          key={meal}
+                          type="button"
+                          className="h-11 min-w-[72px] flex-1 rounded-full px-3 text-sm font-medium"
+                          style={{
+                            background:
+                              rsvp.fields.mealChoice === meal ? "#F2C45A" : "transparent",
+                            color: "#4A0E1E",
+                            border: "1px solid rgba(184,128,26,.45)",
+                          }}
+                          onClick={() => syncMeal(meal)}
+                        >
+                          {meal === "non_veg" ? "Non-veg" : meal === "jain" ? "Jain" : "Veg"}
+                        </button>
+                      ))}
+                    </div>
+                  </div>
+                </div>
               )}
 
               <label className="block">
@@ -250,5 +277,36 @@ export function RsvpSection() {
         </div>
       </div>
     </section>
+  );
+}
+
+function EventChip({
+  label,
+  eventId,
+  toggleFunction,
+}: {
+  label: string;
+  eventId: string;
+  toggleFunction: (eventId: string, attending: boolean) => void;
+}) {
+  const [on, setOn] = useState(true);
+  return (
+    <button
+      type="button"
+      aria-pressed={on}
+      className="h-11 rounded-full px-4 text-[13px] font-semibold"
+      style={{
+        background: on ? "linear-gradient(180deg,#7A1F2B,#4A0E1E)" : "#FFFDF6",
+        color: on ? "#FFF2D6" : "#7A1F2B",
+        border: "1px solid rgba(184,128,26,.45)",
+      }}
+      onClick={() => {
+        const next = !on;
+        setOn(next);
+        toggleFunction(eventId, next);
+      }}
+    >
+      {label}
+    </button>
   );
 }

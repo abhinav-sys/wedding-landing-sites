@@ -18,12 +18,18 @@ export function HeroChrome() {
     return () => window.removeEventListener("scroll", onScroll);
   }, []);
 
+  // Demo chrome owns the top-left back link; keep invite header clear of it.
+  const headerTop = demo
+    ? "calc(48px + env(safe-area-inset-top))"
+    : "calc(12px + env(safe-area-inset-top))";
+
   return (
     <>
+      <style>{`:root{--kt-chrome-top:${demo ? "56px" : "60px"};}`}</style>
       <header
         className="fixed left-3 right-3 z-[55] flex items-center justify-between px-4"
         style={{
-          top: "calc(12px + env(safe-area-inset-top))",
+          top: headerTop,
           height: pastHero ? 40 : 48,
           borderRadius: 999,
           background: "rgba(255,246,229,.78)",

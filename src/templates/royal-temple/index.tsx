@@ -68,8 +68,11 @@ export function Render({
           </div>
         )}
 
-        {/* Opening garland CSS fallbacks on first scene viewport */}
-        <div className="pointer-events-none fixed inset-x-0 top-0 z-[8] h-[100svh]" aria-hidden>
+        {/* Opening garlands: gutters only, behind all content (z-0). */}
+        <div
+          className="pointer-events-none fixed inset-x-0 top-0 z-0 h-[100svh] overflow-hidden"
+          aria-hidden
+        >
           <div className="rt-garland rt-garland--left" />
           <div className="rt-garland rt-garland--right" />
         </div>

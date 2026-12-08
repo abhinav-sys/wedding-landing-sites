@@ -91,7 +91,16 @@ test.describe("royal-temple cinematic scenes", () => {
     await expect(page.getByText("Saat Phere")).toBeVisible();
 
     await settleScene(page, "lotus-pond");
-    await expect(page.getByText("Will you bless us?")).toBeVisible();
+    await expect(page.getByText(/Will you bless us/i)).toBeVisible();
     await expect(page.getByRole("link", { name: /RSVP/i }).first()).toBeVisible();
+  });
+
+  test("rendered page never shows raw rt.* i18n keys", async ({ page }) => {
+    test.setTimeout(90_000);
+    await dismissLoader(page);
+    await page.evaluate(() => window.scrollTo(0, document.body.scrollHeight));
+    await page.waitForTimeout(800);
+    const body = await page.locator("body").innerText();
+    expect(body).not.toMatch(/\brt\.[a-z0-9.]+/i);
   });
 });

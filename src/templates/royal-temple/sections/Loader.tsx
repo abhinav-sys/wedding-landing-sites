@@ -215,7 +215,7 @@ export function Loader({ children }: { children: ReactNode }) {
               {enLine}
             </p>
 
-            <div className="relative mt-8" style={{ width: 72, height: 72 }}>
+            <div className="relative mt-8" style={{ width: 72, height: 88 }}>
               <div
                 aria-hidden
                 style={{
@@ -226,14 +226,35 @@ export function Loader({ children }: { children: ReactNode }) {
                     "radial-gradient(circle, rgba(242,196,90,.45), transparent 65%)",
                 }}
               />
-              <Image
-                src={`${RT}/layers/motif-kalash.png`}
-                alt=""
+              {/* Inline SVG — motif-kalash.png has an opaque light box. */}
+              <svg
+                viewBox="0 0 72 88"
                 width={72}
-                height={72}
-                unoptimized
-                className="relative object-contain"
-              />
+                height={88}
+                className="relative"
+                aria-hidden
+              >
+                <ellipse cx="36" cy="78" rx="22" ry="6" fill="rgba(242,196,90,.35)" />
+                <path
+                  d="M22 70c0 8 6 12 14 12s14-4 14-12c0-6-4-10-8-14 6-4 10-10 10-18 0-12-8-20-16-20s-16 8-16 20c0 8 4 14 10 18-4 4-8 8-8 14z"
+                  fill="#F2C45A"
+                  stroke="#B8801A"
+                  strokeWidth="1.2"
+                />
+                <path
+                  d="M28 34c2-8 8-12 8-12s6 4 8 12"
+                  fill="none"
+                  stroke="#8A5F0E"
+                  strokeWidth="1.4"
+                  strokeLinecap="round"
+                />
+                <circle cx="36" cy="18" r="5" fill="#FFF2D6" stroke="#B8801A" strokeWidth="1" />
+                <path
+                  d="M36 8c4 4 6 8 0 14-6-6-4-10 0-14z"
+                  fill="#E8731C"
+                  opacity="0.9"
+                />
+              </svg>
             </div>
 
             <div className="mt-auto mb-[28%] flex flex-col items-center">
