@@ -13,7 +13,7 @@ export function buildInviteMetadata(
     wedding.data.venueName ? ` · ${wedding.data.venueName}` : ""
   }${guestBit}`;
 
-  const image = wedding.data.ogImageUrl || wedding.data.heroPhotoUrl || undefined;
+  const image = wedding.data.ogImageUrl || undefined;
 
   return {
     title,
