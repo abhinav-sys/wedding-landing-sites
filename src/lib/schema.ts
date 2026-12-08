@@ -13,15 +13,70 @@ export const TEMPLATE_IDS = [
 
 export type TemplateId = (typeof TEMPLATE_IDS)[number];
 
+export const dressPaletteItemSchema = z.object({
+  name: z.string().min(1),
+  hex: z.string().min(1),
+});
+
 export const eventSchema = z.object({
   id: z.string(),
   name: z.string().min(1),
   date: z.string().min(1),
   time: z.string().optional().default(""),
+  endTime: z.string().optional(),
   venue: z.string().optional().default(""),
   mapLink: z.string().optional().default(""),
   dressCode: z.string().optional().default(""),
   description: z.string().optional().default(""),
+  hindiName: z.string().optional(),
+  featured: z.boolean().optional(),
+  accent: z
+    .enum(["haldi", "mehendi", "sangeet", "pheras", "reception"])
+    .optional(),
+  dressPalette: z.array(dressPaletteItemSchema).optional(),
+  dressAvoid: z.string().optional(),
+});
+
+export const storyMilestoneSchema = z.object({
+  id: z.string(),
+  year: z.string().min(1),
+  title: z.string().min(1),
+  body: z.string().min(1),
+  photoUrl: z.string().optional(),
+});
+
+export const familySideSchema = z.object({
+  parents: z.string().min(1),
+  grandparents: z.string().optional().default(""),
+  siblings: z.array(z.string()).optional().default([]),
+  relatives: z.array(z.string()).optional().default([]),
+  note: z.string().optional().default(""),
+  photoUrl: z.string().optional(),
+});
+
+export const travelItemSchema = z.object({
+  id: z.string(),
+  icon: z.enum(["airport", "train", "car", "hotel", "parking", "other"]),
+  title: z.string().min(1),
+  text: z.string().min(1),
+});
+
+export const thingsToKnowItemSchema = z.object({
+  id: z.string(),
+  icon: z.string().min(1),
+  title: z.string().min(1),
+  text: z.string().min(1),
+});
+
+export const livestreamSchema = z.object({
+  url: z.string().min(1),
+  label: z.string().optional().default(""),
+  startsAt: z.string().optional().default(""),
+});
+
+export const privacySchema = z.object({
+  noindex: z.boolean().default(true),
+  passcodeHash: z.string().optional(),
 });
 
 export const faqSchema = z.object({
@@ -87,12 +142,42 @@ export const weddingDataSchema = z.object({
     .optional()
     .default("Your presence is the real gift. Shagun, if you wish, can travel by UPI."),
   photoWallEnabled: z.boolean().optional().default(true),
+  brideNameHi: z.string().optional().default(""),
+  groomNameHi: z.string().optional().default(""),
+  monogram: z.string().optional().default(""),
+  story: z
+    .object({
+      milestones: z.array(storyMilestoneSchema).default([]),
+    })
+    .optional()
+    .default({ milestones: [] }),
+  family: z
+    .object({
+      groom: familySideSchema.optional(),
+      bride: familySideSchema.optional(),
+    })
+    .optional()
+    .default({}),
+  travel: z.array(travelItemSchema).optional().default([]),
+  thingsToKnow: z.array(thingsToKnowItemSchema).optional().default([]),
+  hashtag: z.string().optional().default(""),
+  instagramUrl: z.string().optional().default(""),
+  rsvpDeadline: z.string().optional().default(""),
+  maxGuestsDefault: z.number().int().min(1).max(50).optional().default(10),
+  livestream: livestreamSchema.nullable().optional().default(null),
+  defaultLanguage: z.enum(["en", "hi"]).optional().default("en"),
+  privacy: privacySchema.optional().default({ noindex: true }),
+  ogImageUrl: z.string().optional().default(""),
 });
 
 export type WeddingData = z.infer<typeof weddingDataSchema>;
 export type WeddingEvent = z.infer<typeof eventSchema>;
 export type FaqItem = z.infer<typeof faqSchema>;
 export type GalleryItem = z.infer<typeof galleryItemSchema>;
+export type StoryMilestone = z.infer<typeof storyMilestoneSchema>;
+export type FamilySide = z.infer<typeof familySideSchema>;
+export type TravelItem = z.infer<typeof travelItemSchema>;
+export type ThingsToKnowItem = z.infer<typeof thingsToKnowItemSchema>;
 
 export const PAYMENT_STATUS = [
   "draft",
@@ -119,6 +204,7 @@ export const weddingRecordSchema = z.object({
   discountPaise: z.number().int().nonnegative().optional().default(0),
   paidAt: z.string().optional().default(""),
   refunded: z.boolean().optional().default(false),
+  previousSlugs: z.array(z.string()).optional().default([]),
   createdAt: z.string(),
   updatedAt: z.string(),
 });
@@ -148,10 +234,50 @@ export const rsvpSchema = z.object({
   attending: z.boolean().default(true),
   mealChoice: z.enum(MEAL_CHOICES).default("veg"),
   functions: z.array(rsvpFunctionSchema).default([]),
+  editTokenHash: z.string().optional().default(""),
   createdAt: z.string(),
 });
 
 export type RsvpRecord = z.infer<typeof rsvpSchema>;
+
+export const guestRecordSchema = z.object({
+  id: z.string(),
+  weddingId: z.string(),
+  name: z.string().min(1),
+  phone: z.string().optional().default(""),
+  group: z.string().optional().default(""),
+  maxGuests: z.number().int().min(1).max(50).default(10),
+  language: z.enum(["en", "hi"]).optional(),
+  token: z.string().length(24),
+  openedAt: z.string().optional().default(""),
+  firstRsvpId: z.string().optional().default(""),
+  createdAt: z.string(),
+});
+
+export type GuestRecord = z.infer<typeof guestRecordSchema>;
+
+export const analyticsEventSchema = z.object({
+  id: z.string(),
+  weddingId: z.string(),
+  type: z.enum([
+    "view",
+    "open",
+    "rsvp",
+    "share",
+    "music_on",
+    "calendar",
+    "map",
+    "gallery",
+    "shagun",
+  ]),
+  guestId: z.string().optional().default(""),
+  sessionId: z.string().min(1),
+  device: z.enum(["m", "d", "t"]),
+  ref: z.string().optional().default(""),
+  createdAt: z.string(),
+});
+
+export type AnalyticsEvent = z.infer<typeof analyticsEventSchema>;
 
 export const blessingSchema = z.object({
   id: z.string(),

@@ -34,6 +34,22 @@ npm run lint
 npm run build
 ```
 
+## QA
+
+Production screenshot and weight checks (parallel worktree safe via `KALASH_PORT`):
+
+```bash
+# Terminal A — build + serve on port 3000 (or set KALASH_PORT=3001 …)
+npm run qa:prod
+
+# Terminal B — weight + scroll screenshots against that server
+$env:KALASH_PORT=3000
+npm run qa:weight
+npm run qa:shots -- http://127.0.0.1:3000/demo/royal-temple qa-out/royal-temple
+```
+
+Sheets land in `qa-out/<name>/sheet-m.jpg` and `sheet-d.jpg`. `qa-out/` is git-ignored.
+
 ## Try it locally (no accounts)
 
 ```bash
@@ -67,6 +83,7 @@ You do not need a paid plan on any of these to launch. Stay inside each product�
    - `supabase/migrations/002_referrals_rls.sql`
    - `supabase/migrations/003_rsvp_functions.sql`
    - `supabase/migrations/004_shagun_photos.sql`
+   - `supabase/migrations/005_guests_analytics.sql`
 3. Storage: migration 002 creates a public bucket named `wedding-media`. Migration 004 uses that same bucket. The server uploads guest photos to `guests/<weddingId>/<random file>` with the service role. Guests never get a storage key. The public invitation only lists photos you have approved. Blessings the couple hides stay off the page. Pending files use random names, so they are not linked until you approve them. Without Supabase, the same flow saves files under `.data/guest-photos` and serves them at `/media/guests/...`, so a single machine still works with no keys.
 4. Authentication → Providers → Email. Turn on email magic links. Add your site URL to **Redirect URLs**, including `https://YOUR_DOMAIN/api/auth/supabase/callback`.
 5. Authentication → Providers → Google. Create a Google OAuth client and paste the client id and secret. Authorized redirect URI is the one Supabase shows (it ends with `/auth/v1/callback`).
