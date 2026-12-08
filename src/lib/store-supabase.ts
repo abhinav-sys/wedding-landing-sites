@@ -619,9 +619,16 @@ export async function markGuestOpened(id: string) {
   return next;
 }
 
-export async function recordAnalytics(
-  event: Omit<AnalyticsEvent, "id" | "createdAt"> & { id?: string; createdAt?: string },
-) {
+export async function recordAnalytics(event: {
+  weddingId: string;
+  type: AnalyticsEvent["type"];
+  sessionId: string;
+  device: AnalyticsEvent["device"];
+  guestId?: string;
+  ref?: string;
+  id?: string;
+  createdAt?: string;
+}) {
   try {
     const row = analyticsEventSchema.parse({
       id: event.id || `ae_${nanoid(10)}`,

@@ -17,11 +17,9 @@ import type {
   CalendarHook,
   CountdownParts,
   CountdownState,
-  Guest,
   InviteContextValue,
   InviteProviderValue,
   MusicHook,
-  PublicWedding,
   RsvpFields,
   RsvpHook,
   ShareHook,
@@ -331,10 +329,13 @@ export function useMusic(): MusicHook {
 
 export function useCalendar(): CalendarHook {
   const { wedding, slug } = useInvite();
-  const meta = {
-    coupleTitle: `${wedding.data.groomName} & ${wedding.data.brideName}`,
-    description: `Wedding invitation · ${slug}`,
-  };
+  const meta = useMemo(
+    () => ({
+      coupleTitle: `${wedding.data.groomName} & ${wedding.data.brideName}`,
+      description: `Wedding invitation · ${slug}`,
+    }),
+    [slug, wedding.data.brideName, wedding.data.groomName],
+  );
 
   const eventLinks = useCallback(
     (eventId: string) => {
@@ -342,8 +343,8 @@ export function useCalendar(): CalendarHook {
       if (!event) return { google: "", outlook: "", ics: "" };
       const links = calendarLinks(event, meta);
       return {
-        google: links.google,
-        outlook: links.outlook,
+        google: links?.google || "",
+        outlook: links?.outlook || "",
         ics: `/api/calendar/${slug}?event=${encodeURIComponent(eventId)}`,
       };
     },

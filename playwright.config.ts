@@ -1,5 +1,8 @@
 import { defineConfig, devices } from "@playwright/test";
 
+const port = process.env.KALASH_PORT || "3000";
+const baseURL = process.env.PLAYWRIGHT_BASE_URL || `http://127.0.0.1:${port}`;
+
 export default defineConfig({
   testDir: "./tests/visual",
   fullyParallel: false,
@@ -16,16 +19,17 @@ export default defineConfig({
     },
   },
   use: {
-    baseURL: process.env.PLAYWRIGHT_BASE_URL || "http://127.0.0.1:3000",
+    baseURL,
     trace: "on-first-retry",
   },
   webServer: {
-    command: "npx next start -p 3000",
-    url: "http://127.0.0.1:3000/demo/royal-temple",
+    command: "node scripts/serve-prod.mjs",
+    url: `${baseURL}/demo/royal-temple`,
     reuseExistingServer: !process.env.CI,
     timeout: 120_000,
     env: {
       ...process.env,
+      KALASH_PORT: port,
       // next start runs NODE_ENV=production; ensure auth boot check passes for visual suite.
       AUTH_SECRET:
         process.env.AUTH_SECRET ||

@@ -632,9 +632,16 @@ export async function markGuestOpened(id: string) {
   });
 }
 
-export async function recordAnalytics(
-  event: Omit<AnalyticsEvent, "id" | "createdAt"> & { id?: string; createdAt?: string },
-) {
+export async function recordAnalytics(event: {
+  weddingId: string;
+  type: AnalyticsEvent["type"];
+  sessionId: string;
+  device: AnalyticsEvent["device"];
+  guestId?: string;
+  ref?: string;
+  id?: string;
+  createdAt?: string;
+}) {
   try {
     return await withLock(async () => {
       const db = await readDb();

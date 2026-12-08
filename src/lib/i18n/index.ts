@@ -31,7 +31,8 @@ function interpolate(template: string, vars?: Record<string, string | number>) {
   );
 }
 
-export function createT(lang: Lang, _templateId?: string) {
+export function createT(lang: Lang, templateId?: string) {
+  void templateId;
   const bag = collect(lang);
   return (key: string, vars?: Record<string, string | number>) => {
     const raw = bag[key] ?? key;

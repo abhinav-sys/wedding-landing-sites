@@ -23,18 +23,18 @@ export const eventSchema = z.object({
   name: z.string().min(1),
   date: z.string().min(1),
   time: z.string().optional().default(""),
-  endTime: z.string().optional().default(""),
+  endTime: z.string().optional(),
   venue: z.string().optional().default(""),
   mapLink: z.string().optional().default(""),
   dressCode: z.string().optional().default(""),
   description: z.string().optional().default(""),
-  hindiName: z.string().optional().default(""),
-  featured: z.boolean().optional().default(false),
+  hindiName: z.string().optional(),
+  featured: z.boolean().optional(),
   accent: z
     .enum(["haldi", "mehendi", "sangeet", "pheras", "reception"])
     .optional(),
-  dressPalette: z.array(dressPaletteItemSchema).optional().default([]),
-  dressAvoid: z.string().optional().default(""),
+  dressPalette: z.array(dressPaletteItemSchema).optional(),
+  dressAvoid: z.string().optional(),
 });
 
 export const storyMilestoneSchema = z.object({
@@ -42,7 +42,7 @@ export const storyMilestoneSchema = z.object({
   year: z.string().min(1),
   title: z.string().min(1),
   body: z.string().min(1),
-  photoUrl: z.string().optional().default(""),
+  photoUrl: z.string().optional(),
 });
 
 export const familySideSchema = z.object({
@@ -51,7 +51,7 @@ export const familySideSchema = z.object({
   siblings: z.array(z.string()).optional().default([]),
   relatives: z.array(z.string()).optional().default([]),
   note: z.string().optional().default(""),
-  photoUrl: z.string().optional().default(""),
+  photoUrl: z.string().optional(),
 });
 
 export const travelItemSchema = z.object({

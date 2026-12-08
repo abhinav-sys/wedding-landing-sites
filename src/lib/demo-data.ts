@@ -1,15 +1,19 @@
-import type { TemplateId, WeddingData } from "@/lib/schema";
+import type { WeddingData } from "@/lib/schema";
+import { TEMPLATE_META_SYNC } from "@/templates/registry";
 
 export const DEMO_COUPLE: WeddingData = {
   brideName: "Ananya",
   groomName: "Vihaan",
-  brideParents: "Shri. Mahesh Sharma & Smt. Kavita Sharma",
-  groomParents: "Shri. Rajesh Mehta & Smt. Sunita Mehta",
+  brideNameHi: "अनन्या",
+  groomNameHi: "विहान",
+  monogram: "V ❖ A",
+  brideParents: "Smt. Kavita & Shri Anil Mehta",
+  groomParents: "Smt. Meera & Shri Rajesh Sharma",
   invitationLine:
     "Cordially request the honor of your presence at the wedding celebration of their beloved children",
-  weddingDate: "2027-02-14T18:30:00+05:30",
-  weddingTime: "6:30 PM onwards",
-  venueName: "The Lotus Courtyard",
+  weddingDate: "2027-02-14T19:30:00+05:30",
+  weddingTime: "7:30 PM onwards",
+  venueName: "Amer Heritage Haveli",
   venueAddress: "Jaipur, Rajasthan",
   mapEmbedUrl:
     "https://maps.google.com/maps?q=Jaipur%20Rajasthan&t=&z=13&ie=UTF8&iwloc=&output=embed",
@@ -41,51 +45,185 @@ export const DEMO_COUPLE: WeddingData = {
       caption: "Celebration",
     },
   ],
-
+  story: {
+    milestones: [
+      {
+        id: "m1",
+        year: "2019",
+        title: "A chance meeting",
+        body: "College corridors, shared playlists, and the first cup of chai that lasted three hours.",
+      },
+      {
+        id: "m2",
+        year: "2022",
+        title: "Families intertwine",
+        body: "Jaipur winters, temple courtyards, and two families learning each other’s laughter.",
+      },
+      {
+        id: "m3",
+        year: "2026",
+        title: "The promise",
+        body: "A quiet yes under marigold light — and a wedding weekend waiting in February.",
+      },
+    ],
+  },
+  family: {
+    groom: {
+      parents: "Smt. Meera & Shri Rajesh Sharma",
+      grandparents: "Grandson of the late Shri Om Prakash Sharma",
+      siblings: ["Aarav Sharma"],
+      relatives: [
+        "Ritu Sharma",
+        "Kunal Sharma",
+        "Neha Agarwal",
+        "Vikram Agarwal",
+        "Pooja Kapoor",
+        "Rohit Kapoor",
+      ],
+      note: "With love from Jaipur and Delhi.",
+    },
+    bride: {
+      parents: "Smt. Kavita & Shri Anil Mehta",
+      grandparents: "Granddaughter of Smt. Kamla & Shri Suresh Mehta",
+      siblings: ["Isha Mehta"],
+      relatives: [
+        "Sanjay Mehta",
+        "Anita Mehta",
+        "Dev Joshi",
+        "Rhea Joshi",
+        "Nikhil Shah",
+        "Mira Shah",
+      ],
+      note: "With love from Ahmedabad and Mumbai.",
+    },
+  },
+  travel: [
+    {
+      id: "t1",
+      icon: "airport",
+      title: "Jaipur Airport",
+      text: "45 minutes by cab to Amer Heritage Haveli.",
+    },
+    {
+      id: "t2",
+      icon: "train",
+      title: "Jaipur Junction",
+      text: "Station drop-offs arranged on request — WhatsApp the couple.",
+    },
+    {
+      id: "t3",
+      icon: "hotel",
+      title: "Stay nearby",
+      text: "Blocked rooms at Haveli Annex; code VIHAANANANYA.",
+    },
+  ],
+  thingsToKnow: [
+    {
+      id: "k1",
+      icon: "parking",
+      title: "Parking",
+      text: "Valet at the main gate from 5 PM each evening.",
+    },
+    {
+      id: "k2",
+      icon: "kids",
+      title: "Children",
+      text: "Welcome — soft play corner during reception.",
+    },
+    {
+      id: "k3",
+      icon: "dress",
+      title: "Dress",
+      text: "Festive Indian wear; see per-event colours below.",
+    },
+    {
+      id: "k4",
+      icon: "gifts",
+      title: "Gifts",
+      text: "Your presence is enough; UPI shagun is optional.",
+    },
+  ],
+  hashtag: "#VihaanWedsAnanya",
+  instagramUrl: "",
+  rsvpDeadline: "2027-01-20",
+  maxGuestsDefault: 10,
+  livestream: null,
+  defaultLanguage: "en",
+  privacy: { noindex: true },
+  ogImageUrl: "",
   events: [
     {
       id: "e1",
       name: "Haldi",
+      hindiName: "हल्दी",
+      accent: "haldi",
       date: "2027-02-12",
-      time: "10:00 AM",
-      venue: "Mehta Residence",
+      time: "11:00 AM",
+      venue: "Marigold Courtyard, Amer Heritage Haveli",
       mapLink: "https://maps.google.com/?q=Jaipur",
-      dressCode: "Yellows & florals",
+      dressCode: "Festive Indian — yellows & florals",
+      dressPalette: [
+        { name: "Marigold", hex: "#F29A1F" },
+        { name: "Cream", hex: "#FFF6E5" },
+        { name: "Turmeric", hex: "#FFD25E" },
+      ],
+      dressAvoid: "white, black",
       description: "Turmeric blessings and sunshine smiles",
     },
     {
       id: "e2",
-      name: "Mehndi",
+      name: "Mehendi",
+      hindiName: "मेहंदी",
+      accent: "mehendi",
       date: "2027-02-12",
       time: "4:00 PM",
-      venue: "Garden Pavilion",
+      venue: "Garden Pavilion, Amer Heritage Haveli",
       mapLink: "https://maps.google.com/?q=Jaipur",
-      dressCode: "Pastels",
+      dressCode: "Pastels welcome",
+      dressPalette: [
+        { name: "Mint", hex: "#7FAE4F" },
+        { name: "Blush", hex: "#FBE3DC" },
+        { name: "Leaf", hex: "#3F7A2E" },
+      ],
+      dressAvoid: "heavy metallics",
       description: "Henna, music, and evening light",
     },
     {
       id: "e3",
       name: "Sangeet",
+      hindiName: "संगीत",
+      accent: "sangeet",
       date: "2027-02-13",
       time: "7:00 PM",
-      venue: "The Lotus Courtyard",
+      venue: "Palace Lawn, Amer Heritage Haveli",
       mapLink: "https://maps.google.com/?q=Jaipur",
       dressCode: "Festive glamour",
       description: "Dance the night away with both families",
     },
     {
       id: "e4",
-      name: "Wedding",
+      name: "Saat Phere",
+      hindiName: "विवाह · सात फेरे",
+      accent: "pheras",
+      featured: true,
       date: "2027-02-14",
-      time: "6:30 PM",
-      venue: "The Lotus Courtyard",
+      time: "7:30 PM",
+      venue: "Mandap Courtyard, Amer Heritage Haveli",
       mapLink: "https://maps.google.com/?q=Jaipur",
       dressCode: "Traditional best",
+      dressPalette: [
+        { name: "Maroon", hex: "#7A1F2B" },
+        { name: "Gold", hex: "#B8801A" },
+        { name: "Ivory", hex: "#FFF6E5" },
+      ],
+      dressAvoid: "casual denim",
       description: "Pheras under the evening sky",
     },
     {
       id: "e5",
       name: "Reception",
+      hindiName: "स्वागत समारोह",
+      accent: "reception",
       date: "2027-02-15",
       time: "7:30 PM",
       venue: "Palace Ballroom",
@@ -111,7 +249,7 @@ export const DEMO_COUPLE: WeddingData = {
       answer: "Traditional Indian festive wear in jewel tones or pastels.",
     },
   ],
-  whatsappNumber: "919999999999",
+  whatsappNumber: "+91XXXXXXXXXX",
   rsvpEnabled: true,
   rsvpMessage: "Please confirm your presence",
   musicUrl: "",
@@ -128,81 +266,6 @@ export const DEMO_COUPLE: WeddingData = {
   photoWallEnabled: true,
 };
 
-export const TEMPLATE_META: Record<
-  TemplateId,
-  {
-    id: TemplateId;
-    name: string;
-    hindiName: string;
-    blurb: string;
-    accent: string;
-    previewGradient: string;
-  }
-> = {
-  "royal-temple": {
-    id: "royal-temple",
-    name: "Royal Temple",
-    hindiName: "राजसी मंदिर",
-    blurb: "Mandir silhouette, hanging bells, misty hills — ceremonial grandeur.",
-    accent: "#C5A059",
-    previewGradient: "from-[#FDFBF7] via-[#F3E4D0] to-[#E8C9A0]",
-  },
-  "peacock-garden": {
-    id: "peacock-garden",
-    name: "Peacock Garden",
-    hindiName: "मोर बाग",
-    blurb: "Lotus ponds, jewel greens, and a festive elephant garden walk.",
-    accent: "#4A5D4E",
-    previewGradient: "from-[#F7FBF8] via-[#DCE9DF] to-[#B7CFC0]",
-  },
-  "rajasthani-palace": {
-    id: "rajasthani-palace",
-    name: "Rajasthani Palace",
-    hindiName: "राजस्थानी महल",
-    blurb: "Scalloped arches, jharokha borders, desert-sunset romance.",
-    accent: "#CC7755",
-    previewGradient: "from-[#FDF8F3] via-[#F0D7C4] to-[#E2B089]",
-  },
-  "kerala-temple": {
-    id: "kerala-temple",
-    name: "Kerala Temple",
-    hindiName: "केरल मंदिर",
-    blurb: "Coconut palms, lamp rows, and South Indian temple calm.",
-    accent: "#8B4513",
-    previewGradient: "from-[#FBF8F2] via-[#E6D7B8] to-[#C4A574]",
-  },
-  "minimal-floral": {
-    id: "minimal-floral",
-    name: "Minimal Floral",
-    hindiName: "कोमल पुष्प",
-    blurb: "Airy pastels, soft serif type, curved photo carousel focus.",
-    accent: "#D48C9A",
-    previewGradient: "from-[#FFF9FB] via-[#F5E4E8] to-[#E8C9D1]",
-  },
-  "anand-karaj": {
-    id: "anand-karaj",
-    name: "Anand Karaj",
-    hindiName: "ਆਨੰਦ ਕਾਰਜ",
-    blurb: "Punjabi/Sikh-friendly calm — khanda motif, marigold warmth, seva spirit.",
-    accent: "#C45C26",
-    previewGradient: "from-[#FFF8F0] via-[#F5D9B8] to-[#E8B57A]",
-  },
-  "lotus-pond": {
-    id: "lotus-pond",
-    name: "Lotus Pond",
-    hindiName: "कमल सरोवर",
-    blurb: "An elephant in a lotus pond, a pavilion, and pink water lilies.",
-    accent: "#3E6B58",
-    previewGradient: "from-[#F8FBFC] via-[#E5F2EE] to-[#F3D5DF]",
-  },
-  "mughal-marble": {
-    id: "mughal-marble",
-    name: "Mughal Marble",
-    hindiName: "संगमरमर",
-    blurb: "White marble, jaali screens, and a charbagh garden in pietra dura.",
-    accent: "#1F6B5A",
-    previewGradient: "from-[#F7F4EF] via-[#EFE6DA] to-[#E4EFE9]",
-  },
-};
-
+/** Sync re-export from the template registry (foundation ownership). */
+export const TEMPLATE_META = TEMPLATE_META_SYNC;
 export const TEMPLATE_LIST = Object.values(TEMPLATE_META);

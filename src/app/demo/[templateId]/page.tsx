@@ -70,6 +70,7 @@ export default async function DemoTemplatePage({ params }: Props) {
         data={demoDataFor(id)}
         templateId={id}
         preview
+        demo
         showWatermark={false}
         slug={`demo-${id}`}
       />
