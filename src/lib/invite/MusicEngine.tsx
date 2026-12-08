@@ -9,12 +9,13 @@ const FADE_OUT_MS = 400;
 
 /** Renders the invite audio element; mount once per invite page. */
 export function MusicEngine() {
-  const { wedding } = useInvite();
+  const { wedding, preview } = useInvite();
   const music = useMusic();
   const audioRef = useRef<HTMLAudioElement | null>(null);
   const fadeRef = useRef<number | null>(null);
 
   useEffect(() => {
+    if (preview) return;
     const audio = audioRef.current;
     if (!audio || !music.src) return;
 
@@ -52,9 +53,10 @@ export function MusicEngine() {
     }
 
     return clearFade;
-  }, [music.hasConsent, music.src, music.state]);
+  }, [music.hasConsent, music.src, music.state, preview]);
 
   useEffect(() => {
+    if (preview) return;
     const onVis = () => {
       const audio = audioRef.current;
       if (!audio || !music.src) return;
@@ -66,9 +68,9 @@ export function MusicEngine() {
     };
     document.addEventListener("visibilitychange", onVis);
     return () => document.removeEventListener("visibilitychange", onVis);
-  }, [music.hasConsent, music.src, music.state]);
+  }, [music.hasConsent, music.src, music.state, preview]);
 
-  if (!music.src) return null;
+  if (preview || !music.src) return null;
 
   return (
     <audio

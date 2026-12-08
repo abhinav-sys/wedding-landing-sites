@@ -75,8 +75,21 @@ for (const vp of VPS) {
   await page.evaluate(() => {
     const el = document.querySelector('[data-section="events"]');
     if (el) el.scrollIntoView({ block: "start" });
+    try {
+      const st = window.ScrollTrigger;
+      if (st && typeof st.refresh === "function") st.refresh();
+    } catch {}
   });
-  await page.waitForTimeout(700);
+  await page.waitForTimeout(1200);
+  await page.waitForFunction(
+    () => {
+      const card = document.querySelector('[data-section="events"] [data-reveal]');
+      if (!card) return false;
+      const op = Number.parseFloat(getComputedStyle(card).opacity || "0");
+      return op >= 0.4;
+    },
+    { timeout: 5000 },
+  ).catch(() => {});
   await shot(page, "royal-temple-events", vp);
 
   await page.evaluate(() => {
@@ -86,7 +99,7 @@ for (const vp of VPS) {
       window.scrollTo(0, Math.max(0, y));
     }
   });
-  await page.waitForTimeout(900);
+  await page.waitForTimeout(1100);
   await shot(page, "royal-temple-rsvp", vp);
 
   // Demo login via API (cookie jar) then dashboard / editor / referrals

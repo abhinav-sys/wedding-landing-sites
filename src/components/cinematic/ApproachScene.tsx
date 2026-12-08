@@ -9,6 +9,7 @@ import type { WeddingData } from "@/lib/schema";
 import type { SceneConfig } from "@/lib/scenes";
 import type { ThemeTokens } from "@/lib/themes";
 import { formatWeddingDate } from "@/lib/utils";
+import { ResponsiveArt } from "./ResponsiveArt";
 import {
   anchorPosition,
   clamp01,
@@ -49,21 +50,22 @@ export function ApproachScene({
 
   const layers = useMemo(() => {
     const list = scene.layers.map((l) => resolveLayer(l, viewport.w, useMobile));
-    if (tier === "low") {
-      // Keep sky, temple, approach plate, couple for low tier.
-      return list.filter((x) => {
-        const g = x.layer.group;
-        if (g === "s1") {
-          return (
-            x.layer.src.includes("s1-sky") ||
-            x.layer.src.includes("s1-temple") ||
-            x.layer.src.includes("s1-mist-front")
-          );
-        }
-        return g === "s2";
-      });
-    }
-    return list;
+    // First-load budget: sky + temple + mist only on mobile / low tier; ornaments lazy via CSS later.
+    const slim =
+      tier === "low" || useMobile
+        ? list.filter((x) => {
+            const g = x.layer.group;
+            if (g === "s1") {
+              return (
+                x.layer.src.includes("s1-sky") ||
+                x.layer.src.includes("s1-temple") ||
+                x.layer.src.includes("s1-mist")
+              );
+            }
+            return g === "s2";
+          })
+        : list;
+    return slim;
   }, [scene.layers, tier, useMobile, viewport.w]);
 
   const s1Layers = layers.filter((l) => l.layer.group === "s1");
@@ -81,6 +83,12 @@ export function ApproachScene({
     let cancelled = false;
 
     (async () => {
+      // Defer GSAP until after first paint so hero art paints first.
+      await new Promise<void>((resolve) => {
+        requestAnimationFrame(() => requestAnimationFrame(() => resolve()));
+      });
+      if (cancelled) return;
+
       const [{ default: gsap }, { ScrollTrigger }] = await Promise.all([
         import("gsap"),
         import("gsap/ScrollTrigger"),
@@ -261,27 +269,32 @@ export function ApproachScene({
               }}
             >
               {fullBleed ? (
-                <Image
+                <ResponsiveArt
                   src={src}
                   alt={layer.alt}
-                  unoptimized
+                  widths={
+                    useMobile
+                      ? // Force the 640w plate on phones (dpr=2 would otherwise pick 1080).
+                        [640, 640]
+                      : [1080, 2560]
+                  }
+                  sizes={useMobile ? "390px" : "100vw"}
                   priority={layer.src.includes("s1-sky")}
-                  loading={layer.src.includes("s1-sky") ? "eager" : "lazy"}
-                  sizes="100vw"
+                  lazy={!layer.src.includes("s1-sky")}
                   fill
-                  style={{ objectFit: "cover" }}
+                  objectFit="cover"
                 />
               ) : (
-                <Image
+                <ResponsiveArt
                   src={src}
                   alt={layer.alt}
-                  unoptimized
-                  priority={isTemple}
-                  loading={isTemple ? "eager" : "lazy"}
-                  sizes="100vw"
+                  widths={isTemple ? (useMobile ? [540, 540] : [820, 1100]) : useMobile ? [640, 640] : [1080, 1600]}
+                  sizes={isTemple ? (isNarrow ? "400px" : "42vw") : "40vw"}
+                  priority={false}
+                  lazy
                   width={Math.max(1, Math.round(isTemple ? (isNarrow ? viewport.w * 1.02 : viewport.w * 0.42) : w))}
                   height={Math.max(1, Math.round(isTemple ? ((isNarrow ? viewport.w * 1.02 : viewport.w * 0.42) * h) / Math.max(1, w) : h))}
-                  style={{ width: "100%", height: "100%", objectFit: "contain" }}
+                  objectFit="contain"
                 />
               )}
             </div>

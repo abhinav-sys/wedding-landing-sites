@@ -253,16 +253,7 @@ async function saveDb(db: DbShape) {
 function createSeed(): DbShape {
   const adminId = "user_admin_abhinav";
   const demoUserId = "user_demo_customer";
-  const templates: TemplateId[] = [
-    "royal-temple",
-    "peacock-garden",
-    "rajasthani-palace",
-    "kerala-temple",
-    "minimal-floral",
-    "anand-karaj",
-    "lotus-pond",
-    "mughal-marble",
-  ];
+  const templates: TemplateId[] = ["royal-temple"];
   const weddings: WeddingRecord[] = templates.map((templateId) =>
     weddingRecordSchema.parse({
       id: `wedding_demo_${templateId}`,

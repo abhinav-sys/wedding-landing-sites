@@ -470,12 +470,18 @@ export function useShare(): ShareHook {
 
 export function useMusic(): MusicHook {
   const ctx = useInvite();
-  const { wedding } = ctx;
-  const src = wedding.data.musicUrl || undefined;
+  const { wedding, preview } = ctx;
+  // Editor / ?preview=1: never load or play music.
+  const src = preview ? undefined : wedding.data.musicUrl || undefined;
   const [state, setState] = useState<MusicHook["state"]>("off");
   const [hasConsent, setHasConsent] = useState(false);
 
   useEffect(() => {
+    if (preview) {
+      setHasConsent(false);
+      setState("off");
+      return;
+    }
     try {
       const stored = window.localStorage.getItem(musicConsentKey(wedding.id));
       if (stored === "1") {
@@ -488,10 +494,11 @@ export function useMusic(): MusicHook {
     } catch {
       /* ignore */
     }
-  }, [wedding.id]);
+  }, [preview, wedding.id]);
 
   const persistConsent = useCallback(
     (allowed: boolean) => {
+      if (preview) return;
       setHasConsent(allowed);
       try {
         window.localStorage.setItem(musicConsentKey(wedding.id), allowed ? "1" : "0");
@@ -499,16 +506,18 @@ export function useMusic(): MusicHook {
         /* ignore */
       }
     },
-    [wedding.id],
+    [preview, wedding.id],
   );
 
   const enable = useCallback(async () => {
+    if (preview) return;
     persistConsent(true);
     setState("on");
     postTrackEvent(ctx, "music_on");
-  }, [ctx, persistConsent]);
+  }, [ctx, persistConsent, preview]);
 
   const toggle = useCallback(async () => {
+    if (preview) return;
     if (!hasConsent) {
       await enable();
       return;
@@ -518,12 +527,13 @@ export function useMusic(): MusicHook {
       if (next === "on") postTrackEvent(ctx, "music_on");
       return next;
     });
-  }, [ctx, enable, hasConsent]);
+  }, [ctx, enable, hasConsent, preview]);
 
   const decline = useCallback(() => {
+    if (preview) return;
     persistConsent(false);
     setState("off");
-  }, [persistConsent]);
+  }, [persistConsent, preview]);
 
   return { src, state, hasConsent, enable, toggle, decline };
 }

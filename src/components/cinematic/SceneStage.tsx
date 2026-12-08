@@ -1,16 +1,47 @@
 "use client";
 
-import type { ReactNode } from "react";
-import { useEffect, useMemo, useRef } from "react";
+import type { ComponentType, ReactNode } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
+import type { PerfTier } from "@/lib/perf";
 import type { TemplateId, WeddingData } from "@/lib/schema";
-import { getScenesForTemplate } from "@/lib/scenes";
+import { getScenesForTemplate, type SceneConfig } from "@/lib/scenes";
 import { usePerfTier } from "@/lib/perf";
-import { THEMES } from "@/lib/themes";
+import { THEMES, type ThemeTokens } from "@/lib/themes";
 import { ApproachScene } from "./ApproachScene";
-import { CelebrationsScene } from "./CelebrationsScene";
-import { InvitationScene } from "./InvitationScene";
 import { LazySceneGate } from "./LazySceneGate";
-import { Scene } from "./Scene";
+
+type InvitationProps = {
+  scene: SceneConfig;
+  wedding: WeddingData;
+  theme: ThemeTokens;
+  tier: PerfTier;
+};
+type CelebrationsProps = InvitationProps & { slug?: string };
+type SceneProps = {
+  scene: SceneConfig;
+  index: number;
+  tier: PerfTier;
+  wedding?: WeddingData;
+};
+
+type LateMods = {
+  InvitationScene: ComponentType<InvitationProps>;
+  CelebrationsScene: ComponentType<CelebrationsProps>;
+  Scene: ComponentType<SceneProps>;
+};
+
+function afterFirstPaint(cb: () => void): () => void {
+  let cancelled = false;
+  const id = window.requestAnimationFrame(() => {
+    window.requestAnimationFrame(() => {
+      if (!cancelled) cb();
+    });
+  });
+  return () => {
+    cancelled = true;
+    window.cancelAnimationFrame(id);
+  };
+}
 
 export function SceneStage({
   templateId,
@@ -41,6 +72,25 @@ export function SceneStage({
       }
     | null
   >(null);
+  const [late, setLate] = useState<LateMods | null>(null);
+
+  // Dynamic-import GSAP-heavy scenes only after first paint.
+  useEffect(() => {
+    if (disabled || scenes.length === 0) return;
+    return afterFirstPaint(() => {
+      void Promise.all([
+        import("./InvitationScene"),
+        import("./CelebrationsScene"),
+        import("./Scene"),
+      ]).then(([inv, cel, sc]) => {
+        setLate({
+          InvitationScene: inv.InvitationScene,
+          CelebrationsScene: cel.CelebrationsScene,
+          Scene: sc.Scene,
+        });
+      });
+    });
+  }, [disabled, scenes.length]);
 
   useEffect(() => {
     if (disabled || scenes.length === 0) return;
@@ -48,82 +98,83 @@ export function SceneStage({
     let cancelled = false;
     let cleanup = () => {};
 
-    (async () => {
-      const [{ default: gsap }, { ScrollTrigger }] = await Promise.all([
-        import("gsap"),
-        import("gsap/ScrollTrigger"),
-      ]);
+    const cancelPaint = afterFirstPaint(() => {
+      void (async () => {
+        const [{ default: gsap }, { ScrollTrigger }] = await Promise.all([
+          import("gsap"),
+          import("gsap/ScrollTrigger"),
+        ]);
 
-      if (cancelled) return;
-      gsap.registerPlugin(ScrollTrigger);
-
-      // Skip Lenis under Playwright so window.scrollTo is deterministic for visual tests.
-      const isWebdriver =
-        typeof navigator !== "undefined" &&
-        Boolean((navigator as Navigator & { webdriver?: boolean }).webdriver);
-
-      if (!isWebdriver) {
-        const { default: Lenis } = await import("lenis");
         if (cancelled) return;
+        gsap.registerPlugin(ScrollTrigger);
 
-        const lenis = new Lenis({
-          lerp: 0.085,
-          smoothWheel: true,
-          syncTouch: false,
+        const isWebdriver =
+          typeof navigator !== "undefined" &&
+          Boolean((navigator as Navigator & { webdriver?: boolean }).webdriver);
+
+        if (!isWebdriver) {
+          const { default: Lenis } = await import("lenis");
+          if (cancelled) return;
+
+          const lenis = new Lenis({
+            lerp: 0.085,
+            smoothWheel: true,
+            syncTouch: false,
+          });
+          lenisRef.current = lenis as unknown as NonNullable<
+            typeof lenisRef.current
+          >;
+
+          lenis.on("scroll", () => ScrollTrigger.update());
+
+          const onTick = (time: number) => {
+            lenis.raf(time * 1000);
+          };
+
+          gsap.ticker.add(onTick);
+          gsap.ticker.lagSmoothing(0);
+
+          const onVis = () => {
+            if (!lenisRef.current) return;
+            if (document.hidden) lenisRef.current.stop?.();
+            else lenisRef.current.start?.();
+          };
+
+          document.addEventListener("visibilitychange", onVis);
+
+          cleanup = () => {
+            document.removeEventListener("visibilitychange", onVis);
+            gsap.ticker.remove(onTick);
+            lenis.destroy();
+          };
+        } else {
+          const onScroll = () => ScrollTrigger.update();
+          window.addEventListener("scroll", onScroll, { passive: true });
+          cleanup = () => window.removeEventListener("scroll", onScroll);
+        }
+
+        const refreshId = window.setTimeout(() => {
+          if (cancelled) return;
+          ScrollTrigger.sort();
+          ScrollTrigger.refresh();
+        }, 0);
+        requestAnimationFrame(() => {
+          if (cancelled) return;
+          ScrollTrigger.sort();
+          ScrollTrigger.refresh();
         });
-        lenisRef.current = lenis as unknown as NonNullable<
-          typeof lenisRef.current
-        >;
 
-        lenis.on("scroll", () => ScrollTrigger.update());
-
-        const onTick = (time: number) => {
-          lenis.raf(time * 1000);
-        };
-
-        gsap.ticker.add(onTick);
-        gsap.ticker.lagSmoothing(0);
-
-        const onVis = () => {
-          if (!lenisRef.current) return;
-          if (document.hidden) lenisRef.current.stop?.();
-          else lenisRef.current.start?.();
-        };
-
-        document.addEventListener("visibilitychange", onVis);
-
+        const prevCleanup = cleanup;
         cleanup = () => {
-          document.removeEventListener("visibilitychange", onVis);
-          gsap.ticker.remove(onTick);
-          lenis.destroy();
+          window.clearTimeout(refreshId);
+          prevCleanup();
         };
-      } else {
-        const onScroll = () => ScrollTrigger.update();
-        window.addEventListener("scroll", onScroll, { passive: true });
-        cleanup = () => window.removeEventListener("scroll", onScroll);
-      }
-
-      // Child scene triggers mount asynchronously — sort/refresh after a frame.
-      const refreshId = window.setTimeout(() => {
-        if (cancelled) return;
-        ScrollTrigger.sort();
-        ScrollTrigger.refresh();
-      }, 0);
-      requestAnimationFrame(() => {
-        if (cancelled) return;
-        ScrollTrigger.sort();
-        ScrollTrigger.refresh();
-      });
-
-      const prevCleanup = cleanup;
-      cleanup = () => {
-        window.clearTimeout(refreshId);
-        prevCleanup();
-      };
-    })();
+      })();
+    });
 
     return () => {
       cancelled = true;
+      cancelPaint();
       cleanup();
     };
   }, [disabled, scenes.length]);
@@ -136,7 +187,6 @@ export function SceneStage({
     <div ref={rootRef}>
       <div style={{ position: "relative" }}>
         {scenes.map((scene, index) => {
-          // Only the approach scene is first-load; invitation+ later use rootMargin lazy gate.
           const eager = index < 1;
           let node: ReactNode = null;
           if (scene.id === "approach" && wedding) {
@@ -148,18 +198,15 @@ export function SceneStage({
                 wedding={wedding}
               />
             );
-          } else if (scene.id === "invitation" && wedding) {
+          } else if (scene.id === "invitation" && wedding && late?.InvitationScene) {
+            const Inv = late.InvitationScene;
             node = (
-              <InvitationScene
-                scene={scene}
-                wedding={wedding}
-                theme={theme}
-                tier={tier}
-              />
+              <Inv scene={scene} wedding={wedding} theme={theme} tier={tier} />
             );
-          } else if (scene.id === "celebrations" && wedding) {
+          } else if (scene.id === "celebrations" && wedding && late?.CelebrationsScene) {
+            const Cel = late.CelebrationsScene;
             node = (
-              <CelebrationsScene
+              <Cel
                 scene={scene}
                 wedding={wedding}
                 theme={theme}
@@ -167,9 +214,22 @@ export function SceneStage({
                 slug={slug}
               />
             );
-          } else {
+          } else if (
+            late?.Scene &&
+            scene.id !== "invitation" &&
+            scene.id !== "celebrations" &&
+            scene.id !== "approach"
+          ) {
+            const Sc = late.Scene;
             node = (
-              <Scene scene={scene} index={index} tier={tier} wedding={wedding} />
+              <Sc scene={scene} index={index} tier={tier} wedding={wedding} />
+            );
+          } else if (!eager) {
+            node = (
+              <div
+                style={{ height: "100svh", background: "#FFF6E5" }}
+                aria-hidden
+              />
             );
           }
           return (

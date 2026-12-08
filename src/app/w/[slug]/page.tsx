@@ -13,7 +13,7 @@ import {
 
 type Props = {
   params: Promise<{ slug: string }>;
-  searchParams: Promise<{ to?: string; g?: string; lang?: string }>;
+  searchParams: Promise<{ to?: string; g?: string; lang?: string; preview?: string }>;
 };
 
 export const dynamic = "force-dynamic";
@@ -81,6 +81,7 @@ export default async function PublishedWeddingPage({ params, searchParams }: Pro
       : guest?.language || wedding.data.defaultLanguage || "en";
 
   const showWatermark = wedding.paymentStatus !== "paid" || wedding.refunded;
+  const preview = sp.preview === "1";
 
   return (
     <WeddingSite
@@ -95,6 +96,7 @@ export default async function PublishedWeddingPage({ params, searchParams }: Pro
       showWatermark={showWatermark}
       guest={guest}
       initialLang={initialLang}
+      preview={preview}
     />
   );
 }

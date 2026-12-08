@@ -68,11 +68,17 @@ export function resolveLayer(
   const refH = mobile ? layer.refHMobile! : layer.refH;
   const baseW = mobile ? BASE_MOBILE_W : BASE_DESKTOP_W;
   const scale = viewportW / baseW;
+  /** Two srcset widths: mobile prefers 640/1080 (or layer width + next), desktop 1080/2560. */
+  const srcWidths: [number, number] = mobile
+    ? ([Math.min(640, refW), Math.max(refW, 1080)] as [number, number])
+    : ([1080, Math.max(refW, 1600)] as [number, number]);
   return {
     layer,
     src,
     w: refW * scale,
     h: refH * scale,
     isScenePlate: layer.src.includes("/scenes/") || Boolean(layer.srcMobile?.includes("/scenes/")),
+    srcWidths,
+    isMobile: Boolean(mobile),
   };
 }

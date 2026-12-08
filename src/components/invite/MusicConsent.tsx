@@ -5,12 +5,12 @@ import { useInvite, useMusic } from "@/lib/invite";
 
 /** First-visit sound consent; loader taps should call `music.enable()` directly. */
 export function MusicConsent() {
-  const { t, wedding } = useInvite();
+  const { t, wedding, preview } = useInvite();
   const music = useMusic();
   const [visible, setVisible] = useState(false);
 
   useEffect(() => {
-    if (!music.src) {
+    if (preview || !music.src) {
       setVisible(false);
       return;
     }
@@ -20,9 +20,9 @@ export function MusicConsent() {
     } catch {
       setVisible(true);
     }
-  }, [music.src, wedding.id]);
+  }, [music.src, preview, wedding.id]);
 
-  if (!music.src || !visible || music.hasConsent) return null;
+  if (preview || !music.src || !visible || music.hasConsent) return null;
 
   return (
     <div

@@ -1,11 +1,11 @@
 "use client";
 
 import { useEffect, useMemo, useRef, useState } from "react";
-import Image from "next/image";
 import type { PerfTier } from "@/lib/perf";
 import type { WeddingData } from "@/lib/schema";
 import type { SceneConfig, SceneLayer } from "@/lib/scenes";
 import { formatWeddingDate } from "@/lib/utils";
+import { ResponsiveArt } from "./ResponsiveArt";
 
 const BASE_DESKTOP_W = 2560;
 const BASE_MOBILE_W = 1080;
@@ -249,19 +249,16 @@ export function Scene({
               }}
               style={{ width: "100%", height: "100%" }}
             >
-              <Image
+              <ResponsiveArt
                 src={src}
                 alt={layer.alt}
-                unoptimized
-                priority={index === 0}
+                widths={shouldUseMobileVariant ? [640, 1080] : [1080, 1600]}
                 sizes="100vw"
+                priority={false}
+                lazy
                 width={Math.max(1, Math.round(w))}
                 height={Math.max(1, Math.round(h))}
-                style={{
-                  width: "100%",
-                  height: "100%",
-                  objectFit,
-                }}
+                objectFit={objectFit}
               />
             </div>
           </div>

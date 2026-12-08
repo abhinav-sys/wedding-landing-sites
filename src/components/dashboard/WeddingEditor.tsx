@@ -71,7 +71,7 @@ export function WeddingEditor({
   const [testOrderId, setTestOrderId] = useState("");
   const [saveState, setSaveState] = useState<"saved" | "saving" | "error">("saved");
   const [message, setMessage] = useState("");
-  const [showPreview, setShowPreview] = useState(true);
+  const [showPreview, setShowPreview] = useState(false);
   const [, startTransition] = useTransition();
 
   const patch = useCallback(

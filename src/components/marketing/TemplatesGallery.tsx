@@ -1,78 +1,27 @@
 "use client";
 
 import Link from "next/link";
-import { useMemo, useState } from "react";
 import type { TemplateMeta } from "@/templates/types";
-
-const FILTER_CHIPS = [
-  { id: "all", label: "All" },
-  { id: "hindu-north", label: "North Indian" },
-  { id: "hindu-south", label: "South Indian" },
-  { id: "sikh", label: "Punjabi & Sikh" },
-  { id: "muslim", label: "Mughal" },
-  { id: "modern", label: "Minimal" },
-] as const;
 
 const SWATCHES: Record<string, string[]> = {
   "royal-temple": ["#4A0E1E", "#B8801A", "#F29A1F", "#FFF6E5"],
 };
 
 export function TemplatesGallery({ templates }: { templates: TemplateMeta[] }) {
-  const [query, setQuery] = useState("");
-  const [filter, setFilter] = useState<string>("all");
-
-  const filtered = useMemo(() => {
-    return templates.filter((t) => {
-      if (filter !== "all" && t.religion !== filter) return false;
-      const hay = `${t.name} ${t.hindiName} ${t.blurb} ${t.religion}`.toLowerCase();
-      return hay.includes(query.trim().toLowerCase());
-    });
-  }, [templates, filter, query]);
-
   return (
     <section className="pb-20 pt-6">
-        <div className="mkt-wrap">
-          <div className="flex flex-col gap-3 sm:flex-row sm:items-center">
-            <label className="flex h-[2.875rem] flex-1 items-center gap-2 rounded-full border border-[rgba(184,128,26,0.55)] bg-[#fffdf6] px-4 text-sm text-kt-muted">
-              <span className="sr-only">Search templates</span>
-              <input
-                className="w-full bg-transparent text-kt-ink outline-none placeholder:text-kt-muted"
-                placeholder="Search by region, mood, colour…"
-                value={query}
-                onChange={(e) => setQuery(e.target.value)}
-              />
-            </label>
-          </div>
-          <div className="mt-3.5 flex gap-2 overflow-x-auto pb-1">
-            {FILTER_CHIPS.map((chip) => (
-              <button
-                key={chip.id}
-                type="button"
-                className={`mkt-chip ${filter === chip.id ? "mkt-chip--on" : ""}`}
-                onClick={() => setFilter(chip.id)}
-              >
-                {chip.label}
-              </button>
-            ))}
-          </div>
-
-          <div className="mt-6 grid grid-cols-2 gap-3.5 lg:grid-cols-4 lg:gap-7">
-            {filtered.map((t) => (
-              <article key={t.id} className="mkt-card overflow-hidden lg:-translate-y-1 lg:shadow-kt-lift">
-                <TemplatePoster id={t.id} preview={t.previewCard} />
-                <TemplateCardMeta template={t} swatches={SWATCHES[t.id]} />
-              </article>
-            ))}
-          </div>
-
-          {filtered.length === 0 ? (
-            <p className="mt-10 text-center text-sm text-kt-muted">
-              No templates match — try clearing filters or search.
-            </p>
-          ) : null}
-
-          <GalleryBottomCta />
+      <div className="mkt-wrap">
+        <div className="mt-2 grid grid-cols-2 gap-3.5 lg:grid-cols-4 lg:gap-7">
+          {templates.map((t) => (
+            <article key={t.id} className="mkt-card overflow-hidden lg:-translate-y-1 lg:shadow-kt-lift">
+              <TemplatePoster id={t.id} preview={t.previewCard} />
+              <TemplateCardMeta template={t} swatches={SWATCHES[t.id]} />
+            </article>
+          ))}
         </div>
+
+        <GalleryBottomCta />
+      </div>
     </section>
   );
 }

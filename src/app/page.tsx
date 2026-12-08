@@ -141,12 +141,6 @@ export default async function HomePage({
             <div className="mt-7 flex flex-wrap gap-6 text-[13px] text-[rgba(255,242,214,0.75)]">
               <div>
                 <span className="block font-kt-display text-[1.35rem] font-semibold text-kt-gold-light">
-                  1
-                </span>
-                art-directed template
-              </div>
-              <div>
-                <span className="block font-kt-display text-[1.35rem] font-semibold text-kt-gold-light">
                   10 min
                 </span>
                 to publish

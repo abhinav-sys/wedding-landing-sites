@@ -1,6 +1,5 @@
 "use client";
 
-import Image from "next/image";
 import {
   useCallback,
   useEffect,
@@ -14,18 +13,17 @@ import { sanitizeGuestName } from "@/lib/invite/guest";
 
 const RT = "/templates/royal-temple";
 const SESSION_KEY = "kalash-royal-temple-darshan-end";
-const HERO_ASSETS = [
-  `${RT}/scenes/s1-sky-m-1080w.avif`,
-  `${RT}/layers/s1-temple-820w.avif`,
-  `${RT}/layers/s0-diya-260w.avif`,
-];
+/** Preload only the hero dawn plate — everything else lazy after first paint. */
+const HERO_ASSETS = [`${RT}/scenes/s1-sky-m-640w.avif`];
 
-/** M00 loader — sole intro gate; hydration-safe session resume. */
+/** M00 loader — sole intro gate; hydration-safe session resume. Skipped in editor preview. */
 export function Loader({ children }: { children: ReactNode }) {
-  const { t, guest } = useInvite();
+  const { t, guest, preview } = useInvite();
   const music = useMusic();
   const labelId = useId();
-  const [mode, setMode] = useState<"idle" | "ready" | "exiting" | "done">("idle");
+  const [mode, setMode] = useState<"idle" | "ready" | "exiting" | "done">(
+    preview ? "done" : "idle",
+  );
   const [pct, setPct] = useState(0);
   const [guestName, setGuestName] = useState("");
   const [reduce, setReduce] = useState(false);
@@ -35,6 +33,10 @@ export function Loader({ children }: { children: ReactNode }) {
   const started = useRef(false);
 
   useEffect(() => {
+    if (preview) {
+      setMode("done");
+      return;
+    }
     setReduce(window.matchMedia("(prefers-reduced-motion: reduce)").matches);
     try {
       const params = new URLSearchParams(window.location.search);
@@ -49,6 +51,17 @@ export function Loader({ children }: { children: ReactNode }) {
 
     const start = performance.now();
     let cancelled = false;
+
+    // Preload only the hero image into the document.
+    for (const href of HERO_ASSETS) {
+      const link = document.createElement("link");
+      link.rel = "preload";
+      link.as = "image";
+      link.href = href;
+      link.type = "image/avif";
+      document.head.appendChild(link);
+    }
+
     const preload = Promise.all(
       HERO_ASSETS.map(
         (src) =>
@@ -83,7 +96,7 @@ export function Loader({ children }: { children: ReactNode }) {
     return () => {
       cancelled = true;
     };
-  }, [guest?.name]);
+  }, [guest?.name, preview]);
 
   useEffect(() => {
     if (mode === "ready" && reduce) {
@@ -106,7 +119,7 @@ export function Loader({ children }: { children: ReactNode }) {
   }, [finish]);
 
   const onTap = useCallback(() => {
-    if (started.current) return;
+    if (started.current || preview) return;
     started.current = true;
     const bell = bellRef.current;
     const shehnai = shehnaiRef.current;
@@ -126,7 +139,7 @@ export function Loader({ children }: { children: ReactNode }) {
     }
     setMode("exiting");
     window.setTimeout(finish, 900);
-  }, [finish, music, reduce]);
+  }, [finish, music, preview, reduce]);
 
   useEffect(() => {
     if (mode === "done" || mode === "exiting") return;
@@ -165,16 +178,16 @@ export function Loader({ children }: { children: ReactNode }) {
             opacity: mode === "exiting" && reduce ? 0 : 1,
           }}
         >
-          <Image
-            src={`${RT}/scenes/s0-night-m-1080w.avif`}
-            alt=""
-            fill
-            unoptimized
-            priority
-            className="object-cover opacity-80"
-            sizes="100vw"
+          {/* CSS night field — avoid shipping a full-bleed plate on first load */}
+          <div
+            aria-hidden
+            className="absolute inset-0 opacity-90"
+            style={{
+              background:
+                "radial-gradient(ellipse at 70% 18%, rgba(242,196,90,.18), transparent 42%), linear-gradient(180deg,#140F3F 0%,#2A1A4E 50%,#2A1810 100%)",
+            }}
           />
-          {/* crescent moon CSS fallback */}
+          {/* crescent moon CSS */}
           <div
             aria-hidden
             style={{
@@ -255,15 +268,18 @@ export function Loader({ children }: { children: ReactNode }) {
             </div>
 
             <div className="mt-auto mb-[28%] flex flex-col items-center">
-              <div className="relative" style={{ width: 130 }}>
-                <Image
-                  src={`${RT}/layers/s0-diya-260w.avif`}
-                  alt=""
-                  width={130}
-                  height={166}
-                  unoptimized
-                  className="rt-diya-flame object-contain"
-                />
+              <div className="relative flex items-end justify-center" style={{ width: 130, height: 100 }} aria-hidden>
+                {/* Inline diya — avoid fetching raster art during the loader. */}
+                <svg viewBox="0 0 80 90" width={88} height={100} className="rt-diya-flame">
+                  <ellipse cx="40" cy="78" rx="28" ry="8" fill="rgba(242,196,90,.35)" />
+                  <path
+                    d="M16 70c0 10 10 16 24 16s24-6 24-16c0-8-6-14-12-18 8-6 14-14 14-24C66 12 54 2 40 2S14 12 14 28c0 10 6 18 14 24-6 4-12 10-12 18z"
+                    fill="#F2C45A"
+                    stroke="#B8801A"
+                    strokeWidth="1.5"
+                  />
+                  <path d="M40 8c6 6 8 12 0 22C32 20 34 14 40 8z" fill="#E8731C" opacity="0.95" />
+                </svg>
               </div>
               <div
                 className="mt-3 h-[2px] w-[140px] overflow-hidden rounded-full"
