@@ -286,9 +286,17 @@ export function Loader({ children }: { children: ReactNode }) {
         </div>
       )}
 
-      <div style={{ opacity: mode === "done" ? 1 : 0, pointerEvents: mode === "done" ? "auto" : "none" }}>
-        {children}
-      </div>
+      {/* Mount under the overlay once ready so first-load can decode hero art; stay invisible until exit. */}
+      {mode !== "idle" ? (
+        <div
+          style={{
+            opacity: mode === "done" ? 1 : 0,
+            pointerEvents: mode === "done" ? "auto" : "none",
+          }}
+        >
+          {children}
+        </div>
+      ) : null}
     </div>
   );
 }

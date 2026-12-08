@@ -9,6 +9,7 @@ import { THEMES } from "@/lib/themes";
 import { ApproachScene } from "./ApproachScene";
 import { CelebrationsScene } from "./CelebrationsScene";
 import { InvitationScene } from "./InvitationScene";
+import { LazySceneGate } from "./LazySceneGate";
 import { Scene } from "./Scene";
 
 export function SceneStage({
@@ -135,32 +136,30 @@ export function SceneStage({
     <div ref={rootRef}>
       <div style={{ position: "relative" }}>
         {scenes.map((scene, index) => {
+          // Only the approach scene is first-load; invitation+ later use rootMargin lazy gate.
+          const eager = index < 1;
+          let node: ReactNode = null;
           if (scene.id === "approach" && wedding) {
-            return (
+            node = (
               <ApproachScene
-                key={scene.id}
                 scene={scene}
                 theme={theme}
                 tier={tier}
                 wedding={wedding}
               />
             );
-          }
-          if (scene.id === "invitation" && wedding) {
-            return (
+          } else if (scene.id === "invitation" && wedding) {
+            node = (
               <InvitationScene
-                key={scene.id}
                 scene={scene}
                 wedding={wedding}
                 theme={theme}
                 tier={tier}
               />
             );
-          }
-          if (scene.id === "celebrations" && wedding) {
-            return (
+          } else if (scene.id === "celebrations" && wedding) {
+            node = (
               <CelebrationsScene
-                key={scene.id}
                 scene={scene}
                 wedding={wedding}
                 theme={theme}
@@ -168,15 +167,15 @@ export function SceneStage({
                 slug={slug}
               />
             );
+          } else {
+            node = (
+              <Scene scene={scene} index={index} tier={tier} wedding={wedding} />
+            );
           }
           return (
-            <Scene
-              key={scene.id}
-              scene={scene}
-              index={index}
-              tier={tier}
-              wedding={wedding}
-            />
+            <LazySceneGate key={scene.id} eager={eager}>
+              {node}
+            </LazySceneGate>
           );
         })}
       </div>

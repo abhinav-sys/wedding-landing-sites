@@ -103,7 +103,7 @@ export function EventsSection() {
               {featured && (
                 <div className="relative h-[120px] overflow-hidden xl:float-left xl:h-full xl:min-h-[220px] xl:w-[55%]">
                   <Image
-                    src="/templates/royal-temple/scenes/scene-mandap-clean.jpg"
+                    src="/templates/royal-temple/scenes/s5-courtyard-m-1080w.avif"
                     alt=""
                     fill
                     unoptimized

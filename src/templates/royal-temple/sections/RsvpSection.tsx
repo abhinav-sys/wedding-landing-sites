@@ -25,7 +25,7 @@ export function RsvpSection() {
     <section data-section="rsvp" className="relative pb-16" id="rsvp">
       <div className="relative h-[260px] overflow-hidden">
         <Image
-          src="/templates/royal-temple/scenes/scene-pond-clean.jpg"
+          src="/templates/royal-temple/scenes/s6-lotus-pond-m-1080w.avif"
           alt=""
           fill
           unoptimized

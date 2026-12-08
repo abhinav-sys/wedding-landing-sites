@@ -17,7 +17,7 @@ export function FooterSection() {
     <footer data-section="footer" className="relative overflow-hidden text-center text-[#FFF2D6]">
       <div className="relative h-[320px] xl:h-[420px]">
         <Image
-          src="/templates/royal-temple/scenes/scene-intro-clean.jpg"
+          src="/templates/royal-temple/scenes/s0-night-m-1080w.avif"
           alt=""
           fill
           unoptimized

@@ -90,10 +90,7 @@ Blessing background re-uses `s4-garden-pavilion` with CSS `filter: blur(5px)` �
 |---|---|---|---|
 | `layers/motif-kalash.png` | design pack `docs/design/royal-temple-v2/art/` | Kalash original | Motif for loader/countdown/footer |
 | `layers/motif-floral-corner.png` | design pack | Kalash original | Story arch corners |
-| `scenes/blessing-arch-bg.jpg` | design pack | Kalash original | M02 blessing backdrop (InvitationScene still uses jharokha) |
-| `scenes/scene-intro-clean.jpg` | design pack | Kalash original | Footer night crop |
-| `scenes/scene-mandap-clean.jpg` | design pack | Kalash original | Featured event band |
-| `scenes/scene-pond-clean.jpg` | design pack | Kalash original | RSVP art band |
+| (design-pack JPGs not shipped) | kept only under `docs/design/royal-temple-v2/art/` | — | Footer/RSVP/events use existing AVIF plates for weight |
 | `layers/garland-left/right` | **missing** | — | CSS `.rt-garland` fallback |
 | `layers/seam-mist-1/2`, `seam-marigold-strip` | **missing** | — | CSS seam gradients in `Seam.tsx` |
 | `layers/diya-sprites`, `petal-sprites` | **missing** | — | CSS circles in `AmbientRise` |

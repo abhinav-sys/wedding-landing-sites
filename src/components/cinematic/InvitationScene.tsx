@@ -187,7 +187,7 @@ export function InvitationScene({
             fill
             sizes="100vw"
             style={{ objectFit: "cover" }}
-            priority
+            loading="lazy"
           />
         </div>
       )}
@@ -338,7 +338,7 @@ export function InvitationScene({
             fill
             sizes="100vw"
             style={{ objectFit: "cover" }}
-            priority
+            loading="lazy"
           />
         </div>
       )}
