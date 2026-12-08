@@ -1,0 +1,117 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Kalash · landing</title><link rel="stylesheet" href="assets/kalash.css"></head>
+<body>
+<style>
+.hero{position:relative;background:radial-gradient(120% 80% at 70% 10%,#7A1F2B 0%,#4A0E1E 55%,#2E0813 100%);color:var(--on-dark);overflow:hidden}
+.hero .jaali{position:absolute;inset:0;opacity:.9}
+.hero-in{position:relative;display:grid;gap:40px;padding-top:56px;padding-bottom:64px}
+@media(min-width:1024px){.hero-in{grid-template-columns:1.05fr .95fr;align-items:center;padding-top:96px;padding-bottom:120px}}
+.hero .h1{color:#FFF2D6}.hero .h1 em{font-style:italic;font-weight:500;color:var(--gold-light)}
+.hero .lead{color:rgba(255,242,214,.82)}
+.phones{position:relative;height:560px;display:flex;justify-content:center}
+.phones .phone{position:absolute}
+.phones .p1{z-index:2;transform:translateX(30px)}.phones .p2{transform:translateX(-96px) translateY(40px) rotate(-6deg) scale(.86);opacity:.95}
+@media(max-width:1023px){.phones{height:520px}.phones .phone{width:250px}.phones .p1{transform:translateX(34px)}.phones .p2{transform:translateX(-70px) translateY(36px) rotate(-6deg) scale(.82)}}
+.livepill{position:absolute;z-index:4;bottom:24px;left:50%;transform:translateX(-50%);background:rgba(255,246,229,.95);color:var(--maroon-deep);border-radius:999px;padding:10px 16px;font-size:13px;font-weight:600;display:flex;gap:8px;align-items:center;box-shadow:var(--sh-lift);white-space:nowrap}
+.dot{width:8px;height:8px;border-radius:50%;background:#2F9E44;box-shadow:0 0 0 4px rgba(47,158,68,.18)}
+.trust{display:flex;gap:22px;flex-wrap:wrap;margin-top:28px;font-size:13px;color:rgba(255,242,214,.75)}
+.trust b{color:var(--gold-light);font-family:var(--display);font-size:22px;display:block;font-weight:600}
+.steps .n{font-family:var(--display);font-size:54px;color:var(--gold);line-height:1;font-style:italic}
+.show{display:grid;grid-auto-flow:column;grid-auto-columns:62%;gap:14px;overflow:hidden;padding:4px 20px 24px;margin:0 -20px}
+@media(min-width:1024px){.show{grid-auto-columns:unset;grid-auto-flow:row;grid-template-columns:repeat(5,1fr);gap:20px;margin:0;padding:0}}
+.tcard{border-radius:24px;overflow:hidden;box-shadow:var(--sh-card);border:1px solid rgba(184,128,26,.3);background:var(--card)}
+.tcard .meta{padding:12px 14px;display:flex;justify-content:space-between;align-items:center}
+.tcard .meta b{font-family:var(--display);font-size:19px;color:var(--maroon-deep);font-weight:600}
+.feat{display:grid;grid-template-columns:1fr 1fr;gap:12px}@media(min-width:1024px){.feat{grid-template-columns:repeat(3,1fr);gap:20px}}
+.feat .card{padding:18px}.feat .ic{width:42px;height:42px;border-radius:14px;background:linear-gradient(180deg,#FBE3DC,#F9DCC6);display:flex;align-items:center;justify-content:center;color:var(--maroon);margin-bottom:12px}
+.feat h4{font-family:var(--display);font-size:20px;color:var(--maroon-deep);font-weight:600;line-height:1.1}
+.price{position:relative;max-width:520px;margin:0 auto;background:linear-gradient(180deg,#FFF9EE,#FFF3DC);border:1.5px solid var(--gold);border-radius:32px;padding:36px 26px;box-shadow:var(--sh-lift);text-align:center;overflow:hidden}
+.price .amt{font-family:var(--display);font-size:84px;font-weight:600;color:var(--maroon-deep);line-height:1}
+.price ul{list-style:none;text-align:left;display:grid;gap:10px;margin:22px 0 26px}
+.price li{display:flex;gap:10px;font-size:14.5px}.price li svg{color:#2F6B2A;flex:none;margin-top:2px}
+@media(min-width:1024px){.price ul{grid-template-columns:1fr 1fr}}
+.quote{padding:24px}.quote p{font-family:var(--display);font-style:italic;font-size:21px;line-height:1.3;color:var(--maroon-deep)}
+.ph{display:inline-block;font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);border:1px dashed rgba(107,74,69,.5);border-radius:6px;padding:2px 6px}
+.faq details{border-bottom:var(--hair);padding:18px 0}.faq summary{list-style:none;display:flex;justify-content:space-between;font-family:var(--display);font-size:21px;color:var(--maroon-deep);font-weight:600}
+.faq summary:after{content:"+";color:var(--gold);font-size:26px;line-height:1}.faq details[open] summary:after{content:"–"}
+.faq p{margin-top:10px;color:var(--muted)}
+.cta-band{background:linear-gradient(120deg,#E8731C,#F29A1F 45%,#F2C45A);border-radius:32px;padding:40px 24px;text-align:center;position:relative;overflow:hidden}
+</style>
+<div data-nav></div>
+<section class="hero"><div class="jaali" style="opacity:.6"></div><div class="wrap hero-in">
+ <div>
+  <div class="eyebrow light">Animated wedding websites · Made in India</div>
+  <h1 class="h1" style="margin-top:18px">Your invitation,<br>as grand as <em>the&nbsp;wedding.</em></h1>
+  <p class="lead" style="margin-top:18px">Cinematic, scroll-animated invites with RSVPs, events, maps and personalised WhatsApp links for every guest. Ready in 10 minutes.</p>
+  <div class="row wrapf" style="margin-top:28px"><a class="btn btn-gold">Create your invite — ₹999</a><a class="btn btn-ghost light"><i data-i="eye"></i>See a live invite</a></div>
+  <div class="trust"><div><b>14</b>art-directed templates</div><div><b>10 min</b>to publish</div><div><b>∞</b>guests &amp; RSVPs</div></div>
+ </div>
+ <div class="phones">
+  <div class="phone p2"><div class="screen" data-poster="rajasthani-palace" data-size="lg"></div></div>
+  <div class="phone p1"><div class="screen" data-poster="royal-temple" data-size="lg" data-city="Udaipur"></div></div>
+  <div class="livepill"><span class="dot"></span>Live preview · scroll it on your phone</div>
+ </div>
+</div></section>
+
+<section class="section"><div class="wrap">
+ <div class="center"><div class="eyebrow">How it works</div><h2 class="h2" style="margin-top:12px">Three steps. No designer needed.</h2></div>
+ <div class="grid g3 steps" style="margin-top:40px">
+  <div class="card pad"><div class="n">i.</div><h3 class="h3" style="margin-top:10px">Pick a template</h3><p class="muted" style="margin-top:8px">Fourteen hand-illustrated worlds, from temple gates to Goa sunsets. Preview each one live.</p></div>
+  <div class="card pad"><div class="n">ii.</div><h3 class="h3" style="margin-top:10px">Add your story</h3><p class="muted" style="margin-top:8px">Names, events, venues, family, photos and music. Watch your invite update as you type.</p></div>
+  <div class="card pad"><div class="n">iii.</div><h3 class="h3" style="margin-top:10px">Share &amp; track</h3><p class="muted" style="margin-top:8px">Pay ₹999 once, publish, send personal WhatsApp links and watch RSVPs arrive.</p></div>
+ </div>
+</div></section>
+
+<section class="section" style="background:var(--parchment);padding-top:72px"><div class="wrap">
+ <div class="row between wrapf" style="align-items:end"><div><div class="eyebrow">The collection</div><h2 class="h2" style="margin-top:12px">Worlds, not templates.</h2></div><a class="btn btn-ghost btn-sm">View all 14 templates →</a></div>
+ <div class="show" style="margin-top:32px">
+  <div class="tcard"><div data-poster="royal-temple"></div><div class="meta"><b>Royal Temple</b><span class="small muted">Hindu</span></div></div><div class="tcard"><div data-poster="rajasthani-palace"></div><div class="meta"><b>Haveli at Dusk</b><span class="small muted">Rajasthani</span></div></div><div class="tcard"><div data-poster="kerala-temple"></div><div class="meta"><b>Gopuram Festival</b><span class="small muted">Kerala</span></div></div><div class="tcard"><div data-poster="mughal-marble"></div><div class="meta"><b>Mughal Garden</b><span class="small muted">Mughal</span></div></div><div class="tcard"><div data-poster="night-sangeet"></div><div class="meta"><b>Night Sangeet</b><span class="small muted">Sangeet</span></div></div>
+ </div>
+</div></section>
+
+<section class="section"><div class="wrap">
+ <div class="center"><div class="eyebrow">Everything included</div><h2 class="h2" style="margin-top:12px">Built for Indian weddings.</h2></div>
+ <div class="feat" style="margin-top:36px">
+  <div class="card"><div class="ic"><i data-i="wa"></i></div><h4>Personal WhatsApp links</h4><p class="small muted" style="margin-top:6px">“Dear Sharma family” — every guest gets their own.</p></div>
+  <div class="card"><div class="ic"><i data-i="users"></i></div><h4>RSVP per event</h4><p class="small muted" style="margin-top:6px">Haldi, Sangeet, Pheras — headcounts by event.</p></div>
+  <div class="card"><div class="ic"><i data-i="chart"></i></div><h4>Views &amp; insights</h4><p class="small muted" style="margin-top:6px">See who opened, when, and who still owes an RSVP.</p></div>
+  <div class="card"><div class="ic"><i data-i="qr"></i></div><h4>QR for print cards</h4><p class="small muted" style="margin-top:6px">Pair the website with your printed card.</p></div>
+  <div class="card"><div class="ic"><i data-i="eye"></i></div><h4>Hindi + English</h4><p class="small muted" style="margin-top:6px">Bilingual names, blessings and event titles.</p></div>
+  <div class="card"><div class="ic"><i data-i="lock"></i></div><h4>Private by default</h4><p class="small muted" style="margin-top:6px">Hidden from Google, optional passcode.</p></div>
+ </div>
+</div></section>
+
+<section class="section" style="background:linear-gradient(180deg,var(--blush),var(--cream))" id="pricing"><div class="wrap">
+ <div class="center" style="margin-bottom:32px"><div class="eyebrow">Pricing</div><h2 class="h2" style="margin-top:12px">One price. Everything.</h2></div>
+ <div class="price"><div style="position:absolute;right:-30px;top:-30px" data-m="mandala,180,#B8801A,.22"></div>
+  <div class="eyebrow">Per wedding · one-time</div>
+  <div class="amt" style="margin:10px 0 8px">₹999</div><div class="small muted">One-time payment · no subscription</div>
+  <ul><li><i data-i="check"></i>All 14 templates & switching</li><li><i data-i="check"></i>Unlimited guests & RSVPs</li><li><i data-i="check"></i>Personal WhatsApp links</li><li><i data-i="check"></i>Events, maps & travel</li><li><i data-i="check"></i>Photo gallery & music</li><li><i data-i="check"></i>QR code + insights</li><li><i data-i="check"></i>Hindi + English</li><li><i data-i="check"></i>7-day refund if not published</li></ul>
+  <a class="btn btn-primary" style="width:100%">Start free — pay when you publish</a>
+  <div class="small muted" style="margin-top:10px">Design everything free. Pay only to go live.</div>
+ </div>
+</div></section>
+
+<section class="section"><div class="wrap">
+ <div class="center"><div class="eyebrow">Love notes</div><h2 class="h2" style="margin-top:12px">From our couples</h2></div>
+ <div class="grid g3" style="margin-top:36px">
+  <div class="card quote"><span class="ph">Placeholder</span><p style="margin-top:12px">“Real couple testimonial goes here — 1–2 sentences about guests’ reactions.”</p><div class="row" style="margin-top:16px"><span class="av">—</span><div class="small"><b>Couple name</b><div class="muted">City · Template</div></div></div></div>
+  <div class="card quote"><span class="ph">Placeholder</span><p style="margin-top:12px">“Second testimonial — about how easy RSVPs and WhatsApp links were.”</p><div class="row" style="margin-top:16px"><span class="av">—</span><div class="small"><b>Couple name</b><div class="muted">City · Template</div></div></div></div>
+  <div class="card quote"><span class="ph">Placeholder</span><p style="margin-top:12px">“Third testimonial — about the design and the families’ response.”</p><div class="row" style="margin-top:16px"><span class="av">—</span><div class="small"><b>Couple name</b><div class="muted">City · Template</div></div></div></div>
+ </div>
+</div></section>
+
+<section class="section" style="padding-top:24px"><div class="wrap" style="max-width:860px">
+ <div class="center"><div class="eyebrow">FAQ</div><h2 class="h2" style="margin-top:12px">Questions, answered</h2></div>
+ <div class="faq" style="margin-top:24px">
+  <details open><summary>Can I try before I pay?</summary><p>Yes. Pick a template and fill everything in for free. You pay ₹999 only when you publish.</p></details>
+  <details><summary>Can guests RSVP without an app?</summary></details>
+  <details><summary>Can I change the template later?</summary></details>
+  <details><summary>Is my invite visible on Google?</summary></details>
+  <details><summary>How do I pay?</summary></details>
+  <details><summary>What is your refund policy?</summary></details>
+ </div>
+</div></section>
+
+<section style="padding:0 0 72px"><div class="wrap"><div class="cta-band"><div style="position:absolute;left:-40px;bottom:-40px" data-m="mandala,200,#4A0E1E,.18"></div><h2 class="h2" style="position:relative">Begin with a blessing.</h2><p style="margin:10px auto 22px;max-width:40ch;color:#4A0E1E;position:relative">Design free in minutes. Publish when it feels perfect.</p><a class="btn btn-primary" style="position:relative">Create your invite</a></div></div></section>
+<div data-footer></div>
+<script src="assets/templates.js"></script><script src="assets/shell.js"></script><script src="assets/motifs.js"></script></body></html>

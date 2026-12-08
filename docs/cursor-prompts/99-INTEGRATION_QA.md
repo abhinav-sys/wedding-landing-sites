@@ -48,3 +48,14 @@ Other files you may open in the repo: `docs/cursor-prompts/ART_ASSET_LIST.md`, `
 6. Before finishing: `npm run typecheck`, `npm run lint`, `npm test`, `npm run build` must pass (build may need Node 22 for the Cloudflare step only — plain `next build` works on Node 21). Write `docs/track-reports/<track>.md` (what changed, how verified, open issues, screenshots paths).
 7. Mobile-first: design and test 390x844 first, then 1440x900. Touch targets ≥ 44x44 px. Inputs ≥ 16 px font. Safe-area insets respected (`env(safe-area-inset-*)`).
 8. Never leave debug UI, `console.log`, TODO-less placeholders, or the Next dev badge in screenshots (take screenshots from a production build: `npm run qa:prod`, port from `KALASH_PORT`).
+### 99 round-2 checks
+- Screenshot every page at 390x844 and 1440x900 and compare with `docs/design/pages/<page>/`; list deviations in `docs/reviews/integration-REPORT.md`.
+- Referral gate: logged-out → no referral UI on `/`, `/templates`, `/about`, header, footer; `/dashboard/referrals` → `/login`. Unpaid demo user → no "Refer" nav/card, `/dashboard/referrals` → `/dashboard`, `POST /api/referral/payout` → 403. Paid user → card + page visible. `/?ref=TEST` still sets the cookie silently.
+- Templates: `/templates` shows ≥14 cards; every `/demo/<id>` renders without console errors and passes qa:shots (no dark gaps).
+
+---
+## ROUND 2 ADDENDUM (overrides anything above where it conflicts)
+- **Design direction:** `docs/design/pages/README.md` + `docs/design/pages/<page>/<page>-{mobile,desktop}.jpg` (HTML in `docs/design/pages/_html/`). Match layout, hierarchy, tokens, type and component style for every page you own; pages without a mockup are designed in code to the same visual language (README §Visual language). Real copy/data, never reword legal text.
+- **Tool-agnostic:** this prompt runs in Cursor *or* Google Antigravity (see `docs/cursor-prompts/00-MASTER_PROMPT.md` → Who runs what). "Cursor agent" means "your IDE agent". Ignore the Figma link (out of quota).
+- **Review gate (mandatory last step):** write `docs/reviews/<track>-REPORT.md` using `docs/reviews/README.md`, with screenshots of each built page at 390x844 and 1440x900 in `docs/reviews/shots/<track>/`, and typecheck/lint/test/build results. Then stop — do not merge, do not push.
+

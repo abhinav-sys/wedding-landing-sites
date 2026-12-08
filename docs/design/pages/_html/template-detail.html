@@ -1,0 +1,66 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Kalash · template-detail</title><link rel="stylesheet" href="assets/kalash.css"></head>
+<body>
+<style>
+.dt{display:grid;gap:28px;padding:28px 0 56px}
+@media(min-width:1024px){.dt{grid-template-columns:1.1fr .9fr;gap:64px;padding:56px 0 96px;align-items:start}}
+.stage{position:relative;border-radius:32px;background:radial-gradient(80% 70% at 50% 30%,#7A1F2B,#2E0813);padding:30px 0 24px;display:flex;flex-direction:column;align-items:center;overflow:hidden;border:1px solid rgba(242,196,90,.3)}
+.seg{display:inline-flex;background:rgba(255,242,214,.1);border:1px solid rgba(242,196,90,.3);border-radius:999px;padding:4px;gap:4px;margin-bottom:22px;position:relative}
+.seg a{height:34px;padding:0 14px;border-radius:999px;display:flex;gap:6px;align-items:center;color:rgba(255,242,214,.75);font-size:13px}.seg a.on{background:#FFF2D6;color:var(--maroon-deep)}
+.stage .phone{width:290px}
+.tryname{margin-top:22px;display:flex;gap:8px;background:rgba(255,246,229,.96);border-radius:999px;padding:6px 6px 6px 18px;align-items:center;width:min(92%,420px);position:relative}
+.tryname span{flex:1;font-size:14px;color:var(--ink)}
+.spec{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:18px}
+.spec>div{padding:14px;border-radius:16px;background:var(--card);border:var(--hair)}
+.sw2{display:flex;gap:6px;margin-top:6px}.sw2 i{width:26px;height:26px;border-radius:50%;border:2px solid #fff;box-shadow:0 0 0 1px rgba(184,128,26,.4)}
+.scenes{display:grid;grid-auto-flow:column;grid-auto-columns:38%;gap:12px;overflow:hidden}
+@media(min-width:1024px){.scenes{grid-auto-columns:unset;grid-auto-flow:row;grid-template-columns:repeat(6,1fr);gap:18px}}
+.scene{border-radius:20px;overflow:hidden;aspect-ratio:9/16;background-size:cover;background-position:center;position:relative;box-shadow:var(--sh-card)}
+.scene b{position:absolute;left:10px;bottom:10px;right:10px;font-family:var(--label);font-size:9.5px;letter-spacing:.2em;color:#FFF2D6;text-transform:uppercase;text-shadow:0 1px 6px rgba(0,0,0,.5)}
+.incl{list-style:none;display:grid;gap:10px;margin-top:16px}.incl li{display:flex;gap:10px;font-size:14.5px}.incl svg{color:#2F6B2A;flex:none}
+.sticky-cta{position:fixed;left:12px;right:12px;bottom:12px;z-index:30;display:flex;gap:10px;align-items:center;justify-content:space-between;background:rgba(255,249,238,.97);border:var(--hair-strong);border-radius:20px;padding:10px 10px 10px 16px;box-shadow:var(--sh-lift)}
+</style>
+<div data-nav></div>
+<div class="wrap"><div class="small muted" style="padding-top:18px">Templates <span style="color:var(--gold)">/</span> Royal Temple</div>
+<div class="dt">
+ <div class="stage"><div class="jaali" style="position:absolute;inset:0;opacity:.5"></div>
+  <div class="seg"><a class="on"><i data-i="phone"></i>Mobile</a><a><i data-i="desk"></i>Desktop</a><a>▶ Auto-scroll</a></div>
+  <div class="phone" style="position:relative"><div class="screen" data-poster="royal-temple" data-size="lg" data-city="Udaipur"></div></div>
+  <div class="tryname"><span>Ananya &amp; Vihaan</span><a class="btn btn-primary btn-sm">Try your names</a></div>
+ </div>
+ <div>
+  <div class="row wrapf"><span class="badge" style="background:#4A0E1E;color:#F2C45A">Most loved</span><span class="badge b-draft">Hindu · North Indian</span></div>
+  <h1 class="h1" style="margin-top:14px;font-size:clamp(46px,5vw,72px)">Royal Temple</h1>
+  <p class="hi" style="font-size:20px;margin-top:6px">शुभ विवाह · मंदिर द्वार</p>
+  <p class="lead" style="margin-top:14px">Temple gates part at dawn. Marigold garlands sway, bells ring, and your story unfolds through the mandap, the garden and the lotus pond — every scene animated as guests scroll.</p>
+  <div class="spec">
+   <div><div class="label">Palette</div><div class="sw2"><i style="background:#4A0E1E"></i><i style="background:#B8801A"></i><i style="background:#F29A1F"></i><i style="background:#FFF6E5"></i></div></div>
+   <div><div class="label">Typography</div><div style="font-family:var(--display);font-size:20px;color:var(--maroon-deep);line-height:1.1">Cormorant</div><div style="font-family:var(--label);font-size:11px;letter-spacing:.2em">CINZEL</div></div>
+   <div><div class="label">Scenes</div><div class="kpi" style="font-size:30px">9</div></div>
+   <div><div class="label">Transition</div><div class="small">Gate-parting reveal, scallop seams</div></div>
+  </div>
+  <ul class="incl"><li><i data-i="check"></i>Events with arch frames, maps &amp; dress code</li><li><i data-i="check"></i>Per-event RSVP with headcount</li><li><i data-i="check"></i>Family, story timeline &amp; gallery</li><li><i data-i="check"></i>Optional shehnai music (guest opt-in)</li></ul>
+  <div class="row wrapf hide-m-flex" style="margin-top:24px"><a class="btn btn-primary">Use this template — ₹999</a><a class="btn btn-ghost">Open full demo ↗</a></div>
+  <p class="small muted hide-m" style="margin-top:10px">Free to design. Pay only when you publish.</p>
+ </div>
+</div>
+<div class="eyebrow">Inside this template</div><h2 class="h3" style="margin:8px 0 18px">Nine illustrated scenes</h2>
+<div class="scenes">
+ <div class="scene" style="background-image:url(assets/clean_intro.jpg)"><b>Arrival</b></div>
+ <div class="scene" style="background-image:url(assets/clean_approach.jpg)"><b>The approach</b></div>
+ <div class="scene" style="background-image:url(assets/clean_mandap.jpg)"><b>Mandap</b></div>
+ <div class="scene" style="background-image:url(assets/clean_garden.jpg)"><b>Garden · story</b></div>
+ <div class="scene" style="background-image:url(assets/clean_pond.jpg)"><b>Lotus pond · RSVP</b></div>
+ <div class="scene" style="background-image:url(assets/art_blessing.jpg)"><b>Blessing</b></div>
+</div>
+<div class="row between" style="margin:56px 0 18px"><h2 class="h3">You may also like</h2><a class="small" style="color:var(--maroon);font-weight:600">All templates →</a></div>
+<div class="grid" style="grid-template-columns:repeat(2,1fr)" id="alt">
+ <div class="tcard" style="border-radius:20px;overflow:hidden;border:var(--hair)"><div data-poster="kerala-temple"></div></div>
+ <div class="tcard" style="border-radius:20px;overflow:hidden;border:var(--hair)"><div data-poster="mughal-marble"></div></div>
+ <div class="tcard hide-m" style="border-radius:20px;overflow:hidden;border:var(--hair)"><div data-poster="south-indian-mandap"></div></div>
+ <div class="tcard hide-m" style="border-radius:20px;overflow:hidden;border:var(--hair)"><div data-poster="lotus-pond"></div></div>
+</div><div style="height:110px"></div>
+</div>
+<style>@media(min-width:1024px){#alt{grid-template-columns:repeat(4,1fr)!important}}</style>
+<div class="sticky-cta hide-d"><div><div style="font-family:var(--display);font-size:22px;font-weight:600;color:var(--maroon-deep);line-height:1">₹999</div><div class="small muted">one-time · free to design</div></div><a class="btn btn-primary">Use this template</a></div>
+<div data-footer></div>
+<script src="assets/templates.js"></script><script src="assets/shell.js"></script><script src="assets/motifs.js"></script></body></html>

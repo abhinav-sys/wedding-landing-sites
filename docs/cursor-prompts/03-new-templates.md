@@ -160,3 +160,33 @@ Sections are `min-height: 100svh` "pages" with one focal idea (exceptions: event
 
 ### Performance budgets (hard acceptance)
 First load ≤ **1.2 MB** transferred on 390x844 cold cache (HTML+CSS+JS+fonts+images before any scroll), full journey ≤ **2.5 MB**, requests ≤ 60 first load, LCP ≤ 2.5 s (Slow 4G emulation), CLS ≤ 0.05, no long task > 200 ms during scroll. JS: dynamic-import GSAP/ScrollTrigger/Lenis/tsparticles only on the invite route, never on marketing pages. Audio is never fetched before the user consents (preload="none").
+### 03 ROUND 2: ship 14 templates (supersedes "two pilots + fallbacks")
+Scope change: every non-royal template must be a **fully art-directed skin** on the engine — no clean fallbacks left at the end. Keep existing ids (URLs/demos depend on them) and add 6 new ones.
+**Ownership addition:** append-only edits to `TEMPLATE_IDS` in `src/lib/schema.ts` and to `src/templates/registry.ts` to add the 6 new ids (no other schema changes); `src/templates/<new ids>/**`, `public/templates/<new ids>/**`, demo seed entries for the new ids in the demo-seed file (if it lives in the store, raise a change request instead).
+Gallery cards must look like `docs/design/pages/templates/` (poster, name, region tag, 4 swatches, font pair).
+
+| id | Name | Palette (bg · accent · highlight · paper) | Display + label fonts | Motif set | Section transition |
+|---|---|---|---|---|---|
+| royal-temple | Royal Temple (track 01, bespoke) | #4A0E1E · #B8801A · #F29A1F · #FFF6E5 | Cormorant Garamond + Cinzel | kalash, bells, marigold garlands | gate-parting reveal, scallop seams |
+| rajasthani-palace | Haveli at Dusk | #2B1A5C · #E07A5F · #F2C45A · #FBE3DC | Rozha One + Marcellus | jharokha, chhatri, lanterns | jharokha window wipe (clip-path) |
+| kerala-temple | Gopuram Festival | #F7F0DC · #C9A227 · #2F5D3A · #7A1F2B | Lora + Marcellus SC | kasavu border, nilavilakku lamps, tiered roofs | kasavu border slide + lamp glow |
+| south-indian-mandap (new) | Kalyana Mandapam | #E3A018 · #3E7B27 · #A32638 · #FFF4D6 | Yeseva One + Mukta | banana-leaf pillars, thoranam, kolam | thoranam garland drop |
+| punjabi-phulkari (new) | Phulkari Baaraat | #C2185B · #F57C00 · #FFC107 · #FFF1E6 | Yatra One + Poppins | phulkari geometric embroidery, dhol, kalire | embroidery stitch-in (SVG stroke draw) |
+| anand-karaj | Anand Karaj | #F6EEDB · #E8731C · #1F3A6B · #B8801A | Cormorant Garamond + Mukta | gurdwara domes (no religious symbols as decoration), saffron canopy | canopy unfurl |
+| bengali-alpana (new) | Shubho Bibaho | #B71C1C · #FFFFFF · #F2C45A · #FFF8F0 | EB Garamond + Tiro Bangla | alpana, shola topor, conch | alpana radial bloom draw |
+| mughal-marble | Mughal Garden | #F4F1EA · #1F5E4B · #B8801A · #C9D8CF | Cinzel Decorative + Cormorant Garamond | domes, cypress, charbagh channels, pietra-dura florals | water-channel reveal |
+| lotus-pond | Lotus Pond | #0F6E7A · #F9DCC6 · #D9788A · #E9F3EF | Cormorant Garamond + Jost | lotus, ripples, koi | ripple dissolve |
+| peacock-garden | Peacock Garden | #0B4F5C · #1B8A6B · #F2C45A · #EAF4EC | Playfair Display + Jost | peacock feathers, garden arches | feather-fan open |
+| minimal-floral | Minimal Ivory | #FAF7F0 · #2B2B2B · #C8B68E · #FFFFFF | Italiana + Jost | hairline arch, single stem florals | hairline draw + soft fade |
+| beach-destination (new) | Goa Sunset | #0F6E7A · #EBD9B4 · #F28C6B · #FFF7EC | Playfair Display + Jost | palms, waves, shells, sun disc | tide wipe (wave mask) |
+| night-sangeet (new) | Night Sangeet | #140F3F · #2A1A4E · #F29A1F · #F2C45A | Marcellus + Jost | fairy-light strings, dholki, mehndi vines | twinkle-in + spotlight |
+| modern-monochrome (new) | Modern Mono | #111111 · #FFFFFF · #A32638 · #E9E4DC | Bodoni Moda + Inter | oversized type, rules, one crimson accent | kinetic type slide, hard cuts |
+
+Per skin: `tokens` (palette above + fonts via `next/font/google`, subset latin + needed script), `journey` order and frame shape, ambient sprite kind, motion values, `meta.previewCard` poster. Art: SVG/CSS-first (posters in `docs/design/pages/_html/assets/templates.js` show the intended silhouettes); raster art only where listed in ART_ASSET_LIST §C, with gradient/SVG fallbacks so every skin ships complete without new art. Fonts load only on that template's routes. Each skin passes qa:shots + qa:weight budgets.
+
+---
+## ROUND 2 ADDENDUM (overrides anything above where it conflicts)
+- **Design direction:** `docs/design/pages/README.md` + `docs/design/pages/<page>/<page>-{mobile,desktop}.jpg` (HTML in `docs/design/pages/_html/`). Match layout, hierarchy, tokens, type and component style for every page you own; pages without a mockup are designed in code to the same visual language (README §Visual language). Real copy/data, never reword legal text.
+- **Tool-agnostic:** this prompt runs in Cursor *or* Google Antigravity (see `docs/cursor-prompts/00-MASTER_PROMPT.md` → Who runs what). "Cursor agent" means "your IDE agent". Ignore the Figma link (out of quota).
+- **Review gate (mandatory last step):** write `docs/reviews/<track>-REPORT.md` using `docs/reviews/README.md`, with screenshots of each built page at 390x844 and 1440x900 in `docs/reviews/shots/<track>/`, and typecheck/lint/test/build results. Then stop — do not merge, do not push.
+

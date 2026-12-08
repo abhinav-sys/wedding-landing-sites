@@ -61,3 +61,19 @@ Only CSS/SVG: palette, divider ornament, frame shape, ambient kind (SVG dots). F
 2. Place sources in `art-src/<template>/` (git-ignored if > 5 MB; keep prompts in `ASSETS.md`).
 3. `npm run art:build` (royal-temple) / `node scripts/optimize-art.mjs --template <id>` (new templates, added by track 03).
 4. Check the file's bytes against the budget; reject anything over budget and regenerate smaller/simpler.
+
+## §C — Round 2 art for the 14-template set (original/generated only; SVG first)
+Per new or upgraded template: hero scene (mobile 780x1688 + desktop 2880x1620), 3 seam strips (1440x160 SVG), event frame (SVG), ambient sprite (SVG, ≤4 KB), poster card (600x1067).
+- rajasthani-palace: haveli façade at dusk, jharokha frame, hanging lanterns.
+- kerala-temple: tiered temple roof silhouette, kasavu gold border strip, nilavilakku lamp sprite.
+- south-indian-mandap: mandap with banana-leaf pillars, thoranam mango-leaf garland, kolam corner.
+- punjabi-phulkari: phulkari repeat tile (SVG pattern), dhol icon, kalire sprite.
+- anand-karaj: white domes + saffron canopy; no religious symbols used as decoration.
+- bengali-alpana: alpana mandala (SVG stroke), shola topor illustration, conch sprite.
+- mughal-marble: marble dome + cypress pair, charbagh channel, pietra-dura floral border.
+- lotus-pond / peacock-garden: reuse current art; add desktop variants + feather/lotus sprites.
+- minimal-floral: hairline arch + single-stem florals (SVG only).
+- beach-destination: sunset sea with wave layers (SVG), palm silhouette, shell sprite.
+- night-sangeet: fairy-light string (SVG), dholki, mehndi vine border.
+- modern-monochrome: none (type only).
+

@@ -151,3 +151,32 @@ Sections are `min-height: 100svh` "pages" with one focal idea (exceptions: event
 
 ### Performance budgets (hard acceptance)
 First load ≤ **1.2 MB** transferred on 390x844 cold cache (HTML+CSS+JS+fonts+images before any scroll), full journey ≤ **2.5 MB**, requests ≤ 60 first load, LCP ≤ 2.5 s (Slow 4G emulation), CLS ≤ 0.05, no long task > 200 ms during scroll. JS: dynamic-import GSAP/ScrollTrigger/Lenis/tsparticles only on the invite route, never on marketing pages. Audio is never fetched before the user consents (preload="none").
+### 04 page targets (match these)
+| Route | Match |
+|---|---|
+| `/login` | `docs/design/pages/login/` — split art/form, Google first, magic link |
+| `/dashboard/new` | `docs/design/pages/onboarding/` — stepper, live preview, bottom bar on mobile |
+| `/dashboard` | `docs/design/pages/dashboard/` (paid) and `dashboard-unpaid/` (no paid wedding) |
+| `/dashboard/[id]` | `docs/design/pages/editor/` — rail + form panel + live preview; mobile Preview pill |
+| `/dashboard/[id]/rsvps` + guest list | `docs/design/pages/guests/` |
+| `/dashboard/referrals` | `docs/design/pages/referrals/` |
+| pay step (UI shell only) | `docs/design/pages/checkout/` — do not touch payment logic/APIs |
+| `/dashboard/[id]/wall`, insights | no mockup — same shell and language |
+This **replaces** the "keep the dark Kalash console" line: the dashboard becomes the light parchment console with a maroon sidebar (desktop) and bottom tab bar (mobile).
+
+### 04 referral gating (owner: this track)
+Rule: referral UI and links are visible **only** to a logged-in user with ≥1 paid, non-refunded wedding.
+1. New `src/lib/referral-access.ts` (+ test): `export async function canUseReferrals(userId: string): Promise<boolean>` = `(await listWeddingsForUser(userId)).some(w => w.paymentStatus === "paid" && !w.refunded)`; no store/schema change.
+2. `src/app/dashboard/referrals/page.tsx`: no session → `/login`; not eligible → `redirect("/dashboard")`.
+3. `src/app/dashboard/page.tsx`: render the "Refer & earn" nav item and the indigo referral card only when eligible (today the "Referrals" btn-ghost at ~L27 shows for everyone).
+4. `/api/referral/**` (add to your ownership, incl. `payout`): 401 without session, **403 `{error:"referrals_locked"}`** when not eligible — server-side, never trust the client.
+5. `WeddingEditor.tsx` pay step "Referral code" input (~L460): remove the visible free-text field; keep silent attribution from the cookie (`readReferralCookie` in `dashboard/[id]/page.tsx`). If a cookie code exists show a read-only "Referral applied ✓" line; otherwise show nothing.
+6. Keep `src/proxy.ts` `?ref=` cookie capture, `/r/[code]` redirect and `recordReferralClick` silent and untouched. Admin ReferralAdmin unchanged.
+7. Tests: unit for `canUseReferrals`; route test for 403; Playwright: unpaid user sees no "Refer" anywhere, paid user does.
+
+---
+## ROUND 2 ADDENDUM (overrides anything above where it conflicts)
+- **Design direction:** `docs/design/pages/README.md` + `docs/design/pages/<page>/<page>-{mobile,desktop}.jpg` (HTML in `docs/design/pages/_html/`). Match layout, hierarchy, tokens, type and component style for every page you own; pages without a mockup are designed in code to the same visual language (README §Visual language). Real copy/data, never reword legal text.
+- **Tool-agnostic:** this prompt runs in Cursor *or* Google Antigravity (see `docs/cursor-prompts/00-MASTER_PROMPT.md` → Who runs what). "Cursor agent" means "your IDE agent". Ignore the Figma link (out of quota).
+- **Review gate (mandatory last step):** write `docs/reviews/<track>-REPORT.md` using `docs/reviews/README.md`, with screenshots of each built page at 390x844 and 1440x900 in `docs/reviews/shots/<track>/`, and typecheck/lint/test/build results. Then stop — do not merge, do not push.
+

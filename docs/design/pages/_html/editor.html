@@ -1,0 +1,52 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Kalash · editor</title><link rel="stylesheet" href="assets/kalash.css"></head>
+<body>
+<style>
+.ed{display:block;min-height:100vh;background:var(--parchment)}
+@media(min-width:1024px){.ed{display:grid;grid-template-columns:76px 520px 1fr;height:100vh}}
+.rail{display:none}@media(min-width:1024px){.rail{display:flex;flex-direction:column;align-items:center;gap:8px;padding:18px 0;background:linear-gradient(180deg,#4A0E1E,#2E0813)}}
+.rail a{width:52px;height:52px;border-radius:14px;display:flex;flex-direction:column;align-items:center;justify-content:center;color:rgba(255,242,214,.7);font-size:9.5px;gap:3px}.rail a.on{background:rgba(242,196,90,.18);color:#F2C45A}
+.panel{background:var(--cream);border-right:var(--hair);display:flex;flex-direction:column}
+.ptop{padding:16px 20px;border-bottom:var(--hair);display:flex;justify-content:space-between;align-items:center}
+.saved{display:flex;gap:6px;align-items:center;font-size:12.5px;color:#2F6B2A}
+.tabs{display:flex;gap:4px;padding:10px 14px;border-bottom:var(--hair);overflow:hidden}
+.tabs a{height:36px;padding:0 12px;border-radius:999px;display:flex;align-items:center;font-size:13px;color:var(--muted);white-space:nowrap}.tabs a.on{background:var(--maroon-deep);color:#F2C45A}
+.pbody{padding:20px;flex:1}
+.ev{border:var(--hair);border-radius:18px;background:var(--card);padding:14px;margin-top:12px;display:flex;gap:12px;align-items:flex-start}
+.ev .h{width:30px;color:var(--gold);cursor:grab;font-size:18px;line-height:1}
+.ev b{font-family:var(--display);font-size:20px;color:var(--maroon-deep)}
+.add{margin-top:12px;height:52px;border-radius:16px;border:1.5px dashed rgba(184,128,26,.55);display:flex;align-items:center;justify-content:center;gap:8px;color:var(--maroon);font-weight:600}
+.canvas{display:none}@media(min-width:1024px){.canvas{display:flex;flex-direction:column;align-items:center;justify-content:center;background:radial-gradient(70% 60% at 50% 40%,#FBE3DC,#F6EEDB);position:relative}}
+.ctool{position:absolute;top:18px;left:50%;transform:translateX(-50%);display:flex;gap:6px;background:#fff;border:var(--hair);border-radius:999px;padding:4px}.ctool a{height:34px;padding:0 14px;border-radius:999px;display:flex;align-items:center;gap:6px;font-size:13px;color:var(--muted)}.ctool a.on{background:var(--maroon-deep);color:#F2C45A}
+.pfab{position:fixed;right:16px;bottom:88px;z-index:20;height:52px;border-radius:999px;padding:0 18px 0 8px;display:flex;align-items:center;gap:10px;background:var(--maroon-deep);color:#FFF2D6;box-shadow:var(--sh-lift);font-weight:600;font-size:14px}
+.pfab .th{width:36px;height:36px;border-radius:50%;overflow:hidden}
+.mbar{position:fixed;left:0;right:0;bottom:0;background:var(--cream);border-top:var(--hair);padding:10px 16px;display:flex;gap:10px;z-index:20}
+@media(min-width:1024px){.pfab,.mbar{display:none}}
+</style>
+<div class="ed">
+ <nav class="rail"><span data-m="kalash,30" style="margin-bottom:12px"></span><a><i data-i="home"></i>Home</a><a class="on"><i data-i="edit"></i>Edit</a><a><i data-i="users"></i>Guests</a><a><i data-i="share"></i>Share</a><a><i data-i="chart"></i>Insights</a></nav>
+ <section class="panel">
+  <div class="ptop"><div><div class="small muted">← Ananya &amp; Vihaan</div><div style="font-family:var(--display);font-size:24px;font-weight:600;color:var(--maroon-deep);line-height:1.1">Edit invite</div></div><div style="text-align:right"><div class="saved"><i data-i="check"></i>Saved</div><div class="small muted">Step 2 of 6 · 58%</div></div></div>
+  <div class="tabs"><a>Basics</a><a class="on">Events</a><a>Family</a><a>Story &amp; photos</a><a>RSVP &amp; venue</a><a>Publish</a></div>
+  <div class="pbody">
+   <h2 class="h3">Your events</h2><p class="small muted" style="margin-top:4px">Drag to reorder. Each event gets its own RSVP and map.</p>
+   <div class="ev"><span class="h">⋮⋮</span><div style="flex:1"><div class="row between"><b>Haldi</b><span class="badge b-live">RSVP on</span></div><div class="small muted">12 Feb · 10:00 AM · Sharma Haveli, Udaipur</div><div class="row" style="gap:6px;margin-top:8px"><span class="small muted">Dress code</span><i style="width:16px;height:16px;border-radius:50%;background:#F2C45A;display:inline-block"></i><i style="width:16px;height:16px;border-radius:50%;background:#FFF6E5;border:1px solid #ddd;display:inline-block"></i></div></div></div>
+   <div class="ev" style="border:2px solid var(--maroon);box-shadow:0 0 0 4px rgba(122,31,43,.08)"><span class="h">⋮⋮</span><div style="flex:1"><div class="row between"><b>Sangeet</b><span class="badge b-live">RSVP on</span></div>
+     <div class="grid" style="grid-template-columns:1fr 1fr;gap:10px;margin-top:10px"><div><label class="label">Date</label><div class="input" style="height:44px;display:flex;align-items:center;font-size:14px">13 Feb 2027</div></div><div><label class="label">Time</label><div class="input" style="height:44px;display:flex;align-items:center;font-size:14px">7:30 PM</div></div><div style="grid-column:1/-1"><label class="label">Venue</label><div class="input" style="height:44px;display:flex;align-items:center;font-size:14px">The Leela Palace, Lake Pichola</div></div></div></div></div>
+   <div class="ev"><span class="h">⋮⋮</span><div style="flex:1"><div class="row between"><b>Pheras</b><span class="badge b-live">RSVP on</span></div><div class="small muted">14 Feb · 6:45 PM · City Palace lawns</div></div></div>
+   <a class="add"><i data-i="plus"></i>Add an event</a>
+   <div class="row between hide-m-flex" style="margin-top:22px"><a class="btn btn-ghost btn-sm">← Basics</a><a class="btn btn-primary btn-sm">Next: Family →</a></div>
+  </div>
+ </section>
+ <section class="canvas"><div class="ctool"><a class="on"><i data-i="phone"></i>Mobile</a><a><i data-i="desk"></i>Desktop</a><a><i data-i="eye"></i>Open in new tab</a></div>
+  <div class="phone" style="width:320px"><div class="screen" style="background:linear-gradient(180deg,#4A0E1E,#7A1F2B);aspect-ratio:9/19;padding:70px 22px 0;color:#FFF2D6;text-align:center">
+   <div class="eyebrow light">Celebrations</div><div style="font-family:var(--display);font-size:34px;margin-top:6px">The Events</div>
+   <div style="margin-top:18px;display:grid;gap:12px">
+    <div style="border:1.5px solid rgba(242,196,90,.6);border-radius:120px 120px 16px 16px;padding:26px 14px 14px;background:rgba(255,242,214,.06)"><div class="eyebrow light" style="font-size:9px">12 Feb · 10 AM</div><div style="font-family:var(--display);font-size:24px">Haldi</div><div style="font-size:11px;opacity:.8">Sharma Haveli</div></div>
+    <div style="border:2px solid #F2C45A;border-radius:120px 120px 16px 16px;padding:26px 14px 14px;background:rgba(242,196,90,.14);box-shadow:0 0 0 6px rgba(242,196,90,.15)"><div class="eyebrow light" style="font-size:9px">13 Feb · 7:30 PM</div><div style="font-family:var(--display);font-size:24px">Sangeet</div><div style="font-size:11px;opacity:.8">The Leela Palace, Lake Pichola</div></div>
+    <div style="border:1.5px solid rgba(242,196,90,.6);border-radius:120px 120px 16px 16px;padding:26px 14px 14px;background:rgba(255,242,214,.06)"><div class="eyebrow light" style="font-size:9px">14 Feb · 6:45 PM</div><div style="font-family:var(--display);font-size:24px">Pheras</div></div>
+   </div></div></div>
+  <p class="small muted" style="margin-top:14px">Live preview · highlights the section you’re editing</p></section>
+</div>
+<a class="pfab"><span class="th" data-poster="royal-temple" data-size="xs"></span>Preview</a>
+<div class="mbar"><a class="btn btn-ghost btn-sm">Back</a><a class="btn btn-primary btn-sm" style="flex:1">Next: Family →</a></div>
+<script src="assets/templates.js"></script><script src="assets/shell.js"></script><script src="assets/motifs.js"></script></body></html>

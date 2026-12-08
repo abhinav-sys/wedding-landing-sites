@@ -123,3 +123,25 @@ Everything — but only to fix integration problems (type errors after merge, du
 
 ## Done when
 All checks PASS or have a documented, accepted exception; `git log --oneline` shows only integration fixes on top of the merged tracks; report committed.
+
+---
+## ROUND 2 — Who runs what (two builder tools; supersedes "five Cursor windows")
+Planning, prompts and review are done in the Grok chat. **Cursor and Google Antigravity are the only builders.** Each track runs in exactly one tool, in its own worktree and port, and the agent stays inside its owned files (Ownership section of its prompt). Out-of-ownership needs → `docs/change-requests/<track>.md`. Tools never open each other's worktrees.
+
+| Track | Tool | Prompt to paste | Worktree / branch | Port |
+|---|---|---|---|---|
+| 00 Foundation (first, alone) | Cursor | `docs/cursor-prompts/00-FOUNDATION.md` | `..\kalash-wt-foundation` / `track/foundation` | 3000 |
+| Page audit (read-only, any time) | Antigravity | `docs/antigravity-prompts/01-page-audit.md` | `..\kalash-wt-audit` / `track/audit` | 3010 |
+| 01 Visual (royal-temple) | Cursor | `docs/cursor-prompts/01-visual-upgrade.md` | `..\kalash-wt-visual` / `track/visual` | 3001 |
+| 02 Invite features | Cursor | `docs/cursor-prompts/02-invite-features.md` | `..\kalash-wt-invite` / `track/invite` | 3002 |
+| 04 Editor / dashboard / referral gate | Cursor | `docs/cursor-prompts/04-editor-dashboard.md` | `..\kalash-wt-dashboard` / `track/dashboard` | 3004 |
+| 03 Templates (14 skins) | Antigravity | `docs/antigravity-prompts/03-templates.md` | `..\kalash-wt-templates` / `track/templates` | 3003 |
+| 05 Marketing / public pages / referral removal | Antigravity | `docs/antigravity-prompts/05-marketing.md` | `..\kalash-wt-marketing` / `track/marketing` | 3005 |
+| 99 Integration QA (after merges) | Cursor | `docs/cursor-prompts/99-INTEGRATION_QA.md` | main folder | 3000 |
+
+Why this split: 01/02 share the invite contract (`src/lib/invite`) and 04 is the app shell — keeping them in one tool keeps the tightly coupled work together; 03 and 05 are self-contained route/folder trees (templates, public pages).
+- **Before the five tracks start**, commit the round-2 docs on the base branch so every worktree has them: `git add docs/design/pages docs/cursor-prompts docs/antigravity-prompts docs/reviews docs/audit` then `git commit -m "docs: round-2 page designs, prompts, review gate"` (worktrees created after this commit).
+- Each worktree: `npm ci` (or copy node_modules), Node 22 (`scripts/fetch-node22.ps1`), `$env:KALASH_PORT="<port>"`, run dev/QA only on that port.
+- **Review gate:** every track ends with `docs/reviews/<track>-REPORT.md` (template in `docs/reviews/README.md`) and stops. Merge only after review, in the order Invite → Dashboard → Marketing → Templates → Visual → Integration.
+- Referral rule (product): referral UI only for logged-in users with ≥1 paid wedding (04 builds the gate + API 403s; 05 removes all public mentions; `?ref=` capture stays silent).
+

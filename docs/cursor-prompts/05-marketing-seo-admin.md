@@ -145,3 +145,28 @@ Sections are `min-height: 100svh` "pages" with one focal idea (exceptions: event
 
 ### Performance budgets (hard acceptance)
 First load ≤ **1.2 MB** transferred on 390x844 cold cache (HTML+CSS+JS+fonts+images before any scroll), full journey ≤ **2.5 MB**, requests ≤ 60 first load, LCP ≤ 2.5 s (Slow 4G emulation), CLS ≤ 0.05, no long task > 200 ms during scroll. JS: dynamic-import GSAP/ScrollTrigger/Lenis/tsparticles only on the invite route, never on marketing pages. Audio is never fetched before the user consents (preload="none").
+### 05 page targets (match these)
+| Route | Match |
+|---|---|
+| `/` | `docs/design/pages/landing/` |
+| `/templates` | `docs/design/pages/templates/` — all templates from the registry (14 after track 03), filters, swatches |
+| `/templates/[id]` (new, or wrap `/demo/[id]`) | `docs/design/pages/template-detail/` |
+| `/privacy` `/terms` `/refunds` | `docs/design/pages/policy/` (layout only; copy verbatim) |
+| `not-found.tsx` (+ `error.tsx` same style) | `docs/design/pages/404/` |
+| `/about`, `/contact`, `/admin` | no mockup — same language; admin may stay functional-first |
+
+### 05 referral removal from public pages (owner: this track)
+Remove, don't hide with CSS:
+- `src/app/page.tsx` ~L200–218: the "Refer a couple" section (₹299/₹499 copy + "Open referral desk" link). Keep the silent `recordReferralClick` call (~L74).
+- `src/components/marketing/SiteHeader.tsx` ~L31: the "Referrals" link — remove from the public header entirely (the gated entry lives in the dashboard, track 04).
+- `src/app/about/page.tsx` ~L37–41: referral programme paragraph.
+- Footer and gallery: no referral mentions (footer has none today; keep it that way).
+- Keep the legal disclosures in `privacy` (referral cookie) and `refunds` (commission clause) verbatim.
+Acceptance: logged-out `grep`-level check — rendered HTML of `/`, `/templates`, `/about`, `/contact` contains no "refer"/"referral"/"₹299"/"₹499".
+
+---
+## ROUND 2 ADDENDUM (overrides anything above where it conflicts)
+- **Design direction:** `docs/design/pages/README.md` + `docs/design/pages/<page>/<page>-{mobile,desktop}.jpg` (HTML in `docs/design/pages/_html/`). Match layout, hierarchy, tokens, type and component style for every page you own; pages without a mockup are designed in code to the same visual language (README §Visual language). Real copy/data, never reword legal text.
+- **Tool-agnostic:** this prompt runs in Cursor *or* Google Antigravity (see `docs/cursor-prompts/00-MASTER_PROMPT.md` → Who runs what). "Cursor agent" means "your IDE agent". Ignore the Figma link (out of quota).
+- **Review gate (mandatory last step):** write `docs/reviews/<track>-REPORT.md` using `docs/reviews/README.md`, with screenshots of each built page at 390x844 and 1440x900 in `docs/reviews/shots/<track>/`, and typecheck/lint/test/build results. Then stop — do not merge, do not push.
+

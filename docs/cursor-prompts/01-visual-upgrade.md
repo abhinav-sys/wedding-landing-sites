@@ -284,3 +284,12 @@ Global: content container `max-width:1200px; margin-inline:auto; padding-inline:
 - **RSVP (M09 desktop):** as specified in M09 (5-col sticky arched art 480x640 + 7-col form card 640px; function cards 2-col).
 - Gallery / family / dress code / shagun / venue / footer desktop layouts: see each section.
 - Breakpoints: 390 (base), 768 (tablet: containers 680px, events grid 2-col, RSVP stacked), 1280 (desktop grid). Test 360x740 and 1920x1080 for no-break.
+### 01 page targets
+You own the royal-temple invite only. Match `docs/design/royal-temple-v2/` (unchanged). Use the template-detail mockup (`docs/design/pages/template-detail/`) only as context for how the invite is presented. No marketing/dashboard pages.
+
+---
+## ROUND 2 ADDENDUM (overrides anything above where it conflicts)
+- **Design direction:** `docs/design/pages/README.md` + `docs/design/pages/<page>/<page>-{mobile,desktop}.jpg` (HTML in `docs/design/pages/_html/`). Match layout, hierarchy, tokens, type and component style for every page you own; pages without a mockup are designed in code to the same visual language (README §Visual language). Real copy/data, never reword legal text.
+- **Tool-agnostic:** this prompt runs in Cursor *or* Google Antigravity (see `docs/cursor-prompts/00-MASTER_PROMPT.md` → Who runs what). "Cursor agent" means "your IDE agent". Ignore the Figma link (out of quota).
+- **Review gate (mandatory last step):** write `docs/reviews/<track>-REPORT.md` using `docs/reviews/README.md`, with screenshots of each built page at 390x844 and 1440x900 in `docs/reviews/shots/<track>/`, and typecheck/lint/test/build results. Then stop — do not merge, do not push.
+

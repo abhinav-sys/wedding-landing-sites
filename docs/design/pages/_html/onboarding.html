@@ -1,0 +1,43 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Kalash · onboarding</title><link rel="stylesheet" href="assets/kalash.css"></head>
+<body>
+<style>
+.ob{min-height:100vh;background:var(--parchment)}
+.obtop{display:flex;justify-content:space-between;align-items:center;height:64px;padding:0 20px;border-bottom:var(--hair);background:var(--cream)}
+.stepper{display:flex;gap:8px;align-items:center;font-size:13px}.stepper .s{display:flex;gap:8px;align-items:center;color:var(--muted)}.stepper .s i{width:26px;height:26px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;font-style:normal;font-weight:600;border:1px solid rgba(184,128,26,.5);font-size:12px}
+.stepper .s.done i{background:#2F6B2A;color:#fff;border-color:#2F6B2A}.stepper .s.on{color:var(--maroon-deep);font-weight:600}.stepper .s.on i{background:var(--maroon-deep);color:var(--gold-light);border-color:var(--maroon-deep)}
+.stepper .ln{width:34px;height:1px;background:rgba(184,128,26,.4)}
+.obgrid{display:grid;gap:24px;padding:24px 20px 120px;max-width:1240px;margin:0 auto}
+@media(min-width:1024px){.obgrid{grid-template-columns:1fr 420px;gap:56px;padding:48px 48px 80px}}
+.two{display:grid;gap:14px}@media(min-width:1024px){.two{grid-template-columns:1fr 1fr}}
+.field{margin-top:16px}.input.f{display:flex;align-items:center}
+.input.focus{border:2px solid var(--maroon);box-shadow:0 0 0 4px rgba(122,31,43,.1)}
+.pv{position:sticky;top:24px;display:flex;flex-direction:column;align-items:center}
+.bar{position:fixed;left:0;right:0;bottom:0;padding:12px 16px;background:rgba(255,246,229,.97);border-top:var(--hair);display:flex;gap:10px;justify-content:space-between;z-index:20}
+@media(min-width:1024px){.bar{position:static;background:none;border:0;padding:0;margin-top:32px;justify-content:flex-start}}
+.tpick{display:flex;gap:10px;margin-top:10px}.tpick>div{width:62px;border-radius:12px;overflow:hidden;border:2px solid transparent}.tpick>div.on{border-color:var(--maroon)}
+</style>
+<div class="ob">
+ <div class="obtop"><a class="brand"><span data-m="kalash,26"></span><b style="font-size:22px">Kalash</b></a>
+  <div class="stepper hide-m-flex"><span class="s done"><i>✓</i>Template</span><span class="ln"></span><span class="s on"><i>2</i>Your details</span><span class="ln"></span><span class="s"><i>3</i>Preview</span></div>
+  <span class="small muted hide-d">Step 2 of 3</span></div>
+ <div style="height:4px;background:rgba(184,128,26,.15)"><div style="width:66%;height:100%;background:linear-gradient(90deg,#E0A62E,#F29A1F)"></div></div>
+ <div class="obgrid">
+  <div>
+   <div class="eyebrow">Step 2 · Your details</div>
+   <h1 class="h2" style="margin-top:10px">Tell us about the two of you.</h1>
+   <p class="muted" style="margin-top:8px">You can change everything later. We’ll fill the rest with beautiful sample content.</p>
+   <div class="two" style="margin-top:22px">
+    <div><label class="label">Bride’s name</label><div class="input f focus">Ananya</div></div>
+    <div><label class="label">Groom’s name</label><div class="input f">Vihaan</div></div>
+    <div><label class="label">In Hindi (optional)</label><div class="input f hi" style="color:var(--maroon)">अनन्या &amp; विहान</div></div>
+    <div><label class="label">Wedding date</label><div class="input f">14 February 2027</div></div>
+    <div><label class="label">City</label><div class="input f">Udaipur, Rajasthan</div></div>
+    <div><label class="label">Invite language</label><div class="row" style="gap:8px"><a class="chip">English</a><a class="chip">हिन्दी</a><a class="chip on">Both</a></div></div>
+   </div>
+   <div class="field"><label class="label">Template · Royal Temple</label><div class="tpick"><div class="on" data-poster="royal-temple" data-size="xs"></div><div data-poster="rajasthani-palace" data-size="xs"></div><div data-poster="kerala-temple" data-size="xs"></div><div data-poster="mughal-marble" data-size="xs"></div><div class="hide-m" data-poster="night-sangeet" data-size="xs"></div></div></div>
+   <div class="bar"><a class="btn btn-ghost">Back</a><a class="btn btn-primary" style="flex:1;max-width:320px">See my invite →</a></div>
+  </div>
+  <div class="pv hide-m-flex"><div class="eyebrow" style="margin-bottom:12px">Live preview</div><div class="phone" style="width:300px"><div class="screen" data-poster="royal-temple" data-size="lg" data-city="Udaipur"></div></div><p class="small muted" style="margin-top:14px">Updates as you type</p></div>
+ </div>
+</div>
+<script src="assets/templates.js"></script><script src="assets/shell.js"></script><script src="assets/motifs.js"></script></body></html>
