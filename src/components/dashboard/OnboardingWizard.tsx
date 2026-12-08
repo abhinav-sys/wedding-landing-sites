@@ -7,6 +7,7 @@ import { ArrowRight, Check } from "lucide-react";
 import { Badge, Button, Card, Input, Toast } from "@/components/ui";
 import { LISTED_TEMPLATE_LIST } from "@/lib/demo-data";
 import type { TemplateId } from "@/lib/schema";
+import { coupleDisplayName } from "@/lib/utils";
 
 type TemplateMeta = (typeof LISTED_TEMPLATE_LIST)[number];
 
@@ -176,7 +177,7 @@ export function OnboardingWizard({ templates }: { templates: TemplateMeta[] }) {
             <p className="text-sm leading-relaxed text-[var(--p-muted)]">
               We&apos;ll open the editor for{" "}
               <strong className="text-[var(--p-ink)]">
-                {groomName || "Groom"} &amp; {brideName || "Bride"}
+                {coupleDisplayName({ groomName, brideName })}
               </strong>{" "}
               using{" "}
               <strong className="text-[var(--p-ink)]">

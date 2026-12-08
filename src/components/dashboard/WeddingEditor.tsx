@@ -26,7 +26,7 @@ import {
 } from "@/components/ui";
 import { LISTED_TEMPLATE_LIST } from "@/lib/demo-data";
 import type { TemplateId, WeddingData, WeddingRecord } from "@/lib/schema";
-import { getSiteHost, PRICE_INR } from "@/lib/utils";
+import { coupleDisplayName, getSiteHost, PRICE_INR } from "@/lib/utils";
 
 declare global {
   interface Window {
@@ -282,7 +282,7 @@ export function WeddingEditor({
                 </Badge>
               </div>
               <h1 className="mt-1.5 font-serif text-2xl font-semibold tracking-tight text-[var(--p-ink)] sm:text-3xl">
-                {data.groomName} &amp; {data.brideName}
+                {coupleDisplayName(data)}
               </h1>
               <p className="mt-0.5 text-xs text-[var(--p-muted)]">/w/{slug}</p>
             </div>

@@ -34,3 +34,9 @@ export function getSiteHost() {
   const raw = process.env.NEXT_PUBLIC_SITE_URL || "https://kalash.kalash-weddings.workers.dev";
   return raw.replace(/^https?:\/\//, "").replace(/\/.*$/, "");
 }
+
+export function coupleDisplayName(data: { groomName?: string; brideName?: string }) {
+  const g = data.groomName?.trim() || "Groom";
+  const b = data.brideName?.trim() || "Bride";
+  return `${g} & ${b}`;
+}

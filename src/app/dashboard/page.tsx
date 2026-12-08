@@ -24,7 +24,7 @@ import {
   listWeddingsForUser,
   referralDashboard,
 } from "@/lib/store";
-import { PRICE_INR } from "@/lib/utils";
+import { coupleDisplayName, PRICE_INR } from "@/lib/utils";
 
 function statusBadge(w: WeddingRecord) {
   if (w.published && w.paymentStatus === "paid" && !w.refunded) {
@@ -175,7 +175,7 @@ function UnpaidHome({
           </div>
           {featured && (
             <Button href={`/dashboard/${featured.id}`} variant="primary" size="md">
-              Continue editing — {featured.data.groomName} &amp; {featured.data.brideName}
+              Continue editing — {coupleDisplayName(featured.data)}
             </Button>
           )}
         </div>
@@ -224,7 +224,7 @@ function PaidHome({
               <span className="text-xs text-white/75">{meta?.name || featured.templateId}</span>
             </div>
             <h2 className="mt-3 font-serif text-3xl font-semibold tracking-tight text-white">
-              {featured.data.brideName} &amp; {featured.data.groomName}
+              {coupleDisplayName(featured.data)}
             </h2>
             <p className="mt-1 text-sm text-white/80">
               {featured.data.venueAddress || "Your wedding venue"} · /w/{featured.slug}
@@ -255,13 +255,47 @@ function PaidHome({
         </div>
       </Card>
 
-      {/* Readable Stats */}
-      <div className="grid grid-cols-2 gap-3 lg:grid-cols-4 lg:gap-4">
-        <Stat label="Page views" value={views} hint="All time" icon={<Eye className="h-4 w-4" />} />
-        <Stat label="Guest opens" value={opens} hint="Unique links" icon={<HeartHandshake className="h-4 w-4" />} />
-        <Stat label="Attending" value={attendingGuests} hint="Confirmed guests" icon={<Users className="h-4 w-4" />} />
-        <Stat label="Pending RSVPs" value={pendingRsvps} hint="Awaiting reply" icon={<Clock className="h-4 w-4" />} />
-      </div>
+      {/* Readable Stats or First-run Checklist */}
+      {views + opens + attendingGuests + pendingRsvps > 0 ? (
+        <div className="grid grid-cols-2 gap-3 lg:grid-cols-4 lg:gap-4">
+          <Stat label="Page views" value={views} hint="All time" icon={<Eye className="h-4 w-4" />} />
+          <Stat label="Guest opens" value={opens} hint="Unique links" icon={<HeartHandshake className="h-4 w-4" />} />
+          <Stat label="Attending" value={attendingGuests} hint="Confirmed guests" icon={<Users className="h-4 w-4" />} />
+          <Stat label="Pending RSVPs" value={pendingRsvps} hint="Awaiting reply" icon={<Clock className="h-4 w-4" />} />
+        </div>
+      ) : (
+        <Card variant="default" padding="md">
+          <p className="product-eyebrow">First-run checklist</p>
+          <h3 className="mt-1.5 font-serif text-xl font-semibold text-[var(--p-ink)]">
+            Get your first family RSVPs
+          </h3>
+          <div className="mt-4 grid gap-3 sm:grid-cols-3">
+            <Link
+              href={`/dashboard/${featured.id}/rsvps`}
+              className="rounded-[var(--p-r-md)] border border-[var(--p-border)] bg-[var(--p-surface-subtle)] p-3.5 transition hover:border-[var(--p-border-strong)]"
+            >
+              <p className="text-sm font-semibold text-[var(--p-ink)]">1. Add guest links</p>
+              <p className="mt-1 text-xs text-[var(--p-muted)]">Generate personalised invite links for each family.</p>
+            </Link>
+            <Link
+              href={`/dashboard/${featured.id}`}
+              className="rounded-[var(--p-r-md)] border border-[var(--p-border)] bg-[var(--p-surface-subtle)] p-3.5 transition hover:border-[var(--p-border-strong)]"
+            >
+              <p className="text-sm font-semibold text-[var(--p-ink)]">2. Verify map &amp; UPI</p>
+              <p className="mt-1 text-xs text-[var(--p-muted)]">Double-check ceremony timings and directions.</p>
+            </Link>
+            <a
+              href={`https://wa.me/?text=${encodeURIComponent(`You're invited! ${shareUrl}`)}`}
+              target="_blank"
+              rel="noreferrer"
+              className="rounded-[var(--p-r-md)] border border-[var(--p-border)] bg-[var(--p-surface-subtle)] p-3.5 transition hover:border-[var(--p-border-strong)]"
+            >
+              <p className="text-sm font-semibold text-[var(--p-ink)]">3. Send first invite</p>
+              <p className="mt-1 text-xs text-[var(--p-muted)]">Share via WhatsApp; stats appear as guests open it.</p>
+            </a>
+          </div>
+        </Card>
+      )}
 
       <div className="grid gap-6 lg:grid-cols-[1.3fr_0.9fr]">
         <InviteList weddings={weddings} />
@@ -326,7 +360,7 @@ function InviteList({ weddings }: { weddings: WeddingRecord[] }) {
               <div>
                 <div className="flex flex-wrap items-center gap-2">
                   <p className="text-base font-semibold text-[var(--p-ink)]">
-                    {w.data.groomName} &amp; {w.data.brideName}
+                    {coupleDisplayName(w.data)}
                   </p>
                   {statusBadge(w)}
                 </div>
