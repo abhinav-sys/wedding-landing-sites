@@ -1,3 +1,6 @@
+@import "../styles/kalash-tokens.css";
+@import "../styles/base.css";
+
 @tailwind base;
 @tailwind components;
 @tailwind utilities;

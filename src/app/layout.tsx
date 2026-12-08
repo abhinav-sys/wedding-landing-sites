@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import {
+  Cinzel,
   Cinzel_Decorative,
   Cormorant_Garamond,
   Great_Vibes,
@@ -18,12 +19,21 @@ const greatVibes = Great_Vibes({
   subsets: ["latin"],
   variable: "--font-great-vibes",
   display: "swap",
+  preload: false,
 });
 
-const cinzel = Cinzel_Decorative({
+const cinzelDecorative = Cinzel_Decorative({
   weight: ["400", "700"],
   subsets: ["latin"],
   variable: "--font-cinzel",
+  display: "swap",
+  preload: false,
+});
+
+const cinzelLabel = Cinzel({
+  weight: ["500", "600"],
+  subsets: ["latin"],
+  variable: "--font-cinzel-label",
   display: "swap",
 });
 
@@ -31,6 +41,7 @@ const playfair = Playfair_Display({
   subsets: ["latin"],
   variable: "--font-playfair",
   display: "swap",
+  preload: false,
 });
 
 const cormorant = Cormorant_Garamond({
@@ -44,12 +55,14 @@ const lora = Lora({
   subsets: ["latin"],
   variable: "--font-lora",
   display: "swap",
+  preload: false,
 });
 
 const montserrat = Montserrat({
   subsets: ["latin"],
   variable: "--font-montserrat",
   display: "swap",
+  preload: false,
 });
 
 const pinyon = Pinyon_Script({
@@ -57,6 +70,7 @@ const pinyon = Pinyon_Script({
   subsets: ["latin"],
   variable: "--font-pinyon",
   display: "swap",
+  preload: false,
 });
 
 const marcellusSc = Marcellus_SC({
@@ -64,10 +78,11 @@ const marcellusSc = Marcellus_SC({
   subsets: ["latin"],
   variable: "--font-marcellus-sc",
   display: "swap",
+  preload: false,
 });
 
 const jost = Jost({
-  weight: ["300", "400"],
+  weight: ["300", "400", "500", "600"],
   subsets: ["latin"],
   variable: "--font-jost",
   display: "swap",
@@ -113,7 +128,7 @@ export default function RootLayout({
   return (
     <html lang="en">
       <body
-        className={`${greatVibes.variable} ${cinzel.variable} ${playfair.variable} ${cormorant.variable} ${lora.variable} ${montserrat.variable} ${pinyon.variable} ${marcellusSc.variable} ${jost.variable} ${tiro.variable} antialiased`}
+        className={`${greatVibes.variable} ${cinzelDecorative.variable} ${cinzelLabel.variable} ${playfair.variable} ${cormorant.variable} ${lora.variable} ${montserrat.variable} ${pinyon.variable} ${marcellusSc.variable} ${jost.variable} ${tiro.variable} antialiased`}
       >
         {children}
       </body>
