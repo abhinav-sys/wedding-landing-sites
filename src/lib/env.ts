@@ -11,6 +11,10 @@ export function supabaseEnv() {
 }
 
 export function dataBackend(): DataBackend {
+  // Local QA/prod-serve can force the JSON store without clearing .env.local.
+  if (process.env.KALASH_FORCE_LOCAL === "1" || process.env.KALASH_FORCE_LOCAL === "true") {
+    return "local";
+  }
   const { url, anon, service } = supabaseEnv();
   const any = Boolean(url || anon || service);
   if (!any) return "local";
@@ -46,7 +50,9 @@ export function assertEnv() {
       "AUTH_SECRET must be a long random string in production. See .env.example.",
     );
   }
-  if (dataBackend() === "local") {
+  const forceLocal =
+    process.env.KALASH_FORCE_LOCAL === "1" || process.env.KALASH_FORCE_LOCAL === "true";
+  if (dataBackend() === "local" && !forceLocal) {
     throw new Error(
       "Production requires Supabase. Set NEXT_PUBLIC_SUPABASE_URL, NEXT_PUBLIC_SUPABASE_ANON_KEY, and SUPABASE_SERVICE_ROLE_KEY.",
     );

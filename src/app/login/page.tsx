@@ -65,7 +65,7 @@ function LoginForm() {
   }
 
   return (
-    <div className="grid min-h-screen bg-kt-cream lg:grid-cols-[1.1fr_0.9fr]">
+    <div className="dash-app grid min-h-screen bg-kt-cream lg:grid-cols-[1.1fr_0.9fr]">
       <section className="relative flex min-h-[280px] items-end overflow-hidden rounded-b-kt-lg bg-gradient-to-br from-kt-maroon-deep via-kt-maroon to-kt-crimson p-6 text-kt-on-dark lg:min-h-screen lg:rounded-none lg:p-14">
         <div
           className="pointer-events-none absolute inset-0 opacity-30"

@@ -5,6 +5,12 @@ import { spawn } from "node:child_process";
 const port = process.env.KALASH_PORT || "3000";
 const child = spawn(process.execPath, ["node_modules/next/dist/bin/next", "start", "-p", port], {
   stdio: "inherit",
-  env: { ...process.env, AUTH_SECRET: process.env.AUTH_SECRET || "local-qa-only-secret-0123456789abcdef" },
+  env: {
+    ...process.env,
+    AUTH_SECRET: process.env.AUTH_SECRET || "local-qa-only-secret-0123456789abcdef",
+    // Local QA/prod-serve only — never set these in real Cloudflare production.
+    ALLOW_DEMO_LOGIN: process.env.ALLOW_DEMO_LOGIN || "true",
+    KALASH_FORCE_LOCAL: process.env.KALASH_FORCE_LOCAL || "1",
+  },
 });
 child.on("exit", (c) => process.exit(c ?? 0));
