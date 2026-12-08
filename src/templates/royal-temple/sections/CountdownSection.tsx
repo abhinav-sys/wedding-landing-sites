@@ -31,7 +31,7 @@ export function CountdownSection() {
     >
       <p className="rt-eyebrow text-[#F2C45A]">{t("rt.countdown.eyebrow")}</p>
       <h2
-        className="mx-auto mt-3 max-w-[300px] text-[40px] font-semibold leading-[1.05] text-[#FFF2D6] xl:text-[64px]"
+        className="mx-auto mt-3 max-w-[320px] text-[38px] font-semibold leading-[1.08] text-[#FFF2D6] xl:max-w-[640px] xl:text-[56px]"
         style={{ fontFamily: "var(--font-cormorant), serif" }}
       >
         {state.phase === "live"
@@ -42,15 +42,15 @@ export function CountdownSection() {
       </h2>
 
       {state.phase === "before" && (
-        <div className="mx-auto mt-8 grid max-w-[342px] grid-cols-4 gap-2.5">
+        <div className="mx-auto mt-8 grid max-w-[342px] grid-cols-4 gap-2.5 xl:max-w-[720px] xl:gap-6">
           {tiles.map((tile) => (
             <div
               key={tile.label}
-              className="flex h-[108px] flex-col items-center justify-center rounded-[37px_37px_16px_16px] border border-[rgba(242,196,90,.55)]"
+              className="flex h-[108px] flex-col items-center justify-center rounded-[37px_37px_16px_16px] border border-[rgba(242,196,90,.55)] xl:h-[156px] xl:rounded-[52px_52px_20px_20px]"
               style={{ background: "rgba(255,242,214,.08)" }}
             >
               <span
-                className="text-[40px] font-semibold tabular-nums text-[#F2C45A] xl:text-[72px]"
+                className="text-[38px] font-semibold leading-none tabular-nums text-[#F2C45A] xl:text-[68px]"
                 style={{
                   fontFamily: "var(--font-cormorant), serif",
                   fontVariantNumeric: "oldstyle-nums",
@@ -60,7 +60,7 @@ export function CountdownSection() {
                 {pad(tile.value)}
               </span>
               <span
-                className="mt-1 text-[9px] tracking-[0.2em] text-[rgba(255,242,214,.8)]"
+                className="mt-1.5 text-[9px] tracking-[0.2em] text-[rgba(255,242,214,.85)] xl:mt-2 xl:text-[11px]"
                 style={{ fontFamily: "var(--font-cinzel-label), serif" }}
               >
                 {tile.label}
