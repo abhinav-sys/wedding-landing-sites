@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { useCallback, useEffect, useState, useTransition } from "react";
+import { useCallback, useEffect, useMemo, useState, useTransition } from "react";
 import browserImageCompression from "browser-image-compression";
 import { LivePreview } from "@/components/dashboard/LivePreview";
 import { LISTED_TEMPLATE_LIST } from "@/lib/demo-data";
@@ -62,8 +62,9 @@ export function WeddingEditor({
   const [published, setPublished] = useState(wedding.published);
   const [plan, setPlan] = useState(wedding.plan);
   const [utr, setUtr] = useState("");
-  const [referralCode, setReferralCode] = useState(
-    wedding.referralCode || suggestedReferralCode,
+  const referralCode = useMemo(
+    () => (wedding.referralCode || suggestedReferralCode || "").trim().toUpperCase(),
+    [wedding.referralCode, suggestedReferralCode],
   );
   const [qr, setQr] = useState<string | null>(null);
   const [testOpen, setTestOpen] = useState(false);
@@ -245,45 +246,44 @@ export function WeddingEditor({
   }
 
   const upiId = process.env.NEXT_PUBLIC_UPI_ID || "abhinav@upi";
-  const field =
-    "w-full border border-gold/25 bg-forest-deep/50 px-3 py-2 text-sm text-ivory outline-none focus:border-gold";
+  const field = "dash-input !min-h-[42px] !text-sm";
 
   return (
     <div className="grid gap-6 lg:grid-cols-[minmax(0,1fr)_minmax(320px,0.95fr)]">
-      <div className="panel p-5 sm:p-6">
+      <div className="dash-card p-5 sm:p-6">
         <div className="mb-5 flex flex-wrap items-center justify-between gap-3">
           <div>
-            <p className="section-label">Editor</p>
-            <h1 className="font-playfair text-3xl text-ivory">
+            <p className="dash-eyebrow">Editor</p>
+            <h1 className="dash-h1 !text-3xl">
               {data.groomName} & {data.brideName}
             </h1>
-            <p className="mt-1 text-xs text-gold-soft/70">
+            <p className="mt-1 text-xs text-kt-muted">
               /w/{slug} · {paymentStatus}
               {published ? " · published" : ""} · {saveState}
             </p>
           </div>
           <div className="flex gap-2">
-            <Link href={`/w/${slug}`} className="btn-ghost !px-3 !py-2 text-xs" target="_blank">
+            <Link href={`/w/${slug}`} className="dash-btn-ghost !min-h-9 !px-3 !text-xs" target="_blank">
               Open live
             </Link>
             <Link
               href={`/dashboard/${wedding.id}/rsvps`}
-              className="btn-ghost !px-3 !py-2 text-xs"
+              className="dash-btn-ghost !min-h-9 !px-3 !text-xs"
             >
               RSVPs
             </Link>
             <Link
               href={`/dashboard/${wedding.id}/wall`}
-              className="btn-ghost !px-3 !py-2 text-xs"
+              className="dash-btn-ghost !min-h-9 !px-3 !text-xs"
             >
               Shagun & photos
             </Link>
             <button
               type="button"
-              className="btn-ghost !px-3 !py-2 text-xs lg:hidden"
+              className="dash-btn-gold !min-h-9 !px-3 !text-xs lg:hidden"
               onClick={() => setShowPreview((v) => !v)}
             >
-              {showPreview ? "Hide preview" : "Show preview"}
+              {showPreview ? "Hide preview" : "Preview"}
             </button>
           </div>
         </div>
@@ -294,8 +294,10 @@ export function WeddingEditor({
               key={label}
               type="button"
               onClick={() => setStep(i)}
-              className={`px-3 py-1.5 text-xs tracking-wide ${
-                step === i ? "bg-gold text-forest-deep" : "border border-gold/30 text-gold-soft"
+              className={`min-h-[44px] rounded-kt-pill px-3 py-1.5 text-xs font-semibold tracking-wide ${
+                step === i
+                  ? "bg-kt-maroon text-kt-on-dark"
+                  : "border border-kt-gold/35 text-kt-maroon"
               }`}
             >
               {i + 1}. {label}
@@ -456,50 +458,46 @@ export function WeddingEditor({
               <p className="font-display text-xs uppercase tracking-[0.25em] text-gold">
                 Pay ₹{PRICE_INR} once
               </p>
-              <p className="mt-2 text-xs text-gold-soft/70">
-                Plan on file: {plan}. Every site is ₹{PRICE_INR}. A referral code is optional.
+              <p className="mt-2 text-xs text-kt-muted">
+                Plan on file: {plan}. Every site is ₹{PRICE_INR}.
               </p>
-              <label className="mt-3 block text-xs uppercase tracking-[0.16em] text-gold">
-                Referral code
-                <input
-                  className={`${field} mt-2 uppercase`}
-                  value={referralCode}
-                  onChange={(e) => setReferralCode(e.target.value.toUpperCase())}
-                  placeholder="FRIEND CODE"
-                />
-              </label>
-              <button type="button" className="btn-gold mt-4" onClick={() => void payRazorpay()}>
+              {referralCode && (
+                <p className="mt-3 rounded-kt-md border border-kt-gold/35 bg-kt-peach/30 px-3 py-2 text-sm text-kt-maroon-deep">
+                  Referral applied ✓ <span className="font-mono">{referralCode}</span>
+                </p>
+              )}
+              <button type="button" className="dash-btn-gold mt-4" onClick={() => void payRazorpay()}>
                 Pay ₹{PRICE_INR} with Razorpay
               </button>
               {testOpen && (
-                <div className="mt-4 border border-gold/30 bg-forest-deep/80 p-4">
-                  <p className="text-sm text-ivory">Razorpay test checkout</p>
-                  <p className="mt-1 text-xs text-gold-soft/70">
+                <div className="mt-4 rounded-kt-md border border-kt-gold/35 bg-kt-cream p-4">
+                  <p className="text-sm text-kt-ink">Razorpay test checkout</p>
+                  <p className="mt-1 text-xs text-kt-muted">
                     No Razorpay keys are configured, so this local popup uses the same paid-and-publish path as a real payment.
                   </p>
                   <div className="mt-3 flex gap-2">
-                    <button type="button" className="btn-gold !py-2 text-xs" onClick={() => void confirmTestPayment()}>
+                    <button type="button" className="dash-btn-gold !min-h-9 !text-xs" onClick={() => void confirmTestPayment()}>
                       Pay ₹{PRICE_INR}
                     </button>
-                    <button type="button" className="btn-ghost !py-2 text-xs" onClick={() => setTestOpen(false)}>
+                    <button type="button" className="dash-btn-ghost !min-h-9 !text-xs" onClick={() => setTestOpen(false)}>
                       Cancel
                     </button>
                   </div>
                 </div>
               )}
-              <div className="mt-5 border-t border-gold/15 pt-4">
-                <p className="text-sm text-gold-soft">Manual UPI</p>
-                <p className="mt-1 font-mono text-ivory">{upiId}</p>
+              <div className="mt-5 border-t border-kt-gold/20 pt-4">
+                <p className="text-sm font-semibold text-kt-maroon">Manual UPI</p>
+                <p className="mt-1 font-mono text-kt-ink">{upiId}</p>
                 {qr && (
                   // eslint-disable-next-line @next/next/no-img-element
                   <img src={qr} alt="UPI QR code" className="mt-3 h-40 w-40 bg-white p-2" />
                 )}
-                <p className="mt-1 text-xs text-gold-soft/60">
+                <p className="mt-1 text-xs text-kt-muted">
                   Pay ₹{PRICE_INR} and paste the UTR. Abhinav approves it in Admin.
                 </p>
                 <div className="mt-3 flex gap-2">
                   <input className={field} value={utr} onChange={(e) => setUtr(e.target.value)} placeholder="UTR / reference" />
-                  <button type="button" className="btn-ghost" onClick={() => void submitUtr()}>
+                  <button type="button" className="dash-btn-ghost" onClick={() => void submitUtr()}>
                     Submit
                   </button>
                 </div>
@@ -508,15 +506,15 @@ export function WeddingEditor({
           </div>
         )}
 
-        {message && <p className="mt-4 text-sm text-gold-soft">{message}</p>}
+        {message && <p className="mt-4 text-sm text-kt-muted">{message}</p>}
 
         <div className="mt-6 flex justify-between">
-          <button type="button" className="btn-ghost" disabled={step === 0} onClick={() => setStep((s) => Math.max(0, s - 1))}>
+          <button type="button" className="dash-btn-ghost" disabled={step === 0} onClick={() => setStep((s) => Math.max(0, s - 1))}>
             Back
           </button>
           <button
             type="button"
-            className="btn-gold"
+            className="dash-btn-primary"
             disabled={step === STEPS.length - 1}
             onClick={() => setStep((s) => Math.min(STEPS.length - 1, s + 1))}
           >

@@ -1,6 +1,5 @@
 import Link from "next/link";
 import { notFound, redirect } from "next/navigation";
-import { SiteHeader } from "@/components/marketing/SiteHeader";
 import { getSession } from "@/lib/auth";
 import {
   formatFunctionsList,
@@ -27,45 +26,40 @@ export default async function RsvpsPage({
   const byEvent = summarizeRsvpFunctions(rsvps, wedding.data.events);
 
   return (
-    <div className="kalash-shell min-h-screen">
-      <SiteHeader variant="console" />
-      <main className="mx-auto max-w-5xl px-5 py-10">
-        <Link href={`/dashboard/${id}`} className="text-xs text-gold-soft/70 hover:text-gold">
-          ← Back to editor
-        </Link>
-        <h1 className="mt-4 font-playfair text-4xl text-ivory">RSVP responses</h1>
-        <p className="mt-2 text-sm text-gold-soft/70">
-          {attending.length} responses · {guestCount} guests ·{" "}
-          {wedding.data.groomName} & {wedding.data.brideName}
-        </p>
-        <a
-          href={`/api/weddings/${id}/rsvps?format=csv`}
-          className="btn-gold mt-6 inline-flex"
-        >
-          Export CSV
-        </a>
+    <>
+      <Link href={`/dashboard/${id}`} className="text-sm font-semibold text-kt-maroon">
+        ← Editor
+      </Link>
+      <h1 className="dash-h1 mt-4">RSVP responses</h1>
+      <p className="dash-muted mt-2">
+        {attending.length} responses · {guestCount} guests · {wedding.data.groomName} &{" "}
+        {wedding.data.brideName}
+      </p>
+      <a href={`/api/weddings/${id}/rsvps?format=csv`} className="dash-btn-gold mt-6 inline-flex">
+        Export CSV
+      </a>
 
-        {byEvent.length > 0 && (
-          <div className="mt-6 flex flex-wrap gap-2">
-            {byEvent.map((stat) => (
-              <div
-                key={stat.eventId}
-                className="rounded border border-gold/25 bg-black/20 px-3 py-2 text-xs text-ivory/90"
-              >
-                <span className="font-medium text-gold">{stat.eventName}</span>
-                <span className="opacity-80">
-                  {": "}
-                  {stat.guests} guests · {stat.meals.veg} veg / {stat.meals.non_veg} non-veg /{" "}
-                  {stat.meals.jain} jain
-                </span>
-              </div>
-            ))}
-          </div>
-        )}
+      {byEvent.length > 0 && (
+        <div className="mt-6 flex flex-wrap gap-2">
+          {byEvent.map((stat) => (
+            <div
+              key={stat.eventId}
+              className="dash-card rounded-kt-md px-3 py-2 text-xs text-kt-ink"
+            >
+              <span className="font-semibold text-kt-maroon">{stat.eventName}</span>
+              <span className="text-kt-muted">
+                {": "}
+                {stat.guests} guests · {stat.meals.veg} veg / {stat.meals.non_veg} non-veg /{" "}
+                {stat.meals.jain} jain
+              </span>
+            </div>
+          ))}
+        </div>
+      )}
 
-        <div className="panel mt-8 overflow-x-auto">
-          <table className="min-w-full text-left text-sm">
-            <thead className="border-b border-gold/20 text-xs uppercase tracking-wide text-gold">
+      <div className="dash-card mt-8 overflow-x-auto">
+        <table className="min-w-full text-left text-sm">
+          <thead className="border-b border-kt-gold/25 text-xs font-kt-label uppercase tracking-wide text-kt-gold-text">
               <tr>
                 <th className="px-4 py-3">Name</th>
                 <th className="px-4 py-3">Guests</th>
@@ -79,13 +73,13 @@ export default async function RsvpsPage({
             <tbody>
               {rsvps.length === 0 && (
                 <tr>
-                  <td colSpan={7} className="px-4 py-8 text-gold-soft/60">
+                  <td colSpan={7} className="px-4 py-8 text-kt-muted">
                     No RSVPs yet.
                   </td>
                 </tr>
               )}
               {rsvps.map((r) => (
-                <tr key={r.id} className="border-b border-gold/10 text-ivory/90">
+                <tr key={r.id} className="border-b border-kt-gold/15 text-kt-ink">
                   <td className="px-4 py-3">
                     {r.name}
                     {!r.attending && (
@@ -97,7 +91,7 @@ export default async function RsvpsPage({
                   <td className="px-4 py-3">
                     {formatFunctionsList(r) || (r.attending ? "—" : "—")}
                     {r.functions.filter((f) => f.attending).length > 0 && (
-                      <div className="mt-1 text-[11px] text-gold-soft/60">
+                      <div className="mt-1 text-[11px] text-kt-muted">
                         {r.functions
                           .filter((f) => f.attending)
                           .map(
@@ -119,8 +113,7 @@ export default async function RsvpsPage({
               ))}
             </tbody>
           </table>
-        </div>
-      </main>
-    </div>
+      </div>
+    </>
   );
 }
