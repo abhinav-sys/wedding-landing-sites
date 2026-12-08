@@ -3,29 +3,7 @@
 import Image from "next/image";
 import { useState } from "react";
 import { Play, Sparkles } from "lucide-react";
-
-const SCENES = [
-  {
-    src: "/templates/royal-temple/scenes/s1-sky-m-1080w.webp",
-    label: "Dawn Temple Arrival",
-  },
-  {
-    src: "/templates/royal-temple/scenes/s2-approach-m-1080w.webp",
-    label: "The Royal Courtyard",
-  },
-  {
-    src: "/templates/royal-temple/scenes/s4-garden-pavilion-m-1080w.webp",
-    label: "Garden Pavilion",
-  },
-  {
-    src: "/templates/royal-temple/scenes/s5-courtyard-m-1080w.webp",
-    label: "Sacred Mandap",
-  },
-  {
-    src: "/templates/royal-temple/scenes/s6-lotus-pond-m-1080w.webp",
-    label: "Lotus Pond",
-  },
-] as const;
+import { PosterCrossfade } from "./PosterCrossfade";
 
 export function RoyalTemplePhonePreview() {
   const [interactive, setInteractive] = useState(false);
@@ -50,21 +28,14 @@ export function RoyalTemplePhonePreview() {
         >
           <div className="relative h-full w-full overflow-hidden rounded-[28px] bg-[#FFF6E5]">
             <Image
-              src="/templates/royal-temple/scenes/s4-garden-pavilion-m-1080w.webp"
+              src="/marketing/rt-poster-2.webp"
               alt=""
-              width={500}
-              height={900}
+              width={390}
+              height={844}
               loading="lazy"
+              unoptimized
               className="h-full w-full object-cover opacity-95"
             />
-            <div className="absolute inset-x-0 top-8 px-3 text-center">
-              <span className="inline-block rounded-full bg-[#FFF6E5]/90 px-2.5 py-0.5 text-[9px] font-semibold uppercase tracking-[0.16em] text-[#7A1F2B]">
-                The Celebrations
-              </span>
-              <p className="mt-1 font-serif text-base font-semibold text-[#2B1418]">
-                Mehendi &amp; Sangeet
-              </p>
-            </div>
           </div>
         </div>
 
@@ -84,32 +55,7 @@ export function RoyalTemplePhonePreview() {
               />
             ) : (
               <div className="relative h-full w-full overflow-hidden">
-                <div className="animate-[rt-phone-pan_22s_ease-in-out_infinite_alternate] flex flex-col">
-                  {SCENES.map((scene, idx) => (
-                    <div key={scene.src} className="relative aspect-[9/14] w-full shrink-0">
-                      <Image
-                        src={scene.src}
-                        alt={`Royal Temple scene: ${scene.label}`}
-                        width={540}
-                        height={840}
-                        priority={idx === 0}
-                        className="h-full w-full object-cover"
-                      />
-                    </div>
-                  ))}
-                </div>
-
-                <div className="pointer-events-none absolute inset-x-0 top-10 z-10 px-4 text-center">
-                  <span className="inline-block rounded-full bg-[#FFF6E5]/90 px-3 py-1 text-[10px] font-semibold uppercase tracking-[0.18em] text-[#7A1F2B] shadow-sm backdrop-blur-xs">
-                    ॥ श्री गणेशाय नमः ॥
-                  </span>
-                  <p className="mt-2 font-serif text-2xl font-semibold text-[#2B1418] drop-shadow-[0_1px_6px_rgba(255,246,229,0.95)]">
-                    Vihaan &amp; Ananya
-                  </p>
-                  <p className="text-[11px] font-medium text-[#4A0E1E]">
-                    14 February · Amer Heritage Haveli, Jaipur
-                  </p>
-                </div>
+                <PosterCrossfade sizes="(max-width:640px) 250px, 278px" priority />
 
                 <div className="absolute inset-x-0 bottom-4 z-20 flex justify-center px-3">
                   <button
@@ -141,22 +87,6 @@ export function RoyalTemplePhonePreview() {
           </button>
         )}
       </div>
-
-      <style jsx>{`
-        @keyframes rt-phone-pan {
-          0% {
-            transform: translateY(0%);
-          }
-          100% {
-            transform: translateY(-68%);
-          }
-        }
-        @media (prefers-reduced-motion: reduce) {
-          .animate-\\[rt-phone-pan_22s_ease-in-out_infinite_alternate\\] {
-            animation: none;
-          }
-        }
-      `}</style>
     </div>
   );
 }

@@ -3,6 +3,7 @@ import { ArrowRight, Check, ExternalLink, Sparkles } from "lucide-react";
 import { Badge, Button, Card } from "@/components/ui";
 import { PRICE_INR } from "@/lib/utils";
 import type { TemplateMeta } from "@/templates/types";
+import { PosterCrossfade } from "./PosterCrossfade";
 
 const ROYAL_FEATURES = [
   "5 hand-illustrated, scroll-animated scenes",
@@ -62,15 +63,7 @@ export function TemplatesGallery({ templates }: { templates: TemplateMeta[] }) {
               {/* Overlapping mobile phone mockup */}
               <div className="absolute bottom-5 right-5 z-10 hidden w-[168px] overflow-hidden rounded-[26px] border-[5px] border-[#1C1917] bg-[#1C1917] shadow-[var(--p-shadow-lg)] sm:block lg:bottom-8 lg:right-8 lg:w-[190px]">
                 <div className="aspect-[9/16] w-full overflow-hidden rounded-[20px] bg-[#FFF6E5]">
-                  <Image
-                    src="/templates/royal-temple/scenes/s1-sky-m-1080w.webp"
-                    alt="Royal Temple mobile view showing dawn temple arrival"
-                    width={380}
-                    height={675}
-                    priority
-                    unoptimized
-                    className="h-full w-full object-cover"
-                  />
+                  <PosterCrossfade sizes="190px" priority />
                 </div>
               </div>
             </div>
