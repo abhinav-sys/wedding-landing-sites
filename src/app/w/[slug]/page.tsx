@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { notFound, redirect } from "next/navigation";
 import WeddingSite from "@/components/wedding/WeddingSite";
 import type { Guest } from "@/lib/invite";
+import { sanitizeGuestName } from "@/lib/invite/guest";
 import { buildInviteMetadata } from "@/lib/seo/invite-metadata";
 import {
   getGuestByToken,
@@ -16,15 +17,6 @@ type Props = {
 };
 
 export const dynamic = "force-dynamic";
-
-function sanitizeDisplayName(raw: string | undefined) {
-  if (!raw) return "";
-  return raw
-    .replace(/<[^>]*>/g, "")
-    .replace(/[\u0000-\u001F\u007F]/g, "")
-    .trim()
-    .slice(0, 40);
-}
 
 export async function generateMetadata({ params, searchParams }: Props): Promise<Metadata> {
   const { slug } = await params;
@@ -77,7 +69,7 @@ export default async function PublishedWeddingPage({ params, searchParams }: Pro
       };
     }
   } else {
-    const display = sanitizeDisplayName(sp.to);
+    const display = sanitizeGuestName(sp.to);
     if (display) {
       guest = { name: display, maxGuests: wedding.data.maxGuestsDefault || 10 };
     }

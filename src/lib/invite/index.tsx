@@ -1,16 +1,21 @@
 "use client";
 
+import "@/lib/invite/messages";
 import {
   createContext,
   useCallback,
   useContext,
   useEffect,
   useMemo,
+  useRef,
   useState,
   type ReactNode,
 } from "react";
 import { buildIcsAll, calendarLinks } from "@/lib/calendar";
+import { guestMaxParty } from "@/lib/invite/guest";
+import { respectDoNotTrack } from "@/lib/invite/track-utils";
 import { createT, type Lang } from "@/lib/i18n";
+import { isRsvpDeadlinePassed } from "@/lib/rsvp";
 import type { MealChoice, RsvpRecord, WeddingEvent } from "@/lib/schema";
 import { whatsappLink } from "@/lib/utils";
 import type {
@@ -25,6 +30,8 @@ import type {
   ShareHook,
   TrackFn,
 } from "@/lib/invite/contracts";
+
+export { guestMaxParty, sanitizeGuestName, shouldNoindex } from "@/lib/invite/guest";
 
 export type {
   CalendarHook,
@@ -43,6 +50,29 @@ export type {
 
 const InviteContext = createContext<InviteContextValue | null>(null);
 const LANG_KEY = "kalash-invite-lang";
+const SESSION_KEY = "kalash-session";
+const RSVP_EDIT_KEY = "kalash-rsvp-edit";
+
+function musicConsentKey(weddingId: string) {
+  return `kalash-music-consent-${weddingId}`;
+}
+
+function sessionId(): string {
+  if (typeof window === "undefined") return "server";
+  const existing = window.sessionStorage.getItem(SESSION_KEY);
+  if (existing) return existing;
+  const id = `s_${Math.random().toString(36).slice(2, 10)}`;
+  window.sessionStorage.setItem(SESSION_KEY, id);
+  return id;
+}
+
+function deviceClass(): "m" | "t" | "d" {
+  if (typeof window === "undefined") return "m";
+  const w = window.innerWidth;
+  if (w < 768) return "m";
+  if (w < 1280) return "t";
+  return "d";
+}
 
 export function computeCountdown(nowMs: number, targetIso: string): CountdownState {
   const target = new Date(targetIso).getTime();
@@ -66,15 +96,22 @@ export function computeCountdown(nowMs: number, targetIso: string): CountdownSta
   return { parts, phase: "before" };
 }
 
-export function buildSharePayload(slug: string, origin?: string) {
+export function buildSharePayload(
+  slug: string,
+  origin?: string,
+  opts?: { groom?: string; bride?: string; text?: string; personalUrl?: string },
+) {
   const base =
     origin ||
     (typeof window !== "undefined" ? window.location.origin : "https://kalash.site");
-  const url = `${base.replace(/\/$/, "")}/w/${slug}`;
-  const whatsappHref = `https://wa.me/?text=${encodeURIComponent(
-    `You're invited — open our wedding invite: ${url}`,
-  )}`;
-  return { url, whatsappHref };
+  const url = opts?.personalUrl || `${base.replace(/\/$/, "")}/w/${slug}`;
+  const text =
+    opts?.text ||
+    (opts?.groom && opts?.bride
+      ? `${opts.groom} weds ${opts.bride} — open our wedding invite: ${url}`
+      : `You're invited — open our wedding invite: ${url}`);
+  const whatsappHref = `https://wa.me/?text=${encodeURIComponent(text)}`;
+  return { url, whatsappHref, shareText: text };
 }
 
 export function InviteProvider({
@@ -84,25 +121,37 @@ export function InviteProvider({
   value: InviteProviderValue;
   children: ReactNode;
 }) {
-  const [lang, setLangState] = useState<Lang>(value.initialLang);
+  const siteLanguage = value.wedding.data.language || "both";
+  const langLocked = siteLanguage === "en" || siteLanguage === "hi";
+  const [lang, setLangState] = useState<Lang>(
+    langLocked ? siteLanguage : value.initialLang,
+  );
 
   useEffect(() => {
+    if (langLocked) {
+      setLangState(siteLanguage);
+      return;
+    }
     try {
       const stored = window.localStorage.getItem(LANG_KEY) as Lang | null;
       if (stored === "en" || stored === "hi") setLangState(stored);
     } catch {
       /* ignore */
     }
-  }, []);
+  }, [langLocked, siteLanguage]);
 
-  const setLang = useCallback((next: Lang) => {
-    setLangState(next);
-    try {
-      window.localStorage.setItem(LANG_KEY, next);
-    } catch {
-      /* ignore */
-    }
-  }, []);
+  const setLang = useCallback(
+    (next: Lang) => {
+      if (langLocked) return;
+      setLangState(next);
+      try {
+        window.localStorage.setItem(LANG_KEY, next);
+      } catch {
+        /* ignore */
+      }
+    },
+    [langLocked],
+  );
 
   const t = useMemo(() => createT(lang, value.templateId), [lang, value.templateId]);
 
@@ -153,12 +202,42 @@ type FnState = {
   mealChoice: MealChoice;
 };
 
+function postTrackEvent(
+  ctx: Pick<InviteContextValue, "wedding" | "slug" | "preview" | "demo" | "guest">,
+  type: Parameters<TrackFn>[0],
+) {
+  if (ctx.preview || ctx.demo) return;
+  if (typeof navigator !== "undefined" && respectDoNotTrack(navigator.doNotTrack)) return;
+  const payload = JSON.stringify({
+    weddingId: ctx.wedding.id,
+    slug: ctx.slug,
+    type,
+    guestId: ctx.guest?.id,
+    sessionId: sessionId(),
+    device: deviceClass(),
+  });
+  if (typeof navigator !== "undefined" && navigator.sendBeacon) {
+    navigator.sendBeacon(
+      "/api/track",
+      new Blob([payload], { type: "application/json" }),
+    );
+    return;
+  }
+  void fetch("/api/track", {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: payload,
+    keepalive: true,
+  }).catch(() => undefined);
+}
+
 export function useRsvp(): RsvpHook {
-  const { wedding, slug, guest, preview } = useInvite();
+  const ctx = useInvite();
+  const { wedding, slug, guest, preview } = ctx;
   const events = wedding.data.events || [];
   const deadline = wedding.data.rsvpDeadline;
-  const closed =
-    Boolean(deadline) && new Date(deadline).getTime() < Date.now() && !preview;
+  const maxParty = guestMaxParty(guest, wedding.data.maxGuestsDefault ?? 10);
+  const closed = isRsvpDeadlinePassed(deadline) && !preview;
 
   const [fields, setFields] = useState<RsvpFields>({
     name: guest?.name || "",
@@ -167,6 +246,7 @@ export function useRsvp(): RsvpHook {
     guests: 1,
     mealChoice: "veg",
   });
+  const [honeypot, setHoneypot] = useState("");
   const [attending, setAttending] = useState(true);
   const [functions, setFunctions] = useState<FnState[]>(() =>
     events.map((event) => ({
@@ -181,6 +261,17 @@ export function useRsvp(): RsvpHook {
   const [error, setError] = useState<string | undefined>();
   const [result, setResult] = useState<RsvpRecord | undefined>();
   const [editToken, setEditToken] = useState<string | undefined>();
+  const submittingRef = useRef(false);
+
+  useEffect(() => {
+    if (typeof window === "undefined") return;
+    const params = new URLSearchParams(window.location.search);
+    const fromUrl = params.get("edit") || "";
+    const fromStore =
+      window.localStorage.getItem(`${RSVP_EDIT_KEY}-${wedding.id}`) || "";
+    const token = fromUrl || fromStore;
+    if (token) setEditToken(token);
+  }, [wedding.id]);
 
   const setField = useCallback(<K extends keyof RsvpFields>(key: K, value: RsvpFields[K]) => {
     setFields((prev) => ({ ...prev, [key]: value }));
@@ -192,11 +283,15 @@ export function useRsvp(): RsvpHook {
     );
   }, []);
 
-  const setFunctionGuests = useCallback((eventId: string, guests: number) => {
-    setFunctions((prev) =>
-      prev.map((fn) => (fn.eventId === eventId ? { ...fn, guests } : fn)),
-    );
-  }, []);
+  const setFunctionGuests = useCallback(
+    (eventId: string, guests: number) => {
+      const next = Math.max(1, Math.min(maxParty, guests));
+      setFunctions((prev) =>
+        prev.map((fn) => (fn.eventId === eventId ? { ...fn, guests: next } : fn)),
+      );
+    },
+    [maxParty],
+  );
 
   const setFunctionMeal = useCallback((eventId: string, meal: MealChoice) => {
     setFunctions((prev) =>
@@ -211,13 +306,16 @@ export function useRsvp(): RsvpHook {
   );
 
   const submit = useCallback(async () => {
-    if (closed) {
+    if (closed && !editToken) {
       setStatus("closed");
       return;
     }
+    if (submittingRef.current) return;
+    submittingRef.current = true;
     setStatus("submitting");
     setError(undefined);
     try {
+      const cappedGuests = Math.max(1, Math.min(maxParty, fields.guests));
       const res = await fetch("/api/rsvp", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
@@ -227,15 +325,18 @@ export function useRsvp(): RsvpHook {
           name: fields.name,
           phone: fields.phone,
           message: fields.message,
-          guests: fields.guests,
+          guests: cappedGuests,
           attending,
           mealChoice: fields.mealChoice,
+          guestId: guest?.id,
+          editToken,
+          website: honeypot,
           functions: attending
             ? functions.filter((fn) => fn.attending).map((fn) => ({
                 eventId: fn.eventId,
                 eventName: fn.eventName,
                 attending: true,
-                guests: fn.guests,
+                guests: Math.min(fn.guests, maxParty),
                 mealChoice: fn.mealChoice,
               }))
             : [],
@@ -248,13 +349,45 @@ export function useRsvp(): RsvpHook {
       };
       if (!res.ok) throw new Error(json.error || "RSVP failed");
       setResult(json.rsvp);
-      setEditToken(json.editToken);
+      if (json.editToken) {
+        setEditToken(json.editToken);
+        try {
+          window.localStorage.setItem(`${RSVP_EDIT_KEY}-${wedding.id}`, json.editToken);
+        } catch {
+          /* ignore */
+        }
+      }
       setStatus("success");
+      postTrackEvent(ctx, "rsvp");
     } catch (err) {
       setError(err instanceof Error ? err.message : "RSVP failed");
       setStatus("error");
+    } finally {
+      submittingRef.current = false;
     }
-  }, [attending, closed, fields, functions, slug, wedding.id]);
+  }, [
+    attending,
+    closed,
+    editToken,
+    fields,
+    functions,
+    guest?.id,
+    honeypot,
+    maxParty,
+    slug,
+    ctx,
+    wedding.id,
+  ]);
+
+  const isFunctionAttending = useCallback(
+    (eventId: string) => functions.some((fn) => fn.eventId === eventId && fn.attending),
+    [functions],
+  );
+
+  const beginEdit = useCallback(() => {
+    setStatus("idle");
+    setError(undefined);
+  }, []);
 
   return {
     fields,
@@ -271,60 +404,128 @@ export function useRsvp(): RsvpHook {
     result,
     editToken,
     whatsappHref,
+    maxGuests: maxParty,
+    setHoneypot,
+    isFunctionAttending,
+    beginEdit,
   };
 }
 
 export function useShare(): ShareHook {
-  const { slug } = useInvite();
-  const payload = useMemo(() => buildSharePayload(slug), [slug]);
+  const ctx = useInvite();
+  const { wedding, slug, t, guest } = ctx;
+  const data = wedding.data;
+  const payload = useMemo(
+    () =>
+      buildSharePayload(slug, undefined, {
+        groom: data.groomName,
+        bride: data.brideName,
+        text: t("invite.share.text", {
+          groom: data.groomName,
+          bride: data.brideName,
+        }),
+      }),
+    [data.brideName, data.groomName, slug, t],
+  );
 
-  const share = useCallback(async (): Promise<"native" | "whatsapp" | "copied"> => {
-    if (typeof navigator !== "undefined" && typeof navigator.share === "function") {
-      try {
-        await navigator.share({
-          title: "Wedding invitation",
-          url: payload.url,
-        });
-        return "native";
-      } catch {
-        /* fall through */
+  const share = useCallback(
+    async (opts?: { personal?: boolean }): Promise<"native" | "whatsapp" | "copied"> => {
+      let url = payload.url;
+      if (opts?.personal && guest?.token) {
+        const u = new URL(url);
+        u.searchParams.set("g", guest.token);
+        url = u.toString();
       }
-    }
-    try {
-      await navigator.clipboard.writeText(payload.url);
-      return "copied";
-    } catch {
+      const text = `${payload.shareText} ${url}`;
+      postTrackEvent(ctx, "share");
+      if (typeof navigator !== "undefined" && typeof navigator.share === "function") {
+        try {
+          await navigator.share({
+            title: `${data.groomName} weds ${data.brideName}`,
+            text: payload.shareText,
+            url,
+          });
+          return "native";
+        } catch {
+          /* fall through */
+        }
+      }
+      if (opts?.personal === false || !guest?.token) {
+        try {
+          await navigator.clipboard.writeText(url);
+          return "copied";
+        } catch {
+          window.open(`https://wa.me/?text=${encodeURIComponent(text)}`, "_blank", "noopener,noreferrer");
+          return "whatsapp";
+        }
+      }
+      window.open(`https://wa.me/?text=${encodeURIComponent(text)}`, "_blank", "noopener,noreferrer");
       return "whatsapp";
-    }
-  }, [payload.url]);
+    },
+    [ctx, data.brideName, data.groomName, guest?.token, payload.shareText, payload.url],
+  );
 
   return { url: payload.url, whatsappHref: payload.whatsappHref, share };
 }
 
 export function useMusic(): MusicHook {
-  const { wedding } = useInvite();
+  const ctx = useInvite();
+  const { wedding } = ctx;
   const src = wedding.data.musicUrl || undefined;
   const [state, setState] = useState<MusicHook["state"]>("off");
   const [hasConsent, setHasConsent] = useState(false);
 
+  useEffect(() => {
+    try {
+      const stored = window.localStorage.getItem(musicConsentKey(wedding.id));
+      if (stored === "1") {
+        setHasConsent(true);
+        setState("on");
+      } else if (stored === "0") {
+        setHasConsent(false);
+        setState("off");
+      }
+    } catch {
+      /* ignore */
+    }
+  }, [wedding.id]);
+
+  const persistConsent = useCallback(
+    (allowed: boolean) => {
+      setHasConsent(allowed);
+      try {
+        window.localStorage.setItem(musicConsentKey(wedding.id), allowed ? "1" : "0");
+      } catch {
+        /* ignore */
+      }
+    },
+    [wedding.id],
+  );
+
   const enable = useCallback(async () => {
-    setHasConsent(true);
+    persistConsent(true);
     setState("on");
-  }, []);
+    postTrackEvent(ctx, "music_on");
+  }, [ctx, persistConsent]);
 
   const toggle = useCallback(async () => {
     if (!hasConsent) {
-      try {
-        await enable();
-      } catch {
-        setState("blocked");
-      }
+      await enable();
       return;
     }
-    setState((prev) => (prev === "on" ? "off" : "on"));
-  }, [enable, hasConsent]);
+    setState((prev) => {
+      const next = prev === "on" ? "off" : "on";
+      if (next === "on") postTrackEvent(ctx, "music_on");
+      return next;
+    });
+  }, [ctx, enable, hasConsent]);
 
-  return { src, state, hasConsent, enable, toggle };
+  const decline = useCallback(() => {
+    persistConsent(false);
+    setState("off");
+  }, [persistConsent]);
+
+  return { src, state, hasConsent, enable, toggle, decline };
 }
 
 export function useCalendar(): CalendarHook {
@@ -357,38 +558,22 @@ export function useCalendar(): CalendarHook {
 }
 
 export function useTrack(): TrackFn {
-  const { wedding, preview, demo, guest } = useInvite();
+  const ctx = useInvite();
+  const sentView = useRef(false);
+
+  useEffect(() => {
+    if (sentView.current || ctx.preview || ctx.demo) return;
+    const id = window.requestAnimationFrame(() => {
+      sentView.current = true;
+      postTrackEvent(ctx, "view");
+    });
+    return () => window.cancelAnimationFrame(id);
+  }, [ctx]);
+
   return useCallback(
-    (type, meta) => {
-      if (preview || demo) return;
-      void fetch("/api/track", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({
-          weddingId: wedding.id,
-          type,
-          guestId: guest?.id,
-          meta,
-          device:
-            typeof window !== "undefined" && window.innerWidth < 768
-              ? "m"
-              : typeof window !== "undefined" && window.innerWidth < 1280
-                ? "t"
-                : "d",
-          sessionId:
-            typeof window !== "undefined"
-              ? window.sessionStorage.getItem("kalash-session") ||
-                (() => {
-                  const id = `s_${Math.random().toString(36).slice(2, 10)}`;
-                  window.sessionStorage.setItem("kalash-session", id);
-                  return id;
-                })()
-              : "server",
-        }),
-      }).catch(() => {
-        /* swallow 404 until track 02 adds the route */
-      });
+    (type) => {
+      postTrackEvent(ctx, type);
     },
-    [demo, guest?.id, preview, wedding.id],
+    [ctx],
   );
 }

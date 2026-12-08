@@ -869,6 +869,58 @@ export async function listRsvps(weddingId: string) {
   );
 }
 
+export async function getGuestById(id: string) {
+  return withLock(async () => {
+    const row = (await readDb()).guests.find((g) => g.id === id);
+    return row ? guestRecordSchema.parse(row) : null;
+  });
+}
+
+export async function findRsvpByEditTokenHash(weddingId: string, tokenHash: string) {
+  if (!tokenHash) return null;
+  return withLock(async () => {
+    const row = (await readDb()).rsvps.find(
+      (r) => r.weddingId === weddingId && r.editTokenHash === tokenHash,
+    );
+    return row ? rsvpSchema.parse(row) : null;
+  });
+}
+
+export async function updateRsvp(
+  id: string,
+  input: {
+    name: string;
+    guests: number;
+    phone?: string;
+    message?: string;
+    attending?: boolean;
+    mealChoice?: RsvpRecord["mealChoice"];
+    functions?: RsvpRecord["functions"];
+    editTokenHash?: string;
+  },
+) {
+  return withLock(async () => {
+    const db = await readDb();
+    const idx = db.rsvps.findIndex((r) => r.id === id);
+    if (idx < 0) return null;
+    const prev = rsvpSchema.parse(db.rsvps[idx]);
+    const next = rsvpSchema.parse({
+      ...prev,
+      name: input.name.trim(),
+      guests: input.guests,
+      phone: input.phone || "",
+      message: input.message || "",
+      attending: input.attending ?? true,
+      mealChoice: input.mealChoice ?? "veg",
+      functions: input.functions ?? [],
+      editTokenHash: input.editTokenHash ?? prev.editTokenHash,
+    });
+    db.rsvps[idx] = next;
+    await saveDb(db);
+    return next;
+  });
+}
+
 export async function createRsvp(input: {
   weddingId: string;
   name: string;
@@ -878,6 +930,8 @@ export async function createRsvp(input: {
   attending?: boolean;
   mealChoice?: RsvpRecord["mealChoice"];
   functions?: RsvpRecord["functions"];
+  editTokenHash?: string;
+  guestId?: string;
 }) {
   return withLock(async () => {
     const db = await readDb();
@@ -891,9 +945,19 @@ export async function createRsvp(input: {
       attending: input.attending ?? true,
       mealChoice: input.mealChoice ?? "veg",
       functions: input.functions ?? [],
+      editTokenHash: input.editTokenHash || "",
       createdAt: now(),
     });
     db.rsvps.push(rsvp);
+    if (input.guestId) {
+      const gIdx = db.guests.findIndex((g) => g.id === input.guestId);
+      if (gIdx >= 0 && !db.guests[gIdx].firstRsvpId) {
+        db.guests[gIdx] = guestRecordSchema.parse({
+          ...db.guests[gIdx],
+          firstRsvpId: rsvp.id,
+        });
+      }
+    }
     await saveDb(db);
     return rsvp;
   });

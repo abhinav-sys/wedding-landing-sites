@@ -22,10 +22,7 @@ export function RsvpSection() {
           : `${data.rsvpDeadline}T12:00:00`,
       )
     : "";
-  const maxGuests =
-    typeof data.maxGuestsDefault === "number" && data.maxGuestsDefault > 0
-      ? Math.min(data.maxGuestsDefault, 10)
-      : 10;
+  const maxGuests = rsvp.maxGuests;
 
   const syncGuestCount = (n: number) => {
     const next = Math.max(1, Math.min(maxGuests, n));

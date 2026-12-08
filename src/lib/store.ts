@@ -39,6 +39,7 @@ export const updateGuest: typeof local.updateGuest = (id, patch) => api().update
 export const deleteGuest = (id: string) => api().deleteGuest(id);
 export const getGuestByToken: typeof local.getGuestByToken = (slugOrWeddingId, token) =>
   api().getGuestByToken(slugOrWeddingId, token);
+export const getGuestById: typeof local.getGuestById = (id) => api().getGuestById(id);
 export const markGuestOpened = (id: string) => api().markGuestOpened(id);
 export const recordAnalytics: typeof local.recordAnalytics = (event) => api().recordAnalytics(event);
 export const analyticsSummary: typeof local.analyticsSummary = (weddingId, sinceIso) =>
@@ -50,6 +51,9 @@ export const submitUtr = (id: string, utr: string) => api().submitUtr(id, utr);
 export const refundWedding = (id: string, reason?: string) => api().refundWedding(id, reason);
 export const listRsvps = (weddingId: string) => api().listRsvps(weddingId);
 export const createRsvp: typeof local.createRsvp = (input) => api().createRsvp(input);
+export const updateRsvp: typeof local.updateRsvp = (id, input) => api().updateRsvp(id, input);
+export const findRsvpByEditTokenHash: typeof local.findRsvpByEditTokenHash = (weddingId, hash) =>
+  api().findRsvpByEditTokenHash(weddingId, hash);
 export const listBlessings = (weddingId: string, publicOnly?: boolean) =>
   api().listBlessings(weddingId, publicOnly);
 export const createBlessing: typeof local.createBlessing = (input) => api().createBlessing(input);

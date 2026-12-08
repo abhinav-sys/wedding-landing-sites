@@ -1,6 +1,8 @@
 "use client";
 
 import { useEffect, useMemo, useState } from "react";
+import { InviteBootstrap } from "@/components/invite/InviteBootstrap";
+import { InviteLangRoot } from "@/components/invite/InviteLangRoot";
 import { InviteProvider, type Guest, type PublicWedding } from "@/lib/invite";
 import type { TemplateId, WeddingData, WeddingRecord } from "@/lib/schema";
 import { TEMPLATES } from "@/templates/registry";
@@ -56,11 +58,14 @@ export default function WeddingSite({
       wedding: publicWedding, templateId, slug: liveSlug, preview, demo, guest,
       initialLang: guest?.language || data.defaultLanguage || initialLang,
     }}>
-      {Render ? (
-        <Render wedding={wedding} data={data} templateId={templateId} showWatermark={showWatermark} preview={preview} weddingId={weddingId} slug={liveSlug} />
-      ) : (
-        <div className="flex min-h-[40vh] items-center justify-center bg-[#FDFBF7] text-sm text-[#6B4A45]">Loading invitation…</div>
-      )}
+      <InviteLangRoot>
+        <InviteBootstrap />
+        {Render ? (
+          <Render wedding={wedding} data={data} templateId={templateId} showWatermark={showWatermark} preview={preview} weddingId={weddingId} slug={liveSlug} />
+        ) : (
+          <div className="flex min-h-[40vh] items-center justify-center bg-[#FDFBF7] text-sm text-[#6B4A45]">Loading invitation…</div>
+        )}
+      </InviteLangRoot>
     </InviteProvider>
   );
 }

@@ -1,12 +1,16 @@
+import { sanitizeGuestName } from "@/lib/invite/guest";
 import {
   MEAL_CHOICES,
   rsvpFunctionSchema,
   type MealChoice,
+  type GuestRecord,
   type RsvpFunction,
   type RsvpRecord,
   type WeddingEvent,
 } from "@/lib/schema";
 import { z } from "zod";
+
+export { sanitizeGuestName };
 
 export const mealChoiceLabels: Record<MealChoice, string> = {
   veg: "Veg",
@@ -19,13 +23,17 @@ export const rsvpSubmitFunctionSchema = rsvpFunctionSchema;
 export const rsvpSubmitBodySchema = z.object({
   weddingId: z.string().optional(),
   slug: z.string().optional(),
-  name: z.string().min(1),
+  name: z.string().min(1).transform(sanitizeGuestName).pipe(z.string().min(1)),
   guests: z.number().int().min(1).max(50),
   phone: z.string().optional(),
-  message: z.string().optional(),
+  message: z.string().max(500).optional(),
   attending: z.boolean().optional().default(true),
   mealChoice: z.enum(MEAL_CHOICES).optional().default("veg"),
   functions: z.array(rsvpSubmitFunctionSchema).optional().default([]),
+  guestId: z.string().optional(),
+  editToken: z.string().optional(),
+  /** Honeypot — must stay empty. */
+  website: z.string().optional(),
 });
 
 export type RsvpSubmitBody = z.infer<typeof rsvpSubmitBodySchema>;
@@ -168,4 +176,29 @@ export function formatPerFunctionMeals(rsvp: RsvpRecord): string {
     .filter((f) => f.attending)
     .map((f) => mealChoiceLabels[f.mealChoice])
     .join("; ");
+}
+
+/** Clamp per-function and headline guest counts using the guest row (never trust the client). */
+export function clampRsvpGuestCounts(
+  body: Pick<RsvpSubmitBody, "guests" | "functions" | "guestId">,
+  guest: GuestRecord | null | undefined,
+  weddingMaxDefault: number,
+): { guests: number; functions: RsvpFunction[] } {
+  const cap = guest
+    ? Math.min(Math.max(1, guest.maxGuests), 50)
+    : Math.min(Math.max(1, weddingMaxDefault), 50);
+
+  const guests = Math.min(body.guests, cap);
+  const functions = (body.functions || []).map((fn) => ({
+    ...fn,
+    guests: Math.min(fn.guests, cap),
+  }));
+  void body.guestId;
+  return { guests, functions };
+}
+
+export function isRsvpDeadlinePassed(deadlineIso: string | undefined, now = Date.now()): boolean {
+  if (!deadlineIso) return false;
+  const d = new Date(deadlineIso.includes("T") ? deadlineIso : `${deadlineIso}T23:59:59+05:30`);
+  return Number.isFinite(d.getTime()) && d.getTime() < now;
 }

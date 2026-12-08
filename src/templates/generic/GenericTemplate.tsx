@@ -19,7 +19,12 @@ import { PhotoCarousel } from "@/components/wedding/PhotoCarousel";
 import { ScrollStage } from "@/components/wedding/ScrollStage";
 import { SceneStage } from "@/components/cinematic/SceneStage";
 import { GuestPhotoWall } from "@/components/wedding/GuestPhotoWall";
-import { RsvpForm } from "@/components/wedding/RsvpForm";
+import { GenericRsvp } from "@/components/invite/GenericRsvp";
+import { GuestGreeting } from "@/components/invite/GuestGreeting";
+import { LanguageToggle } from "@/components/invite/LanguageToggle";
+import { LiveStreamChip } from "@/components/invite/LiveStreamChip";
+import { ShareBar } from "@/components/invite/ShareBar";
+import { ThingsToKnow } from "@/components/invite/ThingsToKnow";
 import { ShagunSection } from "@/components/wedding/ShagunSection";
 import { Timeline } from "@/components/wedding/Timeline";
 import { FoilText } from "@/components/royal-temple/FoilText";
@@ -118,6 +123,15 @@ export function GenericTemplate({
         )}
 
         <Reveal className="relative z-10 mx-auto max-w-3xl text-center">
+          {!isRoyalTemple && (
+            <div className="mb-4 flex flex-col items-center gap-3">
+              <GuestGreeting className="text-lg" />
+              <div className="flex flex-wrap items-center justify-center gap-2">
+                <LanguageToggle />
+                <LiveStreamChip />
+              </div>
+            </div>
+          )}
           <p
             className={
               isRoyalTemple
@@ -424,14 +438,7 @@ export function GenericTemplate({
                 </h2>
               )}
               {data.rsvpEnabled ? (
-                <RsvpForm
-                  weddingId={id}
-                  slug={liveSlug}
-                  theme={theme}
-                  whatsappNumber={data.whatsappNumber}
-                  message={data.rsvpMessage}
-                  events={data.events}
-                />
+                <GenericRsvp theme={theme} />
               ) : (
                 <p className="text-sm opacity-70">RSVP is closed for this invitation.</p>
               )}
@@ -488,6 +495,8 @@ export function GenericTemplate({
       )}
 
       {/* FAQ */}
+      {!isRoyalTemple && <ThingsToKnow />}
+
       {data.faqs.length > 0 && (
         <section className="px-4 py-16" style={{ background: theme.accentSoft }}>
           <Reveal className="mx-auto max-w-2xl">
@@ -562,6 +571,17 @@ export function GenericTemplate({
         <div data-parallax data-speed="-4" data-parallax-layer="mid">
           <ThemeFooter theme={theme} />
         </div>
+        {!isRoyalTemple && (
+          <div className="bg-[#3E2723] px-4 py-6 text-[#FDFBF7]">
+            <ShareBar
+              primaryClass="min-h-11 rounded-full bg-[#F2C45A] px-4 text-sm font-semibold text-[#4A0E1E]"
+              secondaryClass="min-h-11 rounded-full border border-[#F2C45A]/60 px-4 text-sm text-[#FDFBF7]"
+            />
+            <div className="mt-4 flex justify-center">
+              <LanguageToggle onDark />
+            </div>
+          </div>
+        )}
         <p
           className="bg-[#3E2723] py-4 text-center text-xs tracking-[0.2em] text-[#FDFBF7]/80"
         >

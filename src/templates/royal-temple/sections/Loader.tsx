@@ -9,7 +9,8 @@ import {
   useState,
   type ReactNode,
 } from "react";
-import { useInvite } from "@/lib/invite";
+import { useInvite, useMusic } from "@/lib/invite";
+import { sanitizeGuestName } from "@/lib/invite/guest";
 
 const RT = "/templates/royal-temple";
 const SESSION_KEY = "kalash-royal-temple-darshan-end";
@@ -19,15 +20,10 @@ const HERO_ASSETS = [
   `${RT}/layers/s0-diya-260w.avif`,
 ];
 
-function sanitizeGuest(raw: string | null | undefined) {
-  const s = (raw ?? "").trim().slice(0, 40);
-  if (!s) return "";
-  return /^[\p{L}\s]+$/u.test(s) ? s : "";
-}
-
 /** M00 loader — sole intro gate; hydration-safe session resume. */
 export function Loader({ children }: { children: ReactNode }) {
   const { t, guest } = useInvite();
+  const music = useMusic();
   const labelId = useId();
   const [mode, setMode] = useState<"idle" | "ready" | "exiting" | "done">("idle");
   const [pct, setPct] = useState(0);
@@ -42,7 +38,7 @@ export function Loader({ children }: { children: ReactNode }) {
     setReduce(window.matchMedia("(prefers-reduced-motion: reduce)").matches);
     try {
       const params = new URLSearchParams(window.location.search);
-      setGuestName(sanitizeGuest(params.get("to") || guest?.name));
+      setGuestName(sanitizeGuestName(params.get("to") || guest?.name));
       if (window.sessionStorage.getItem(SESSION_KEY) === "1") {
         setMode("done");
         return;
@@ -123,13 +119,14 @@ export function Loader({ children }: { children: ReactNode }) {
       shehnai.volume = 0.35;
       void shehnai.play().catch(() => {});
     }
+    void music.enable();
     if (reduce) {
       finish();
       return;
     }
     setMode("exiting");
     window.setTimeout(finish, 900);
-  }, [finish, reduce]);
+  }, [finish, music, reduce]);
 
   useEffect(() => {
     if (mode === "done" || mode === "exiting") return;

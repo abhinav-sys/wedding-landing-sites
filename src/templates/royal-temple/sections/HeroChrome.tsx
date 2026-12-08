@@ -73,7 +73,8 @@ export function HeroChrome() {
 
       <button
         type="button"
-        aria-label={music.state === "on" ? "Mute music" : "Play music"}
+        aria-label={music.state === "on" ? t("invite.music.pause") : t("invite.music.play")}
+        aria-pressed={music.state === "on"}
         onClick={() => void music.toggle()}
         className="fixed z-[60] flex h-[46px] w-[46px] items-center justify-center rounded-full border border-[rgba(242,196,90,.7)] bg-[var(--kt-maroon-deep)]"
         style={{
@@ -100,9 +101,6 @@ export function HeroChrome() {
         </span>
       </button>
 
-      {music.src && music.state === "on" && (
-        <audio src={music.src} autoPlay loop preload="none" />
-      )}
     </>
   );
 }

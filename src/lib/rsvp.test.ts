@@ -1,10 +1,14 @@
 import { describe, expect, it } from "vitest";
 import { rsvpSchema, type WeddingEvent } from "@/lib/schema";
 import {
+  clampRsvpGuestCounts,
+  isRsvpDeadlinePassed,
   normalizeRsvpFunctions,
   rsvpSubmitBodySchema,
+  sanitizeGuestName,
   summarizeRsvpFunctions,
 } from "@/lib/rsvp";
+import type { GuestRecord } from "@/lib/schema";
 
 const events: WeddingEvent[] = [
   {
@@ -120,6 +124,66 @@ describe("normalizeRsvpFunctions", () => {
     if (result.ok) {
       expect(result.value.functions).toEqual([]);
     }
+  });
+});
+
+describe("sanitizeGuestName via schema", () => {
+  it("rejects empty after sanitise", () => {
+    expect(() =>
+      rsvpSubmitBodySchema.parse({ slug: "x", name: "   ", guests: 1 }),
+    ).toThrow();
+  });
+
+  it("strips script-like input", () => {
+    expect(() =>
+      rsvpSubmitBodySchema.parse({ slug: "x", name: "<img onerror=x>", guests: 1 }),
+    ).toThrow();
+    expect(sanitizeGuestName("<script>alert(1)</script>")).not.toContain("<");
+    expect(sanitizeGuestName("Rohan <b>X</b>")).toBe("Rohan X");
+  });
+});
+
+describe("clampRsvpGuestCounts", () => {
+  const guest = {
+    id: "g1",
+    weddingId: "w",
+    name: "A",
+    token: "a".repeat(24),
+    maxGuests: 2,
+    createdAt: "",
+  } as GuestRecord;
+
+  it("caps guests to guest row max", () => {
+    const out = clampRsvpGuestCounts(
+      {
+        guests: 9,
+        guestId: guest.id,
+        functions: [
+          {
+            eventId: "e1",
+            eventName: "Haldi",
+            attending: true,
+            guests: 9,
+            mealChoice: "veg",
+          },
+        ],
+      },
+      guest,
+      10,
+    );
+    expect(out.guests).toBe(2);
+    expect(out.functions[0].guests).toBe(2);
+  });
+});
+
+describe("isRsvpDeadlinePassed", () => {
+  it("uses end of IST day for date-only deadlines", () => {
+    expect(isRsvpDeadlinePassed("2027-01-01", new Date("2027-01-02T12:00:00+05:30").getTime())).toBe(
+      true,
+    );
+    expect(isRsvpDeadlinePassed("2027-01-01", new Date("2027-01-01T10:00:00+05:30").getTime())).toBe(
+      false,
+    );
   });
 });
 

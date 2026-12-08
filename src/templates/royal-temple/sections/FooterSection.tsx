@@ -2,11 +2,12 @@
 
 import Image from "next/image";
 import Link from "next/link";
-import { useInvite, useShare } from "@/lib/invite";
+import { LanguageToggle } from "@/components/invite/LanguageToggle";
+import { ShareBar } from "@/components/invite/ShareBar";
+import { useInvite } from "@/lib/invite";
 
 export function FooterSection() {
-  const { wedding, t, lang, setLang } = useInvite();
-  const share = useShare();
+  const { wedding, t } = useInvite();
   const data = wedding.data;
   const mono = data.monogram || `${data.groomName[0]} ❖ ${data.brideName[0]}`;
   const families = [data.groomParents?.split(" ").pop(), data.brideParents?.split(" ").pop()]
@@ -65,14 +66,11 @@ export function FooterSection() {
           >
             {t("rt.footer.love", { families: families || "Sharma & Mehta" })}
           </p>
-          <div className="mt-6 flex items-center gap-3">
-            <button
-              type="button"
-              className="rt-pill-primary"
-              onClick={() => void share.share()}
-            >
-              {t("rt.footer.share")}
-            </button>
+          <div className="mt-6 flex flex-col items-center gap-3">
+            <ShareBar
+              primaryClass="rt-pill-primary"
+              secondaryClass="rt-pill-secondary"
+            />
             <button
               type="button"
               aria-label={t("rt.footer.top")}
@@ -82,25 +80,7 @@ export function FooterSection() {
               ↑
             </button>
           </div>
-          <div className="mt-5 flex items-center gap-2 text-[12px]" style={{ fontFamily: "var(--font-cinzel-label), serif" }}>
-            <button
-              type="button"
-              aria-pressed={lang === "en"}
-              className={lang === "en" ? "text-[#F2C45A]" : "text-[rgba(255,242,214,.7)]"}
-              onClick={() => setLang("en")}
-            >
-              EN
-            </button>
-            <span aria-hidden>|</span>
-            <button
-              type="button"
-              aria-pressed={lang === "hi"}
-              className={lang === "hi" ? "text-[#F2C45A]" : "text-[rgba(255,242,214,.7)]"}
-              onClick={() => setLang("hi")}
-            >
-              हिं
-            </button>
-          </div>
+          <LanguageToggle className="mt-5" onDark />
           <Link
             href="/?ref=invite"
             className="mt-6 pb-24 text-[12px] text-[rgba(255,242,214,.7)]"

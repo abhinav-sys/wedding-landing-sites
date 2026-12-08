@@ -1,14 +1,13 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useInvite, useMusic } from "@/lib/invite";
 import type { ThemeTokens } from "@/lib/themes";
 
 /**
- * Plays an uploaded track when one is set.
- * Otherwise plays a quiet original sine drone generated in the browser (not a recorded song).
+ * Generic-template music control (bottom-right). Uses invite consent + audio engine.
  */
 export function MusicToggle({
-  src,
+  src: srcProp,
   title,
   theme,
 }: {
@@ -16,79 +15,32 @@ export function MusicToggle({
   title?: string;
   theme: ThemeTokens;
 }) {
-  const audioRef = useRef<HTMLAudioElement | null>(null);
-  const droneRef = useRef<{ stop: () => void } | null>(null);
-  const [on, setOn] = useState(false);
+  const { t } = useInvite();
+  const music = useMusic();
+  const src = srcProp || music.src;
+  const on = music.state === "on";
 
-  useEffect(() => {
-    if (!src) return;
-    const audio = new Audio(src);
-    audio.loop = true;
-    audio.volume = 0.35;
-    audioRef.current = audio;
-    return () => {
-      audio.pause();
-      audioRef.current = null;
-    };
-  }, [src]);
-
-  useEffect(() => {
-    return () => droneRef.current?.stop();
-  }, []);
-
-  async function toggle() {
-    if (src && audioRef.current) {
-      if (on) {
-        audioRef.current.pause();
-        setOn(false);
-      } else {
-        try {
-          await audioRef.current.play();
-          setOn(true);
-        } catch {
-          setOn(false);
-        }
-      }
-      return;
-    }
-    if (on) {
-      droneRef.current?.stop();
-      droneRef.current = null;
-      setOn(false);
-      return;
-    }
-    const ctx = new AudioContext();
-    const osc = ctx.createOscillator();
-    const gain = ctx.createGain();
-    osc.type = "sine";
-    osc.frequency.value = 196;
-    gain.gain.value = 0.045;
-    osc.connect(gain);
-    gain.connect(ctx.destination);
-    osc.start();
-    droneRef.current = {
-      stop: () => {
-        osc.stop();
-        void ctx.close();
-      },
-    };
-    setOn(true);
+  if (!src && !music.src) {
+    return null;
   }
 
   return (
     <button
       type="button"
-      aria-label={on ? "Mute music" : "Play music"}
-      title={title || (src ? "Music" : "Original Kalash drone")}
-      onClick={() => void toggle()}
-      className="fixed right-4 z-40 whitespace-nowrap rounded-full border px-3 py-2 text-xs tracking-wide shadow-sm backdrop-blur top-[4.25rem] sm:top-4"
+      aria-label={on ? t("invite.music.pause") : t("invite.music.play")}
+      aria-pressed={on}
+      title={title || music.src ? "Music" : "Original Kalash drone"}
+      onClick={() => void music.toggle()}
+      className="fixed z-40 flex h-11 min-w-11 items-center justify-center rounded-full border px-3 text-xs tracking-wide shadow-sm backdrop-blur"
       style={{
         borderColor: `${theme.gold}99`,
         background: `${theme.ivory}ee`,
         color: theme.brown,
+        right: 14,
+        bottom: "var(--kt-chrome-bottom, calc(16px + env(safe-area-inset-bottom)))",
       }}
     >
-      {on ? "♪ Music on" : "♪ Music"}
+      {on ? t("invite.music.on") : "♪"}
     </button>
   );
 }

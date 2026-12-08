@@ -276,6 +276,7 @@ function toRsvp(row: Record<string, unknown>): RsvpRecord {
     attending: Boolean(row.attending),
     mealChoice: row.meal_choice || "veg",
     functions: Array.isArray(row.functions) ? row.functions : [],
+    editTokenHash: String(row.edit_token_hash || ""),
     createdAt: String(row.created_at),
   });
 }
@@ -847,6 +848,73 @@ export async function listRsvps(weddingId: string) {
   return (data || []).map((row) => toRsvp(row as Record<string, unknown>));
 }
 
+export async function getGuestById(id: string) {
+  const { data, error } = await client().from("guests").select("*").eq("id", id).maybeSingle();
+  fail(error, "Could not load guest");
+  return data ? toGuest(data as Record<string, unknown>) : null;
+}
+
+export async function findRsvpByEditTokenHash(weddingId: string, tokenHash: string) {
+  if (!tokenHash) return null;
+  const { data, error } = await client()
+    .from("rsvps")
+    .select("*")
+    .eq("wedding_id", weddingId)
+    .eq("edit_token_hash", tokenHash)
+    .maybeSingle();
+  fail(error, "Could not load RSVP");
+  return data ? toRsvp(data as Record<string, unknown>) : null;
+}
+
+export async function updateRsvp(
+  id: string,
+  input: {
+    name: string;
+    guests: number;
+    phone?: string;
+    message?: string;
+    attending?: boolean;
+    mealChoice?: RsvpRecord["mealChoice"];
+    functions?: RsvpRecord["functions"];
+    editTokenHash?: string;
+  },
+) {
+  const { data, error } = await client()
+    .from("rsvps")
+    .select("*")
+    .eq("id", id)
+    .maybeSingle();
+  fail(error, "Could not load RSVP");
+  if (!data) return null;
+  const prev = toRsvp(data as Record<string, unknown>);
+  const next = rsvpSchema.parse({
+    ...prev,
+    name: input.name.trim(),
+    guests: input.guests,
+    phone: input.phone || "",
+    message: input.message || "",
+    attending: input.attending ?? true,
+    mealChoice: input.mealChoice ?? "veg",
+    functions: input.functions ?? [],
+    editTokenHash: input.editTokenHash ?? prev.editTokenHash,
+  });
+  const { error: upErr } = await client()
+    .from("rsvps")
+    .update({
+      name: next.name,
+      guests: next.guests,
+      phone: next.phone,
+      message: next.message,
+      attending: next.attending,
+      meal_choice: next.mealChoice,
+      functions: next.functions,
+      edit_token_hash: next.editTokenHash,
+    })
+    .eq("id", id);
+  fail(upErr, "Could not update RSVP");
+  return next;
+}
+
 export async function createRsvp(input: {
   weddingId: string;
   name: string;
@@ -856,6 +924,8 @@ export async function createRsvp(input: {
   attending?: boolean;
   mealChoice?: RsvpRecord["mealChoice"];
   functions?: RsvpRecord["functions"];
+  editTokenHash?: string;
+  guestId?: string;
 }) {
   const rsvp = rsvpSchema.parse({
     id: `rsvp_${nanoid(10)}`,
@@ -867,6 +937,7 @@ export async function createRsvp(input: {
     attending: input.attending ?? true,
     mealChoice: input.mealChoice ?? "veg",
     functions: input.functions ?? [],
+    editTokenHash: input.editTokenHash || "",
     createdAt: now(),
   });
   const { error } = await client().from("rsvps").insert({
@@ -879,9 +950,20 @@ export async function createRsvp(input: {
     attending: rsvp.attending,
     meal_choice: rsvp.mealChoice,
     functions: rsvp.functions,
+    edit_token_hash: rsvp.editTokenHash,
     created_at: rsvp.createdAt,
   });
   fail(error, "Could not save RSVP");
+  if (input.guestId) {
+    const { data: guestRow } = await client()
+      .from("guests")
+      .select("first_rsvp_id")
+      .eq("id", input.guestId)
+      .maybeSingle();
+    if (guestRow && !guestRow.first_rsvp_id) {
+      await client().from("guests").update({ first_rsvp_id: rsvp.id }).eq("id", input.guestId);
+    }
+  }
   return rsvp;
 }
 

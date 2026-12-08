@@ -72,12 +72,16 @@ export type RsvpHook = {
   result?: RsvpRecord;
   editToken?: string;
   whatsappHref: string;
+  maxGuests: number;
+  setHoneypot(value: string): void;
+  isFunctionAttending(eventId: string): boolean;
+  beginEdit(): void;
 };
 
 export type ShareHook = {
   url: string;
   whatsappHref: string;
-  share(): Promise<"native" | "whatsapp" | "copied">;
+  share(opts?: { personal?: boolean }): Promise<"native" | "whatsapp" | "copied">;
 };
 
 export type MusicHook = {
@@ -86,6 +90,7 @@ export type MusicHook = {
   hasConsent: boolean;
   enable(): Promise<void>;
   toggle(): Promise<void>;
+  decline(): void;
 };
 
 export type CalendarHook = {
