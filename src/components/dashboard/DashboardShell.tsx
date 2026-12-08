@@ -180,13 +180,6 @@ export function DashboardShell({
             <span>Refer</span>
           </Link>
         )}
-        <Link
-          href="/templates"
-          className="flex flex-col items-center gap-0.5 rounded-lg px-3 py-1 text-[11px] font-medium text-[var(--p-muted)]"
-        >
-          <LayoutTemplate className="h-4 w-4" aria-hidden />
-          <span>Template</span>
-        </Link>
       </nav>
     </div>
   );

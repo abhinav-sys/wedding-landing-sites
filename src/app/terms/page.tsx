@@ -25,8 +25,9 @@ export default function TermsPage() {
       <p>
         <strong className="font-semibold text-kt-maroon-deep">Fees.</strong> The standard
         fee is a one-time charge of ₹{priceInr} per wedding website, unless a
-        different price is shown at checkout. There is no monthly subscription for
-        the standard plan. Taxes, if applicable, will be shown at payment.
+        different price is shown at checkout. Checkout is currently manual UPI;
+        there is no monthly subscription for the standard plan. Taxes, if
+        applicable, will be shown at payment.
       </p>
       <p>
         <strong className="font-semibold text-kt-maroon-deep">Your account.</strong> You

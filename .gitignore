@@ -30,6 +30,9 @@
 # production
 /build
 
+# local portable toolchains (e.g. scripts/fetch-node22.ps1)
+.tools/
+
 # misc
 .DS_Store
 *.pem

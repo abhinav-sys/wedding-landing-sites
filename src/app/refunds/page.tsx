@@ -34,9 +34,10 @@ export default function RefundsPage() {
       </p>
       <p>
         <strong className="font-semibold text-kt-maroon-deep">How refunds are paid.</strong>{" "}
-        Approved refunds are returned to the original payment method. Bank or
-        card timelines vary; please allow 5–7 working days after we process the
-        refund for the amount to appear.
+        Payment is currently collected by manual UPI. Approved refunds are
+        returned to the original payment method (typically the same UPI
+        account). Bank timelines vary; please allow 5–7 working days after we
+        process the refund for the amount to appear.
       </p>
       <p>
         <strong className="font-semibold text-kt-maroon-deep">Referrals.</strong> If a

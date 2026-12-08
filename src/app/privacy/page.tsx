@@ -20,9 +20,10 @@ export default function PrivacyPage() {
         Depending on how you use the product, we may process: your email and
         account details; wedding details you enter (names, dates, venues, story
         text); guest RSVP responses; guest photos uploaded to a wedding wall;
-        and payment identifiers from our payment provider (for example Razorpay
-        order or payment IDs). We do not store card numbers or UPI PINs — payment
-        card and bank data are handled by Razorpay.
+        and payment identifiers from our payment provider (for example order or
+        UPI payment references). Checkout is currently manual UPI. We do not
+        store card numbers or UPI PINs — sensitive payment details are handled by
+        our payment provider when online checkout is enabled.
       </p>
       <p>
         <strong className="font-semibold text-kt-maroon-deep">Why we use it.</strong> To
@@ -33,9 +34,10 @@ export default function PrivacyPage() {
       <p>
         <strong className="font-semibold text-kt-maroon-deep">Processors.</strong> We use
         trusted service providers to operate {brandName}: Supabase (database and
-        auth, when configured), Razorpay (payments), and Resend (transactional
-        email). They process data on our behalf under their own terms and
-        security practices.
+        auth, when configured), our payment provider (when online checkout is
+        enabled; today we collect payment by manual UPI), and Resend
+        (transactional email). They process data on our behalf under their own
+        terms and security practices.
       </p>
       <p>
         <strong className="font-semibold text-kt-maroon-deep">Cookies.</strong> We use a

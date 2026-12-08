@@ -1,6 +1,7 @@
 {
   "$schema": "./node_modules/wrangler/config-schema.json",
   "name": "kalash",
+  "account_id": "263f65d7963ac5880d2ae8dd8c273b1d",
   "main": ".open-next/worker.js",
   "compatibility_date": "2026-12-08",
   "compatibility_flags": ["nodejs_compat"],
@@ -10,5 +11,8 @@
   },
   "observability": {
     "enabled": true
+  },
+  "vars": {
+    "NEXT_PUBLIC_APP_URL": "https://kalash.kalash-weddings.workers.dev"
   }
 }
