@@ -6,7 +6,10 @@ import { InviteLangRoot } from "@/components/invite/InviteLangRoot";
 import { InviteProvider, type Guest, type PublicWedding } from "@/lib/invite";
 import type { TemplateId, WeddingData, WeddingRecord } from "@/lib/schema";
 import { TEMPLATES } from "@/templates/registry";
+import royalTempleMod from "@/templates/royal-temple";
 import type { TemplateModule } from "@/templates/types";
+
+royalTempleMod.registerMessages?.();
 
 type Props = {
   wedding?: Pick<WeddingRecord, "id" | "templateId" | "data" | "slug" | "paymentStatus" | "published">;
@@ -28,9 +31,16 @@ export default function WeddingSite({
   const data = dataProp || wedding?.data;
   const templateId = templateProp || wedding?.templateId || "royal-temple";
   const liveSlug = slug || wedding?.slug || `demo-${templateId}`;
-  const [mod, setMod] = useState<TemplateModule | null>(null);
+  const [mod, setMod] = useState<TemplateModule | null>(() =>
+    templateId === "royal-temple" ? royalTempleMod : null,
+  );
 
   useEffect(() => {
+    if (templateId === "royal-temple") {
+      royalTempleMod.registerMessages?.();
+      setMod(royalTempleMod);
+      return;
+    }
     let alive = true;
     void TEMPLATES[templateId]().then((loaded) => {
       if (!alive) return;
@@ -52,7 +62,8 @@ export default function WeddingSite({
     return <div className="flex min-h-[60vh] items-center justify-center bg-[#FDFBF7] p-8 text-[#3E2723]"><p>Wedding content unavailable.</p></div>;
   }
 
-  const Render = mod?.Render;
+  const activeMod = templateId === "royal-temple" ? royalTempleMod : mod;
+  const Render = activeMod?.Render;
   return (
     <InviteProvider value={{
       wedding: publicWedding, templateId, slug: liveSlug, preview, demo, guest,

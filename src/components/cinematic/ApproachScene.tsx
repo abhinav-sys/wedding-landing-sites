@@ -9,6 +9,7 @@ import type { WeddingData } from "@/lib/schema";
 import type { SceneConfig } from "@/lib/scenes";
 import type { ThemeTokens } from "@/lib/themes";
 import { formatWeddingDate } from "@/lib/utils";
+import { ROYAL_TEMPLE_HERO_LQIP } from "@/templates/royal-temple/hero-lqip";
 import { ResponsiveArt } from "./ResponsiveArt";
 import {
   anchorPosition,
@@ -216,7 +217,13 @@ export function ApproachScene({
       ref={rootRef}
       data-cinematic-scene="approach"
       className="theme-royal-temple relative h-[100vh] w-full overflow-hidden"
-      style={{ opacity: 1, background: "#E9D5EA" }}
+      style={{
+        opacity: 1,
+        backgroundColor: "#E9D5EA",
+        backgroundImage: `url("${ROYAL_TEMPLE_HERO_LQIP}")`,
+        backgroundSize: "cover",
+        backgroundPosition: "center",
+      }}
       aria-label="Approach to the temple"
     >
       {/* S1 dolly group */}
@@ -279,8 +286,8 @@ export function ApproachScene({
                       : [1080, 2560]
                   }
                   sizes={useMobile ? "390px" : "100vw"}
-                  priority={layer.src.includes("s1-sky")}
-                  lazy={!layer.src.includes("s1-sky")}
+                  priority={layer.src.includes("s1-sky") || isTemple}
+                  lazy={!(layer.src.includes("s1-sky") || isTemple)}
                   fill
                   objectFit="cover"
                 />
@@ -295,8 +302,8 @@ export function ApproachScene({
                     return [wTok, wTok] as [number, number];
                   })()}
                   sizes={isTemple ? (isNarrow ? "400px" : "42vw") : "40vw"}
-                  priority={false}
-                  lazy
+                  priority={isTemple}
+                  lazy={!isTemple}
                   width={Math.max(1, Math.round(isTemple ? (isNarrow ? viewport.w * 1.02 : viewport.w * 0.42) : w))}
                   height={Math.max(1, Math.round(isTemple ? ((isNarrow ? viewport.w * 1.02 : viewport.w * 0.42) * h) / Math.max(1, w) : h))}
                   objectFit="contain"

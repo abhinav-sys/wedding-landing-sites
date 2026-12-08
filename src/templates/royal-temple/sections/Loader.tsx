@@ -320,17 +320,14 @@ export function Loader({ children }: { children: ReactNode }) {
         </div>
       )}
 
-      {/* Mount under the overlay once ready so first-load can decode hero art; stay invisible until exit. */}
-      {mode !== "idle" ? (
-        <div
-          style={{
-            opacity: mode === "done" ? 1 : 0,
-            pointerEvents: mode === "done" ? "auto" : "none",
-          }}
-        >
-          {children}
-        </div>
-      ) : null}
+      {/* Always render children for SSR HTML & immediate image decode under the loader overlay. */}
+      <div
+        style={{
+          pointerEvents: mode === "done" ? "auto" : "none",
+        }}
+      >
+        {children}
+      </div>
     </div>
   );
 }
