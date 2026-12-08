@@ -316,6 +316,40 @@ export function useRsvp(): RsvpHook {
     setError(undefined);
     try {
       const cappedGuests = Math.max(1, Math.min(maxParty, fields.guests));
+      const mappedFunctions = attending
+        ? functions
+            .filter((fn) => fn.attending)
+            .map((fn) => ({
+              eventId: fn.eventId,
+              eventName: fn.eventName,
+              attending: true,
+              guests: Math.min(fn.guests, maxParty),
+              mealChoice: fn.mealChoice,
+            }))
+        : [];
+      const isDemo =
+        ctx.demo ||
+        ctx.preview ||
+        wedding.id.startsWith("wedding_demo_") ||
+        wedding.id.startsWith("preview-");
+      if (isDemo) {
+        await new Promise((r) => setTimeout(r, 600));
+        setResult({
+          id: `rsvp_demo_${Date.now()}`,
+          weddingId: wedding.id,
+          name: fields.name || "Guest",
+          guests: cappedGuests,
+          phone: fields.phone,
+          message: fields.message,
+          attending,
+          mealChoice: fields.mealChoice,
+          functions: mappedFunctions,
+          editTokenHash: "",
+          createdAt: new Date().toISOString(),
+        });
+        setStatus("success");
+        return;
+      }
       const res = await fetch("/api/rsvp", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
@@ -331,15 +365,7 @@ export function useRsvp(): RsvpHook {
           guestId: guest?.id,
           editToken,
           website: honeypot,
-          functions: attending
-            ? functions.filter((fn) => fn.attending).map((fn) => ({
-                eventId: fn.eventId,
-                eventName: fn.eventName,
-                attending: true,
-                guests: Math.min(fn.guests, maxParty),
-                mealChoice: fn.mealChoice,
-              }))
-            : [],
+          functions: mappedFunctions,
         }),
       });
       const json = (await res.json().catch(() => ({}))) as {
