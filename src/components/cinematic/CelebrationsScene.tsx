@@ -69,11 +69,12 @@ export function CelebrationsScene({
     let cancelled = false;
 
     (async () => {
-      const gsapMod = await import("gsap");
-      const { ScrollTrigger } = await import("gsap/ScrollTrigger");
-      const gsap = gsapMod.default;
+      const [{ default: gsap }, { ScrollTrigger }] = await Promise.all([
+        import("gsap"),
+        import("gsap/ScrollTrigger"),
+      ]);
       if (cancelled) return;
-      ScrollTrigger.refresh();
+      gsap.registerPlugin(ScrollTrigger);
 
       const root = pinRef.current;
       if (!root) return;
@@ -90,11 +91,13 @@ export function CelebrationsScene({
       triggerRef.current = ScrollTrigger.create({
         trigger: root,
         start: "top top",
-        end: `+=${scene.durationVh}vh`,
+        end: () =>
+          "+=" + Math.round(window.innerHeight * scene.durationVh / 100),
         scrub: 0.6,
         pin: true,
         pinSpacing: true,
         anticipatePin: 1,
+        invalidateOnRefresh: true,
         onEnter: () => {
           if (tier === "low") {
             if (leftRef.current) gsap.set(leftRef.current, { xPercent: 0, opacity: 1 });

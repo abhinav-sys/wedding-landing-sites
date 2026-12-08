@@ -81,7 +81,7 @@ export function MusicToggle({
       aria-label={on ? "Mute music" : "Play music"}
       title={title || (src ? "Music" : "Original Kalash drone")}
       onClick={() => void toggle()}
-      className="fixed right-4 top-4 z-40 rounded-full border px-3 py-2 text-xs tracking-wide shadow-sm backdrop-blur"
+      className="fixed right-4 z-40 whitespace-nowrap rounded-full border px-3 py-2 text-xs tracking-wide shadow-sm backdrop-blur top-[4.25rem] sm:top-4"
       style={{
         borderColor: `${theme.gold}99`,
         background: `${theme.ivory}ee`,

@@ -245,67 +245,65 @@
 .foil {
   position: relative;
   display: inline-block;
-  background-image: linear-gradient(
-    105deg,
-    #8c6a2e 0%,
-    #f1d27a 30%,
-    #b8893b 55%,
-    #fff1c1 70%,
-    #9c7531 100%
-  );
+  /* Texture + gold gradient both clipped to glyphs — no opaque box / muddy bar. */
+  background-image:
+    url("/templates/royal-temple/ui/gold-foil-1024w.webp"),
+    linear-gradient(
+      105deg,
+      #8c6a2e 0%,
+      #f1d27a 30%,
+      #b8893b 55%,
+      #fff1c1 70%,
+      #9c7531 100%
+    );
+  background-size: 256px 256px, 100% 100%;
+  background-position: center, 0 50%;
+  background-blend-mode: overlay, normal;
   -webkit-background-clip: text;
   background-clip: text;
+  -webkit-text-fill-color: transparent;
   color: transparent !important;
 }
 
 .foil::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  background: url("/templates/royal-temple/ui/gold-foil-1024w.webp") center / 256px
-    repeat;
-  opacity: 0.25;
-  mix-blend-mode: overlay;
-  pointer-events: none;
-  -webkit-mask-image: linear-gradient(#000, #000);
-  mask-image: linear-gradient(#000, #000);
+  content: none;
+  display: none;
 }
 
 @keyframes foil-sweep {
   0% {
-    background-position: -100% 50%;
+    background-position: center, -100% 50%;
   }
   100% {
-    background-position: 200% 50%;
+    background-position: center, 200% 50%;
   }
 }
 
 .foil-sweep {
-  background-image: linear-gradient(
-    105deg,
-    #8c6a2e 0%,
-    #f1d27a 22%,
-    #fff1c1 40%,
-    #b8893b 55%,
-    #f1d27a 70%,
-    #9c7531 100%
-  );
-  background-size: 220% 100%;
+  background-image:
+    url("/templates/royal-temple/ui/gold-foil-1024w.webp"),
+    linear-gradient(
+      105deg,
+      #8c6a2e 0%,
+      #f1d27a 22%,
+      #fff1c1 40%,
+      #b8893b 55%,
+      #f1d27a 70%,
+      #9c7531 100%
+    );
+  background-size: 256px 256px, 220% 100%;
+  background-position: center, -100% 50%;
+  background-blend-mode: overlay, normal;
   -webkit-background-clip: text;
   background-clip: text;
+  -webkit-text-fill-color: transparent;
   color: transparent !important;
   animation: foil-sweep 1.4s cubic-bezier(0.22, 1, 0.36, 1) 1 both;
 }
 
 .foil-sweep::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  background: url("/templates/royal-temple/ui/gold-foil-1024w.webp") center / 256px
-    repeat;
-  opacity: 0.25;
-  mix-blend-mode: overlay;
-  pointer-events: none;
+  content: none;
+  display: none;
 }
 
 .rt-paper-grain {
@@ -366,13 +364,16 @@
   .foil,
   .foil-sweep {
     background: none;
+    background-image: none;
     color: inherit;
+    -webkit-text-fill-color: currentColor;
     -webkit-background-clip: unset;
     background-clip: unset;
   }
 
   .foil::after,
   .foil-sweep::after {
+    content: none;
     display: none;
   }
 }

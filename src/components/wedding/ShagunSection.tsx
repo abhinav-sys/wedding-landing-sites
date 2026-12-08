@@ -42,7 +42,8 @@ export function ShagunSection({
   }, []);
 
   useEffect(() => {
-    if (!payUrl) {
+    // Demo / editor preview: skip QR fetch (avoids abort noise on /demo/*).
+    if (preview || !payUrl) {
       setQr("");
       return;
     }
@@ -56,7 +57,7 @@ export function ShagunSection({
       })
       .catch(() => undefined);
     return () => controller.abort();
-  }, [payUrl, upiId, payeeName, amount]);
+  }, [preview, payUrl, upiId, payeeName, amount]);
 
   useEffect(() => {
     if (preview || !weddingId || weddingId === "preview") return;

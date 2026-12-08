@@ -399,7 +399,7 @@ export default function WeddingSite({
       </section>
 
       {/* RSVP + MAP */}
-      <section className="px-4 py-16">
+      <section id="rsvp" className="px-4 py-16">
         <div className="mx-auto grid max-w-5xl gap-8 md:grid-cols-2">
           <Reveal>
             <div

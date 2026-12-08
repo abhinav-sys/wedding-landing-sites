@@ -3,9 +3,25 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import WeddingSite from "@/components/wedding/WeddingSite";
 import { DEMO_COUPLE, TEMPLATE_META } from "@/lib/demo-data";
-import { TEMPLATE_IDS, type TemplateId } from "@/lib/schema";
+import { TEMPLATE_IDS, type TemplateId, type WeddingData } from "@/lib/schema";
 
 type Props = { params: Promise<{ templateId: string }> };
+
+/** Local couple plate — avoids Unsplash ORB blocks on royal-temple demo. */
+const RT_COUPLE = "/templates/royal-temple/layers/s2-couple-700w.webp";
+
+function demoDataFor(templateId: TemplateId): WeddingData {
+  if (templateId !== "royal-temple") return DEMO_COUPLE;
+  return {
+    ...DEMO_COUPLE,
+    heroPhotoUrl: RT_COUPLE,
+    gallery: DEMO_COUPLE.gallery.map((item, i) => ({
+      ...item,
+      url: RT_COUPLE,
+      caption: item.caption || `Moment ${i + 1}`,
+    })),
+  };
+}
 
 export async function generateStaticParams() {
   return TEMPLATE_IDS.map((templateId) => ({ templateId }));
@@ -44,14 +60,14 @@ export default async function DemoTemplatePage({ params }: Props) {
           </Link>
           <Link
             href={`/login?template=${id}`}
-            className="btn-gold !px-3 !py-2 text-xs"
+            className="btn-gold !px-3 !py-2 text-xs whitespace-nowrap"
           >
             Use this
           </Link>
         </div>
       </div>
       <WeddingSite
-        data={DEMO_COUPLE}
+        data={demoDataFor(id)}
         templateId={id}
         preview
         showWatermark={false}

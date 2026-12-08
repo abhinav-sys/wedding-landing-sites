@@ -1,9 +1,11 @@
 "use client";
 
 import { useEffect, useMemo, useRef, useState } from "react";
-import type { PerfTier } from "@/lib/perf";
-import type { SceneConfig, SceneLayer } from "@/lib/scenes";
 import Image from "next/image";
+import type { PerfTier } from "@/lib/perf";
+import type { WeddingData } from "@/lib/schema";
+import type { SceneConfig, SceneLayer } from "@/lib/scenes";
+import { formatWeddingDate } from "@/lib/utils";
 
 const BASE_DESKTOP_W = 2560;
 const BASE_MOBILE_W = 1080;
@@ -59,10 +61,12 @@ export function Scene({
   scene,
   index,
   tier,
+  wedding,
 }: {
   scene: SceneConfig;
   index: number;
   tier: PerfTier;
+  wedding?: WeddingData;
 }) {
   const viewport = useViewport();
   const sceneRef = useRef<HTMLElement | null>(null);
@@ -79,9 +83,10 @@ export function Scene({
   }, [orderedLayers, tier]);
 
   const shouldUseMobileVariant = useMemo(() => {
-    // "Small screens" / "low tier": prefer the smaller variant to keep memory + paint costs low.
     return viewport.w <= 1200 || tier === "low";
   }, [tier, viewport.w]);
+
+  const isNarrow = viewport.w < 768;
 
   const sceneLayers = useMemo(() => {
     return layersToRender.map((layer) => {
@@ -103,69 +108,72 @@ export function Scene({
     let cancelled = false;
 
     (async () => {
-      await import("gsap");
-      const { ScrollTrigger } = await import("gsap/ScrollTrigger");
+      const [{ default: gsap }, { ScrollTrigger }] = await Promise.all([
+        import("gsap"),
+        import("gsap/ScrollTrigger"),
+      ]);
 
       if (cancelled) return;
-      // Ensure ScrollTrigger reads fresh layout after we render images.
-      ScrollTrigger.refresh();
+      gsap.registerPlugin(ScrollTrigger);
 
       const root = sceneRef.current;
       if (!root) return;
 
       const layerInners = layerInnerRefs.current;
 
-      // Kill any previous trigger for this Scene before creating a new one.
       triggerRef.current?.kill?.();
+
+      const applyProgress = (progress: number) => {
+        const fadeInT = clamp01(progress / 0.25);
+        const fadeOutT = clamp01((progress - 0.75) / 0.25);
+
+        // Floor enter opacity so mandap/pond are never stuck invisible at pin start.
+        const opacity =
+          progress < 0.25
+            ? Math.max(0.2, smoothstep01(fadeInT))
+            : progress > 0.75
+              ? 1 - smoothstep01(fadeOutT)
+              : 1;
+
+        const sceneScale =
+          progress < 0.25
+            ? 1.06 - 0.06 * smoothstep01(fadeInT)
+            : progress > 0.75
+              ? 1 + 0.18 * smoothstep01(fadeOutT)
+              : 1;
+
+        root.style.opacity = String(opacity);
+        root.style.transform = `scale(${sceneScale})`;
+
+        sceneLayers.forEach((sl, i) => {
+          const el = layerInners[i];
+          if (!el) return;
+          el.style.opacity = String(opacity);
+
+          if (tier === "low") {
+            el.style.transform = `translate3d(0,0,0) scale(1)`;
+            return;
+          }
+
+          const y = sl.layer.depth * progress * -120;
+          const s = 1 + Math.abs(sl.layer.depth) * 0.08 * progress;
+          el.style.transform = `translate3d(0, ${y}px, 0) scale(${s})`;
+        });
+      };
 
       triggerRef.current = ScrollTrigger.create({
         trigger: root,
         start: "top top",
-        end: `+=${scene.durationVh}vh`,
+        end: () =>
+          "+=" + Math.round(window.innerHeight * scene.durationVh / 100),
         scrub: 0.6,
         pin: true,
         pinSpacing: true,
         anticipatePin: 1,
-        onUpdate: (self) => {
-          const progress = self.progress; // 0..1
-
-          const fadeInT = clamp01(progress / 0.25);
-          const fadeOutT = clamp01((progress - 0.75) / 0.25);
-
-          const opacity =
-            progress < 0.25
-              ? smoothstep01(fadeInT)
-              : progress > 0.75
-                ? 1 - smoothstep01(fadeOutT)
-                : 1;
-
-          const sceneScale =
-            progress < 0.25
-              ? 1.06 - 0.06 * smoothstep01(fadeInT)
-              : progress > 0.75
-                ? 1 + 0.18 * smoothstep01(fadeOutT)
-                : 1;
-
-          root.style.opacity = String(opacity);
-          root.style.transform = `scale(${sceneScale})`;
-
-          sceneLayers.forEach((sl, i) => {
-            const el = layerInners[i];
-            if (!el) return;
-            el.style.opacity = String(opacity);
-
-            if (tier === "low") {
-              el.style.transform = `translate3d(0,0,0) scale(1)`;
-              return;
-            }
-
-            const y = sl.layer.depth * progress * -120;
-            const s = 1 + Math.abs(sl.layer.depth) * 0.08 * progress;
-            el.style.transform = `translate3d(0, ${y}px, 0) scale(${s})`;
-          });
-        },
+        invalidateOnRefresh: true,
+        onUpdate: (self) => applyProgress(self.progress),
+        onRefresh: (self) => applyProgress(self.progress),
         onEnter: () => {
-          // Help the browser avoid expensive re-layouts during heavy scrolling.
           sceneLayers.forEach((_, i) => {
             const el = layerInners[i];
             if (!el) return;
@@ -189,9 +197,14 @@ export function Scene({
     };
   }, [scene.id, scene.durationVh, tier, index, sceneLayers, viewport.w]);
 
+  const dateLine = wedding
+    ? `${formatWeddingDate(wedding.weddingDate)}${wedding.weddingTime ? ` · ${wedding.weddingTime}` : ""}`
+    : "";
+
   return (
     <section
       ref={sceneRef}
+      className="theme-royal-temple"
       style={{
         position: "relative",
         height: "100vh",
@@ -199,7 +212,13 @@ export function Scene({
         overflow: "hidden",
         opacity: 0,
       }}
-      aria-hidden
+      aria-label={
+        scene.id === "mandap"
+          ? "Mandap ceremony"
+          : scene.id === "lotus-pond"
+            ? "Lotus pond blessing"
+            : undefined
+      }
       data-cinematic-scene={scene.id}
     >
       {sceneLayers.map(({ layer, src, w, h }, i) => {
@@ -243,7 +262,87 @@ export function Scene({
           </div>
         );
       })}
+
+      {scene.id === "mandap" && (
+        <div
+          className="pointer-events-none absolute left-0 right-0 z-20 px-4 text-center"
+          style={{ top: "5%" }}
+        >
+          <p
+            className="rt-eyebrow"
+            style={{ color: "#6E1F2A", fontSize: isNarrow ? 10 : 12 }}
+          >
+            The Sacred Seven Vows
+          </p>
+          <p
+            style={{
+              fontFamily: "var(--font-cormorant), serif",
+              fontWeight: 500,
+              fontStyle: "italic",
+              fontSize: isNarrow ? "2rem" : "3rem",
+              color: "#6E1F2A",
+              marginTop: 6,
+              textShadow: "0 0 18px rgba(255,241,210,.9)",
+            }}
+          >
+            Saat Phere
+          </p>
+          {dateLine && (
+            <p
+              style={{
+                fontFamily: "var(--font-cormorant), serif",
+                fontStyle: "italic",
+                fontSize: isNarrow ? 15 : 18,
+                color: "#6E1F2A",
+                marginTop: 4,
+              }}
+            >
+              {dateLine}
+            </p>
+          )}
+        </div>
+      )}
+
+      {scene.id === "lotus-pond" && (
+        <div
+          className="absolute left-0 right-0 z-20 px-4 text-center"
+          style={{ top: isNarrow ? "7%" : "6%" }}
+        >
+          <p
+            className="rt-eyebrow pointer-events-none"
+            style={{ color: "#6E1F2A", fontSize: isNarrow ? 10 : 12 }}
+          >
+            With Love, We Await You
+          </p>
+          <p
+            className="pointer-events-none"
+            style={{
+              fontFamily: "var(--font-cormorant), serif",
+              fontWeight: 500,
+              fontStyle: "italic",
+              fontSize: isNarrow ? "1.875rem" : "2.75rem",
+              color: "#6E1F2A",
+              margin: "6px 0 14px",
+              textShadow: "0 0 18px rgba(255,241,210,.9)",
+            }}
+          >
+            Will you bless us?
+          </p>
+          <a
+            href="#rsvp"
+            className="inline-block rounded-full px-7 py-3 text-xs uppercase tracking-[0.26em]"
+            style={{
+              fontFamily: "var(--font-marcellus-sc), serif",
+              color: "#FFF6DC",
+              background: "linear-gradient(180deg,#8A2A36,#6E1F2A)",
+              border: "1px solid #D9B35E",
+              boxShadow: "0 6px 18px rgba(110,31,42,.35)",
+            }}
+          >
+            RSVP · Kindly Reply
+          </a>
+        </div>
+      )}
     </section>
   );
 }
-

@@ -102,7 +102,23 @@ export function SceneStage({
         cleanup = () => window.removeEventListener("scroll", onScroll);
       }
 
-      ScrollTrigger.refresh();
+      // Child scene triggers mount asynchronously — sort/refresh after a frame.
+      const refreshId = window.setTimeout(() => {
+        if (cancelled) return;
+        ScrollTrigger.sort();
+        ScrollTrigger.refresh();
+      }, 0);
+      requestAnimationFrame(() => {
+        if (cancelled) return;
+        ScrollTrigger.sort();
+        ScrollTrigger.refresh();
+      });
+
+      const prevCleanup = cleanup;
+      cleanup = () => {
+        window.clearTimeout(refreshId);
+        prevCleanup();
+      };
     })();
 
     return () => {
@@ -126,6 +142,7 @@ export function SceneStage({
                 scene={scene}
                 theme={theme}
                 tier={tier}
+                wedding={wedding}
               />
             );
           }
@@ -153,7 +170,13 @@ export function SceneStage({
             );
           }
           return (
-            <Scene key={scene.id} scene={scene} index={index} tier={tier} />
+            <Scene
+              key={scene.id}
+              scene={scene}
+              index={index}
+              tier={tier}
+              wedding={wedding}
+            />
           );
         })}
       </div>

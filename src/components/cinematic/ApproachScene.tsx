@@ -5,8 +5,10 @@ import Image from "next/image";
 import { useReducedMotion } from "framer-motion";
 import { CelebrateParticles } from "@/components/effects/CelebrateParticles";
 import type { PerfTier } from "@/lib/perf";
+import type { WeddingData } from "@/lib/schema";
 import type { SceneConfig } from "@/lib/scenes";
 import type { ThemeTokens } from "@/lib/themes";
+import { formatWeddingDate } from "@/lib/utils";
 import {
   anchorPosition,
   clamp01,
@@ -20,11 +22,13 @@ export function ApproachScene({
   scene,
   theme,
   tier,
+  wedding,
   disabledParticles,
 }: {
   scene: SceneConfig;
   theme: ThemeTokens;
   tier: PerfTier;
+  wedding: WeddingData;
   disabledParticles?: boolean;
 }) {
   const viewport = useViewport();
@@ -34,6 +38,7 @@ export function ApproachScene({
   const s2Ref = useRef<HTMLDivElement | null>(null);
   const coupleRef = useRef<HTMLDivElement | null>(null);
   const titleRef = useRef<HTMLParagraphElement | null>(null);
+  const openingRef = useRef<HTMLDivElement | null>(null);
   const bobRaf = useRef<number | null>(null);
   const triggerRef = useRef<{ kill: () => void } | null>(null);
 
@@ -74,10 +79,12 @@ export function ApproachScene({
     let cancelled = false;
 
     (async () => {
-      await import("gsap");
-      const { ScrollTrigger } = await import("gsap/ScrollTrigger");
+      const [{ default: gsap }, { ScrollTrigger }] = await Promise.all([
+        import("gsap"),
+        import("gsap/ScrollTrigger"),
+      ]);
       if (cancelled) return;
-      ScrollTrigger.refresh();
+      gsap.registerPlugin(ScrollTrigger);
 
       const root = rootRef.current;
       if (!root) return;
@@ -86,11 +93,13 @@ export function ApproachScene({
       triggerRef.current = ScrollTrigger.create({
         trigger: root,
         start: "top top",
-        end: `+=${scene.durationVh}vh`,
+        end: () =>
+          "+=" + Math.round(window.innerHeight * scene.durationVh / 100),
         scrub: 0.6,
         pin: true,
         pinSpacing: true,
         anticipatePin: 1,
+        invalidateOnRefresh: true,
         onUpdate: (self) => {
           const p = self.progress;
           const dollyT = smoothstep01(clamp01(p / 0.45));
@@ -128,6 +137,12 @@ export function ApproachScene({
 
           if (titleRef.current) {
             titleRef.current.style.opacity = String(crossT * sceneOpacity);
+          }
+
+          if (openingRef.current) {
+            // Keep names/date in the sky band through s1; fade as courtyard crossfade starts.
+            const openOpacity = (1 - crossT) * sceneOpacity;
+            openingRef.current.style.opacity = String(openOpacity);
           }
         },
         onEnter: () => {
@@ -201,6 +216,27 @@ export function ApproachScene({
         {s1Layers.map(({ layer, src, w, h, isScenePlate }) => {
           const pos = anchorPosition(layer.anchor);
           const fullBleed = isScenePlate || layer.src.includes("mist");
+          const isTemple = layer.src.includes("s1-temple");
+          // Art preview: mobile temple ~102% viewport width, bottom-aligned (no crop).
+          const templeStyle = isTemple
+            ? isNarrow
+              ? {
+                  left: "50%",
+                  bottom: "-1%",
+                  width: "102%",
+                  height: "auto",
+                  aspectRatio: `${layer.refWMobile ?? layer.refW} / ${layer.refHMobile ?? layer.refH}`,
+                  transform: "translateX(-50%)",
+                }
+              : {
+                  left: "50%",
+                  bottom: "-3%",
+                  width: "42%",
+                  height: "auto",
+                  aspectRatio: `${layer.refW} / ${layer.refH}`,
+                  transform: "translateX(-50%)",
+                }
+            : null;
           return (
             <div
               key={src + layer.z}
@@ -209,13 +245,15 @@ export function ApproachScene({
                 zIndex: layer.z,
                 ...(fullBleed
                   ? { inset: 0, width: "100%", height: "100%" }
-                  : {
-                      width: w,
-                      height: h,
-                      left: pos.left,
-                      top: pos.top,
-                      transform: pos.transform,
-                    }),
+                  : templeStyle
+                    ? templeStyle
+                    : {
+                        width: w,
+                        height: h,
+                        left: pos.left,
+                        top: pos.top,
+                        transform: pos.transform,
+                      }),
               }}
             >
               {fullBleed ? (
@@ -235,14 +273,95 @@ export function ApproachScene({
                   unoptimized
                   priority
                   sizes="100vw"
-                  width={Math.max(1, Math.round(w))}
-                  height={Math.max(1, Math.round(h))}
+                  width={Math.max(1, Math.round(isTemple ? (isNarrow ? viewport.w * 1.02 : viewport.w * 0.42) : w))}
+                  height={Math.max(1, Math.round(isTemple ? ((isNarrow ? viewport.w * 1.02 : viewport.w * 0.42) * h) / Math.max(1, w) : h))}
                   style={{ width: "100%", height: "100%", objectFit: "contain" }}
                 />
               )}
             </div>
           );
         })}
+      </div>
+
+      {/* Opening sky-band titles — stay in top 25% after Darshan ends */}
+      <div
+        ref={openingRef}
+        className="pointer-events-none absolute left-0 right-0 z-20 px-4 text-center"
+        style={{
+          top: isNarrow ? "12%" : "4.5%",
+          maxHeight: "25%",
+        }}
+      >
+        <p
+          className="rt-hindi"
+          style={{
+            color: "#9C5A2E",
+            fontSize: isNarrow ? 14 : 15,
+            marginBottom: 8,
+          }}
+        >
+          ॥ श्री गणेशाय नमः ॥
+        </p>
+        <p
+          className="rt-eyebrow"
+          style={{
+            color: "#8C6A2E",
+            fontSize: isNarrow ? 9 : 11,
+            letterSpacing: isNarrow ? "0.22em" : "0.32em",
+            marginBottom: 6,
+          }}
+        >
+          {isNarrow ? "Together with our families" : "Together with their families"}
+        </p>
+        <p
+          style={{
+            fontFamily: "var(--font-cormorant), serif",
+            fontWeight: 500,
+            color: theme.brown,
+            fontSize: isNarrow ? "clamp(2.2rem, 16.5vw, 3.4rem)" : "clamp(3.2rem, 9vh, 7rem)",
+            lineHeight: 0.92,
+            textShadow: "0 1px 0 rgba(255,241,193,.35)",
+          }}
+        >
+          {wedding.groomName}
+        </p>
+        <p
+          className="rt-script"
+          style={{
+            color: "#9C7531",
+            fontSize: isNarrow ? "clamp(1.2rem, 9vw, 1.9rem)" : "clamp(1.8rem, 5vh, 3.5rem)",
+            lineHeight: 1,
+            marginTop: -2,
+          }}
+        >
+          weds
+        </p>
+        <p
+          style={{
+            fontFamily: "var(--font-cormorant), serif",
+            fontWeight: 500,
+            color: theme.brown,
+            fontSize: isNarrow ? "clamp(2.2rem, 16.5vw, 3.4rem)" : "clamp(3.2rem, 9vh, 7rem)",
+            lineHeight: 0.92,
+            textShadow: "0 1px 0 rgba(255,241,193,.35)",
+          }}
+        >
+          {wedding.brideName}
+        </p>
+        <p
+          style={{
+            fontFamily: "var(--font-cormorant), serif",
+            fontStyle: "italic",
+            color: theme.brown,
+            fontSize: isNarrow ? 17 : 19,
+            marginTop: 10,
+          }}
+        >
+          {formatWeddingDate(wedding.weddingDate)}
+          {wedding.venueAddress || wedding.venueName
+            ? ` · ${(wedding.venueAddress || wedding.venueName || "").split(",")[0]}`
+            : ""}
+        </p>
       </div>
 
       {/* S2 approach */}

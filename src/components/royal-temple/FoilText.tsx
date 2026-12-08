@@ -51,9 +51,8 @@ export function FoilText({
     return () => io.disconnect();
   }, [sweep, swept]);
 
-  const classes = ["foil", "relative", "inline-block", swept ? "foil-sweep" : "", className]
-    .filter(Boolean)
-    .join(" ");
+  // `foil` already sets relative + inline-block; avoid stacking a box that can paint over glyphs.
+  const classes = ["foil", swept ? "foil-sweep" : "", className].filter(Boolean).join(" ");
 
   const Component = Tag as ElementType;
 

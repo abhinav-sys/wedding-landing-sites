@@ -84,10 +84,12 @@ export function InvitationScene({
     let cancelled = false;
 
     (async () => {
-      await import("gsap");
-      const { ScrollTrigger } = await import("gsap/ScrollTrigger");
+      const [{ default: gsap }, { ScrollTrigger }] = await Promise.all([
+        import("gsap"),
+        import("gsap/ScrollTrigger"),
+      ]);
       if (cancelled) return;
-      ScrollTrigger.refresh();
+      gsap.registerPlugin(ScrollTrigger);
 
       const root = rootRef.current;
       if (!root) return;
@@ -96,11 +98,13 @@ export function InvitationScene({
       triggerRef.current = ScrollTrigger.create({
         trigger: root,
         start: "top top",
-        end: `+=${scene.durationVh}vh`,
+        end: () =>
+          "+=" + Math.round(window.innerHeight * scene.durationVh / 100),
         scrub: 0.6,
         pin: true,
         pinSpacing: true,
         anticipatePin: 1,
+        invalidateOnRefresh: true,
         onUpdate: (self) => {
           const p = self.progress;
           const fadeOutT = clamp01((p - 0.88) / 0.12);
