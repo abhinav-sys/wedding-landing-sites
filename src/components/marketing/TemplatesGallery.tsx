@@ -43,7 +43,7 @@ export function TemplatesGallery({ templates }: { templates: TemplateMeta[] }) {
                 </div>
                 <div className="relative aspect-[16/10] w-full overflow-hidden bg-[#FFF6E5]">
                   <Image
-                    src="/templates/royal-temple/scenes/s2-approach-1080.webp"
+                    src="/templates/royal-temple/scenes/s2-approach-2560w.webp"
                     alt="Royal Temple desktop view showing the temple courtyard"
                     width={1080}
                     height={675}

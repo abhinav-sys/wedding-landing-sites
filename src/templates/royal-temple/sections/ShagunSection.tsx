@@ -49,7 +49,7 @@ export function ShagunBlock() {
     <section
       ref={ref}
       data-section="shagun"
-      className="relative overflow-hidden px-4 py-16 text-center"
+      className="relative overflow-hidden px-4 py-10 text-center sm:py-16"
       style={{ background: "linear-gradient(180deg,#140F3F,#2A1A4E 60%,#4A0E1E)" }}
     >
       {Array.from({ length: 12 }).map((_, i) => (

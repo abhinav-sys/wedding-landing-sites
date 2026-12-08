@@ -16,7 +16,7 @@ export function DressSection() {
     <section
       ref={ref}
       data-section="dress"
-      className="relative px-4 py-16"
+      className="relative px-4 py-10 sm:py-16"
       style={{ background: "#F6EEDB" }}
     >
       <PaperGrain />

@@ -46,7 +46,7 @@ export function VenueSection() {
     <section
       ref={ref}
       data-section="venue"
-      className="px-4 py-16"
+      className="px-4 py-10 sm:py-16"
       style={{ background: "#FFF6E5" }}
     >
       <div className="text-center">

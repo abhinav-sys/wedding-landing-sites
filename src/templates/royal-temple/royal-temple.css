@@ -7,7 +7,7 @@
   background: var(--kt-cream);
   color: var(--kt-ink);
   font-family: var(--font-jost), system-ui, sans-serif;
-  padding-bottom: calc(88px + env(safe-area-inset-bottom));
+  padding-bottom: calc(96px + env(safe-area-inset-bottom));
 }
 
 [data-template="royal-temple"] .rt-eyebrow {
@@ -213,13 +213,14 @@
 
 [data-template="royal-temple"] .rt-seam {
   position: relative;
-  height: 60svh;
+  height: 22svh;
+  min-height: 120px;
   pointer-events: none;
   overflow: hidden;
   background: linear-gradient(
     180deg,
     transparent 0%,
-    rgba(255, 246, 229, 0.55) 40%,
+    rgba(255, 246, 229, 0.65) 45%,
     var(--kt-cream) 100%
   );
 }

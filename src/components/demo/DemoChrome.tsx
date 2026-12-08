@@ -4,23 +4,27 @@ import Link from "next/link";
 import { useEffect, useState } from "react";
 import { PRICE_INR } from "@/lib/utils";
 
-/** Minimal demo chrome — no sticky 96px header. */
+/** Minimal demo chrome — hidden in ?preview=1 iframe mode. */
 export function DemoChrome({ templateId }: { templateId: string }) {
   const [scrolled, setScrolled] = useState(false);
+  const [isIframePreview, setIsIframePreview] = useState(false);
 
   useEffect(() => {
+    setIsIframePreview(new URLSearchParams(window.location.search).get("preview") === "1");
     const onScroll = () => setScrolled(window.scrollY > 24);
     onScroll();
     window.addEventListener("scroll", onScroll, { passive: true });
     return () => window.removeEventListener("scroll", onScroll);
   }, []);
 
+  if (isIframePreview) return null;
+
   return (
     <>
       {!scrolled && (
         <Link
           href="/templates"
-          className="fixed left-3 z-[70] inline-flex h-7 items-center rounded-full border border-[rgba(184,128,26,.35)] bg-[rgba(255,246,229,.78)] px-3 text-[12px] text-[var(--kt-maroon-deep,#4A0E1E)] backdrop-blur-[14px]"
+          className="fixed left-3 z-[70] inline-flex h-7 items-center rounded-full border border-[rgba(184,128,26,.35)] bg-[rgba(255,246,229,.85)] px-3 text-[12px] text-[var(--kt-maroon-deep,#4A0E1E)] backdrop-blur-[14px]"
           style={{
             top: "calc(10px + env(safe-area-inset-top))",
             fontFamily: "var(--font-jost), system-ui, sans-serif",
@@ -31,7 +35,7 @@ export function DemoChrome({ templateId }: { templateId: string }) {
       )}
       <Link
         href={`/login?template=${templateId}`}
-        className="fixed left-[13px] right-[74px] z-[60] inline-flex h-[46px] items-center justify-between rounded-full border border-[rgba(242,196,90,.6)] px-5 text-[15px] font-semibold text-[var(--kt-on-dark,#FFF2D6)]"
+        className="fixed left-[13px] right-[74px] z-[60] inline-flex h-[46px] items-center justify-between rounded-full border border-[rgba(242,196,90,.6)] px-5 text-[15px] font-semibold text-[var(--kt-on-dark,#FFF2D6)] shadow-[0_8px_24px_rgba(74,14,30,0.28)]"
         style={{
           bottom: "var(--kt-chrome-bottom, calc(16px + env(safe-area-inset-bottom)))",
           background: "linear-gradient(180deg,#7A1F2B,#4A0E1E)",
@@ -39,9 +43,7 @@ export function DemoChrome({ templateId }: { templateId: string }) {
         }}
       >
         <span>Use this invite</span>
-        <span
-          className="inline-flex h-[30px] items-center rounded-full bg-[var(--kt-gold-light,#F2C45A)] px-3 text-[14px] font-bold text-[var(--kt-maroon-deep,#4A0E1E)]"
-        >
+        <span className="inline-flex h-[30px] items-center rounded-full bg-[var(--kt-gold-light,#F2C45A)] px-3 text-[14px] font-bold text-[var(--kt-maroon-deep,#4A0E1E)]">
           ₹{PRICE_INR}
         </span>
       </Link>

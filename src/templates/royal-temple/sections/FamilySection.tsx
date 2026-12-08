@@ -98,7 +98,7 @@ export function FamilySection() {
     <section
       ref={ref}
       data-section="family"
-      className="px-4 py-16"
+      className="px-4 py-10 sm:py-16"
       style={{ background: "linear-gradient(180deg,#F6EEDB,#FBE3DC)" }}
     >
       <div className="text-center" data-reveal>

@@ -19,7 +19,7 @@ export function GallerySection() {
     <section
       ref={ref}
       data-section="gallery"
-      className="px-0 py-16"
+      className="px-0 py-10 sm:py-16"
       style={{ background: "linear-gradient(180deg,#FFF6E5,#F6EEDB)" }}
     >
       <div className="px-4 text-center">

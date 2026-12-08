@@ -314,6 +314,7 @@ export function ApproachScene({
         style={{
           top: "max(96px, 14svh)",
           maxHeight: "25%",
+          textShadow: "0 1px 12px rgba(255, 246, 229, 0.9), 0 0 24px rgba(255, 246, 229, 0.75)",
         }}
       >
         <p

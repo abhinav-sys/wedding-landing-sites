@@ -124,21 +124,11 @@ export function Scene({
       triggerRef.current?.kill?.();
 
       const applyProgress = (progress: number) => {
-        // Incoming scenes wipe/fade in; outgoing scenes never fade out (continuity rule).
-        const enterT = index === 0 ? 1 : smoothstep01(clamp01(progress / 0.12));
-        const opacity = Math.max(index === 0 ? 1 : 0.15, enterT);
-
-        // Soft zoom while fully visible only — max 1.08, no exit zoom-to-black.
-        const sceneScale = 1 + 0.08 * smoothstep01(progress);
-
-        root.style.opacity = String(opacity);
+        // Keep incoming scenes visible at all times — no clip-path blank frames.
+        const sceneScale = 1 + 0.06 * smoothstep01(progress);
+        root.style.opacity = "1";
         root.style.transform = `scale(${sceneScale})`;
-        if (enterT < 1) {
-          const wipe = Math.round((1 - enterT) * 100);
-          root.style.clipPath = `inset(${wipe}% 0 0 0)`;
-        } else {
-          root.style.clipPath = "inset(0)";
-        }
+        root.style.clipPath = "none";
 
         sceneLayers.forEach((sl, i) => {
           const el = layerInners[i];
@@ -273,7 +263,10 @@ export function Scene({
       {scene.id === "mandap" && (
         <div
           className="pointer-events-none absolute left-0 right-0 z-20 px-4 text-center"
-          style={{ top: "max(96px, 14svh)" }}
+          style={{
+            top: "max(96px, 14svh)",
+            textShadow: "0 1px 14px rgba(255, 246, 229, 0.92), 0 0 24px rgba(255, 246, 229, 0.8)",
+          }}
         >
           <p
             className="rt-eyebrow"
