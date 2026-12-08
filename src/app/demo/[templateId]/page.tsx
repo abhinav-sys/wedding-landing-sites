@@ -103,7 +103,7 @@ export default async function DemoTemplatePage({ params, searchParams }: Props) 
           />
         </>
       )}
-      <DemoChrome templateId={id} />
+      {!isPreviewIframe && <DemoChrome templateId={id} />}
       <WeddingSite
         data={demoDataFor(id)}
         templateId={id}

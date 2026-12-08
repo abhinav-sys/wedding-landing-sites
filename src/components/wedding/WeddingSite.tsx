@@ -28,9 +28,42 @@ export default function WeddingSite({
   wedding, data: dataProp, templateId: templateProp, showWatermark = false, preview = false,
   weddingId, slug, guest = null, initialLang = "en", demo = false,
 }: Props) {
-  const data = dataProp || wedding?.data;
+  const [draft, setDraft] = useState<{
+    data: WeddingData;
+    slug?: string;
+    paymentStatus?: WeddingRecord["paymentStatus"];
+  } | null>(null);
+
+  useEffect(() => {
+    if (!preview || typeof window === "undefined") return;
+    const onMessage = (event: MessageEvent) => {
+      if (event.origin !== window.location.origin) return;
+      const msg = event.data as {
+        type?: string;
+        data?: WeddingData;
+        slug?: string;
+        paymentStatus?: WeddingRecord["paymentStatus"];
+      } | null;
+      if (msg?.type === "kalash:preview-draft" && msg.data) {
+        setDraft({
+          data: msg.data,
+          slug: msg.slug,
+          paymentStatus: msg.paymentStatus,
+        });
+      }
+    };
+    window.addEventListener("message", onMessage);
+    if (window.parent && window.parent !== window) {
+      window.parent.postMessage({ type: "kalash:preview-ready" }, window.location.origin);
+    }
+    return () => window.removeEventListener("message", onMessage);
+  }, [preview]);
+
+  const data = draft?.data || dataProp || wedding?.data;
   const templateId = templateProp || wedding?.templateId || "royal-temple";
-  const liveSlug = slug || wedding?.slug || `demo-${templateId}`;
+  const liveSlug = draft?.slug || slug || wedding?.slug || `demo-${templateId}`;
+  const effectiveWatermark =
+    draft?.paymentStatus !== undefined ? draft.paymentStatus !== "paid" : showWatermark;
   const [mod, setMod] = useState<TemplateModule | null>(() =>
     templateId === "royal-temple" ? royalTempleMod : null,
   );
@@ -72,7 +105,7 @@ export default function WeddingSite({
       <InviteLangRoot>
         <InviteBootstrap />
         {Render ? (
-          <Render wedding={wedding} data={data} templateId={templateId} showWatermark={showWatermark} preview={preview} weddingId={weddingId} slug={liveSlug} />
+          <Render wedding={wedding} data={data} templateId={templateId} showWatermark={effectiveWatermark} preview={preview} weddingId={weddingId} slug={liveSlug} />
         ) : (
           <div className="flex min-h-[40vh] items-center justify-center bg-[#FDFBF7] text-sm text-[#6B4A45]">Loading invitation…</div>
         )}
