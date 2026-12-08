@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { notFound, redirect } from "next/navigation";
+import { ArrowLeft } from "lucide-react";
 import { WallDesk } from "@/components/dashboard/WallDesk";
 import { getSession } from "@/lib/auth";
 import { getWeddingById, listBlessings, listGuestPhotos } from "@/lib/store";
@@ -17,18 +18,25 @@ export default async function WallPage({ params }: { params: Promise<{ id: strin
   ]);
 
   return (
-    <>
-      <Link href={`/dashboard/${id}`} className="text-sm font-semibold text-kt-maroon">
-        ← Editor
+    <div className="space-y-6">
+      <Link
+        href={`/dashboard/${id}`}
+        className="inline-flex items-center gap-1.5 text-sm font-medium text-[var(--p-muted)] transition hover:text-[var(--p-ink)]"
+      >
+        <ArrowLeft className="h-4 w-4" aria-hidden />
+        Back to editor
       </Link>
-      <h1 className="dash-h1 mt-4">Shagun and photos</h1>
-      <p className="dash-muted mt-2">
-        {wedding.data.groomName} & {wedding.data.brideName}. Hide a blessing or approve a guest
-        photo.
-      </p>
-      <div className="mt-6">
-        <WallDesk weddingId={id} blessings={blessings} photos={photos} />
+      <div>
+        <p className="product-eyebrow">Moderation</p>
+        <h1 className="mt-1 font-serif text-3xl font-semibold tracking-tight text-[var(--p-ink)]">
+          Shagun &amp; guest photos
+        </h1>
+        <p className="mt-1 text-sm text-[var(--p-muted)]">
+          {wedding.data.groomName} &amp; {wedding.data.brideName}. Hide a blessing or approve a guest
+          photo before it shows on your invite.
+        </p>
       </div>
-    </>
+      <WallDesk weddingId={id} blessings={blessings} photos={photos} />
+    </div>
   );
 }

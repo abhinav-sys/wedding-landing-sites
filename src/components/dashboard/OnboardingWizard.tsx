@@ -3,12 +3,14 @@
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useState } from "react";
+import { ArrowRight, Check } from "lucide-react";
+import { Badge, Button, Card, Input, Toast } from "@/components/ui";
 import { LISTED_TEMPLATE_LIST } from "@/lib/demo-data";
 import type { TemplateId } from "@/lib/schema";
 
 type TemplateMeta = (typeof LISTED_TEMPLATE_LIST)[number];
 
-const STEPS = ["Template", "Details", "Preview"] as const;
+const STEPS = ["Template", "Details", "Confirm"] as const;
 
 export function OnboardingWizard({ templates }: { templates: TemplateMeta[] }) {
   const router = useRouter();
@@ -56,176 +58,181 @@ export function OnboardingWizard({ templates }: { templates: TemplateMeta[] }) {
   }
 
   return (
-    <div className="mx-auto max-w-3xl">
-      <p className="dash-eyebrow">New invite</p>
-      <h1 className="dash-h1 mt-1">Set up your Kalash site</h1>
-      <p className="dash-muted mt-2">
+    <div className="mx-auto max-w-2xl pb-16 lg:pb-0">
+      <p className="product-eyebrow">New invite</p>
+      <h1 className="mt-1 font-serif text-3xl font-semibold tracking-tight text-[var(--p-ink)]">
+        Set up your Kalash site
+      </h1>
+      <p className="mt-1.5 text-sm text-[var(--p-muted)]">
         Step {step + 1} of {STEPS.length} · {STEPS[step]}
       </p>
-      <div className="mt-4 h-2 overflow-hidden rounded-full bg-kt-gold/15">
+
+      <div className="mt-4 h-1.5 overflow-hidden rounded-full bg-[var(--p-surface-subtle)]">
         <div
-          className="h-full rounded-full bg-gradient-to-r from-kt-marigold to-kt-saffron transition-all"
+          className="h-full rounded-full bg-[var(--p-accent)] transition-all duration-300"
           style={{ width: `${progress}%` }}
         />
       </div>
 
-      <div className="dash-card mt-6 p-5 sm:p-7">
+      <Card variant="default" padding="lg" className="mt-6">
         {step === 0 && (
-          <div className="space-y-3">
-            <h2 className="dash-h2">Choose your template</h2>
-            <p className="dash-muted">Royal Temple is our cinematic flagship — more themes ship soon.</p>
-            {templates.map((t) => (
-              <label
-                key={t.id}
-                className={`block cursor-pointer rounded-kt-md border px-4 py-3 transition ${
-                  templateId === t.id
-                    ? "border-kt-maroon bg-kt-peach/40"
-                    : "border-kt-gold/30 hover:border-kt-maroon/50"
-                }`}
-              >
-                <input
-                  type="radio"
-                  className="sr-only"
-                  name="template"
-                  checked={templateId === t.id}
-                  onChange={() => setTemplateId(t.id)}
-                />
-                <span className="font-kt-display text-xl text-kt-maroon-deep">{t.name}</span>
-                <span className="ml-2 font-kt-hindi text-sm text-kt-crimson">{t.hindiName}</span>
-                <p className="mt-1 text-sm text-kt-muted">{t.blurb}</p>
-                <Link
-                  href={`/demo/${t.id}`}
-                  className="mt-2 inline-block text-sm font-semibold text-kt-maroon"
-                  target="_blank"
-                >
-                  Preview demo →
-                </Link>
-              </label>
-            ))}
+          <div className="space-y-4">
+            <div>
+              <h2 className="text-lg font-semibold text-[var(--p-ink)]">Choose your template</h2>
+              <p className="mt-1 text-sm text-[var(--p-muted)]">
+                Royal Temple is our hand-illustrated, scroll-animated flagship invite.
+              </p>
+            </div>
+            <div className="space-y-3">
+              {templates.map((t) => {
+                const selected = templateId === t.id;
+                return (
+                  <label
+                    key={t.id}
+                    className={`block cursor-pointer rounded-[var(--p-r-md)] border p-4 transition ${
+                      selected
+                        ? "border-[var(--p-accent)] bg-[var(--p-accent-soft)]"
+                        : "border-[var(--p-border)] bg-[var(--p-surface)] hover:bg-[var(--p-surface-subtle)]"
+                    }`}
+                  >
+                    <input
+                      type="radio"
+                      className="sr-only"
+                      name="template"
+                      checked={selected}
+                      onChange={() => setTemplateId(t.id)}
+                    />
+                    <div className="flex flex-wrap items-center justify-between gap-2">
+                      <div className="flex items-center gap-2">
+                        <span className="font-serif text-xl font-semibold text-[var(--p-ink)]">
+                          {t.name}
+                        </span>
+                        <Badge tone="gold">{t.hindiName}</Badge>
+                      </div>
+                      {selected && <Badge tone="accent">Selected</Badge>}
+                    </div>
+                    <p className="mt-1.5 text-sm text-[var(--p-muted)]">{t.blurb}</p>
+                    <Link
+                      href={`/demo/${t.id}`}
+                      className="mt-2.5 inline-flex items-center gap-1 text-sm font-medium text-[var(--p-accent)] hover:underline"
+                      target="_blank"
+                    >
+                      Preview demo →
+                    </Link>
+                  </label>
+                );
+              })}
+            </div>
           </div>
         )}
 
         {step === 1 && (
           <div className="space-y-4">
-            <h2 className="dash-h2">Couple &amp; date</h2>
+            <h2 className="text-lg font-semibold text-[var(--p-ink)]">Couple &amp; date</h2>
             <div className="grid gap-4 sm:grid-cols-2">
-              <label className="block text-xs font-kt-label uppercase tracking-widest text-kt-gold-text">
-                Groom (English)
-                <input
-                  className="dash-input mt-2"
-                  value={groomName}
-                  onChange={(e) => setGroomName(e.target.value)}
-                  placeholder="Vihaan"
-                />
-              </label>
-              <label className="block text-xs font-kt-label uppercase tracking-widest text-kt-gold-text">
-                Bride (English)
-                <input
-                  className="dash-input mt-2"
-                  value={brideName}
-                  onChange={(e) => setBrideName(e.target.value)}
-                  placeholder="Ananya"
-                />
-              </label>
-              <label className="block text-xs font-kt-label uppercase tracking-widest text-kt-gold-text">
-                Groom (Hindi, optional)
-                <input
-                  className="dash-input mt-2 font-kt-hindi"
-                  value={groomNameHi}
-                  onChange={(e) => setGroomNameHi(e.target.value)}
-                />
-              </label>
-              <label className="block text-xs font-kt-label uppercase tracking-widest text-kt-gold-text">
-                Bride (Hindi, optional)
-                <input
-                  className="dash-input mt-2 font-kt-hindi"
-                  value={brideNameHi}
-                  onChange={(e) => setBrideNameHi(e.target.value)}
-                />
-              </label>
-              <label className="block text-xs font-kt-label uppercase tracking-widest text-kt-gold-text">
-                Wedding date
-                <input
-                  type="date"
-                  className="dash-input mt-2"
-                  value={weddingDate}
-                  onChange={(e) => setWeddingDate(e.target.value)}
-                />
-              </label>
-              <label className="block text-xs font-kt-label uppercase tracking-widest text-kt-gold-text">
-                City
-                <input
-                  className="dash-input mt-2"
-                  value={city}
-                  onChange={(e) => setCity(e.target.value)}
-                  placeholder="Udaipur"
-                />
-              </label>
+              <Input
+                label="Groom name (English)"
+                value={groomName}
+                onChange={(e) => setGroomName(e.target.value)}
+                placeholder="Vihaan"
+              />
+              <Input
+                label="Bride name (English)"
+                value={brideName}
+                onChange={(e) => setBrideName(e.target.value)}
+                placeholder="Ananya"
+              />
+              <Input
+                label="Groom name (Hindi, optional)"
+                value={groomNameHi}
+                onChange={(e) => setGroomNameHi(e.target.value)}
+                placeholder="विहान"
+              />
+              <Input
+                label="Bride name (Hindi, optional)"
+                value={brideNameHi}
+                onChange={(e) => setBrideNameHi(e.target.value)}
+                placeholder="अनन्या"
+              />
+              <Input
+                label="Wedding date"
+                type="date"
+                value={weddingDate}
+                onChange={(e) => setWeddingDate(e.target.value)}
+              />
+              <Input
+                label="City"
+                value={city}
+                onChange={(e) => setCity(e.target.value)}
+                placeholder="Jaipur"
+              />
             </div>
           </div>
         )}
 
         {step === 2 && (
           <div className="space-y-4">
-            <h2 className="dash-h2">See your invite</h2>
-            <p className="dash-muted">
-              We&apos;ll open the editor with{" "}
-              <strong className="text-kt-ink">
-                {groomName || "Groom"} & {brideName || "Bride"}
+            <h2 className="text-lg font-semibold text-[var(--p-ink)]">Ready to customise</h2>
+            <p className="text-sm leading-relaxed text-[var(--p-muted)]">
+              We&apos;ll open the editor for{" "}
+              <strong className="text-[var(--p-ink)]">
+                {groomName || "Groom"} &amp; {brideName || "Bride"}
               </strong>{" "}
-              on{" "}
-              <strong className="text-kt-ink">
+              using{" "}
+              <strong className="text-[var(--p-ink)]">
                 {templates.find((t) => t.id === templateId)?.name}
               </strong>
-              . Finish events, photos, and RSVP in the checklist.
+              . You can add events, photos, venue maps, and publish when ready.
             </p>
-            <ul className="grid gap-2 text-sm text-kt-muted sm:grid-cols-2">
-              {["Basics", "Events", "Family", "Story & photos", "RSVP & venue", "Publish"].map(
+            <ul className="grid gap-2.5 text-sm text-[var(--p-ink-secondary)] sm:grid-cols-2">
+              {["Basics & parents", "Ceremony schedule", "Story & gallery", "Venue & RSVP", "Publish for ₹999"].map(
                 (item) => (
                   <li key={item} className="flex items-center gap-2">
-                    <span className="inline-flex h-5 w-5 items-center justify-center rounded-full border border-kt-gold/50 text-[10px]">
-                      ◇
+                    <span className="inline-flex h-5 w-5 items-center justify-center rounded-full bg-[var(--p-accent-soft)] text-[var(--p-accent)]">
+                      <Check className="h-3 w-3" aria-hidden />
                     </span>
                     {item}
                   </li>
                 ),
               )}
             </ul>
-            {error && <p className="text-sm text-kt-crimson">{error}</p>}
+            {error && <Toast tone="error" message={error} />}
           </div>
         )}
-      </div>
 
-      <div className="fixed inset-x-0 bottom-0 z-20 border-t border-kt-gold/25 bg-kt-parchment/95 p-4 pb-[calc(1rem+env(safe-area-inset-bottom))] backdrop-blur lg:static lg:mt-6 lg:border-0 lg:bg-transparent lg:p-0">
-        <div className="mx-auto flex max-w-3xl justify-between gap-3">
-          <button
+        <div className="mt-6 flex items-center justify-between gap-3 border-t border-[var(--p-border)] pt-5">
+          <Button
             type="button"
-            className="dash-btn-ghost"
+            variant="secondary"
+            size="md"
             disabled={step === 0 || busy}
             onClick={() => setStep((s) => Math.max(0, s - 1))}
           >
             Back
-          </button>
+          </Button>
           {step < STEPS.length - 1 ? (
-            <button
+            <Button
               type="button"
-              className="dash-btn-primary"
+              variant="primary"
+              size="md"
               onClick={() => setStep((s) => Math.min(STEPS.length - 1, s + 1))}
             >
               Continue
-            </button>
+              <ArrowRight className="h-4 w-4" aria-hidden />
+            </Button>
           ) : (
-            <button
+            <Button
               type="button"
-              className="dash-btn-gold"
-              disabled={busy}
+              variant="primary"
+              size="md"
+              loading={busy}
               onClick={() => void createInvite()}
             >
               {busy ? "Creating…" : "Open editor"}
-            </button>
+            </Button>
           )}
         </div>
-      </div>
+      </Card>
     </div>
   );
 }

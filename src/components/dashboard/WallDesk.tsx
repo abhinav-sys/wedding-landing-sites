@@ -1,7 +1,10 @@
 "use client";
 
+import Image from "next/image";
 import { useRouter } from "next/navigation";
 import { useState } from "react";
+import { Camera, MessageSquareHeart } from "lucide-react";
+import { Badge, Button, Card, EmptyState, Toast } from "@/components/ui";
 import type { BlessingRecord, GuestPhotoRecord } from "@/lib/schema";
 
 export function WallDesk({
@@ -47,54 +50,121 @@ export function WallDesk({
   }
 
   return (
-    <div className="mt-8 space-y-10">
-      {message && <p className="text-sm text-gold-soft">{message}</p>}
-      <section>
-        <h2 className="font-display text-xs uppercase tracking-[0.22em] text-gold">Blessings</h2>
-        <ul className="mt-4 space-y-3">
-          {blessings.length === 0 && <li className="text-sm text-gold-soft/60">No blessings yet.</li>}
-          {blessings.map((row) => (
-            <li key={row.id} className="panel px-4 py-3 text-sm text-ivory">
-              <p className="font-medium">
-                {row.name}
-                {row.hidden ? " · hidden" : ""}
-              </p>
-              <p className="text-gold-soft/80">{row.message}</p>
-              {row.sentShagun && (
-                <p className="text-xs text-gold">Sent shagun{row.amountNote ? ` · ${row.amountNote}` : ""}</p>
-              )}
-              <button type="button" className="btn-ghost mt-2 !px-3 !py-1 text-xs" onClick={() => void hide(row.id, !row.hidden)}>
-                {row.hidden ? "Show on invite" : "Hide"}
-              </button>
-            </li>
-          ))}
-        </ul>
+    <div className="space-y-8">
+      {message && <Toast tone="info" message={message} onDismiss={() => setMessage("")} />}
+
+      <section className="space-y-4">
+        <div className="flex items-center justify-between">
+          <h2 className="text-lg font-semibold text-[var(--p-ink)]">Guest blessings</h2>
+          <Badge tone="neutral">{blessings.length}</Badge>
+        </div>
+
+        {blessings.length === 0 ? (
+          <EmptyState
+            icon={<MessageSquareHeart className="h-5 w-5" />}
+            title="No blessings yet"
+            description="When guests send wishes or shagun notes from your invite, they will appear here for moderation."
+          />
+        ) : (
+          <ul className="space-y-3">
+            {blessings.map((row) => (
+              <li key={row.id}>
+                <Card variant="default" padding="md" className="flex flex-wrap items-start justify-between gap-4">
+                  <div className="space-y-1">
+                    <div className="flex items-center gap-2">
+                      <p className="font-semibold text-[var(--p-ink)]">{row.name}</p>
+                      {row.hidden && <Badge tone="warning">Hidden</Badge>}
+                      {row.sentShagun && (
+                        <Badge tone="gold">
+                          Sent shagun{row.amountNote ? ` · ${row.amountNote}` : ""}
+                        </Badge>
+                      )}
+                    </div>
+                    <p className="text-sm text-[var(--p-muted)]">{row.message}</p>
+                  </div>
+                  <Button
+                    type="button"
+                    variant="secondary"
+                    size="sm"
+                    onClick={() => void hide(row.id, !row.hidden)}
+                  >
+                    {row.hidden ? "Show on invite" : "Hide"}
+                  </Button>
+                </Card>
+              </li>
+            ))}
+          </ul>
+        )}
       </section>
-      <section>
-        <h2 className="font-display text-xs uppercase tracking-[0.22em] text-gold">Guest photos</h2>
-        <ul className="mt-4 grid gap-4 sm:grid-cols-2">
-          {photos.length === 0 && <li className="text-sm text-gold-soft/60">No uploads yet.</li>}
-          {photos.map((photo) => (
-            <li key={photo.id} className="panel overflow-hidden text-sm text-ivory">
-              {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img src={photo.url} alt={photo.caption || photo.guestName} className="h-48 w-full object-cover" />
-              <div className="px-4 py-3">
-                <p>
-                  {photo.guestName} · {photo.status}
-                </p>
-                {photo.caption && <p className="text-gold-soft/70">{photo.caption}</p>}
-                <div className="mt-2 flex gap-2">
-                  <button type="button" className="btn-gold !px-3 !py-1 text-xs" onClick={() => void setStatus(photo.id, "approved")}>
-                    Approve
-                  </button>
-                  <button type="button" className="btn-ghost !px-3 !py-1 text-xs" onClick={() => void setStatus(photo.id, "rejected")}>
-                    Reject
-                  </button>
-                </div>
-              </div>
-            </li>
-          ))}
-        </ul>
+
+      <section className="space-y-4">
+        <div className="flex items-center justify-between">
+          <h2 className="text-lg font-semibold text-[var(--p-ink)]">Guest photos</h2>
+          <Badge tone="neutral">{photos.length}</Badge>
+        </div>
+
+        {photos.length === 0 ? (
+          <EmptyState
+            icon={<Camera className="h-5 w-5" />}
+            title="No guest photos yet"
+            description="Photos uploaded by guests to your wedding wall will appear here so you can approve or reject them."
+          />
+        ) : (
+          <ul className="grid gap-4 sm:grid-cols-2">
+            {photos.map((photo) => (
+              <li key={photo.id}>
+                <Card variant="default" padding="none" className="overflow-hidden">
+                  <div className="relative h-48 w-full bg-[var(--p-surface-subtle)]">
+                    <Image
+                      src={photo.url}
+                      alt={photo.caption || photo.guestName}
+                      fill
+                      unoptimized
+                      className="object-cover"
+                    />
+                  </div>
+                  <div className="p-4">
+                    <div className="flex items-center justify-between gap-2">
+                      <p className="text-sm font-semibold text-[var(--p-ink)]">{photo.guestName}</p>
+                      <Badge
+                        tone={
+                          photo.status === "approved"
+                            ? "success"
+                            : photo.status === "rejected"
+                              ? "danger"
+                              : "warning"
+                        }
+                      >
+                        {photo.status}
+                      </Badge>
+                    </div>
+                    {photo.caption && (
+                      <p className="mt-1 text-sm text-[var(--p-muted)]">{photo.caption}</p>
+                    )}
+                    <div className="mt-3 flex gap-2">
+                      <Button
+                        type="button"
+                        variant="primary"
+                        size="sm"
+                        onClick={() => void setStatus(photo.id, "approved")}
+                      >
+                        Approve
+                      </Button>
+                      <Button
+                        type="button"
+                        variant="secondary"
+                        size="sm"
+                        onClick={() => void setStatus(photo.id, "rejected")}
+                      >
+                        Reject
+                      </Button>
+                    </div>
+                  </div>
+                </Card>
+              </li>
+            ))}
+          </ul>
+        )}
       </section>
     </div>
   );

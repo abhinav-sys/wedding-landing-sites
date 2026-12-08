@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { redirect } from "next/navigation";
+import { ArrowLeft } from "lucide-react";
 import { ReferralDesk } from "@/components/dashboard/ReferralDesk";
 import { getSession } from "@/lib/auth";
 import { appUrl } from "@/lib/http";
@@ -16,16 +17,22 @@ export default async function ReferralsPage() {
   const link = appUrl(`/?ref=${stats.code}`);
 
   return (
-    <>
-      <Link href="/dashboard" className="text-sm font-semibold text-kt-maroon">
-        ← Overview
+    <div className="space-y-6">
+      <Link
+        href="/dashboard"
+        className="inline-flex items-center gap-1.5 text-sm font-medium text-[var(--p-muted)] transition hover:text-[var(--p-ink)]"
+      >
+        <ArrowLeft className="h-4 w-4" aria-hidden />
+        Back to overview
       </Link>
-      <p className="dash-eyebrow mt-6">Referrals</p>
-      <h1 className="dash-h1 mt-1">Share Kalash, earn on each paid site</h1>
-      <p className="dash-muted mt-3 max-w-2xl">{stats.phaseDescription}</p>
-      <div className="mt-8">
-        <ReferralDesk stats={stats} link={link} />
+      <div>
+        <p className="product-eyebrow">Referrals</p>
+        <h1 className="mt-1 font-serif text-3xl font-semibold tracking-tight text-[var(--p-ink)]">
+          Share Kalash, earn on each paid site
+        </h1>
+        <p className="mt-2 max-w-2xl text-sm text-[var(--p-muted)]">{stats.phaseDescription}</p>
       </div>
-    </>
+      <ReferralDesk stats={stats} link={link} />
+    </div>
   );
 }
