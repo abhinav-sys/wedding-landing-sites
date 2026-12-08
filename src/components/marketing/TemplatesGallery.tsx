@@ -1,7 +1,7 @@
 import Image from "next/image";
 import { ArrowRight, Check, ExternalLink, Sparkles } from "lucide-react";
 import { Badge, Button, Card } from "@/components/ui";
-import { PRICE_INR } from "@/lib/utils";
+import { getSiteHost, PRICE_INR } from "@/lib/utils";
 import type { TemplateMeta } from "@/templates/types";
 import { PosterCrossfade } from "./PosterCrossfade";
 
@@ -39,7 +39,7 @@ export function TemplatesGallery({ templates }: { templates: TemplateMeta[] }) {
                   <span className="h-2.5 w-2.5 rounded-full bg-black/15" />
                   <span className="h-2.5 w-2.5 rounded-full bg-black/15" />
                   <span className="ml-2 rounded-md bg-white px-2.5 py-0.5 text-[11px] text-[var(--p-muted)]">
-                    kalash.site/w/vihaan-ananya
+                    {getSiteHost()}/w/vihaan-ananya
                   </span>
                 </div>
                 <div className="relative aspect-[16/10] w-full overflow-hidden bg-[#FFF6E5]">

@@ -103,7 +103,9 @@ export function buildSharePayload(
 ) {
   const base =
     origin ||
-    (typeof window !== "undefined" ? window.location.origin : "https://kalash.site");
+    (typeof window !== "undefined"
+      ? window.location.origin
+      : "https://kalash.kalash-weddings.workers.dev");
   const url = opts?.personalUrl || `${base.replace(/\/$/, "")}/w/${slug}`;
   const text =
     opts?.text ||

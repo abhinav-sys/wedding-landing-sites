@@ -280,7 +280,7 @@ export default async function HomePage({
               as a wedding website.&rdquo;
             </blockquote>
             <p className="mt-4 text-sm text-white/80">
-              Meera &amp; Kabir · Celebrated in Jaipur with 240+ guests via Kalash
+              Sample preview quote · Designed for multi-day Indian celebrations with Kalash
             </p>
             <div className="mt-7 flex flex-wrap gap-3">
               <Button
@@ -375,7 +375,7 @@ export default async function HomePage({
             </p>
             <div className="mt-6 flex items-center gap-3 text-sm text-[var(--p-muted)]">
               <ShieldCheck className="h-5 w-5 text-[var(--p-accent)]" aria-hidden />
-              <span>UPI, cards &amp; netbanking supported · 7-day refund before publish</span>
+              <span>Pay ₹999 by UPI · live within a few hours</span>
             </div>
           </div>
 
@@ -443,7 +443,7 @@ export default async function HomePage({
                 Have questions before your wedding week?
               </p>
               <p className="mt-1 text-sm text-[var(--p-muted)]">
-                Made in India · Secure checkout · Real human support on WhatsApp.
+                Made in India · Pay ₹999 by UPI · Real human support on WhatsApp.
               </p>
             </div>
             <Button href={waHref} external variant="secondary" size="md">

@@ -1,5 +1,6 @@
 import Image from "next/image";
 import { Check, MapPin, Volume2 } from "lucide-react";
+import { getSiteHost } from "@/lib/utils";
 
 export type FeatureKind =
   | "whatsapp"
@@ -17,11 +18,12 @@ export function FeatureMockup({ kind }: { kind: FeatureKind }) {
           <div className="flex items-center gap-2.5">
             <div className="h-10 w-10 shrink-0 overflow-hidden rounded-[6px] bg-[#FFF6E5]">
               <Image
-                src="/templates/royal-temple/scenes/s1-sky-m-1080w.webp"
+                src="/marketing/rt-poster-1.webp"
                 alt=""
                 width={80}
                 height={80}
-                className="h-full w-full object-cover"
+                unoptimized
+                className="h-full w-full object-cover object-top"
               />
             </div>
             <div className="min-w-0">
@@ -29,7 +31,7 @@ export function FeatureMockup({ kind }: { kind: FeatureKind }) {
                 Dear Sharma Family — You&apos;re Invited
               </p>
               <p className="truncate text-[10px] text-[#57534E]">
-                kalash.site/w/vihaan-ananya?to=Sharma
+                {getSiteHost()}/w/vihaan-ananya?to=Sharma
               </p>
             </div>
           </div>

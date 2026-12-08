@@ -29,3 +29,8 @@ export function whatsappLink(phone: string, text: string) {
 
 export const PRICE_INR = 999;
 export const PREMIUM_PRICE_INR = 2499;
+
+export function getSiteHost() {
+  const raw = process.env.NEXT_PUBLIC_SITE_URL || "https://kalash.kalash-weddings.workers.dev";
+  return raw.replace(/^https?:\/\//, "").replace(/\/.*$/, "");
+}

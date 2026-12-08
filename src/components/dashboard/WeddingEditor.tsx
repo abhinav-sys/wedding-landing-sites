@@ -26,7 +26,7 @@ import {
 } from "@/components/ui";
 import { LISTED_TEMPLATE_LIST } from "@/lib/demo-data";
 import type { TemplateId, WeddingData, WeddingRecord } from "@/lib/schema";
-import { PRICE_INR } from "@/lib/utils";
+import { getSiteHost, PRICE_INR } from "@/lib/utils";
 
 declare global {
   interface Window {
@@ -386,7 +386,7 @@ export function WeddingEditor({
                 <Input
                   label="Custom URL slug"
                   value={slug}
-                  hint={`Your invite will live at kalash.site/w/${slug}`}
+                  hint={`Your invite will live at ${getSiteHost()}/w/${slug}`}
                   onChange={(e) => setSlug(e.target.value.toLowerCase().replace(/[^a-z0-9-]/g, "-"))}
                   placeholder="vihaan-ananya"
                 />
