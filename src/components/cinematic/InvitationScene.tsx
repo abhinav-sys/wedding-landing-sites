@@ -224,22 +224,22 @@ export function InvitationScene({
         />
 
         <div
-          className="relative z-[1] flex h-full flex-col items-center px-4 pt-[8%] sm:px-6"
-          style={{ paddingTop: isNarrow ? "11%" : "7.5%" }}
+          className="relative z-[1] flex h-full flex-col items-center px-6 pb-6 sm:px-6"
+          style={{ paddingTop: isNarrow ? "10%" : "7.5%" }}
         >
           <StaggerItem show={cardReveal} delay={0}>
             <div
               className="mx-auto mb-1"
               style={{
-                height: isNarrow ? viewport.h * 0.11 : viewport.h * 0.12,
+                height: isNarrow ? viewport.h * 0.1 : viewport.h * 0.12,
                 width:
-                  (isNarrow ? viewport.h * 0.11 : viewport.h * 0.12) * (1186 / 1760),
+                  (isNarrow ? viewport.h * 0.1 : viewport.h * 0.12) * (1186 / 1760),
               }}
             >
               <GaneshStroke
                 active={drawGanesh}
                 className="h-full w-full"
-                stroke="#A8782F"
+                stroke="#8A5C12"
                 durationMs={1600}
               />
             </div>
@@ -248,25 +248,25 @@ export function InvitationScene({
           <StaggerItem show={cardReveal} delay={0.12}>
             <p
               className="rt-hindi text-sm sm:text-base"
-              style={{ color: theme.gold }}
+              style={{ color: "#8A5C12" }}
             >
               ॥ श्री गणेशाय नमः ॥
             </p>
           </StaggerItem>
 
-          <StaggerItem show={cardReveal} delay={0.24} className="mt-3">
+          <StaggerItem show={cardReveal} delay={0.24} className="mt-2 sm:mt-3">
             <p className="rt-eyebrow">With the blessings of</p>
-            <p className="rt-body mt-2 text-sm opacity-90">
+            <p className="rt-body mt-1.5 text-sm opacity-90">
               {wedding.groomParents || "—"}
             </p>
-            <p className="rt-script my-1 text-xl">&</p>
+            <p className="rt-script my-0.5 text-xl">&</p>
             <p className="rt-body text-sm opacity-90">
               {wedding.brideParents || "—"}
             </p>
           </StaggerItem>
 
-          <StaggerItem show={cardReveal} delay={0.36} className="mt-4">
-            <OrnamentDivider className="mb-3" />
+          <StaggerItem show={cardReveal} delay={0.36} className="mt-3 sm:mt-4">
+            <OrnamentDivider className="mb-2 sm:mb-3" />
             <p
               className="leading-none"
               style={{
@@ -284,8 +284,9 @@ export function InvitationScene({
               className="leading-none"
               style={{
                 fontFamily: "var(--font-cormorant), serif",
-                fontWeight: 500,
-                fontSize: "clamp(1.6rem, 3.5vw, 2.4rem)",
+                fontWeight: 600,
+                fontSize: "clamp(1.65rem, 3.6vw, 2.45rem)",
+                textShadow: "0 1px 0 rgba(74, 14, 30, 0.25)",
               }}
               sweep={cardReveal}
             >
@@ -293,19 +294,21 @@ export function InvitationScene({
             </FoilText>
           </StaggerItem>
 
-          <StaggerItem show={cardReveal} delay={0.48} className="mt-4">
+          <StaggerItem show={cardReveal} delay={0.48} className="mt-3 sm:mt-4">
             <p className="rt-eyebrow">{formatWeddingDate(wedding.weddingDate)}</p>
             {venueLine && (
-              <p className="rt-body mt-2 text-xs opacity-80 sm:text-sm">{venueLine}</p>
+              <p className="rt-body mt-1.5 text-xs sm:text-sm" style={{ color: "#3D1C22" }}>
+                {venueLine}
+              </p>
             )}
           </StaggerItem>
         </div>
       </div>
 
-      {/* Rising pavilion silhouettes */}
+      {/* Rising pavilion silhouettes — kept behind ivory card (z-[1]) so date/time stay unobstructed */}
       <div
         ref={riseRef}
-        className="pointer-events-none absolute inset-x-0 bottom-0 z-[3] h-[22%] opacity-0"
+        className="pointer-events-none absolute inset-x-0 bottom-0 z-[1] h-[22%] opacity-0"
         aria-hidden
       >
         <svg viewBox="0 0 1200 200" className="h-full w-full" preserveAspectRatio="none">

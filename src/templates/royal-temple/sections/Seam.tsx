@@ -44,27 +44,37 @@ export function Seam({ scallop }: { scallop?: boolean }) {
 
   return (
     <div className={`rt-seam${scallop ? " kt-scallop-top rt-scallop-blush" : ""}`} aria-hidden>
-      <div ref={mist1} className="rt-seam__mist" style={{ transform: "translateY(8%)" }} />
+      <div
+        ref={mist1}
+        className="rt-seam__mist"
+        style={{
+          backgroundImage: "url('/templates/royal-temple/layers/s1-mist-front-1080w.webp')",
+          backgroundSize: "cover",
+          backgroundPosition: "center",
+          transform: "translateY(8%)",
+        }}
+      />
       <div
         ref={mist2}
         className="rt-seam__mist"
         style={{
           opacity: 0.65,
           background:
-            "radial-gradient(ellipse at 30% 50%, rgba(249,220,198,.7), transparent 65%)",
+            "radial-gradient(ellipse at 30% 50%, rgba(249,220,198,.72), rgba(255,246,229,.35) 55%, transparent 72%)",
         }}
       />
-      {/* CSS marigold strip fallback */}
+      {/* Marigold festoon strip across full seam width */}
       <div
         style={{
           position: "absolute",
           left: 0,
           right: 0,
-          bottom: "18%",
+          top: "52%",
           height: 28,
+          transform: "translateY(-50%)",
           background:
-            "radial-gradient(circle at 50% 40%, #F29A1F 7px, transparent 8px) 0 0 / 28px 28px repeat-x",
-          opacity: 0.85,
+            "radial-gradient(circle at 50% 42%, #F29A1F 7px, rgba(184,128,26,.6) 9px, transparent 11px) 0 0 / 28px 28px repeat-x",
+          opacity: 0.9,
         }}
       />
     </div>

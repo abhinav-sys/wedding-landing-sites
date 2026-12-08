@@ -115,7 +115,9 @@ export function ApproachScene({
         onUpdate: (self) => {
           const p = self.progress;
           const dollyT = smoothstep01(clamp01(p / 0.45));
-          const crossT = smoothstep01(clamp01((p - 0.35) / 0.2));
+          const namesFadeT = smoothstep01(clamp01((p - 0.18) / 0.14));
+          const crossT = smoothstep01(clamp01((p - 0.34) / 0.22));
+          const titleFadeT = smoothstep01(clamp01((p - 0.42) / 0.18));
           const walkT = smoothstep01(clamp01((p - 0.45) / 0.55));
 
           // Continuity: never fade the outgoing scene out.
@@ -150,12 +152,12 @@ export function ApproachScene({
           }
 
           if (titleRef.current) {
-            titleRef.current.style.opacity = String(crossT);
+            titleRef.current.style.opacity = String(titleFadeT);
           }
 
           if (openingRef.current) {
-            // Keep names/date in the sky band through s1; fade as courtyard crossfade starts.
-            openingRef.current.style.opacity = String(1 - crossT);
+            // D13: Fade opening names to 0 strictly before courtyard plate reaches 50% opacity.
+            openingRef.current.style.opacity = String(1 - namesFadeT);
           }
         },
         onEnter: () => {
@@ -317,9 +319,9 @@ export function ApproachScene({
       {/* Opening sky-band titles — stay in top 25% after Darshan ends */}
       <div
         ref={openingRef}
-        className="pointer-events-none absolute left-0 right-0 z-20 px-4 text-center"
+        className="pointer-events-none absolute left-0 right-0 z-20 px-6 text-center"
         style={{
-          top: "max(112px, 14svh)",
+          top: "max(114px, 14svh)",
           maxHeight: "28%",
           textShadow: "0 1px 12px rgba(255, 246, 229, 0.9), 0 0 24px rgba(255, 246, 229, 0.75)",
         }}
@@ -462,7 +464,13 @@ export function ApproachScene({
           lineHeight: 1.15,
           textShadow: "0 2px 16px rgba(0,0,0,.35)",
           ...(isNarrow
-            ? { top: "3%", left: "50%", transform: "translateX(-50%)", textAlign: "center", width: "90%" }
+            ? {
+                top: "max(116px, 14svh)",
+                left: "50%",
+                transform: "translateX(-50%)",
+                textAlign: "center",
+                width: "calc(100% - 48px)",
+              }
             : { top: "30%", left: "4%", textAlign: "left", maxWidth: "38%" }),
         }}
       >

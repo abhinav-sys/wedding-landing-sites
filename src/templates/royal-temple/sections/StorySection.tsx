@@ -31,7 +31,9 @@ export function StorySection() {
       data-section="story"
       className="relative px-4 pb-12 pt-6 sm:pb-16 sm:pt-10"
       style={{
-        background: "linear-gradient(180deg,#D9B08C 0%,#FBE3DC 24%,#FFF6E5 65%,#F6EEDB 100%)",
+        backgroundImage:
+          "url('/templates/royal-temple/ui/paper-grain-512w.webp'), linear-gradient(180deg,#D9B08C 0%,#FBE3DC 24%,#FFF6E5 65%,#F6EEDB 100%)",
+        backgroundSize: "256px 256px, 100% 100%",
       }}
     >
       <div className="mx-auto max-w-[390px] text-center xl:max-w-[720px]">

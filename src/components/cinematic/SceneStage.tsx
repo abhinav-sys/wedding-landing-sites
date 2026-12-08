@@ -227,15 +227,48 @@ export function SceneStage({
           } else if (!eager) {
             node = (
               <div
-                style={{ height: "100svh", background: "#FFF6E5" }}
+                style={{
+                  height: "100svh",
+                  background:
+                    "url('/templates/royal-temple/ui/paper-grain-512w.webp') 0 0 / 256px repeat, linear-gradient(180deg, #F9DCC6 0%, #FFF6E5 50%, #FBE3DC 100%)",
+                }}
                 aria-hidden
               />
             );
           }
           return (
-            <LazySceneGate key={scene.id} eager={eager}>
-              {node}
-            </LazySceneGate>
+            <div key={scene.id} className="relative">
+              <LazySceneGate eager={eager}>{node}</LazySceneGate>
+              {index < scenes.length - 1 && (
+                <div
+                  aria-hidden
+                  className="pointer-events-none relative z-[25] -my-[48px] h-[96px] w-full overflow-hidden"
+                >
+                  <div
+                    className="absolute inset-0"
+                    style={{
+                      backgroundImage:
+                        "url('/templates/royal-temple/layers/s1-mist-front-1080w.webp'), url('/templates/royal-temple/ui/paper-grain-512w.webp')",
+                      backgroundSize: "cover, 256px 256px",
+                      backgroundPosition: "center, 0 0",
+                      opacity: 0.78,
+                      maskImage:
+                        "linear-gradient(180deg, transparent 0%, black 35%, black 65%, transparent 100%)",
+                      WebkitMaskImage:
+                        "linear-gradient(180deg, transparent 0%, black 35%, black 65%, transparent 100%)",
+                    }}
+                  />
+                  <div
+                    className="absolute inset-x-0 top-1/2 h-[22px] -translate-y-1/2"
+                    style={{
+                      background:
+                        "radial-gradient(circle at 50% 45%, #F29A1F 6px, rgba(217,120,138,.85) 8px, transparent 10px) 0 0 / 32px 22px repeat-x",
+                      opacity: 0.72,
+                    }}
+                  />
+                </div>
+              )}
+            </div>
           );
         })}
       </div>

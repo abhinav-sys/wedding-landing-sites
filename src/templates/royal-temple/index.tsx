@@ -61,6 +61,7 @@ export function Render({
         className="theme-royal-temple relative min-h-screen overflow-x-hidden"
         style={{ background: "var(--kt-cream)", color: theme.brown }}
       >
+        <div className="rt-paper-grain" aria-hidden />
         <HeroChrome />
         <AmbientRise />
 

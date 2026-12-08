@@ -209,8 +209,8 @@ export function CelebrationsScene({
 
         <div
           ref={titleRef}
-          className="absolute left-0 right-0 z-[3] px-4 text-center opacity-0"
-          style={{ top: "max(96px, 14svh)" }}
+          className="absolute left-0 right-0 z-[3] px-6 text-center opacity-0"
+          style={{ top: "max(114px, 14svh)" }}
         >
           <div
             className="mx-auto inline-block rounded-[28px] px-6 py-4"

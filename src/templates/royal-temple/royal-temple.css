@@ -227,27 +227,32 @@
 
 [data-template="royal-temple"] .rt-seam {
   position: relative;
-  height: 72px;
-  min-height: 72px;
+  z-index: 25;
+  height: 104px;
+  min-height: 104px;
+  margin-top: -52px;
   pointer-events: none;
   overflow: hidden;
-  background: linear-gradient(
-    180deg,
-    transparent 0%,
-    rgba(255, 246, 229, 0.7) 50%,
-    var(--kt-cream) 100%
-  );
+  background:
+    url("/templates/royal-temple/ui/paper-grain-512w.webp") 0 0 / 256px repeat,
+    linear-gradient(
+      180deg,
+      rgba(255, 246, 229, 0.08) 0%,
+      rgba(255, 246, 229, 0.72) 48%,
+      var(--kt-cream) 100%
+    );
 }
 
 [data-template="royal-temple"] .rt-seam__mist {
   position: absolute;
-  inset: 10% -10%;
+  inset: 0 -8%;
   background: radial-gradient(
-    ellipse at 50% 60%,
-    rgba(255, 246, 229, 0.85),
-    transparent 70%
+    ellipse at 50% 55%,
+    rgba(255, 246, 229, 0.9),
+    rgba(249, 220, 198, 0.45) 55%,
+    transparent 82%
   );
-  opacity: 0.9;
+  opacity: 0.92;
 }
 
 [data-template="royal-temple"] .rt-scallop-blush {
@@ -289,14 +294,15 @@
   display: inline-block;
   background-image:
     url("/templates/royal-temple/ui/gold-foil-1024w.webp"),
-    linear-gradient(105deg, #8c6a2e 0%, #f1d27a 30%, #b8893b 55%, #fff1c1 70%, #9c7531 100%);
+    linear-gradient(105deg, #4a2b0e 0%, #7d5117 28%, #5e380f 55%, #8a5c1c 72%, #4a2b0e 100%);
   background-size: 256px 256px, 100% 100%;
   background-position: center, 0 50%;
-  background-blend-mode: overlay, normal;
+  background-blend-mode: soft-light, normal;
   -webkit-background-clip: text;
   background-clip: text;
   -webkit-text-fill-color: transparent;
   color: transparent !important;
+  filter: drop-shadow(0 1px 0 #4a0e1e);
 }
 
 @keyframes foil-sweep {
@@ -307,14 +313,15 @@
 [data-template="royal-temple"] .foil-sweep {
   background-image:
     url("/templates/royal-temple/ui/gold-foil-1024w.webp"),
-    linear-gradient(105deg, #8c6a2e 0%, #f1d27a 22%, #fff1c1 40%, #b8893b 55%, #f1d27a 70%, #9c7531 100%);
+    linear-gradient(105deg, #4a2b0e 0%, #7d5117 22%, #9a6922 40%, #5e380f 55%, #7d5117 72%, #4a2b0e 100%);
   background-size: 256px 256px, 220% 100%;
   background-position: center, -100% 50%;
-  background-blend-mode: overlay, normal;
+  background-blend-mode: soft-light, normal;
   -webkit-background-clip: text;
   background-clip: text;
   -webkit-text-fill-color: transparent;
   color: transparent !important;
+  filter: drop-shadow(0 1px 0 #4a0e1e);
   animation: foil-sweep 1.4s cubic-bezier(0.22, 1, 0.36, 1) 1 both;
 }
 
@@ -324,7 +331,7 @@
   inset: 0;
   z-index: 2;
   background: url("/templates/royal-temple/ui/paper-grain-512w.webp") 0 0 / 256px repeat;
-  opacity: 0.06;
+  opacity: 0.14;
   mix-blend-mode: multiply;
 }
 

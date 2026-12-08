@@ -251,9 +251,9 @@ export function Scene({
 
       {scene.id === "mandap" && (
         <div
-          className="pointer-events-none absolute left-0 right-0 z-20 px-4 text-center"
+          className="pointer-events-none absolute left-0 right-0 z-20 px-6 text-center"
           style={{
-            top: "max(96px, 14svh)",
+            top: "max(114px, 14svh)",
             textShadow: "0 1px 14px rgba(255, 246, 229, 0.92), 0 0 24px rgba(255, 246, 229, 0.8)",
           }}
         >
@@ -294,8 +294,8 @@ export function Scene({
 
       {scene.id === "lotus-pond" && (
         <div
-          className="absolute left-0 right-0 z-20 px-4 text-center"
-          style={{ top: "max(96px, 14svh)" }}
+          className="absolute left-0 right-0 z-20 px-6 text-center"
+          style={{ top: "max(114px, 14svh)" }}
         >
           <p
             className="rt-eyebrow pointer-events-none"
