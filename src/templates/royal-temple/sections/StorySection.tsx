@@ -69,7 +69,7 @@ export function StorySection() {
               </div>
             </div>
             <Image
-              src="/templates/royal-temple/layers/motif-floral-corner.png"
+              src="/templates/royal-temple/layers/motif-floral-corner.webp"
               alt=""
               width={90}
               height={90}
@@ -77,7 +77,7 @@ export function StorySection() {
               className="pointer-events-none absolute -left-2 -top-2"
             />
             <Image
-              src="/templates/royal-temple/layers/motif-floral-corner.png"
+              src="/templates/royal-temple/layers/motif-floral-corner.webp"
               alt=""
               width={90}
               height={90}

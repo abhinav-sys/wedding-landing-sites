@@ -34,7 +34,7 @@ export function FooterSection() {
         />
         <div className="relative z-[1] flex h-full flex-col items-center justify-end px-4 pb-10">
           <Image
-            src="/templates/royal-temple/layers/motif-kalash.png"
+            src="/templates/royal-temple/layers/motif-kalash.webp"
             alt=""
             width={48}
             height={48}

@@ -95,7 +95,7 @@ export function CountdownSection() {
       )}
 
       <Image
-        src="/templates/royal-temple/layers/motif-kalash.png"
+        src="/templates/royal-temple/layers/motif-kalash.webp"
         alt=""
         width={56}
         height={56}
