@@ -100,16 +100,15 @@ export function InvitationScene({
         start: "top top",
         end: () =>
           "+=" + Math.round(window.innerHeight * scene.durationVh / 100),
-        scrub: 0.6,
+        scrub: window.innerWidth < 768 ? 0.4 : 0.6,
         pin: true,
         pinSpacing: true,
         anticipatePin: 1,
         invalidateOnRefresh: true,
+        fastScrollEnd: true,
         onUpdate: (self) => {
           const p = self.progress;
-          const fadeOutT = clamp01((p - 0.88) / 0.12);
-          const sceneOpacity = p > 0.88 ? 1 - smoothstep01(fadeOutT) : 1;
-          root.style.opacity = String(sceneOpacity);
+          root.style.opacity = "1";
 
           const frameT = smoothstep01(clamp01(p / 0.55));
           const scale = lerp(3.2, 1, frameT);

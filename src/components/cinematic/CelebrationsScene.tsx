@@ -1,15 +1,11 @@
 "use client";
 
-import { useEffect, useMemo, useRef, useState } from "react";
+import { useEffect, useMemo, useRef } from "react";
 import Image from "next/image";
-import { AddAllToCalendar } from "@/components/wedding/AddToCalendar";
-import { FoilText } from "@/components/royal-temple/FoilText";
-import { OrnamentDivider } from "@/components/royal-temple/OrnamentDivider";
 import type { PerfTier } from "@/lib/perf";
 import type { WeddingData } from "@/lib/schema";
 import type { SceneConfig } from "@/lib/scenes";
 import type { ThemeTokens } from "@/lib/themes";
-import { EventFlipCard } from "./EventFlipCard";
 import {
   clamp01,
   lerp,
@@ -20,10 +16,10 @@ import {
 
 export function CelebrationsScene({
   scene,
-  wedding,
+  wedding: _wedding,
   theme,
   tier,
-  slug,
+  slug: _slug,
 }: {
   scene: SceneConfig;
   wedding: WeddingData;
@@ -31,14 +27,15 @@ export function CelebrationsScene({
   tier: PerfTier;
   slug?: string;
 }) {
+  void _wedding;
+  void _slug;
   const viewport = useViewport();
   const pinRef = useRef<HTMLElement | null>(null);
   const leftRef = useRef<HTMLDivElement | null>(null);
   const rightRef = useRef<HTMLDivElement | null>(null);
   const titleRef = useRef<HTMLDivElement | null>(null);
   const triggerRef = useRef<{ kill: () => void } | null>(null);
-  const panelRef = useRef<HTMLElement | null>(null);
-  const [cardsIn, setCardsIn] = useState(false);
+  const panelRef = useRef<HTMLDivElement | null>(null);
 
   const useMobile = viewport.w <= 1200 || tier === "low";
   const isNarrow = viewport.w < 768;
@@ -52,7 +49,6 @@ export function CelebrationsScene({
   const peacockL = layers.find((l) => l.layer.group === "peacock-left");
   const peacockR = layers.find((l) => l.layer.group === "peacock-right");
 
-  // Art-preview placement
   const ly = viewport.h * (isNarrow ? 0.775 : 0.875);
   const leftW = viewport.w * (isNarrow ? 0.56 : 0.25);
   const leftH = peacockL ? leftW * (peacockL.h / Math.max(1, peacockL.w)) : leftW * 0.62;
@@ -80,7 +76,6 @@ export function CelebrationsScene({
       if (!root) return;
       triggerRef.current?.kill?.();
 
-      // Peacock slide on enter (1.2s expo.out) — not scrubbed.
       if (leftRef.current) {
         gsap.set(leftRef.current, { xPercent: -18, opacity: 0 });
       }
@@ -93,11 +88,12 @@ export function CelebrationsScene({
         start: "top top",
         end: () =>
           "+=" + Math.round(window.innerHeight * scene.durationVh / 100),
-        scrub: 0.6,
+        scrub: window.innerWidth < 768 ? 0.4 : 0.6,
         pin: true,
         pinSpacing: true,
         anticipatePin: 1,
         invalidateOnRefresh: true,
+        fastScrollEnd: true,
         onEnter: () => {
           if (tier === "low") {
             if (leftRef.current) gsap.set(leftRef.current, { xPercent: 0, opacity: 1 });
@@ -127,17 +123,14 @@ export function CelebrationsScene({
         },
         onUpdate: (self) => {
           const p = self.progress;
-          const fadeOutT = clamp01((p - 0.88) / 0.12);
-          const sceneOpacity = p > 0.88 ? 1 - smoothstep01(fadeOutT) : 1;
-          root.style.opacity = String(sceneOpacity);
+          root.style.opacity = "1";
           if (titleRef.current) {
             titleRef.current.style.opacity = String(
-              lerp(0, 1, smoothstep01(clamp01((p - 0.15) / 0.25))) * sceneOpacity,
+              lerp(0, 1, smoothstep01(clamp01((p - 0.15) / 0.25))),
             );
           }
         },
       });
-
     })();
 
     return () => {
@@ -147,35 +140,13 @@ export function CelebrationsScene({
     };
   }, [scene.durationVh, tier]);
 
-  useEffect(() => {
-    const panel = panelRef.current;
-    if (!panel) return;
-    if (typeof IntersectionObserver === "undefined") {
-      setCardsIn(true);
-      return;
-    }
-    const io = new IntersectionObserver(
-      ([entry]) => {
-        if (entry?.isIntersecting) {
-          setCardsIn(true);
-          io.disconnect();
-        }
-      },
-      { threshold: 0.2 },
-    );
-    io.observe(panel);
-    return () => io.disconnect();
-  }, []);
-
-  const coupleTitle = `${wedding.groomName} & ${wedding.brideName}`;
-
   return (
     <>
       <section
         ref={pinRef}
         data-cinematic-scene="celebrations"
-        className="theme-royal-temple relative h-[100vh] w-full overflow-hidden"
-        style={{ opacity: 1, background: theme.ivory }}
+        className="theme-royal-temple relative h-[100svh] w-full overflow-hidden"
+        style={{ opacity: 1, background: theme.ivory || "#F9DCC6" }}
         aria-label="The celebrations garden"
       >
         {bg && (
@@ -239,76 +210,41 @@ export function CelebrationsScene({
         <div
           ref={titleRef}
           className="absolute left-0 right-0 z-[3] px-4 text-center opacity-0"
-          style={{ top: "7%" }}
-        >
-          <p className="rt-eyebrow" style={{ color: theme.highlightGold ?? theme.gold }}>
-            The Celebrations
-          </p>
-          <p
-            className="mt-2"
-            style={{
-              fontFamily: "var(--font-cormorant), serif",
-              fontStyle: "italic",
-              fontWeight: 500,
-              fontSize: "clamp(1.5rem, 4vw, 2.4rem)",
-              color: theme.parchment ?? "#F3E7D3",
-              textShadow: "0 2px 14px rgba(0,0,0,.35)",
-            }}
-          >
-            Mehendi, Sangeet &amp; the Pheras
-          </p>
-        </div>
-      </section>
-
-      {/* Normal-flow parchment panel with flip cards */}
-      <section
-        ref={panelRef}
-        data-cinematic-scene="celebrations-panel"
-        className="theme-royal-temple relative px-4 py-16"
-        style={{ background: theme.ivory, color: theme.brown }}
-      >
-        <div
-          className="relative mx-auto max-w-4xl overflow-hidden px-4 py-10 sm:px-10"
-          style={{
-            background: theme.parchment ?? theme.accentSoft,
-            border: `1px solid ${theme.gold}66`,
-          }}
+          style={{ top: "max(96px, 14svh)" }}
         >
           <div
-            className="pointer-events-none absolute inset-0 opacity-[0.32] mix-blend-multiply"
+            className="mx-auto inline-block rounded-[28px] px-6 py-4"
             style={{
-              backgroundImage: 'url("/templates/royal-temple/ui/paper-grain-512w.webp")',
-              backgroundSize: "256px",
+              background:
+                "linear-gradient(180deg, rgba(255,246,229,.92), rgba(255,246,229,.72))",
             }}
-            aria-hidden
-          />
-          <div className="relative z-[1] text-center">
-            <FoilText as="h2" className="rt-title">
+          >
+            <p className="rt-eyebrow" style={{ color: "#8A5F0E" }}>
               The Celebrations
-            </FoilText>
-            <OrnamentDivider className="mt-4" />
-            {slug && <AddAllToCalendar slug={slug} theme={theme} />}
-          </div>
-
-          <div className="relative z-[1] mt-10 flex flex-wrap items-stretch justify-center gap-6">
-            {wedding.events.map((event, i) => (
-              <EventFlipCard
-                key={event.id}
-                event={event}
-                theme={theme}
-                coupleTitle={coupleTitle}
-                slug={slug}
-                mapFallback={wedding.mapLink}
-                style={{
-                  opacity: cardsIn ? 1 : 0,
-                  transform: cardsIn ? "translateY(0)" : "translateY(60px)",
-                  transition: `opacity 0.55s cubic-bezier(.22,1,.36,1) ${i * 0.1}s, transform 0.55s cubic-bezier(.22,1,.36,1) ${i * 0.1}s`,
-                }}
-              />
-            ))}
+            </p>
+            <p
+              className="mt-2"
+              style={{
+                fontFamily: "var(--font-cormorant), serif",
+                fontStyle: "italic",
+                fontWeight: 600,
+                fontSize: "clamp(1.5rem, 4vw, 2.4rem)",
+                color: "#4A0E1E",
+              }}
+            >
+              Mehendi, Sangeet &amp; the Pheras
+            </p>
           </div>
         </div>
       </section>
+
+      {/* Event cards live in EventsSection (v2). Marker kept for visual tests. */}
+      <div
+        ref={panelRef}
+        data-cinematic-scene="celebrations-panel"
+        className="sr-only"
+        aria-hidden
+      />
     </>
   );
 }

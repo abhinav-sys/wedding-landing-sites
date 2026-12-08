@@ -176,7 +176,7 @@ export const ROYAL_TEMPLE_SCENES: SceneConfig[] = [
   {
     id: "approach",
     pin: true,
-    durationVh: 180,
+    durationVh: 140,
     layers: [
       ...s1DollyLayers,
       layer({
@@ -223,7 +223,7 @@ export const ROYAL_TEMPLE_SCENES: SceneConfig[] = [
   {
     id: "invitation",
     pin: true,
-    durationVh: 160,
+    durationVh: 120,
     layers: [
       layer({
         src: `${RT}/scenes/s4-garden-pavilion-2560w.avif`,
@@ -256,7 +256,7 @@ export const ROYAL_TEMPLE_SCENES: SceneConfig[] = [
   {
     id: "celebrations",
     pin: true,
-    durationVh: 120,
+    durationVh: 100,
     layers: [
       layer({
         src: `${RT}/scenes/s4-garden-pavilion-2560w.avif`,
@@ -302,7 +302,7 @@ export const ROYAL_TEMPLE_SCENES: SceneConfig[] = [
   {
     id: "mandap",
     pin: true,
-    durationVh: 140,
+    durationVh: 120,
     layers: [
       layer({
         src: `${RT}/scenes/s5-courtyard-2560w.avif`,
@@ -357,7 +357,7 @@ export const ROYAL_TEMPLE_SCENES: SceneConfig[] = [
   {
     id: "lotus-pond",
     pin: true,
-    durationVh: 140,
+    durationVh: 120,
     layers: [
       layer({
         src: `${RT}/scenes/s6-lotus-pond-2560w.avif`,

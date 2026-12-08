@@ -124,31 +124,25 @@ export function Scene({
       triggerRef.current?.kill?.();
 
       const applyProgress = (progress: number) => {
-        const fadeInT = clamp01(progress / 0.25);
-        const fadeOutT = clamp01((progress - 0.75) / 0.25);
+        // Incoming scenes wipe/fade in; outgoing scenes never fade out (continuity rule).
+        const enterT = index === 0 ? 1 : smoothstep01(clamp01(progress / 0.12));
+        const opacity = Math.max(index === 0 ? 1 : 0.15, enterT);
 
-        // Floor enter opacity so mandap/pond are never stuck invisible at pin start.
-        const opacity =
-          progress < 0.25
-            ? Math.max(0.2, smoothstep01(fadeInT))
-            : progress > 0.75
-              ? 1 - smoothstep01(fadeOutT)
-              : 1;
-
-        const sceneScale =
-          progress < 0.25
-            ? 1.06 - 0.06 * smoothstep01(fadeInT)
-            : progress > 0.75
-              ? 1 + 0.18 * smoothstep01(fadeOutT)
-              : 1;
+        // Soft zoom while fully visible only — max 1.08, no exit zoom-to-black.
+        const sceneScale = 1 + 0.08 * smoothstep01(progress);
 
         root.style.opacity = String(opacity);
         root.style.transform = `scale(${sceneScale})`;
+        if (enterT < 1) {
+          const wipe = Math.round((1 - enterT) * 100);
+          root.style.clipPath = `inset(${wipe}% 0 0 0)`;
+        } else {
+          root.style.clipPath = "inset(0)";
+        }
 
         sceneLayers.forEach((sl, i) => {
           const el = layerInners[i];
           if (!el) return;
-          el.style.opacity = String(opacity);
 
           if (tier === "low") {
             el.style.transform = `translate3d(0,0,0) scale(1)`;
@@ -161,23 +155,25 @@ export function Scene({
         });
       };
 
+      const isMobile = window.innerWidth < 768;
       triggerRef.current = ScrollTrigger.create({
         trigger: root,
         start: "top top",
         end: () =>
           "+=" + Math.round(window.innerHeight * scene.durationVh / 100),
-        scrub: 0.6,
+        scrub: isMobile ? 0.4 : 0.6,
         pin: true,
         pinSpacing: true,
         anticipatePin: 1,
         invalidateOnRefresh: true,
+        fastScrollEnd: true,
         onUpdate: (self) => applyProgress(self.progress),
         onRefresh: (self) => applyProgress(self.progress),
         onEnter: () => {
           sceneLayers.forEach((_, i) => {
             const el = layerInners[i];
             if (!el) return;
-            el.style.willChange = "transform, opacity";
+            el.style.willChange = "transform";
           });
         },
         onLeave: () => {
@@ -201,16 +197,25 @@ export function Scene({
     ? `${formatWeddingDate(wedding.weddingDate)}${wedding.weddingTime ? ` · ${wedding.weddingTime}` : ""}`
     : "";
 
+  const sceneBg =
+    scene.id === "mandap"
+      ? "#F9DCC6"
+      : scene.id === "lotus-pond"
+        ? "#E9D5EA"
+        : "#FFF6E5";
+
   return (
     <section
       ref={sceneRef}
       className="theme-royal-temple"
       style={{
         position: "relative",
-        height: "100vh",
+        height: "100svh",
         width: "100%",
         overflow: "hidden",
-        opacity: 0,
+        opacity: 1,
+        background: sceneBg,
+        zIndex: index + 1,
       }}
       aria-label={
         scene.id === "mandap"
@@ -266,23 +271,23 @@ export function Scene({
       {scene.id === "mandap" && (
         <div
           className="pointer-events-none absolute left-0 right-0 z-20 px-4 text-center"
-          style={{ top: "5%" }}
+          style={{ top: "max(96px, 14svh)" }}
         >
           <p
             className="rt-eyebrow"
-            style={{ color: "#6E1F2A", fontSize: isNarrow ? 10 : 12 }}
+            style={{ color: "#4A0E1E", fontSize: isNarrow ? 10 : 12 }}
           >
             The Sacred Seven Vows
           </p>
           <p
             style={{
               fontFamily: "var(--font-cormorant), serif",
-              fontWeight: 500,
+              fontWeight: 600,
               fontStyle: "italic",
               fontSize: isNarrow ? "2rem" : "3rem",
-              color: "#6E1F2A",
+              color: "#4A0E1E",
               marginTop: 6,
-              textShadow: "0 0 18px rgba(255,241,210,.9)",
+              textShadow: "0 1px 12px rgba(255,246,229,.8)",
             }}
           >
             Saat Phere
@@ -306,11 +311,11 @@ export function Scene({
       {scene.id === "lotus-pond" && (
         <div
           className="absolute left-0 right-0 z-20 px-4 text-center"
-          style={{ top: isNarrow ? "7%" : "6%" }}
+          style={{ top: "max(96px, 14svh)" }}
         >
           <p
             className="rt-eyebrow pointer-events-none"
-            style={{ color: "#6E1F2A", fontSize: isNarrow ? 10 : 12 }}
+            style={{ color: "#4A0E1E", fontSize: isNarrow ? 10 : 12 }}
           >
             With Love, We Await You
           </p>
@@ -318,12 +323,12 @@ export function Scene({
             className="pointer-events-none"
             style={{
               fontFamily: "var(--font-cormorant), serif",
-              fontWeight: 500,
+              fontWeight: 600,
               fontStyle: "italic",
               fontSize: isNarrow ? "1.875rem" : "2.75rem",
-              color: "#6E1F2A",
+              color: "#4A0E1E",
               margin: "6px 0 14px",
-              textShadow: "0 0 18px rgba(255,241,210,.9)",
+              textShadow: "0 1px 12px rgba(255,246,229,.8)",
             }}
           >
             Will you bless us?

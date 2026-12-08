@@ -95,21 +95,21 @@ export function ApproachScene({
         start: "top top",
         end: () =>
           "+=" + Math.round(window.innerHeight * scene.durationVh / 100),
-        scrub: 0.6,
+        scrub: window.innerWidth < 768 ? 0.4 : 0.6,
         pin: true,
         pinSpacing: true,
         anticipatePin: 1,
         invalidateOnRefresh: true,
+        fastScrollEnd: true,
         onUpdate: (self) => {
           const p = self.progress;
           const dollyT = smoothstep01(clamp01(p / 0.45));
           const crossT = smoothstep01(clamp01((p - 0.35) / 0.2));
           const walkT = smoothstep01(clamp01((p - 0.45) / 0.55));
 
-          // Stay fully visible for most of the pin; only soft-exit near the end.
-          const fadeOutT = clamp01((p - 0.88) / 0.12);
-          const sceneOpacity = p > 0.88 ? 1 - smoothstep01(fadeOutT) : 1;
-          root.style.opacity = String(sceneOpacity);
+          // Continuity: never fade the outgoing scene out.
+          const sceneOpacity = 1;
+          root.style.opacity = "1";
 
           if (s1Ref.current) {
             const scale = lerp(1, 1.35, dollyT);
@@ -204,7 +204,7 @@ export function ApproachScene({
       ref={rootRef}
       data-cinematic-scene="approach"
       className="theme-royal-temple relative h-[100vh] w-full overflow-hidden"
-      style={{ opacity: 1, background: "#1a0f0a" }}
+      style={{ opacity: 1, background: "#E9D5EA" }}
       aria-label="Approach to the temple"
     >
       {/* S1 dolly group */}
@@ -288,7 +288,7 @@ export function ApproachScene({
         ref={openingRef}
         className="pointer-events-none absolute left-0 right-0 z-20 px-4 text-center"
         style={{
-          top: isNarrow ? "12%" : "4.5%",
+          top: "max(96px, 14svh)",
           maxHeight: "25%",
         }}
       >
