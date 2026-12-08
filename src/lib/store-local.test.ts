@@ -116,3 +116,76 @@ describe("local payment and referral ledger", () => {
     expect(finalDash?.payouts[0]?.status).toBe("paid");
   });
 });
+
+describe("guests, tokens, and analytics summary", () => {
+  it("creates unique tokens, dedupes guests, and summarizes analytics", async () => {
+    const owner = await store.upsertUser("guest-owner@example.com", "Owner");
+    const wedding = await store.createWedding({
+      userId: owner.id,
+      templateId: "royal-temple",
+      slug: "guest-analytics-demo",
+      data: { groomName: "Vihaan", brideName: "Ananya" },
+    });
+
+    const created = await store.createGuests(wedding.id, [
+      { name: "Rohan Sharma", phone: "+91 90000 11111", maxGuests: 4 },
+      { name: "Rohan Sharma", phone: "919000011111" },
+      { name: "Priya", group: "college" },
+    ]);
+    expect(created).toHaveLength(2);
+    expect(created[0].token).toHaveLength(24);
+    expect(created[1].token).toHaveLength(24);
+    expect(created[0].token).not.toBe(created[1].token);
+
+    const listed = await store.listGuests(wedding.id);
+    expect(listed).toHaveLength(2);
+
+    const byToken = await store.getGuestByToken(wedding.slug, created[0].token);
+    expect(byToken?.name).toBe("Rohan Sharma");
+    await store.markGuestOpened(created[0].id);
+    const opened = await store.getGuestByToken(wedding.id, created[0].token);
+    expect(opened?.openedAt).toBeTruthy();
+
+    await store.recordAnalytics({
+      weddingId: wedding.id,
+      type: "view",
+      sessionId: "sess-a",
+      device: "m",
+    });
+    await store.recordAnalytics({
+      weddingId: wedding.id,
+      type: "view",
+      sessionId: "sess-b",
+      device: "d",
+    });
+    await store.recordAnalytics({
+      weddingId: wedding.id,
+      type: "open",
+      sessionId: "sess-a",
+      device: "m",
+      guestId: created[0].id,
+    });
+    await store.recordAnalytics({
+      weddingId: wedding.id,
+      type: "rsvp",
+      sessionId: "sess-a",
+      device: "m",
+    });
+
+    const summary = await store.analyticsSummary(wedding.id, "1970-01-01T00:00:00.000Z");
+    expect(summary.views).toBe(2);
+    expect(summary.uniqueVisitors).toBe(2);
+    expect(summary.opens).toBe(1);
+    expect(summary.rsvps).toBe(1);
+    expect(summary.byDevice.m).toBeGreaterThan(0);
+    expect(summary.byGuestOpened).toBe(1);
+
+    const renamed = await store.changeSlug(wedding.id, "vihaan-ananya-jaipur");
+    expect(renamed?.slug).toBe("vihaan-ananya-jaipur");
+    expect(renamed?.previousSlugs).toContain("guest-analytics-demo");
+    const viaOld = await store.getWeddingByPreviousSlug("guest-analytics-demo");
+    expect(viaOld?.id).toBe(wedding.id);
+    await expect(store.changeSlug(wedding.id, "admin")).rejects.toThrow(/reserved/i);
+    expect(await store.isSlugAvailable("privacy")).toBe(false);
+  });
+});

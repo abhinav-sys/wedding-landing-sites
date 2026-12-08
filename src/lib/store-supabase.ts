@@ -14,16 +14,20 @@ import {
   type ReferralSettings,
 } from "@/lib/referral";
 import {
+  type AnalyticsEvent,
   type BlessingRecord,
   type CommissionRecord,
   type GuestPhotoRecord,
+  type GuestRecord,
   type PayoutRecord,
   type RsvpRecord,
   type UserRecord,
   type WeddingRecord,
+  analyticsEventSchema,
   blessingSchema,
   commissionSchema,
   guestPhotoSchema,
+  guestRecordSchema,
   payoutSchema,
   referralClickSchema,
   rsvpSchema,
@@ -33,8 +37,11 @@ import {
   weddingRecordSchema,
 } from "@/lib/schema";
 import { DEMO_COUPLE } from "@/lib/demo-data";
+import { isReservedSlug } from "@/lib/reserved-slugs";
 import { getServiceClient } from "@/lib/supabase/admin";
 import type {
+  AnalyticsSummary,
+  GuestInput,
   MarkPaidOpts,
   PaidResult,
   ReferralDashboard,
@@ -111,6 +118,7 @@ function toWedding(row: Record<string, unknown>): WeddingRecord {
     discountPaise: row.discount_paise || 0,
     paidAt: row.paid_at || "",
     refunded: Boolean(row.refunded),
+    previousSlugs: Array.isArray(row.previous_slugs) ? row.previous_slugs : [],
     createdAt: row.created_at,
     updatedAt: row.updated_at,
   });
@@ -134,9 +142,78 @@ function weddingToRow(wedding: WeddingRecord) {
     discount_paise: wedding.discountPaise,
     paid_at: wedding.paidAt || null,
     refunded: wedding.refunded,
+    previous_slugs: wedding.previousSlugs || [],
     created_at: wedding.createdAt,
     updated_at: wedding.updatedAt,
   };
+}
+
+function toGuest(row: Record<string, unknown>): GuestRecord {
+  return guestRecordSchema.parse({
+    id: row.id,
+    weddingId: row.wedding_id,
+    name: row.name,
+    phone: row.phone || "",
+    group: row.guest_group || "",
+    maxGuests: row.max_guests ?? 10,
+    language: row.language || undefined,
+    token: row.token,
+    openedAt: row.opened_at || "",
+    firstRsvpId: row.first_rsvp_id || "",
+    createdAt: row.created_at,
+  });
+}
+
+function guestToRow(guest: GuestRecord) {
+  return {
+    id: guest.id,
+    wedding_id: guest.weddingId,
+    name: guest.name,
+    phone: guest.phone || "",
+    guest_group: guest.group || "",
+    max_guests: guest.maxGuests,
+    language: guest.language || null,
+    token: guest.token,
+    opened_at: guest.openedAt || null,
+    first_rsvp_id: guest.firstRsvpId || "",
+    created_at: guest.createdAt,
+  };
+}
+
+function toAnalytics(row: Record<string, unknown>): AnalyticsEvent {
+  return analyticsEventSchema.parse({
+    id: row.id,
+    weddingId: row.wedding_id,
+    type: row.event_type,
+    guestId: row.guest_id || "",
+    sessionId: row.session_id,
+    device: row.device,
+    ref: row.ref || "",
+    createdAt: row.created_at,
+  });
+}
+
+function analyticsToRow(event: AnalyticsEvent) {
+  return {
+    id: event.id,
+    wedding_id: event.weddingId,
+    event_type: event.type,
+    guest_id: event.guestId || "",
+    session_id: event.sessionId,
+    device: event.device,
+    ref: event.ref || "",
+    created_at: event.createdAt,
+  };
+}
+
+function normalizePhone(phone?: string) {
+  return (phone || "").replace(/\D+/g, "");
+}
+
+function guestKey(name: string, phone?: string) {
+  const digits = normalizePhone(phone);
+  if (digits) return `p:${digits}`;
+  return `n:${name.trim().toLowerCase()}`;
 }
 
 function toCommission(row: Record<string, unknown>): CommissionRecord {
@@ -394,6 +471,216 @@ export async function getWeddingBySlug(slug: string) {
   const { data, error } = await client().from("weddings").select("*").eq("slug", slug).maybeSingle();
   fail(error, "Could not load wedding");
   return data ? toWedding(data as Record<string, unknown>) : null;
+}
+
+export async function getWeddingByPreviousSlug(slug: string) {
+  const needle = slug.trim().toLowerCase();
+  const { data, error } = await client().from("weddings").select("*");
+  fail(error, "Failed to load weddings");
+  const match = (data || []).find((row) => {
+    const prev = Array.isArray(row.previous_slugs) ? row.previous_slugs : [];
+    return prev.some((value: string) => String(value).toLowerCase() === needle);
+  });
+  return match ? toWedding(match as Record<string, unknown>) : null;
+}
+
+export async function isSlugAvailable(slug: string, exceptWeddingId?: string) {
+  const cleaned = slug.trim().toLowerCase();
+  if (!cleaned || cleaned.length < 2 || isReservedSlug(cleaned)) return false;
+  const { data, error } = await client().from("weddings").select("id, slug, previous_slugs");
+  fail(error, "Failed to check slug");
+  return !(data || []).some((row) => {
+    if (exceptWeddingId && row.id === exceptWeddingId) return false;
+    if (row.slug === cleaned) return true;
+    const prev = Array.isArray(row.previous_slugs) ? row.previous_slugs : [];
+    return prev.some((value: string) => String(value).toLowerCase() === cleaned);
+  });
+}
+
+export async function changeSlug(id: string, newSlug: string) {
+  const cleaned = newSlug.trim().toLowerCase();
+  if (!cleaned || cleaned.length < 2 || isReservedSlug(cleaned)) {
+    throw new Error("Slug is reserved or invalid");
+  }
+  const current = await getWeddingById(id);
+  if (!current) return null;
+  if (current.slug === cleaned) return current;
+  if (!(await isSlugAvailable(cleaned, id))) throw new Error("Slug already taken");
+  const previousSlugs = Array.from(
+    new Set([...(current.previousSlugs || []), current.slug].filter(Boolean)),
+  );
+  const next = weddingRecordSchema.parse({
+    ...current,
+    slug: cleaned,
+    previousSlugs,
+    updatedAt: now(),
+  });
+  const { error } = await client().from("weddings").upsert(weddingToRow(next));
+  fail(error, "Failed to change slug");
+  return next;
+}
+
+export async function listGuests(weddingId: string) {
+  const { data, error } = await client()
+    .from("guests")
+    .select("*")
+    .eq("wedding_id", weddingId)
+    .order("created_at", { ascending: false });
+  fail(error, "Failed to list guests");
+  return (data || []).map((row) => toGuest(row as Record<string, unknown>));
+}
+
+export async function createGuests(weddingId: string, inputs: GuestInput[]) {
+  const existing = await listGuests(weddingId);
+  const seen = new Set(existing.map((guest) => guestKey(guest.name, guest.phone)));
+  const created: GuestRecord[] = [];
+  for (const input of inputs) {
+    const name = input.name.trim();
+    if (!name) continue;
+    const key = guestKey(name, input.phone);
+    if (seen.has(key)) continue;
+    seen.add(key);
+    const guest = guestRecordSchema.parse({
+      id: `guest_${nanoid(10)}`,
+      weddingId,
+      name,
+      phone: input.phone || "",
+      group: input.group || "",
+      maxGuests: input.maxGuests ?? 10,
+      language: input.language,
+      token: nanoid(24),
+      createdAt: now(),
+    });
+    const { error } = await client().from("guests").insert(guestToRow(guest));
+    fail(error, "Failed to create guest");
+    created.push(guest);
+  }
+  return created;
+}
+
+export async function updateGuest(
+  id: string,
+  patch: Partial<
+    Pick<GuestRecord, "name" | "phone" | "group" | "maxGuests" | "language" | "firstRsvpId">
+  >,
+) {
+  const { data, error } = await client().from("guests").select("*").eq("id", id).maybeSingle();
+  fail(error, "Failed to load guest");
+  if (!data) return null;
+  const current = toGuest(data as Record<string, unknown>);
+  const next = guestRecordSchema.parse({
+    ...current,
+    ...patch,
+    name: patch.name?.trim() || current.name,
+  });
+  const { error: writeError } = await client().from("guests").upsert(guestToRow(next));
+  fail(writeError, "Failed to update guest");
+  return next;
+}
+
+export async function deleteGuest(id: string) {
+  const { error, count } = await client()
+    .from("guests")
+    .delete({ count: "exact" })
+    .eq("id", id);
+  fail(error, "Failed to delete guest");
+  return (count || 0) > 0;
+}
+
+export async function getGuestByToken(slugOrWeddingId: string, token: string) {
+  let weddingId = slugOrWeddingId;
+  const byId = await getWeddingById(slugOrWeddingId);
+  if (!byId) {
+    const bySlug = await getWeddingBySlug(slugOrWeddingId);
+    if (!bySlug) return null;
+    weddingId = bySlug.id;
+  } else {
+    weddingId = byId.id;
+  }
+  const { data, error } = await client()
+    .from("guests")
+    .select("*")
+    .eq("wedding_id", weddingId)
+    .eq("token", token)
+    .maybeSingle();
+  fail(error, "Failed to load guest");
+  return data ? toGuest(data as Record<string, unknown>) : null;
+}
+
+export async function markGuestOpened(id: string) {
+  const { data, error } = await client().from("guests").select("*").eq("id", id).maybeSingle();
+  fail(error, "Failed to load guest");
+  if (!data) return null;
+  const current = toGuest(data as Record<string, unknown>);
+  if (current.openedAt) return current;
+  const next = guestRecordSchema.parse({ ...current, openedAt: now() });
+  const { error: writeError } = await client().from("guests").upsert(guestToRow(next));
+  fail(writeError, "Failed to mark guest opened");
+  return next;
+}
+
+export async function recordAnalytics(
+  event: Omit<AnalyticsEvent, "id" | "createdAt"> & { id?: string; createdAt?: string },
+) {
+  try {
+    const row = analyticsEventSchema.parse({
+      id: event.id || `ae_${nanoid(10)}`,
+      weddingId: event.weddingId,
+      type: event.type,
+      guestId: event.guestId || "",
+      sessionId: event.sessionId,
+      device: event.device,
+      ref: event.ref || "",
+      createdAt: event.createdAt || now(),
+    });
+    const { error } = await client().from("analytics_events").insert(analyticsToRow(row));
+    if (error) return null;
+    return row;
+  } catch {
+    return null;
+  }
+}
+
+export async function analyticsSummary(
+  weddingId: string,
+  sinceIso: string,
+): Promise<AnalyticsSummary> {
+  const since = sinceIso || "1970-01-01T00:00:00.000Z";
+  const { data, error } = await client()
+    .from("analytics_events")
+    .select("*")
+    .eq("wedding_id", weddingId)
+    .gte("created_at", since);
+  fail(error, "Failed to load analytics");
+  const rows = (data || []).map((row) => toAnalytics(row as Record<string, unknown>));
+  const sessions = new Set(rows.map((event) => event.sessionId));
+  const byDayMap = new Map<string, { views: number; opens: number; rsvps: number }>();
+  const byDevice = { m: 0, d: 0, t: 0 };
+  for (const event of rows) {
+    byDevice[event.device] += 1;
+    const day = event.createdAt.slice(0, 10);
+    const bucket = byDayMap.get(day) || { views: 0, opens: 0, rsvps: 0 };
+    if (event.type === "view") bucket.views += 1;
+    if (event.type === "open") bucket.opens += 1;
+    if (event.type === "rsvp") bucket.rsvps += 1;
+    byDayMap.set(day, bucket);
+  }
+  const { data: guests, error: guestError } = await client()
+    .from("guests")
+    .select("opened_at")
+    .eq("wedding_id", weddingId);
+  fail(guestError, "Failed to load guests for analytics");
+  return {
+    views: rows.filter((event) => event.type === "view").length,
+    uniqueVisitors: sessions.size,
+    opens: rows.filter((event) => event.type === "open").length,
+    rsvps: rows.filter((event) => event.type === "rsvp").length,
+    byDay: Array.from(byDayMap.entries())
+      .map(([day, counts]) => ({ day, ...counts }))
+      .sort((a, b) => a.day.localeCompare(b.day)),
+    byDevice,
+    byGuestOpened: (guests || []).filter((guest) => Boolean(guest.opened_at)).length,
+  };
 }
 
 export async function createWedding(input: {

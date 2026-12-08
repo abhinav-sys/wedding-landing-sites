@@ -7,6 +7,8 @@ function api() {
 }
 
 export type {
+  AnalyticsSummary,
+  GuestInput,
   MarkPaidOpts,
   PaidResult,
   ReferralDashboard,
@@ -26,6 +28,21 @@ export const listWeddings = () => api().listWeddings();
 export const listWeddingsForUser = (userId: string) => api().listWeddingsForUser(userId);
 export const getWeddingById = (id: string) => api().getWeddingById(id);
 export const getWeddingBySlug = (slug: string) => api().getWeddingBySlug(slug);
+export const getWeddingByPreviousSlug = (slug: string) => api().getWeddingByPreviousSlug(slug);
+export const isSlugAvailable: typeof local.isSlugAvailable = (slug, exceptWeddingId) =>
+  api().isSlugAvailable(slug, exceptWeddingId);
+export const changeSlug: typeof local.changeSlug = (id, newSlug) => api().changeSlug(id, newSlug);
+export const listGuests = (weddingId: string) => api().listGuests(weddingId);
+export const createGuests: typeof local.createGuests = (weddingId, inputs) =>
+  api().createGuests(weddingId, inputs);
+export const updateGuest: typeof local.updateGuest = (id, patch) => api().updateGuest(id, patch);
+export const deleteGuest = (id: string) => api().deleteGuest(id);
+export const getGuestByToken: typeof local.getGuestByToken = (slugOrWeddingId, token) =>
+  api().getGuestByToken(slugOrWeddingId, token);
+export const markGuestOpened = (id: string) => api().markGuestOpened(id);
+export const recordAnalytics: typeof local.recordAnalytics = (event) => api().recordAnalytics(event);
+export const analyticsSummary: typeof local.analyticsSummary = (weddingId, sinceIso) =>
+  api().analyticsSummary(weddingId, sinceIso);
 export const createWedding: typeof local.createWedding = (input) => api().createWedding(input);
 export const updateWedding: typeof local.updateWedding = (id, patch) => api().updateWedding(id, patch);
 export const markPaid: typeof local.markPaid = (id, opts) => api().markPaid(id, opts);

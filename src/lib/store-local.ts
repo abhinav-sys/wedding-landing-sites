@@ -16,9 +16,11 @@ import {
   type ReferralSettings,
 } from "@/lib/referral";
 import {
+  type AnalyticsEvent,
   type BlessingRecord,
   type CommissionRecord,
   type GuestPhotoRecord,
+  type GuestRecord,
   type PaymentLedgerRecord,
   type PaymentStatus,
   type PayoutRecord,
@@ -28,9 +30,11 @@ import {
   type UserRecord,
   type WeddingData,
   type WeddingRecord,
+  analyticsEventSchema,
   blessingSchema,
   commissionSchema,
   guestPhotoSchema,
+  guestRecordSchema,
   paymentLedgerSchema,
   payoutSchema,
   referralClickSchema,
@@ -41,6 +45,7 @@ import {
   weddingRecordSchema,
 } from "@/lib/schema";
 import { DEMO_COUPLE } from "@/lib/demo-data";
+import { isReservedSlug } from "@/lib/reserved-slugs";
 
 const ALPHABET = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789";
 
@@ -60,12 +65,32 @@ type DbShape = {
   rsvps: RsvpRecord[];
   blessings: BlessingRecord[];
   guestPhotos: GuestPhotoRecord[];
+  guests: GuestRecord[];
+  analyticsEvents: AnalyticsEvent[];
   magicLinks: { token: string; email: string; expiresAt: string }[];
   clicks: ReferralClick[];
   commissions: CommissionRecord[];
   payouts: PayoutRecord[];
   payments: PaymentLedgerRecord[];
   settings: ReferralSettings;
+};
+
+export type AnalyticsSummary = {
+  views: number;
+  uniqueVisitors: number;
+  opens: number;
+  rsvps: number;
+  byDay: { day: string; views: number; opens: number; rsvps: number }[];
+  byDevice: { m: number; d: number; t: number };
+  byGuestOpened: number;
+};
+
+export type GuestInput = {
+  name: string;
+  phone?: string;
+  group?: string;
+  maxGuests?: number;
+  language?: "en" | "hi";
 };
 
 export type MarkPaidOpts = {
@@ -170,7 +195,9 @@ function hydrate(raw: Partial<DbShape>): { db: DbShape; dirty: boolean } {
     !raw.payments ||
     !raw.settings ||
     !raw.blessings ||
-    !raw.guestPhotos
+    !raw.guestPhotos ||
+    !raw.guests ||
+    !raw.analyticsEvents
   ) {
     dirty = true;
   }
@@ -180,6 +207,8 @@ function hydrate(raw: Partial<DbShape>): { db: DbShape; dirty: boolean } {
     rsvps: raw.rsvps || [],
     blessings: (raw.blessings || []).map((row) => blessingSchema.parse(row)),
     guestPhotos: (raw.guestPhotos || []).map((row) => guestPhotoSchema.parse(row)),
+    guests: (raw.guests || []).map((row) => guestRecordSchema.parse(row)),
+    analyticsEvents: (raw.analyticsEvents || []).map((row) => analyticsEventSchema.parse(row)),
     magicLinks: raw.magicLinks || [],
     clicks: (raw.clicks || []).map((click) => referralClickSchema.parse(click)),
     commissions: (raw.commissions || []).map((row) => commissionSchema.parse(row)),
@@ -273,6 +302,8 @@ function createSeed(): DbShape {
     rsvps: [],
     blessings: [],
     guestPhotos: [],
+    guests: [],
+    analyticsEvents: [],
     magicLinks: [],
     clicks: [],
     commissions: [],
@@ -280,6 +311,16 @@ function createSeed(): DbShape {
     payments: [],
     settings: mergeSettings(null),
   };
+}
+
+function normalizePhone(phone?: string) {
+  return (phone || "").replace(/\D+/g, "");
+}
+
+function guestKey(name: string, phone?: string) {
+  const digits = normalizePhone(phone);
+  if (digits) return `p:${digits}`;
+  return `n:${name.trim().toLowerCase()}`;
 }
 
 function award(db: DbShape, wedding: WeddingRecord) {
@@ -426,6 +467,233 @@ export async function getWeddingBySlug(slug: string) {
   return withLock(async () =>
     (await readDb()).weddings.find((wedding) => wedding.slug === slug) || null,
   );
+}
+
+export async function getWeddingByPreviousSlug(slug: string) {
+  return withLock(async () => {
+    const needle = slug.trim().toLowerCase();
+    return (
+      (await readDb()).weddings.find((wedding) =>
+        (wedding.previousSlugs || []).some((prev) => prev.toLowerCase() === needle),
+      ) || null
+    );
+  });
+}
+
+export async function isSlugAvailable(slug: string, exceptWeddingId?: string) {
+  const cleaned = slug.trim().toLowerCase();
+  if (!cleaned || cleaned.length < 2 || isReservedSlug(cleaned)) return false;
+  return withLock(async () => {
+    const db = await readDb();
+    const taken = db.weddings.some(
+      (wedding) =>
+        wedding.id !== exceptWeddingId &&
+        (wedding.slug === cleaned ||
+          (wedding.previousSlugs || []).some((prev) => prev.toLowerCase() === cleaned)),
+    );
+    return !taken;
+  });
+}
+
+export async function changeSlug(id: string, newSlug: string) {
+  return withLock(async () => {
+    const cleaned = newSlug.trim().toLowerCase();
+    if (!cleaned || cleaned.length < 2 || isReservedSlug(cleaned)) {
+      throw new Error("Slug is reserved or invalid");
+    }
+    const db = await readDb();
+    const idx = db.weddings.findIndex((wedding) => wedding.id === id);
+    if (idx < 0) return null;
+    const current = db.weddings[idx];
+    if (current.slug === cleaned) return current;
+    const conflict = db.weddings.some(
+      (wedding) =>
+        wedding.id !== id &&
+        (wedding.slug === cleaned ||
+          (wedding.previousSlugs || []).some((prev) => prev.toLowerCase() === cleaned)),
+    );
+    if (conflict) throw new Error("Slug already taken");
+    const previousSlugs = Array.from(
+      new Set([...(current.previousSlugs || []), current.slug].filter(Boolean)),
+    );
+    const next = weddingRecordSchema.parse({
+      ...current,
+      slug: cleaned,
+      previousSlugs,
+      updatedAt: now(),
+    });
+    db.weddings[idx] = next;
+    await saveDb(db);
+    return next;
+  });
+}
+
+export async function listGuests(weddingId: string) {
+  return withLock(async () =>
+    (await readDb()).guests
+      .filter((guest) => guest.weddingId === weddingId)
+      .sort((a, b) => b.createdAt.localeCompare(a.createdAt)),
+  );
+}
+
+export async function createGuests(weddingId: string, inputs: GuestInput[]) {
+  return withLock(async () => {
+    const db = await readDb();
+    if (!db.weddings.some((wedding) => wedding.id === weddingId)) {
+      throw new Error("Wedding not found");
+    }
+    const existing = db.guests.filter((guest) => guest.weddingId === weddingId);
+    const seen = new Set(existing.map((guest) => guestKey(guest.name, guest.phone)));
+    const created: GuestRecord[] = [];
+    for (const input of inputs) {
+      const name = input.name.trim();
+      if (!name) continue;
+      const key = guestKey(name, input.phone);
+      if (seen.has(key)) continue;
+      seen.add(key);
+      const guest = guestRecordSchema.parse({
+        id: `guest_${nanoid(10)}`,
+        weddingId,
+        name,
+        phone: input.phone || "",
+        group: input.group || "",
+        maxGuests: input.maxGuests ?? 10,
+        language: input.language,
+        token: nanoid(24),
+        createdAt: now(),
+      });
+      db.guests.push(guest);
+      created.push(guest);
+    }
+    await saveDb(db);
+    return created;
+  });
+}
+
+export async function updateGuest(
+  id: string,
+  patch: Partial<Pick<GuestRecord, "name" | "phone" | "group" | "maxGuests" | "language" | "firstRsvpId">>,
+) {
+  return withLock(async () => {
+    const db = await readDb();
+    const idx = db.guests.findIndex((guest) => guest.id === id);
+    if (idx < 0) return null;
+    const next = guestRecordSchema.parse({
+      ...db.guests[idx],
+      ...patch,
+      name: patch.name?.trim() || db.guests[idx].name,
+    });
+    db.guests[idx] = next;
+    await saveDb(db);
+    return next;
+  });
+}
+
+export async function deleteGuest(id: string) {
+  return withLock(async () => {
+    const db = await readDb();
+    const before = db.guests.length;
+    db.guests = db.guests.filter((guest) => guest.id !== id);
+    if (db.guests.length === before) return false;
+    await saveDb(db);
+    return true;
+  });
+}
+
+export async function getGuestByToken(slugOrWeddingId: string, token: string) {
+  return withLock(async () => {
+    const db = await readDb();
+    const wedding =
+      db.weddings.find((row) => row.id === slugOrWeddingId) ||
+      db.weddings.find((row) => row.slug === slugOrWeddingId) ||
+      null;
+    if (!wedding) return null;
+    return (
+      db.guests.find(
+        (guest) => guest.weddingId === wedding.id && guest.token === token,
+      ) || null
+    );
+  });
+}
+
+export async function markGuestOpened(id: string) {
+  return withLock(async () => {
+    const db = await readDb();
+    const idx = db.guests.findIndex((guest) => guest.id === id);
+    if (idx < 0) return null;
+    if (db.guests[idx].openedAt) return db.guests[idx];
+    const next = guestRecordSchema.parse({
+      ...db.guests[idx],
+      openedAt: now(),
+    });
+    db.guests[idx] = next;
+    await saveDb(db);
+    return next;
+  });
+}
+
+export async function recordAnalytics(
+  event: Omit<AnalyticsEvent, "id" | "createdAt"> & { id?: string; createdAt?: string },
+) {
+  try {
+    return await withLock(async () => {
+      const db = await readDb();
+      const row = analyticsEventSchema.parse({
+        id: event.id || `ae_${nanoid(10)}`,
+        weddingId: event.weddingId,
+        type: event.type,
+        guestId: event.guestId || "",
+        sessionId: event.sessionId,
+        device: event.device,
+        ref: event.ref || "",
+        createdAt: event.createdAt || now(),
+      });
+      db.analyticsEvents.push(row);
+      await saveDb(db);
+      return row;
+    });
+  } catch {
+    return null;
+  }
+}
+
+export async function analyticsSummary(
+  weddingId: string,
+  sinceIso: string,
+): Promise<AnalyticsSummary> {
+  return withLock(async () => {
+    const db = await readDb();
+    const since = sinceIso || "1970-01-01T00:00:00.000Z";
+    const rows = db.analyticsEvents.filter(
+      (event) => event.weddingId === weddingId && event.createdAt >= since,
+    );
+    const sessions = new Set(rows.map((event) => event.sessionId));
+    const byDayMap = new Map<string, { views: number; opens: number; rsvps: number }>();
+    const byDevice = { m: 0, d: 0, t: 0 };
+    for (const event of rows) {
+      byDevice[event.device] += 1;
+      const day = event.createdAt.slice(0, 10);
+      const bucket = byDayMap.get(day) || { views: 0, opens: 0, rsvps: 0 };
+      if (event.type === "view") bucket.views += 1;
+      if (event.type === "open") bucket.opens += 1;
+      if (event.type === "rsvp") bucket.rsvps += 1;
+      byDayMap.set(day, bucket);
+    }
+    const byDay = Array.from(byDayMap.entries())
+      .map(([day, counts]) => ({ day, ...counts }))
+      .sort((a, b) => a.day.localeCompare(b.day));
+    return {
+      views: rows.filter((event) => event.type === "view").length,
+      uniqueVisitors: sessions.size,
+      opens: rows.filter((event) => event.type === "open").length,
+      rsvps: rows.filter((event) => event.type === "rsvp").length,
+      byDay,
+      byDevice,
+      byGuestOpened: db.guests.filter(
+        (guest) => guest.weddingId === weddingId && Boolean(guest.openedAt),
+      ).length,
+    };
+  });
 }
 
 export async function createWedding(input: {
