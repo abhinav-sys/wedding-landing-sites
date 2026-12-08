@@ -12,8 +12,30 @@ registerMessages("common", {
   hi: { ...commonMessages.hi },
 });
 
-export function registerMessages(scope: string, messages: ScopedMessages) {
-  registry.set(scope, messages);
+function isScopedMessages(messages: ScopedMessages | MessageBag): messages is ScopedMessages {
+  return (
+    typeof messages === "object" &&
+    messages !== null &&
+    "en" in messages &&
+    "hi" in messages &&
+    typeof (messages as ScopedMessages).en === "object" &&
+    typeof (messages as ScopedMessages).hi === "object"
+  );
+}
+
+/** Register `{ en, hi }` under a scope. Also accepts legacy `registerMessages("en"|"hi", flat)`. */
+export function registerMessages(scope: string, messages: ScopedMessages | MessageBag) {
+  if (isScopedMessages(messages)) {
+    registry.set(scope, messages);
+    return;
+  }
+  if (scope === "en" || scope === "hi") {
+    const existing = registry.get("royal-temple") ?? { en: {}, hi: {} };
+    existing[scope] = { ...existing[scope], ...messages };
+    registry.set("royal-temple", existing);
+    return;
+  }
+  registry.set(scope, { en: messages, hi: messages });
 }
 
 function collect(lang: Lang): MessageBag {

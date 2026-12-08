@@ -1,11 +1,20 @@
 import { SignJWT, jwtVerify } from "jose";
 import { cookies } from "next/headers";
+import type { NextResponse } from "next/server";
 import { getUserById, upsertUser } from "@/lib/store";
 
 const COOKIE = "kalash_session";
 const secret = new TextEncoder().encode(
   process.env.AUTH_SECRET || "kalash-dev-secret-change-me-in-production",
 );
+
+const sessionCookieOptions = {
+  httpOnly: true,
+  sameSite: "lax" as const,
+  secure: process.env.NODE_ENV === "production",
+  path: "/",
+  maxAge: 60 * 60 * 24 * 30,
+};
 
 export type SessionUser = {
   id: string;
@@ -30,13 +39,14 @@ async function signSession(user: SessionUser) {
 export async function setSessionCookie(user: SessionUser) {
   const token = await signSession(user);
   const jar = await cookies();
-  jar.set(COOKIE, token, {
-    httpOnly: true,
-    sameSite: "lax",
-    secure: process.env.NODE_ENV === "production",
-    path: "/",
-    maxAge: 60 * 60 * 24 * 30,
-  });
+  jar.set(COOKIE, token, sessionCookieOptions);
+}
+
+/** Attach kalash_session onto a Route Handler redirect/response (OpenNext-safe). */
+export async function attachSessionCookie(response: NextResponse, user: SessionUser) {
+  const token = await signSession(user);
+  response.cookies.set(COOKIE, token, sessionCookieOptions);
+  return response;
 }
 
 export async function clearSessionCookie() {

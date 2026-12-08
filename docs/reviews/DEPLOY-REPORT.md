@@ -75,3 +75,9 @@ https://kalash.kalash-weddings.workers.dev/api/auth/supabase/callback
 
 - Privacy / terms / refunds: payment described as **manual UPI**; named Razorpay/Cashfree processors removed from policy copy
 - Dashboard mobile bottom nav: **Templates** tab removed (Home / New / Refer gated / header Sign out kept)
+
+## Google OAuth fix (2026-12-09)
+
+- **Root cause:** OpenNext/Workers dropped or mishandled PKCE cookies when using `cookies().set` alone; Next `<Link>` also **prefetched** `/api/auth/google` (RSC), starting PKCE early. Tail showed `exchange_failed` / `invalid flow state` when verifiers were missing or mismatched; with a cookie jar, callback correctly read `sb-…-code-verifier` names.
+- **Fix:** Route-handler Supabase cookie bridge (`createRouteCookieBridge`) attaching Set-Cookie onto `NextResponse`; `attachSessionCookie` on dashboard redirect; login uses native GET `<form action="/api/auth/google">`; Google failures map to `?error=google` (“Google sign-in failed, try again”); `Secure` PKCE cookies in production.
+- Live worker version after fix deploy: `88bf897e-0933-4e83-a766-47e364bdb6fd` (upload ~12017 KiB / gzip ~2759 KiB).

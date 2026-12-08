@@ -1,5 +1,6 @@
-import { createServerClient } from "@supabase/ssr";
+import { createServerClient, type CookieOptions } from "@supabase/ssr";
 import { cookies } from "next/headers";
+import { type NextRequest, NextResponse } from "next/server";
 import { supabaseEnv } from "@/lib/env";
 
 export async function createSupabaseServer() {
@@ -22,4 +23,58 @@ export async function createSupabaseServer() {
       },
     },
   });
+}
+
+type CookieToSet = { name: string; value: string; options?: CookieOptions };
+
+/**
+ * Mutable cookie jar for Route Handlers. Supabase PKCE + session cookies must be
+ * written onto the final NextResponse (OpenNext often drops cookies().set alone).
+ */
+export function createRouteCookieBridge(request: NextRequest) {
+  const pending: CookieToSet[] = [];
+  let response: NextResponse = NextResponse.next({ request });
+
+  const applyPending = () => {
+    for (const { name, value, options } of pending) {
+      response.cookies.set(name, value, options);
+    }
+  };
+
+  return {
+    getResponse() {
+      return response;
+    },
+    setResponse(next: NextResponse) {
+      response = next;
+      applyPending();
+    },
+    createSupabase() {
+      const { url, anon } = supabaseEnv();
+      if (!url || !anon) return null;
+      return createServerClient(url, anon, {
+        cookieOptions: {
+          path: "/",
+          sameSite: "lax",
+          secure: process.env.NODE_ENV === "production",
+        },
+        cookies: {
+          getAll() {
+            return request.cookies.getAll();
+          },
+          setAll(list) {
+            for (const cookie of list) {
+              pending.push(cookie);
+              try {
+                request.cookies.set(cookie.name, cookie.value);
+              } catch {
+                // Some runtimes make Request cookies immutable; response still gets them.
+              }
+            }
+            applyPending();
+          },
+        },
+      });
+    },
+  };
 }

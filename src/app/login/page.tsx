@@ -125,18 +125,23 @@ function LoginForm() {
                 message={
                   error === "invalid_token"
                     ? "That magic link is invalid or expired."
-                    : error === "google_unconfigured"
-                      ? "Google sign-in needs Supabase Auth to be configured."
-                      : "Sign-in link problem. Please try again."
+                    : error === "google"
+                      ? "Google sign-in failed, try again"
+                      : error === "google_unconfigured"
+                        ? "Google sign-in needs Supabase Auth to be configured."
+                        : "Sign-in link problem. Please try again."
                 }
               />
             </div>
           )}
 
           <div className="mt-6 space-y-4">
-            <Button href="/api/auth/google" variant="secondary" size="lg" fullWidth>
-              Continue with Google
-            </Button>
+            {/* Native GET — Next <Link> prefetch would start PKCE early and break OAuth. */}
+            <form action="/api/auth/google" method="get">
+              <Button type="submit" variant="secondary" size="lg" fullWidth>
+                Continue with Google
+              </Button>
+            </form>
 
             <div className="flex items-center gap-3 text-xs font-medium uppercase tracking-wider text-[var(--p-subtle)]">
               <span className="h-px flex-1 bg-[var(--p-border)]" />
