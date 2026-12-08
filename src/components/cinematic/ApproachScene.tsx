@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useMemo, useRef } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import Image from "next/image";
 import { useReducedMotion } from "framer-motion";
 import { CelebrateParticles } from "@/components/effects/CelebrateParticles";
@@ -33,6 +33,8 @@ export function ApproachScene({
 }) {
   const viewport = useViewport();
   const reduce = useReducedMotion();
+  const [loadS2, setLoadS2] = useState(false);
+  const loadS2Ref = useRef(false);
   const rootRef = useRef<HTMLElement | null>(null);
   const s1Ref = useRef<HTMLDivElement | null>(null);
   const s2Ref = useRef<HTMLDivElement | null>(null);
@@ -95,21 +97,24 @@ export function ApproachScene({
         start: "top top",
         end: () =>
           "+=" + Math.round(window.innerHeight * scene.durationVh / 100),
-        scrub: 0.6,
+        scrub: window.innerWidth < 768 ? 0.4 : 0.6,
         pin: true,
         pinSpacing: true,
         anticipatePin: 1,
         invalidateOnRefresh: true,
+        fastScrollEnd: true,
         onUpdate: (self) => {
           const p = self.progress;
           const dollyT = smoothstep01(clamp01(p / 0.45));
           const crossT = smoothstep01(clamp01((p - 0.35) / 0.2));
           const walkT = smoothstep01(clamp01((p - 0.45) / 0.55));
 
-          // Stay fully visible for most of the pin; only soft-exit near the end.
-          const fadeOutT = clamp01((p - 0.88) / 0.12);
-          const sceneOpacity = p > 0.88 ? 1 - smoothstep01(fadeOutT) : 1;
-          root.style.opacity = String(sceneOpacity);
+          // Continuity: never fade the outgoing scene out.
+          root.style.opacity = "1";
+          if (p > 0.2 && !loadS2Ref.current) {
+            loadS2Ref.current = true;
+            setLoadS2(true);
+          }
 
           if (s1Ref.current) {
             const scale = lerp(1, 1.35, dollyT);
@@ -136,13 +141,12 @@ export function ApproachScene({
           }
 
           if (titleRef.current) {
-            titleRef.current.style.opacity = String(crossT * sceneOpacity);
+            titleRef.current.style.opacity = String(crossT);
           }
 
           if (openingRef.current) {
             // Keep names/date in the sky band through s1; fade as courtyard crossfade starts.
-            const openOpacity = (1 - crossT) * sceneOpacity;
-            openingRef.current.style.opacity = String(openOpacity);
+            openingRef.current.style.opacity = String(1 - crossT);
           }
         },
         onEnter: () => {
@@ -204,7 +208,7 @@ export function ApproachScene({
       ref={rootRef}
       data-cinematic-scene="approach"
       className="theme-royal-temple relative h-[100vh] w-full overflow-hidden"
-      style={{ opacity: 1, background: "#1a0f0a" }}
+      style={{ opacity: 1, background: "#E9D5EA" }}
       aria-label="Approach to the temple"
     >
       {/* S1 dolly group */}
@@ -261,7 +265,8 @@ export function ApproachScene({
                   src={src}
                   alt={layer.alt}
                   unoptimized
-                  priority
+                  priority={layer.src.includes("s1-sky")}
+                  loading={layer.src.includes("s1-sky") ? "eager" : "lazy"}
                   sizes="100vw"
                   fill
                   style={{ objectFit: "cover" }}
@@ -271,7 +276,8 @@ export function ApproachScene({
                   src={src}
                   alt={layer.alt}
                   unoptimized
-                  priority
+                  priority={isTemple}
+                  loading={isTemple ? "eager" : "lazy"}
                   sizes="100vw"
                   width={Math.max(1, Math.round(isTemple ? (isNarrow ? viewport.w * 1.02 : viewport.w * 0.42) : w))}
                   height={Math.max(1, Math.round(isTemple ? ((isNarrow ? viewport.w * 1.02 : viewport.w * 0.42) * h) / Math.max(1, w) : h))}
@@ -288,7 +294,7 @@ export function ApproachScene({
         ref={openingRef}
         className="pointer-events-none absolute left-0 right-0 z-20 px-4 text-center"
         style={{
-          top: isNarrow ? "12%" : "4.5%",
+          top: "max(96px, 14svh)",
           maxHeight: "25%",
         }}
       >
@@ -364,9 +370,9 @@ export function ApproachScene({
         </p>
       </div>
 
-      {/* S2 approach */}
+      {/* S2 approach — deferred until scrub so first-load stays on dawn plate only */}
       <div ref={s2Ref} className="absolute inset-0 opacity-0">
-        {s2Plate && (
+        {loadS2 && s2Plate && (
           <div className="absolute inset-0">
             <Image
               src={s2Plate.src}
@@ -378,7 +384,7 @@ export function ApproachScene({
             />
           </div>
         )}
-        {s2Mist && (
+        {loadS2 && s2Mist && (
           <div className="absolute inset-x-0 bottom-0 h-[45%] opacity-60">
             <Image
               src={s2Mist.src}
@@ -390,7 +396,7 @@ export function ApproachScene({
             />
           </div>
         )}
-        {couple && (
+        {loadS2 && couple && (
           <div
             ref={coupleRef}
             className="absolute pointer-events-none"

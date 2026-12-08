@@ -84,3 +84,14 @@ Blessing background re-uses `s4-garden-pavilion` with CSS `filter: blur(5px)` �
 
 ## Known budget overages vs P1 ART_SPEC
 - s1-mist-front-2560w: AVIF 104 KB (spec ≤ 90 KB), WebP 385 KB. Fix: serve 1600w on ≤1600px screens, or encode the 2560w AVIF at q42.
+
+## v2 art slots (track/visual — CSS/SVG fallbacks until painted)
+| File | Source | Licence | Prompt / notes |
+|---|---|---|---|
+| `layers/motif-kalash.png` | design pack `docs/design/royal-temple-v2/art/` | Kalash original | Motif for loader/countdown/footer |
+| `layers/motif-floral-corner.png` | design pack | Kalash original | Story arch corners |
+| (design-pack JPGs not shipped) | kept only under `docs/design/royal-temple-v2/art/` | — | Footer/RSVP/events use existing AVIF plates for weight |
+| `layers/garland-left/right` | **missing** | — | CSS `.rt-garland` fallback |
+| `layers/seam-mist-1/2`, `seam-marigold-strip` | **missing** | — | CSS seam gradients in `Seam.tsx` |
+| `layers/diya-sprites`, `petal-sprites` | **missing** | — | CSS circles in `AmbientRise` |
+| `layers/frame-corners` | **missing** | — | floral corner PNG used where available |
