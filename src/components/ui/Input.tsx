@@ -2,7 +2,7 @@ import type { InputHTMLAttributes, TextareaHTMLAttributes } from "react";
 import { cn } from "@/lib/utils";
 
 const FIELD_BASE =
-  "w-full rounded-[var(--p-r-sm)] border border-[var(--p-border-strong)] bg-[var(--p-surface)] px-3.5 text-sm text-[var(--p-ink)] placeholder:text-[var(--p-subtle)] transition focus:border-[var(--p-accent)] focus:outline-none focus:ring-2 focus:ring-[var(--p-accent-soft)] disabled:cursor-not-allowed disabled:bg-[var(--p-surface-subtle)] disabled:opacity-70";
+  "w-full rounded-[var(--p-r-sm)] border border-[var(--p-border-strong)] bg-[var(--p-surface)] px-3.5 text-base sm:text-sm text-[var(--p-ink)] placeholder:text-[var(--p-subtle)] transition focus:border-[var(--p-accent)] focus:outline-none focus:ring-2 focus:ring-[var(--p-accent-soft)] disabled:cursor-not-allowed disabled:bg-[var(--p-surface-subtle)] disabled:opacity-70";
 
 export type InputProps = InputHTMLAttributes<HTMLInputElement> & {
   label?: string;

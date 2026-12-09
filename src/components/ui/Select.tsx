@@ -33,7 +33,7 @@ export function Select({
         <select
           id={selectId}
           className={cn(
-            "h-11 w-full appearance-none rounded-[var(--p-r-sm)] border border-[var(--p-border-strong)] bg-[var(--p-surface)] pl-3.5 pr-9 text-sm text-[var(--p-ink)] transition focus:border-[var(--p-accent)] focus:outline-none focus:ring-2 focus:ring-[var(--p-accent-soft)] disabled:cursor-not-allowed disabled:bg-[var(--p-surface-subtle)]",
+            "h-11 w-full appearance-none rounded-[var(--p-r-sm)] border border-[var(--p-border-strong)] bg-[var(--p-surface)] pl-3.5 pr-9 text-base sm:text-sm text-[var(--p-ink)] transition focus:border-[var(--p-accent)] focus:outline-none focus:ring-2 focus:ring-[var(--p-accent-soft)] disabled:cursor-not-allowed disabled:bg-[var(--p-surface-subtle)]",
             error && "border-[var(--p-danger)]",
             className,
           )}

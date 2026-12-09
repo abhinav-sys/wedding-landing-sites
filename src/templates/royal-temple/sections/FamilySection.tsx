@@ -71,7 +71,7 @@ function SideCard({
             {more > 0 && (
               <button
                 type="button"
-                className="inline-flex h-8 items-center rounded-full border border-[rgba(184,128,26,.35)] px-3 text-[13px]"
+                className="inline-flex h-11 items-center rounded-full border border-[rgba(184,128,26,.35)] px-4 text-[13px]"
                 onClick={() => setExpanded(true)}
               >
                 +{more} {t("rt.family.more")}

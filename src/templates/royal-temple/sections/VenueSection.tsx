@@ -122,7 +122,7 @@ export function VenueSection() {
           <p className="mt-2 text-[15px] text-[var(--kt-muted)]">{active?.address}</p>
           <button
             type="button"
-            className="mt-2 text-sm text-[var(--kt-maroon)] underline"
+            className="mt-2 inline-flex min-h-11 items-center text-sm text-[var(--kt-maroon)] underline"
             onClick={async () => {
               try {
                 await navigator.clipboard.writeText(

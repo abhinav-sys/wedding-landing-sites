@@ -125,7 +125,7 @@ export function ShagunBlock() {
         </p>
         <button
           type="button"
-          className="mt-1 text-[15px] font-semibold text-[var(--kt-maroon-deep)]"
+          className="mt-1 inline-flex min-h-11 items-center text-[15px] font-semibold text-[var(--kt-maroon-deep)]"
           onClick={async () => {
             try {
               await navigator.clipboard.writeText(data.shagunUpiId);
