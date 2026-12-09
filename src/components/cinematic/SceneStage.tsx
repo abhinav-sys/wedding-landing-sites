@@ -139,14 +139,28 @@ export function SceneStage({
 
           const onVis = () => {
             if (!lenisRef.current) return;
-            if (document.hidden) lenisRef.current.stop?.();
-            else lenisRef.current.start?.();
+            if (document.hidden || document.body.dataset.inviteLocked === "1") {
+              lenisRef.current.stop?.();
+            } else {
+              lenisRef.current.start?.();
+            }
           };
 
+          const onEnvelopeDone = () => {
+            lenisRef.current?.start?.();
+            ScrollTrigger.refresh();
+          };
+
+          if (document.body.dataset.inviteLocked === "1") {
+            lenis.stop();
+          }
+
           document.addEventListener("visibilitychange", onVis);
+          window.addEventListener("kalash:envelope-done", onEnvelopeDone);
 
           cleanup = () => {
             document.removeEventListener("visibilitychange", onVis);
+            window.removeEventListener("kalash:envelope-done", onEnvelopeDone);
             gsap.ticker.remove(onTick);
             lenis.destroy();
           };

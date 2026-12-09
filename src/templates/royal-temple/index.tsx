@@ -9,7 +9,7 @@ import type { TemplateModule } from "@/templates/types";
 import { TEMPLATE_META_SYNC } from "@/templates/registry";
 import type { TemplateRenderProps } from "@/templates/generic/GenericTemplate";
 import { registerRoyalTempleMessages } from "@/templates/royal-temple/messages";
-import { Loader } from "@/templates/royal-temple/sections/Loader";
+import { Envelope } from "@/templates/royal-temple/opening/Envelope";
 import { HeroChrome } from "@/templates/royal-temple/sections/HeroChrome";
 
 const AmbientRise = dynamic(
@@ -82,12 +82,12 @@ export function Render({
   }
 
   return (
-    <Loader>
-      <div
-        data-template="royal-temple"
-        className="theme-royal-temple relative min-h-screen overflow-x-hidden"
-        style={{ background: "var(--kt-cream)", color: theme.brown }}
-      >
+    <div
+      data-template="royal-temple"
+      className="theme-royal-temple relative min-h-screen overflow-x-hidden"
+      style={{ background: "var(--kt-cream)", color: theme.brown }}
+    >
+      <Envelope>
         <div className="rt-paper-grain" aria-hidden />
         <HeroChrome />
         <AmbientRise />
@@ -122,8 +122,8 @@ export function Render({
           <VenueSection />
           <FooterSection />
         </SceneStage>
-      </div>
-    </Loader>
+      </Envelope>
+    </div>
   );
 }
 
