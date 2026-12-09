@@ -153,20 +153,7 @@
 }
 
 [data-template="royal-temple"] .rt-garland {
-  position: absolute;
-  top: 0;
-  width: 28px;
-  height: 55%;
-  max-width: 7vw;
-  pointer-events: none;
-  z-index: 0;
-  transform-origin: top center;
-  opacity: 0.85;
-  background:
-    radial-gradient(circle at 50% 10px, #f29a1f 7px, transparent 8px) 0 0 / 100% 28px,
-    radial-gradient(circle at 50% 10px, #d9788a 6px, transparent 7px) 0 14px / 100% 28px,
-    linear-gradient(180deg, rgba(184, 128, 26, 0.45), transparent);
-  animation: rt-garland-sway 5s var(--kt-ease-inout) infinite alternate;
+  display: none;
 }
 
 [data-template="royal-temple"] .rt-garland--left {
@@ -242,19 +229,17 @@
 [data-template="royal-temple"] .rt-seam {
   position: relative;
   z-index: 25;
-  height: 104px;
-  min-height: 104px;
-  margin-top: -52px;
+  height: 64px;
+  min-height: 64px;
+  margin-top: -56px;
   pointer-events: none;
   overflow: hidden;
-  background:
-    url("/templates/royal-temple/ui/paper-grain-512w.webp") 0 0 / 256px repeat,
-    linear-gradient(
-      180deg,
-      rgba(255, 246, 229, 0.08) 0%,
-      rgba(255, 246, 229, 0.72) 48%,
-      var(--kt-cream) 100%
-    );
+  background: linear-gradient(
+    180deg,
+    rgba(255, 246, 229, 0) 0%,
+    rgba(249, 220, 198, 0.72) 58%,
+    #e9c8aa 100%
+  );
 }
 
 [data-template="royal-temple"] .rt-seam__mist {

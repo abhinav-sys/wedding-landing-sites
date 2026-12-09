@@ -63,20 +63,6 @@ export function Seam({ scallop }: { scallop?: boolean }) {
             "radial-gradient(ellipse at 30% 50%, rgba(249,220,198,.72), rgba(255,246,229,.35) 55%, transparent 72%)",
         }}
       />
-      {/* Marigold festoon strip across full seam width */}
-      <div
-        style={{
-          position: "absolute",
-          left: 0,
-          right: 0,
-          top: "52%",
-          height: 28,
-          transform: "translateY(-50%)",
-          background:
-            "radial-gradient(circle at 50% 42%, #F29A1F 7px, rgba(184,128,26,.6) 9px, transparent 11px) 0 0 / 28px 28px repeat-x",
-          opacity: 0.9,
-        }}
-      />
     </div>
   );
 }

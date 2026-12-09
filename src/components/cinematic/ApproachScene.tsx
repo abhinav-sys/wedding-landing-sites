@@ -262,7 +262,10 @@ export function ApproachScene({
                 width: "100%",
                 height: "auto",
                 aspectRatio: `${mistRatioW} / ${mistRatioH}`,
-                opacity: isBackMist ? 0.9 : 0.85,
+                opacity: isBackMist ? 0.75 : 0.65,
+                maskImage: "linear-gradient(180deg, transparent 0%, black 42%, black 100%)",
+                WebkitMaskImage:
+                  "linear-gradient(180deg, transparent 0%, black 42%, black 100%)",
               }
             : null;
           // Art preview: mobile temple ~102% viewport width, bottom-aligned (no crop).
@@ -442,7 +445,14 @@ export function ApproachScene({
           </div>
         )}
         {loadS2 && s2Mist && (
-          <div className="absolute inset-x-0 bottom-0 h-[45%] opacity-60">
+          <div
+            className="pointer-events-none absolute inset-x-0 bottom-0 h-[42%] opacity-40"
+            style={{
+              maskImage: "linear-gradient(180deg, transparent 0%, rgba(0,0,0,0.4) 48%, black 100%)",
+              WebkitMaskImage:
+                "linear-gradient(180deg, transparent 0%, rgba(0,0,0,0.4) 48%, black 100%)",
+            }}
+          >
             <Image
               src={s2Mist.src}
               alt=""
@@ -487,20 +497,22 @@ export function ApproachScene({
         style={{
           fontFamily: "var(--font-cormorant), serif",
           fontStyle: "italic",
-          fontWeight: 500,
-          color: theme.parchment ?? "#F3E7D3",
-          fontSize: isNarrow ? "1.35rem" : "2.25rem",
-          lineHeight: 1.15,
-          textShadow: "0 2px 16px rgba(0,0,0,.35)",
-          ...(isNarrow
-            ? {
-                top: "max(116px, 14svh)",
-                left: "50%",
-                transform: "translateX(-50%)",
-                textAlign: "center",
-                width: "calc(100% - 48px)",
-              }
-            : { top: "30%", left: "4%", textAlign: "left", maxWidth: "38%" }),
+          fontWeight: 600,
+          color: "#4A0E1E",
+          fontSize: isNarrow ? "1.3rem" : "2rem",
+          lineHeight: 1.2,
+          top: isNarrow ? "max(124px, 15svh)" : "max(128px, 15svh)",
+          left: "50%",
+          transform: "translateX(-50%)",
+          textAlign: "center",
+          width: "max-content",
+          maxWidth: "min(90vw, 680px)",
+          padding: isNarrow ? "8px 18px" : "10px 28px",
+          borderRadius: 9999,
+          background: "rgba(255, 246, 229, 0.88)",
+          border: "1px solid rgba(184, 128, 26, 0.35)",
+          boxShadow: "0 8px 24px rgba(74, 14, 30, 0.14)",
+          backdropFilter: "blur(8px)",
         }}
       >
         {t("rt.approach.subtitle")}

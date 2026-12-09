@@ -52,10 +52,10 @@ export function StorySection() {
     <section
       ref={ref}
       data-section="story"
-      className="relative px-4 pb-12 pt-6 sm:pb-16 sm:pt-10"
+      className="relative px-4 pb-12 pt-2 sm:pb-16 sm:pt-4"
       style={{
         backgroundImage:
-          "url('/templates/royal-temple/ui/paper-grain-512w.webp'), linear-gradient(180deg,#D9B08C 0%,#FBE3DC 24%,#FFF6E5 65%,#F6EEDB 100%)",
+          "url('/templates/royal-temple/ui/paper-grain-512w.webp'), linear-gradient(180deg,#e9c8aa 0%,#FBE3DC 22%,#FFF6E5 65%,#F6EEDB 100%)",
         backgroundSize: "256px 256px, 100% 100%",
       }}
     >
