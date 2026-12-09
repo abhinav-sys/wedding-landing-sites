@@ -245,7 +245,7 @@ export function RsvpSection() {
                   onChange={(e) => rsvp.setField("message", e.target.value)}
                   className="mt-1 h-24 w-full rounded-[14px] border border-[rgba(184,128,26,.45)] bg-[#FFFDF6] p-3 text-[16px]"
                 />
-                <span className="text-[12px] text-[var(--kt-muted)]">
+                <span className="text-[13px] text-[var(--kt-muted)]">
                   {rsvp.fields.message.length}/500
                 </span>
               </label>

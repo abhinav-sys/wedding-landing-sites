@@ -50,7 +50,7 @@ export function FooterSection() {
           </p>
           {data.hashtag && (
             <p
-              className="mt-3 text-[12px] tracking-[0.22em]"
+              className="mt-3 text-[13px] tracking-[0.22em]"
               style={{ fontFamily: "var(--font-cinzel-label), serif" }}
             >
               {data.hashtag}

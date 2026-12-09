@@ -6,8 +6,8 @@ import Image from "next/image";
 import { useInvite } from "@/lib/invite";
 import { usePrefersReducedMotion, type PerfTier } from "@/lib/perf";
 
-const CelebrateParticles = dynamic(
-  () => import("@/components/effects/CelebrateParticles").then((m) => m.CelebrateParticles),
+const FallingPetalsCanvas = dynamic(
+  () => import("@/components/effects/FallingPetalsCanvas").then((m) => m.FallingPetalsCanvas),
   { ssr: false },
 );
 import type { WeddingData } from "@/lib/schema";
@@ -376,13 +376,32 @@ export function ApproachScene({
           className="rt-eyebrow"
           style={{
             color: "#8C6A2E",
-            fontSize: isNarrow ? 12 : 13,
+            fontSize: 13,
             letterSpacing: isNarrow ? "0.2em" : "0.26em",
             marginBottom: 6,
           }}
         >
           {t("rt.hero.together")}
         </p>
+        {wedding.heroPhotoUrl && !wedding.heroPhotoUrl.includes("s2-couple-") && (
+          <div
+            className="mx-auto mb-3 overflow-hidden border-2 border-[#C99A3B] bg-[#FFF8EA] shadow-lg"
+            style={{
+              width: isNarrow ? 112 : 144,
+              height: isNarrow ? 136 : 176,
+              borderRadius: "999px 999px 16px 16px",
+            }}
+          >
+            <Image
+              src={wedding.heroPhotoUrl}
+              alt={`${wedding.groomName} & ${wedding.brideName}`}
+              width={144}
+              height={176}
+              unoptimized
+              className="h-full w-full object-cover"
+            />
+          </div>
+        )}
         <p
           style={{
             fontFamily: "var(--font-cormorant), serif",
@@ -523,8 +542,8 @@ export function ApproachScene({
         {t("rt.approach.subtitle")}
       </p>
 
-      {tier === "high" && !disabledParticles && particlesAllowed && (
-        <CelebrateParticles theme={theme} maxCount={14} />
+      {!reduce && !disabledParticles && particlesAllowed && (
+        <FallingPetalsCanvas />
       )}
     </section>
   );

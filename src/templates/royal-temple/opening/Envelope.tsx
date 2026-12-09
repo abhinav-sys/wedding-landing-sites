@@ -2,6 +2,7 @@
 
 import "./envelope.css";
 
+import Image from "next/image";
 import {
   useCallback,
   useEffect,
@@ -128,13 +129,11 @@ export function Envelope({
     const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     setReduceMotion(reduced);
 
-    let isRepeat = false;
     try {
       const params = new URLSearchParams(window.location.search);
       const rawGuest = sanitizeGuestName(params.get("to") || guest?.name);
       if (rawGuest) setGuestName(rawGuest);
       if (params.get("replay") !== "1" && window.sessionStorage.getItem(SESSION_KEY) === "1") {
-        isRepeat = true;
         setRepeatVisit(true);
       }
     } catch {
@@ -467,12 +466,13 @@ export function Envelope({
             >
               {/* Layer 2: Cotton handmade back + inner maroon paisley liner */}
               <div className="kl-env-back">
-                <picture aria-hidden className="pointer-events-none absolute inset-0 block h-full w-full">
+                <picture className="pointer-events-none absolute inset-0 block h-full w-full">
                   <source srcSet={paperAvif} type="image/avif" />
                   <source srcSet={DEFAULT_PAPER_WEBP} type="image/webp" />
                   <img
                     src={DEFAULT_PAPER_WEBP}
                     alt=""
+                    aria-hidden
                     width={640}
                     height={960}
                     fetchPriority="high"
@@ -508,12 +508,13 @@ export function Envelope({
               {/* Layer 3: Cream deckled-edge letter card */}
               <div ref={letterRef} className="kl-env-letter">
                 <div className="kl-env-letter-frame" aria-hidden />
-                <img
+                <Image
                   src={ganeshSvg}
                   alt=""
                   aria-hidden
                   width={54}
                   height={80}
+                  unoptimized
                   className="mb-2 h-[12cqw] max-h-14 w-auto opacity-85"
                 />
                 <p
@@ -555,12 +556,13 @@ export function Envelope({
 
               {/* Layer 4 & 7: Embossed cotton pocket with foil typography */}
               <div ref={pocketRef} className="kl-env-pocket">
-                <picture aria-hidden className="pointer-events-none absolute inset-0 block h-full w-full">
+                <picture className="pointer-events-none absolute inset-0 block h-full w-full">
                   <source srcSet={paperAvif} type="image/avif" />
                   <source srcSet={DEFAULT_PAPER_WEBP} type="image/webp" />
                   <img
                     src={DEFAULT_PAPER_WEBP}
                     alt=""
+                    aria-hidden
                     width={640}
                     height={560}
                     className="h-full w-full object-cover opacity-55 mix-blend-multiply"

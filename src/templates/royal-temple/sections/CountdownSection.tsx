@@ -3,6 +3,7 @@
 import Image from "next/image";
 import { useCalendar, useCountdown, useInvite } from "@/lib/invite";
 import { formatWeddingDate } from "@/lib/utils";
+import { ScratchSaveDate } from "@/templates/royal-temple/sections/ScratchSaveDate";
 
 function pad(n: number | undefined) {
   if (n === undefined || n === null) return "--";
@@ -60,7 +61,7 @@ export function CountdownSection() {
                 {pad(tile.value)}
               </span>
               <span
-                className="mt-1.5 text-[12px] tracking-[0.16em] text-[rgba(255,242,214,.9)] xl:mt-2 xl:text-[13px]"
+                className="mt-1.5 text-[13px] tracking-[0.14em] text-[rgba(255,242,214,.92)] xl:mt-2 xl:text-[13px]"
                 style={{ fontFamily: "var(--font-cinzel-label), serif" }}
               >
                 {tile.label}
@@ -96,6 +97,16 @@ export function CountdownSection() {
           ""
         )}
       </p>
+
+      {state.phase === "before" && (
+        <ScratchSaveDate
+          dateText={formatWeddingDate(wedding.data.weddingDate, lang)}
+          venueText={wedding.data.venueName}
+          hintText={t("rt.countdown.scratchHint")}
+          revealBtnLabel={t("rt.countdown.scratchBtn")}
+          lang={lang}
+        />
+      )}
 
       {(links.google || links.ics) && state.phase === "before" && (
         <a

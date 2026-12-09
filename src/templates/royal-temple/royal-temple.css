@@ -21,7 +21,7 @@
 [data-template="royal-temple"] .rt-eyebrow {
   font-family: var(--font-cinzel-label), serif;
   font-weight: 500;
-  font-size: clamp(12px, 0.92vw, 13px);
+  font-size: 13px;
   letter-spacing: 0.22em;
   text-transform: uppercase;
   color: var(--kt-gold-text);

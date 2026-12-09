@@ -6,6 +6,7 @@ import { useCalendar, useInvite } from "@/lib/invite";
 import { useReveal } from "@/components/effects/useReveal";
 import { formatEventsSummary } from "@/lib/utils";
 import type { WeddingEvent } from "@/lib/schema";
+import { royalTempleConfig } from "@/templates/royal-temple/template.config";
 
 const ACCENTS: Record<string, string> = {
   haldi: "var(--kt-acc-haldi)",
@@ -15,6 +16,17 @@ const ACCENTS: Record<string, string> = {
   pheras: "var(--kt-acc-pheras)",
   reception: "var(--kt-acc-reception)",
 };
+
+function resolveEventArt(event: WeddingEvent) {
+  const key = (event.accent || event.name).toLowerCase();
+  const map = royalTempleConfig.eventArt;
+  if (key.includes("haldi")) return map.haldi;
+  if (key.includes("mehendi") || key.includes("mehndi")) return map.mehendi;
+  if (key.includes("sangeet")) return map.sangeet;
+  if (key.includes("baraat")) return map.baraat;
+  if (key.includes("reception")) return map.reception;
+  return map.phere;
+}
 
 function accentFor(event: WeddingEvent, i: number) {
   const key = (event.accent || event.name).toLowerCase();
@@ -88,6 +100,7 @@ export function EventsSection() {
           const links = calendar.eventLinks(event.id);
           const map = event.mapLink || wedding.data.mapLink;
           const darkChip = !/haldi/i.test(event.accent || event.name);
+          const art = resolveEventArt(event);
           return (
             <article
               key={event.id}
@@ -95,19 +108,34 @@ export function EventsSection() {
               aria-labelledby={`ev-${event.id}`}
               className={`rt-card overflow-hidden p-0 xl:col-span-2 ${featured ? "xl:col-span-4" : ""}`}
             >
-              {featured && (
-                <div className="relative h-[120px] overflow-hidden xl:float-left xl:h-full xl:min-h-[220px] xl:w-[55%]">
-                  <Image
-                    src="/templates/royal-temple/scenes/s5-courtyard-m-1080w.avif"
-                    alt=""
-                    aria-hidden
-                    fill
-                    unoptimized
-                    className="object-cover"
-                    sizes="(max-width:768px) 100vw, 400px"
-                  />
+              <div
+                className={
+                  featured
+                    ? "relative h-[176px] overflow-hidden xl:float-left xl:h-full xl:min-h-[268px] xl:w-[48%]"
+                    : "relative h-[160px] overflow-hidden border-b border-[rgba(184,128,26,0.28)]"
+                }
+              >
+                <Image
+                  src={art.src}
+                  alt={art.alt}
+                  width={560}
+                  height={360}
+                  unoptimized
+                  loading="lazy"
+                  className="h-full w-full object-cover"
+                  sizes={featured ? "(max-width:768px) 100vw, 480px" : "(max-width:768px) 100vw, 340px"}
+                />
+                <div
+                  aria-hidden
+                  className="pointer-events-none absolute inset-0"
+                  style={{
+                    background:
+                      "linear-gradient(180deg, rgba(28,12,14,0.06) 38%, rgba(28,12,14,0.8) 100%)",
+                  }}
+                />
+                {featured && (
                   <span
-                    className="absolute left-3 top-3 rounded-full px-2.5 py-1 text-[12px] tracking-[0.12em] text-[#F2C45A]"
+                    className="absolute left-3 top-3 rounded-full px-3 py-1 text-[13px] tracking-[0.12em] text-[#F2C45A]"
                     style={{
                       background: "var(--kt-maroon)",
                       fontFamily: "var(--font-cinzel-label), serif",
@@ -115,8 +143,14 @@ export function EventsSection() {
                   >
                     {t("rt.events.featured")}
                   </span>
-                </div>
-              )}
+                )}
+                <span
+                  className="absolute bottom-2.5 right-3.5 text-[20px] font-medium text-[#FFF4DC] drop-shadow"
+                  style={{ fontFamily: "var(--font-tiro), serif" }}
+                >
+                  {art.hindiLabel}
+                </span>
+              </div>
               <div className="flex gap-3 p-5 xl:gap-4 xl:p-6">
                 <time
                   dateTime={chip.datetime}
@@ -126,13 +160,13 @@ export function EventsSection() {
                     color: darkChip ? "#FFF2D6" : "#4A0E1E",
                   }}
                 >
-                  <span className="text-[12px] tracking-[0.14em]" style={{ fontFamily: "var(--font-cinzel-label), serif" }}>
+                  <span className="text-[13px] tracking-[0.14em]" style={{ fontFamily: "var(--font-cinzel-label), serif" }}>
                     {chip.weekday}
                   </span>
                   <span className="text-[34px] font-semibold tabular-nums xl:text-[38px]" style={{ fontFamily: "var(--font-cormorant), serif", fontVariantNumeric: "oldstyle-nums" }}>
                     {chip.day}
                   </span>
-                  <span className="text-[12px] tracking-[0.14em]" style={{ fontFamily: "var(--font-cinzel-label), serif" }}>
+                  <span className="text-[13px] tracking-[0.14em]" style={{ fontFamily: "var(--font-cinzel-label), serif" }}>
                     {chip.month}
                   </span>
                 </time>
