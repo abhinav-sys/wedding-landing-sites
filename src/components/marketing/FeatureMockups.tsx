@@ -31,7 +31,7 @@ export function FeatureMockup({ kind }: { kind: FeatureKind }) {
                 Dear Sharma Family — You&apos;re Invited
               </p>
               <p className="truncate text-[10px] text-[#57534E]">
-                {getSiteHost()}/w/vihaan-ananya?to=Sharma
+                {getSiteHost()}/demo/royal-temple?to=Sharma
               </p>
             </div>
           </div>

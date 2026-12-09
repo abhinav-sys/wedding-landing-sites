@@ -39,7 +39,7 @@ export function TemplatesGallery({ templates }: { templates: TemplateMeta[] }) {
                   <span className="h-2.5 w-2.5 rounded-full bg-black/15" />
                   <span className="h-2.5 w-2.5 rounded-full bg-black/15" />
                   <span className="ml-2 rounded-md bg-white px-2.5 py-0.5 text-[11px] text-[var(--p-muted)]">
-                    {getSiteHost()}/w/vihaan-ananya
+                    {getSiteHost()}/demo/royal-temple
                   </span>
                 </div>
                 <div className="relative aspect-[16/10] w-full overflow-hidden bg-[#FFF6E5]">

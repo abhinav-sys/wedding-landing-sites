@@ -4,7 +4,7 @@ import { Button } from "@/components/ui";
 
 export default function NotFound() {
   return (
-    <MarketingShell stickyCta={{ href: "/", label: "Back home" }}>
+    <MarketingShell hideStickyCta>
       <SiteHeader solid />
       <section className="flex min-h-[calc(100vh-4rem)] items-center justify-center bg-[var(--p-bg)] px-5 py-16 text-center">
         <div className="max-w-md">
