@@ -16,7 +16,7 @@ export function FooterSection() {
 
   return (
     <footer data-section="footer" className="relative overflow-hidden text-center text-[#FFF2D6]">
-      <div className="relative h-[320px] xl:h-[420px]">
+      <div className="relative min-h-[500px] xl:min-h-[560px]">
         <Image
           src="/templates/royal-temple/scenes/s0-night-m-1080w.avif"
           alt=""
@@ -29,10 +29,10 @@ export function FooterSection() {
           className="absolute inset-0"
           style={{
             background:
-              "linear-gradient(180deg, #FFF6E5 0%, rgba(20,15,63,.55) 35%, #140F3F 100%)",
+              "linear-gradient(180deg, #FFF6E5 0%, rgba(20,15,63,.76) 20%, #140F3F 44%, #140F3F 100%)",
           }}
         />
-        <div className="relative z-[1] flex h-full flex-col items-center justify-end px-4 pb-10">
+        <div className="relative z-[1] flex min-h-[500px] flex-col items-center justify-end px-4 pb-10 pt-28 xl:min-h-[560px] xl:pt-32">
           <Image
             src="/templates/royal-temple/layers/motif-kalash.webp"
             alt=""
@@ -83,7 +83,7 @@ export function FooterSection() {
           <LanguageToggle className="mt-5" onDark />
           <Link
             href="/?ref=invite"
-            className="mt-6 pb-24 text-[12px] text-[rgba(255,242,214,.7)]"
+            className="mt-6 pb-8 text-[12px] text-[rgba(255,242,214,.7)]"
             style={{ fontFamily: "var(--font-jost), system-ui, sans-serif" }}
           >
             {t("rt.footer.made")}
