@@ -1,8 +1,7 @@
 import Link from "next/link";
-import { getSession } from "@/lib/auth";
-import { Button } from "@/components/ui";
+import { HeaderAuthActions } from "@/components/marketing/HeaderAuthActions";
 
-export async function SiteHeader({
+export function SiteHeader({
   solid = false,
   variant = "marketing",
 }: {
@@ -10,7 +9,6 @@ export async function SiteHeader({
   variant?: "marketing" | "console";
 }) {
   void variant;
-  const session = await getSession();
 
   return (
     <header
@@ -57,32 +55,7 @@ export async function SiteHeader({
             Pricing
           </Link>
 
-          {session ? (
-            <div className="flex items-center gap-2">
-              <Button href="/dashboard" variant="secondary" size="sm">
-                Dashboard
-              </Button>
-              {session.role === "admin" && (
-                <Button href="/admin" variant="ghost" size="sm" className="hidden sm:inline-flex">
-                  Admin
-                </Button>
-              )}
-              <form action="/api/auth/logout" method="post">
-                <Button type="submit" variant="primary" size="sm">
-                  Sign out
-                </Button>
-              </form>
-            </div>
-          ) : (
-            <div className="flex items-center gap-2">
-              <Button href="/login" variant="ghost" size="sm">
-                Sign in
-              </Button>
-              <Button href="/login?template=royal-temple" variant="primary" size="sm">
-                Create invite
-              </Button>
-            </div>
-          )}
+          <HeaderAuthActions />
         </nav>
       </div>
     </header>

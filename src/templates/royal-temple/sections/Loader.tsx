@@ -13,8 +13,15 @@ import { sanitizeGuestName } from "@/lib/invite/guest";
 
 const RT = "/templates/royal-temple";
 const SESSION_KEY = "kalash-royal-temple-darshan-end";
-/** Preload only the hero dawn plate — everything else lazy after first paint. */
-const HERO_ASSETS = [`${RT}/scenes/s1-sky-m-640w.avif`];
+/** Wait only for hero sky + temple plates (already preloaded in <head>). */
+const HERO_ASSETS_MOBILE = [
+  `${RT}/scenes/s1-sky-m-640w.avif`,
+  `${RT}/layers/s1-temple-540w.avif`,
+];
+const HERO_ASSETS_DESKTOP = [
+  `${RT}/scenes/s1-sky-1080w.avif`,
+  `${RT}/layers/s1-temple-820w.avif`,
+];
 
 /** M00 loader — sole intro gate; hydration-safe session resume. Skipped in editor preview. */
 export function Loader({ children }: { children: ReactNode }) {
@@ -35,7 +42,12 @@ export function Loader({ children }: { children: ReactNode }) {
       setMode("done");
       return;
     }
-    setReduce(window.matchMedia("(prefers-reduced-motion: reduce)").matches);
+    const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    setReduce(reduced);
+    if (reduced) {
+      setMode("done");
+      return;
+    }
     try {
       const params = new URLSearchParams(window.location.search);
       setGuestName(sanitizeGuestName(params.get("to") || guest?.name));
@@ -49,46 +61,68 @@ export function Loader({ children }: { children: ReactNode }) {
 
     const start = performance.now();
     let cancelled = false;
-
-    // Preload only the hero image into the document.
-    for (const href of HERO_ASSETS) {
-      const link = document.createElement("link");
-      link.rel = "preload";
-      link.as = "image";
-      link.href = href;
-      link.type = "image/avif";
-      document.head.appendChild(link);
-    }
-
-    const preload = Promise.all(
-      HERO_ASSETS.map(
-        (src) =>
-          new Promise<void>((resolve) => {
-            const img = new window.Image();
-            img.onload = () => resolve();
-            img.onerror = () => resolve();
-            img.src = src;
-          }),
+    const heroImgs = Array.from(
+      document.querySelectorAll<HTMLImageElement>(
+        '[data-cinematic-scene="approach"] img',
       ),
+    ).filter(
+      (img) =>
+        img.src.includes("s1-sky") ||
+        img.src.includes("s1-temple") ||
+        img.currentSrc?.includes("s1-sky") ||
+        img.currentSrc?.includes("s1-temple"),
     );
+
+    const assets = window.innerWidth <= 1200 ? HERO_ASSETS_MOBILE : HERO_ASSETS_DESKTOP;
+    const waitHeroImages = heroImgs.length
+      ? Promise.all(
+          heroImgs.map(
+            (img) =>
+              new Promise<void>((resolve) => {
+                if (img.complete && img.naturalWidth > 0) {
+                  resolve();
+                  return;
+                }
+                const done = () => resolve();
+                img.addEventListener("load", done, { once: true });
+                img.addEventListener("error", done, { once: true });
+              }),
+          ),
+        )
+      : Promise.all(
+          assets.map(
+            (src) =>
+              new Promise<void>((resolve) => {
+                const img = new window.Image();
+                img.onload = () => resolve();
+                img.onerror = () => resolve();
+                img.src = src;
+              }),
+          ),
+        );
+
+    const preload = Promise.race([
+      waitHeroImages,
+      new Promise<void>((resolve) => window.setTimeout(resolve, 1600)),
+    ]);
 
     const tick = () => {
       if (cancelled) return;
       const elapsed = performance.now() - start;
-      const timePct = Math.min(100, (elapsed / 1600) * 100);
-      setPct(Math.round(Math.min(99, timePct)));
-      if (elapsed < 4000) requestAnimationFrame(tick);
+      const timePct = Math.min(99, (elapsed / 900) * 100);
+      setPct(Math.round(timePct));
+      if (elapsed < 1600) requestAnimationFrame(tick);
     };
     requestAnimationFrame(tick);
 
     void preload.then(() => {
       if (cancelled) return;
-      const wait = Math.max(0, 1600 - (performance.now() - start));
+      const wait = Math.max(0, 200 - (performance.now() - start));
       window.setTimeout(() => {
         if (cancelled) return;
         setPct(100);
         setMode((m) => (m === "done" ? m : "ready"));
-      }, Math.min(wait, 2400));
+      }, wait);
     });
 
     return () => {

@@ -8,7 +8,6 @@ import { preloadRoyalTempleHero } from "@/templates/royal-temple/preload-hero";
 
 type Props = {
   params: Promise<{ templateId: string }>;
-  searchParams: Promise<{ preview?: string }>;
 };
 
 /** Local couple plate & distinct demo gallery crops (see docs/ASSET_LICENSES.md). */
@@ -54,13 +53,11 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   };
 }
 
-export default async function DemoTemplatePage({ params, searchParams }: Props) {
+export default async function DemoTemplatePage({ params }: Props) {
   const { templateId } = await params;
-  const sp = await searchParams;
   if (!TEMPLATE_IDS.includes(templateId as TemplateId)) notFound();
   const id = templateId as TemplateId;
   const isRoyal = id === "royal-temple";
-  const isPreviewIframe = sp.preview === "1";
 
   if (isRoyal) {
     preloadRoyalTempleHero();
@@ -72,11 +69,11 @@ export default async function DemoTemplatePage({ params, searchParams }: Props) 
       style={{ background: isRoyal ? "var(--kt-cream, #FFF6E5)" : undefined }}
       data-demo-template={id}
     >
-      {!isPreviewIframe && <DemoChrome templateId={id} />}
+      <DemoChrome templateId={id} />
       <WeddingSite
         data={demoDataFor(id)}
         templateId={id}
-        preview={isPreviewIframe}
+        preview={false}
         demo
         showWatermark={false}
         slug={`demo-${id}`}

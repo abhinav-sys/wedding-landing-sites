@@ -2,8 +2,8 @@
 
 import "./royal-temple.css";
 
+import dynamic from "next/dynamic";
 import { SceneStage } from "@/components/cinematic/SceneStage";
-import { AmbientRise } from "@/components/effects/AmbientRise";
 import { THEMES } from "@/lib/themes";
 import type { TemplateModule } from "@/templates/types";
 import { TEMPLATE_META_SYNC } from "@/templates/registry";
@@ -11,17 +11,44 @@ import type { TemplateRenderProps } from "@/templates/generic/GenericTemplate";
 import { registerRoyalTempleMessages } from "@/templates/royal-temple/messages";
 import { Loader } from "@/templates/royal-temple/sections/Loader";
 import { HeroChrome } from "@/templates/royal-temple/sections/HeroChrome";
-import { Seam } from "@/templates/royal-temple/sections/Seam";
-import { StorySection } from "@/templates/royal-temple/sections/StorySection";
-import { EventsSection } from "@/templates/royal-temple/sections/EventsSection";
-import { CountdownSection } from "@/templates/royal-temple/sections/CountdownSection";
-import { GallerySection } from "@/templates/royal-temple/sections/GallerySection";
-import { FamilySection } from "@/templates/royal-temple/sections/FamilySection";
-import { DressSection } from "@/templates/royal-temple/sections/DressSection";
-import { RsvpSection } from "@/templates/royal-temple/sections/RsvpSection";
-import { ShagunBlock } from "@/templates/royal-temple/sections/ShagunSection";
-import { VenueSection } from "@/templates/royal-temple/sections/VenueSection";
-import { FooterSection } from "@/templates/royal-temple/sections/FooterSection";
+
+const AmbientRise = dynamic(
+  () => import("@/components/effects/AmbientRise").then((m) => m.AmbientRise),
+  { ssr: false },
+);
+const Seam = dynamic(() =>
+  import("@/templates/royal-temple/sections/Seam").then((m) => m.Seam),
+);
+const StorySection = dynamic(() =>
+  import("@/templates/royal-temple/sections/StorySection").then((m) => m.StorySection),
+);
+const EventsSection = dynamic(() =>
+  import("@/templates/royal-temple/sections/EventsSection").then((m) => m.EventsSection),
+);
+const CountdownSection = dynamic(() =>
+  import("@/templates/royal-temple/sections/CountdownSection").then((m) => m.CountdownSection),
+);
+const GallerySection = dynamic(() =>
+  import("@/templates/royal-temple/sections/GallerySection").then((m) => m.GallerySection),
+);
+const FamilySection = dynamic(() =>
+  import("@/templates/royal-temple/sections/FamilySection").then((m) => m.FamilySection),
+);
+const DressSection = dynamic(() =>
+  import("@/templates/royal-temple/sections/DressSection").then((m) => m.DressSection),
+);
+const RsvpSection = dynamic(() =>
+  import("@/templates/royal-temple/sections/RsvpSection").then((m) => m.RsvpSection),
+);
+const ShagunBlock = dynamic(() =>
+  import("@/templates/royal-temple/sections/ShagunSection").then((m) => m.ShagunBlock),
+);
+const VenueSection = dynamic(() =>
+  import("@/templates/royal-temple/sections/VenueSection").then((m) => m.VenueSection),
+);
+const FooterSection = dynamic(() =>
+  import("@/templates/royal-temple/sections/FooterSection").then((m) => m.FooterSection),
+);
 
 export const id = "royal-temple" as const;
 export const meta = TEMPLATE_META_SYNC["royal-temple"];

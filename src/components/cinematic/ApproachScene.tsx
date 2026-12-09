@@ -1,11 +1,15 @@
 "use client";
 
 import { useEffect, useMemo, useRef, useState } from "react";
+import dynamic from "next/dynamic";
 import Image from "next/image";
-import { useReducedMotion } from "framer-motion";
-import { CelebrateParticles } from "@/components/effects/CelebrateParticles";
 import { useInvite } from "@/lib/invite";
-import type { PerfTier } from "@/lib/perf";
+import { usePrefersReducedMotion, type PerfTier } from "@/lib/perf";
+
+const CelebrateParticles = dynamic(
+  () => import("@/components/effects/CelebrateParticles").then((m) => m.CelebrateParticles),
+  { ssr: false },
+);
 import type { WeddingData } from "@/lib/schema";
 import type { SceneConfig } from "@/lib/scenes";
 import type { ThemeTokens } from "@/lib/themes";
@@ -36,7 +40,7 @@ export function ApproachScene({
 }) {
   const viewport = useViewport();
   const { t, lang } = useInvite();
-  const reduce = useReducedMotion();
+  const reduce = usePrefersReducedMotion();
   const [loadS2, setLoadS2] = useState(false);
   const [particlesAllowed, setParticlesAllowed] = useState(false);
   const loadS2Ref = useRef(false);
@@ -84,12 +88,12 @@ export function ApproachScene({
   );
 
   useEffect(() => {
-    setParticlesAllowed(
-      Boolean(
-        typeof navigator !== "undefined" &&
-          !(navigator as Navigator & { webdriver?: boolean }).webdriver,
-      ),
-    );
+    const isReal =
+      typeof navigator !== "undefined" &&
+      !(navigator as Navigator & { webdriver?: boolean }).webdriver;
+    if (!isReal) return;
+    const t = window.setTimeout(() => setParticlesAllowed(true), 1200);
+    return () => window.clearTimeout(t);
   }, []);
 
   useEffect(() => {

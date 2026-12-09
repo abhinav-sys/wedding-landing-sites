@@ -25,14 +25,23 @@ type Props = {
 };
 
 export default function WeddingSite({
-  wedding, data: dataProp, templateId: templateProp, showWatermark = false, preview = false,
+  wedding, data: dataProp, templateId: templateProp, showWatermark = false, preview: previewProp = false,
   weddingId, slug, guest = null, initialLang = "en", demo = false,
 }: Props) {
+  const [clientPreview, setClientPreview] = useState(previewProp);
+  const preview = previewProp || clientPreview;
   const [draft, setDraft] = useState<{
     data: WeddingData;
     slug?: string;
     paymentStatus?: WeddingRecord["paymentStatus"];
   } | null>(null);
+
+  useEffect(() => {
+    if (typeof window === "undefined") return;
+    if (new URLSearchParams(window.location.search).get("preview") === "1") {
+      setClientPreview(true);
+    }
+  }, []);
 
   useEffect(() => {
     if (!preview || typeof window === "undefined") return;

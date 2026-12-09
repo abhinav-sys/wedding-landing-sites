@@ -4,7 +4,7 @@ import { useCallback, useEffect, useMemo, useState } from "react";
 import Particles, { ParticlesProvider } from "@tsparticles/react";
 import { loadSlim } from "@tsparticles/slim";
 import type { Engine, ISourceOptions } from "@tsparticles/engine";
-import { useReducedMotion } from "framer-motion";
+import { usePrefersReducedMotion } from "@/lib/perf";
 import type { ThemeTokens } from "@/lib/themes";
 
 export function CelebrateParticles({
@@ -17,7 +17,7 @@ export function CelebrateParticles({
   /** Cap particle count (Approach uses 14 on high tier). */
   maxCount?: number;
 }) {
-  const reduce = useReducedMotion();
+  const reduce = usePrefersReducedMotion();
   const [hidden, setHidden] = useState(false);
 
   useEffect(() => {

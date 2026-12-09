@@ -9,6 +9,14 @@ const appRoot = path.dirname(fileURLToPath(import.meta.url));
 const nextConfig: NextConfig = {
   outputFileTracingRoot: appRoot,
   ...(process.env.KALASH_DIST_DIR ? { distDir: process.env.KALASH_DIST_DIR } : {}),
+  async headers() {
+    const immutable = [{ key: "Cache-Control", value: "public, max-age=31536000, immutable" }];
+    return [
+      { source: "/templates/:path*", headers: immutable },
+      { source: "/marketing/:path*", headers: immutable },
+      { source: "/_next/static/:path*", headers: immutable },
+    ];
+  },
 };
 
 export default nextConfig;
