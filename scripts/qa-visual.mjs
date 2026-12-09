@@ -239,7 +239,12 @@ async function checkMotifsOnDisk() {
 async function run() {
   await checkMotifsOnDisk();
 
-  const browser = await chromium.launch({ headless: true });
+  const bundledExe = chromium.executablePath();
+  const browser = await chromium.launch(
+    bundledExe && fs.existsSync(bundledExe)
+      ? { headless: true }
+      : { headless: true, channel: "chrome" },
+  );
 
   try {
     // ================= 1. MOBILE (390x844 DPR 2, 4x CPU, Fast 3G) =================
@@ -685,7 +690,8 @@ async function run() {
           await ctx.addCookies(authCookies);
           const p = await ctx.newPage();
           attachMonitors(p, r, vp.key);
-          await p.goto(`${baseUrl}${r}`, { waitUntil: "networkidle", timeout: 45000 });
+          await p.goto(`${baseUrl}${r}`, { waitUntil: "load", timeout: 45000 });
+          await p.waitForLoadState("networkidle", { timeout: 10000 }).catch(() => {});
           await p.waitForTimeout(500);
           await checkCommon(p, r, vp.key);
           await checkContrast(p, r, vp.key);

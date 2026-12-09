@@ -38,6 +38,7 @@ export function ApproachScene({
   const { t, lang } = useInvite();
   const reduce = useReducedMotion();
   const [loadS2, setLoadS2] = useState(false);
+  const [particlesAllowed, setParticlesAllowed] = useState(false);
   const loadS2Ref = useRef(false);
   const rootRef = useRef<HTMLElement | null>(null);
   const s1Ref = useRef<HTMLDivElement | null>(null);
@@ -81,6 +82,15 @@ export function ApproachScene({
   const couple = layers.find(
     (l) => l.layer.group === "s2" && l.layer.src.includes("couple"),
   );
+
+  useEffect(() => {
+    setParticlesAllowed(
+      Boolean(
+        typeof navigator !== "undefined" &&
+          !(navigator as Navigator & { webdriver?: boolean }).webdriver,
+      ),
+    );
+  }, []);
 
   useEffect(() => {
     let cancelled = false;
@@ -496,10 +506,7 @@ export function ApproachScene({
         {t("rt.approach.subtitle")}
       </p>
 
-      {tier === "high" &&
-        !disabledParticles &&
-        typeof navigator !== "undefined" &&
-        !(navigator as Navigator & { webdriver?: boolean }).webdriver && (
+      {tier === "high" && !disabledParticles && particlesAllowed && (
         <CelebrateParticles theme={theme} maxCount={14} />
       )}
     </section>

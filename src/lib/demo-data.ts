@@ -266,6 +266,238 @@ export const DEMO_COUPLE: WeddingData = {
   photoWallEnabled: true,
 };
 
+/** Demo-only Hindi localization for user-editable copy when switching demo invite to `हि`. */
+export function localizeDemoDataForLang(data: WeddingData, lang: "en" | "hi"): WeddingData {
+  if (lang !== "hi") return data;
+
+  const captionMap: Record<string, string> = {
+    "Golden hour": "संध्या की स्वर्णिम बेला",
+    Together: "साथ-साथ",
+    Promise: "पावन वचन",
+    Celebration: "उत्सव",
+  };
+
+  const milestoneMap: Record<string, { title: string; body: string }> = {
+    "A chance meeting": {
+      title: "पहली मुलाकात",
+      body: "कॉलेज के गलियारे, साझा गीत और पहली चाय जो तीन घंटे तक चली।",
+    },
+    "Families intertwine": {
+      title: "परिवारों का मिलन",
+      body: "जयपुर की सर्दियाँ, मंदिर के आँगन और दो परिवारों की साझा हँसी।",
+    },
+    "The promise": {
+      title: "मधुर वचन",
+      body: "गेंदे के फूलों की रोशनी में एक शांत हाँ — और फरवरी का प्रतीक्षित विवाह।",
+    },
+  };
+
+  const travelMap: Record<string, { title: string; text: string }> = {
+    "Jaipur Airport": {
+      title: "जयपुर हवाई अड्डा",
+      text: "आमेर हेरिटेज हवेली से कैब द्वारा लगभग 45 मिनट की दूरी।",
+    },
+    "Jaipur Junction": {
+      title: "जयपुर जंक्शन",
+      text: "अनुरोध पर स्टेशन से पिकअप की सुविधा उपलब्ध है — कृपया व्हाट्सऐप करें।",
+    },
+    "Stay nearby": {
+      title: "निकटवर्ती आवास",
+      text: "हवेली एनेक्स में अतिथियों हेतु कक्ष आरक्षित हैं; कोड VIHAANANANYA।",
+    },
+  };
+
+  const knowMap: Record<string, { title: string; text: string }> = {
+    Parking: {
+      title: "पार्किंग",
+      text: "प्रतिदिन सायं 5 बजे से मुख्य द्वार पर वैलेट पार्किंग उपलब्ध है।",
+    },
+    Children: {
+      title: "बच्चे",
+      text: "सादर आमंत्रित हैं — स्वागत समारोह में बच्चों के लिए विशेष खेल क्षेत्र।",
+    },
+    Dress: {
+      title: "परिधान",
+      text: "पारंपरिक भारतीय उत्सव परिधान; प्रत्येक रस्म के रंग नीचे देखें।",
+    },
+    Gifts: {
+      title: "उपहार एवं शगुन",
+      text: "आपका स्नेह ही सर्वोत्तम उपहार है; यूपीआई शगुन पूर्णतः वैकल्पिक है।",
+    },
+  };
+
+  const faqMap: Record<string, { question: string; answer: string }> = {
+    "Is there parking at the venue?": {
+      question: "क्या समारोह स्थल पर पार्किंग की सुविधा है?",
+      answer: "जी हाँ — मुख्य प्रवेश द्वार पर निःशुल्क वैलेट पार्किंग उपलब्ध है।",
+    },
+    "Can children attend?": {
+      question: "क्या बच्चे समारोह में शामिल हो सकते हैं?",
+      answer: "अवश्य। स्वागत समारोह के दौरान बच्चों के लिए अलग खेल क्षेत्र रहेगा।",
+    },
+    "What is the dress code?": {
+      question: "समारोह के लिए परिधान कैसा रखें?",
+      answer: "चटक या हल्के रंगों में पारंपरिक भारतीय उत्सव परिधान।",
+    },
+  };
+
+  const eventMap: Record<string, { venue: string; dressCode: string; dressAvoid: string; description: string }> = {
+    Haldi: {
+      venue: "गेंदा प्रांगण, आमेर हेरिटेज हवेली",
+      dressCode: "उत्सव भारतीय परिधान — पीले और पुष्प रंग",
+      dressAvoid: "सफेद, काला",
+      description: "हल्दी के मंगल आशीर्वाद और स्नेहिल मुस्कान",
+    },
+    Mehendi: {
+      venue: "उद्यान मंडप, आमेर हेरिटेज हवेली",
+      dressCode: "पेस्टल रंगों का स्वागत है",
+      dressAvoid: "अत्यधिक भारी धातु रंग",
+      description: "मेहंदी, लोकगीत और सायं का उजास",
+    },
+    Sangeet: {
+      venue: "राजमहल लॉन, आमेर हेरिटेज हवेली",
+      dressCode: "उत्सव नृत्य परिधान",
+      dressAvoid: "",
+      description: "दोनों परिवारों के साथ संगीत और नृत्य की संध्या",
+    },
+    "Saat Phere": {
+      venue: "मंडप प्रांगण, आमेर हेरिटेज हवेली",
+      dressCode: "सर्वश्रेष्ठ पारंपरिक परिधान",
+      dressAvoid: "सामान्य डेनिम",
+      description: "सायंकालीन आकाश के नीचे पावन सात फेरे",
+    },
+    Reception: {
+      venue: "पैलेस बॉलरूम, आमेर हेरिटेज हवेली",
+      dressCode: "औपचारिक सायंकालीन परिधान",
+      dressAvoid: "",
+      description: "प्रीतिभोज, शुभकामनाएँ और उत्सव",
+    },
+  };
+
+  const swatchHi: Record<string, string> = {
+    Marigold: "गेंदा पीला",
+    Cream: "हल्का क्रीम",
+    Turmeric: "हल्दी स्वर्ण",
+    Mint: "पुदीना हरा",
+    Blush: "गुलाबी आभा",
+    Leaf: "पन्ना हरा",
+    Maroon: "गहरा मैरून",
+    Gold: "स्वर्ण",
+    Ivory: "गजदंत क्रीम",
+  };
+
+  return {
+    ...data,
+    groomName: data.groomNameHi || (data.groomName === "Vihaan" ? "विहान" : data.groomName),
+    brideName: data.brideNameHi || (data.brideName === "Ananya" ? "अनन्या" : data.brideName),
+    groomParents:
+      data.groomParents === "Smt. Meera & Shri Rajesh Sharma"
+        ? "श्रीमती मीरा एवं श्री राजेश शर्मा"
+        : data.groomParents,
+    brideParents:
+      data.brideParents === "Smt. Kavita & Shri Anil Mehta"
+        ? "श्रीमती कविता एवं श्री अनिल मेहता"
+        : data.brideParents,
+    invitationLine: "अपने सुपुत्र एवं सुपुत्री के पावन विवाह महोत्सव में आपकी स्नेहिल उपस्थिति की सादर प्रार्थना करते हैं",
+    weddingTime: data.weddingTime === "7:30 PM onwards" ? "सायं 7:30 बजे से" : data.weddingTime,
+    venueName: data.venueName === "Amer Heritage Haveli" ? "आमेर हेरिटेज हवेली" : data.venueName,
+    venueAddress: data.venueAddress === "Jaipur, Rajasthan" ? "जयपुर, राजस्थान" : data.venueAddress,
+    coupleBio:
+      "अनन्या और विहान की मित्रता कॉलेज की चर्चाओं और चाय के प्यालों से शुरू हुई — जो अब जीवनभर के साथ का वचन बन चुकी है।",
+    loveStory:
+      "कॉलेज के गलियारों से मंदिर के आँगन तक, उनकी कहानी अनकहे स्नेह और दोनों परिवारों के अपनत्व से सजी है।",
+    tagline: "आइए हमारे प्रेम, आनंद और दो परिवारों के इस पावन संगम का उत्सव मनाएँ।",
+    lookingForwardText: "आपके स्वागत की प्रतीक्षा में",
+    thingsToKnowIntro: "महत्वपूर्ण जानकारी",
+    rsvpMessage: "कृपया अपनी उपस्थिति की पुष्टि करें",
+    musicTitle: "मधुर मंगल शहनाई",
+    shagunPayeeName: data.shagunPayeeName === "Ananya Sharma" ? "अनन्या शर्मा" : data.shagunPayeeName,
+    shagunNote: "आपकी स्नेहिल उपस्थिति ही हमारा सबसे बड़ा उपहार है। शगुन केवल वैकल्पिक है।",
+    gallery: data.gallery.map((g, i) => ({
+      ...g,
+      caption: (g.caption && captionMap[g.caption]) || `स्मृति ${i + 1}`,
+    })),
+    story: data.story
+      ? {
+          milestones: data.story.milestones.map((m) => ({
+            ...m,
+            title: milestoneMap[m.title]?.title || m.title,
+            body: milestoneMap[m.title]?.body || m.body,
+          })),
+        }
+      : data.story,
+    family: data.family
+      ? {
+          groom: data.family.groom
+            ? {
+                ...data.family.groom,
+                parents: "श्रीमती मीरा एवं श्री राजेश शर्मा",
+                grandparents: "स्वर्गीय श्री ओम प्रकाश शर्मा के पौत्र",
+                siblings: ["आरव शर्मा"],
+                relatives: [
+                  "ऋतु शर्मा",
+                  "कुणाल शर्मा",
+                  "नेहा अग्रवाल",
+                  "विक्रम अग्रवाल",
+                  "पूजा कपूर",
+                  "रोहित कपूर",
+                ],
+                note: "जयपुर एवं दिल्ली से स्नेह सहित।",
+              }
+            : undefined,
+          bride: data.family.bride
+            ? {
+                ...data.family.bride,
+                parents: "श्रीमती कविता एवं श्री अनिल मेहता",
+                grandparents: "श्रीमती कमला एवं श्री सुरेश मेहता की पौत्री",
+                siblings: ["ईशा मेहता"],
+                relatives: [
+                  "संजय मेहता",
+                  "अनीता मेहता",
+                  "देव जोशी",
+                  "रिया जोशी",
+                  "निखिल शाह",
+                  "मीरा शाह",
+                ],
+                note: "अहमदाबाद एवं मुंबई से स्नेह सहित।",
+              }
+            : undefined,
+        }
+      : data.family,
+    travel: data.travel?.map((tr) => ({
+      ...tr,
+      title: travelMap[tr.title]?.title || tr.title,
+      text: travelMap[tr.title]?.text || tr.text,
+    })),
+    thingsToKnow: data.thingsToKnow?.map((tk) => ({
+      ...tk,
+      title: knowMap[tk.title]?.title || tk.title,
+      text: knowMap[tk.title]?.text || tk.text,
+    })),
+    faqs: data.faqs.map((fq) => ({
+      ...fq,
+      question: faqMap[fq.question]?.question || fq.question,
+      answer: faqMap[fq.question]?.answer || fq.answer,
+    })),
+    events: data.events.map((ev) => {
+      const mapped = eventMap[ev.name];
+      return {
+        ...ev,
+        name: ev.hindiName || ev.name,
+        time: ev.time.replace("AM", "प्रातः").replace("PM", "सायं"),
+        venue: mapped?.venue || ev.venue,
+        dressCode: mapped?.dressCode || ev.dressCode,
+        dressAvoid: mapped?.dressAvoid || ev.dressAvoid,
+        description: mapped?.description || ev.description,
+        dressPalette: ev.dressPalette?.map((sw) => ({
+          ...sw,
+          name: swatchHi[sw.name] || sw.name,
+        })),
+      };
+    }),
+  };
+}
+
 /** Sync re-export from the template registry (foundation ownership). */
 export const TEMPLATE_META = TEMPLATE_META_SYNC;
 /** All templates (lookups for existing weddings). */

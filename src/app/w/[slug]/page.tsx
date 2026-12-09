@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { notFound, redirect } from "next/navigation";
 import WeddingSite from "@/components/wedding/WeddingSite";
+import { preloadRoyalTempleHero } from "@/templates/royal-temple/preload-hero";
 import type { Guest } from "@/lib/invite";
 import { sanitizeGuestName } from "@/lib/invite/guest";
 import { buildInviteMetadata } from "@/lib/seo/invite-metadata";
@@ -83,44 +84,12 @@ export default async function PublishedWeddingPage({ params, searchParams }: Pro
   const showWatermark = wedding.paymentStatus !== "paid" || wedding.refunded;
   const preview = sp.preview === "1";
 
+  if (wedding.templateId === "royal-temple") {
+    preloadRoyalTempleHero();
+  }
+
   return (
     <>
-      {wedding.templateId === "royal-temple" && (
-        <>
-          <link
-            rel="preload"
-            as="image"
-            href="/templates/royal-temple/scenes/s1-sky-m-640w.avif"
-            imageSrcSet="/templates/royal-temple/scenes/s1-sky-m-640w.avif 640w"
-            imageSizes="390px"
-            media="(max-width: 1200px)"
-          />
-          <link
-            rel="preload"
-            as="image"
-            href="/templates/royal-temple/layers/s1-temple-540w.avif"
-            imageSrcSet="/templates/royal-temple/layers/s1-temple-540w.avif 540w"
-            imageSizes="400px"
-            media="(max-width: 1200px)"
-          />
-          <link
-            rel="preload"
-            as="image"
-            href="/templates/royal-temple/scenes/s1-sky-2560w.avif"
-            imageSrcSet="/templates/royal-temple/scenes/s1-sky-1080w.avif 1080w, /templates/royal-temple/scenes/s1-sky-2560w.avif 2560w"
-            imageSizes="100vw"
-            media="(min-width: 1201px)"
-          />
-          <link
-            rel="preload"
-            as="image"
-            href="/templates/royal-temple/layers/s1-temple-1100w.avif"
-            imageSrcSet="/templates/royal-temple/layers/s1-temple-820w.avif 820w, /templates/royal-temple/layers/s1-temple-1100w.avif 1100w"
-            imageSizes="42vw"
-            media="(min-width: 1201px)"
-          />
-        </>
-      )}
       <WeddingSite
         wedding={{
           id: wedding.id,

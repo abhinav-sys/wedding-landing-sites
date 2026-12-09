@@ -4,6 +4,7 @@ import { DemoChrome } from "@/components/demo/DemoChrome";
 import WeddingSite from "@/components/wedding/WeddingSite";
 import { DEMO_COUPLE, TEMPLATE_META } from "@/lib/demo-data";
 import { TEMPLATE_IDS, type TemplateId, type WeddingData } from "@/lib/schema";
+import { preloadRoyalTempleHero } from "@/templates/royal-temple/preload-hero";
 
 type Props = {
   params: Promise<{ templateId: string }>;
@@ -61,48 +62,16 @@ export default async function DemoTemplatePage({ params, searchParams }: Props) 
   const isRoyal = id === "royal-temple";
   const isPreviewIframe = sp.preview === "1";
 
+  if (isRoyal) {
+    preloadRoyalTempleHero();
+  }
+
   return (
     <div
       className="min-h-screen"
       style={{ background: isRoyal ? "var(--kt-cream, #FFF6E5)" : undefined }}
       data-demo-template={id}
     >
-      {isRoyal && (
-        <>
-          <link
-            rel="preload"
-            as="image"
-            href="/templates/royal-temple/scenes/s1-sky-m-640w.avif"
-            imageSrcSet="/templates/royal-temple/scenes/s1-sky-m-640w.avif 640w"
-            imageSizes="390px"
-            media="(max-width: 1200px)"
-          />
-          <link
-            rel="preload"
-            as="image"
-            href="/templates/royal-temple/layers/s1-temple-540w.avif"
-            imageSrcSet="/templates/royal-temple/layers/s1-temple-540w.avif 540w"
-            imageSizes="400px"
-            media="(max-width: 1200px)"
-          />
-          <link
-            rel="preload"
-            as="image"
-            href="/templates/royal-temple/scenes/s1-sky-2560w.avif"
-            imageSrcSet="/templates/royal-temple/scenes/s1-sky-1080w.avif 1080w, /templates/royal-temple/scenes/s1-sky-2560w.avif 2560w"
-            imageSizes="100vw"
-            media="(min-width: 1201px)"
-          />
-          <link
-            rel="preload"
-            as="image"
-            href="/templates/royal-temple/layers/s1-temple-1100w.avif"
-            imageSrcSet="/templates/royal-temple/layers/s1-temple-820w.avif 820w, /templates/royal-temple/layers/s1-temple-1100w.avif 1100w"
-            imageSizes="42vw"
-            media="(min-width: 1201px)"
-          />
-        </>
-      )}
       {!isPreviewIframe && <DemoChrome templateId={id} />}
       <WeddingSite
         data={demoDataFor(id)}

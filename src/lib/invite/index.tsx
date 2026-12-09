@@ -12,6 +12,7 @@ import {
   type ReactNode,
 } from "react";
 import { buildIcsAll, calendarLinks } from "@/lib/calendar";
+import { localizeDemoDataForLang } from "@/lib/demo-data";
 import { guestMaxParty } from "@/lib/invite/guest";
 import { respectDoNotTrack } from "@/lib/invite/track-utils";
 import { createT, type Lang } from "@/lib/i18n";
@@ -159,9 +160,17 @@ export function InviteProvider({
 
   const t = useMemo(() => createT(lang, value.templateId), [lang, value.templateId]);
 
+  const effectiveWedding = useMemo(() => {
+    if (!value.demo || lang !== "hi") return value.wedding;
+    return {
+      ...value.wedding,
+      data: localizeDemoDataForLang(value.wedding.data, lang),
+    };
+  }, [value.demo, value.wedding, lang]);
+
   const ctx = useMemo<InviteContextValue>(
     () => ({
-      wedding: value.wedding,
+      wedding: effectiveWedding,
       templateId: value.templateId,
       slug: value.slug,
       preview: value.preview,
@@ -171,7 +180,7 @@ export function InviteProvider({
       setLang,
       t,
     }),
-    [value, lang, setLang, t],
+    [effectiveWedding, value.templateId, value.slug, value.preview, value.demo, value.guest, lang, setLang, t],
   );
 
   const music = useMusicController(ctx);

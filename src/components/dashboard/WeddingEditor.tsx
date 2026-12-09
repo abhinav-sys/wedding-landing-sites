@@ -1,7 +1,7 @@
 "use client";
 
 import Image from "next/image";
-import { useCallback, useEffect, useMemo, useState, useTransition } from "react";
+import { useCallback, useEffect, useMemo, useRef, useState, useTransition } from "react";
 import browserImageCompression from "browser-image-compression";
 import {
   Check,
@@ -93,6 +93,7 @@ export function WeddingEditor({
   const [message, setMessage] = useState("");
   const [showPreview, setShowPreview] = useState(false);
   const [siteHost, setSiteHost] = useState("kalash.kalash-weddings.workers.dev");
+  const didMountRef = useRef(false);
   const [, startTransition] = useTransition();
 
   useEffect(() => {
@@ -123,6 +124,10 @@ export function WeddingEditor({
   );
 
   useEffect(() => {
+    if (!didMountRef.current) {
+      didMountRef.current = true;
+      return;
+    }
     const t = setTimeout(() => {
       startTransition(() => {
         void patch({ data, templateId, slug });
