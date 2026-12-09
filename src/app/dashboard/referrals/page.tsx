@@ -20,7 +20,7 @@ export default async function ReferralsPage() {
     <div className="space-y-6">
       <Link
         href="/dashboard"
-        className="inline-flex items-center gap-1.5 text-sm font-medium text-[var(--p-muted)] transition hover:text-[var(--p-ink)]"
+        className="inline-flex min-h-[44px] items-center gap-1.5 text-sm font-medium text-[var(--p-muted)] transition hover:text-[var(--p-ink)]"
       >
         <ArrowLeft className="h-4 w-4" aria-hidden />
         Back to overview

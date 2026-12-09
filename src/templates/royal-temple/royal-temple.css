@@ -10,6 +10,11 @@
   padding-bottom: calc(96px + env(safe-area-inset-bottom));
 }
 
+[data-template="royal-temple"] [data-section] {
+  content-visibility: auto;
+  contain-intrinsic-size: auto 640px;
+}
+
 [data-template="royal-temple"] :is(h1, h2, h3, h4, .rt-h2, .rt-title, .rt-name, .rt-person-name) {
   text-wrap: balance;
 }

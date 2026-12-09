@@ -99,8 +99,7 @@ export function ApproachScene({
   useEffect(() => {
     let cancelled = false;
 
-    (async () => {
-      // Defer GSAP until after first paint so hero art paints first.
+    const arm = async () => {
       await new Promise<void>((resolve) => {
         requestAnimationFrame(() => requestAnimationFrame(() => resolve()));
       });
@@ -192,32 +191,62 @@ export function ApproachScene({
           if (coupleRef.current) coupleRef.current.style.willChange = "";
         },
       });
-    })();
+    };
+
+    const hasEnvelope = Boolean(document.querySelector('[data-envelope-overlay="1"]'));
+    let onUnlock: (() => void) | null = null;
+    if (hasEnvelope) {
+      onUnlock = () => {
+        window.removeEventListener("kalash:envelope-opening", onUnlock!);
+        window.removeEventListener("kalash:envelope-done", onUnlock!);
+        void arm();
+      };
+      window.addEventListener("kalash:envelope-opening", onUnlock, { once: true });
+      window.addEventListener("kalash:envelope-done", onUnlock, { once: true });
+    } else {
+      void arm();
+    }
 
     return () => {
       cancelled = true;
+      if (onUnlock) {
+        window.removeEventListener("kalash:envelope-opening", onUnlock);
+        window.removeEventListener("kalash:envelope-done", onUnlock);
+      }
       triggerRef.current?.kill?.();
       triggerRef.current = null;
     };
   }, [scene.durationVh, layers]);
 
-  // Couple bob loop (±1.5px, 1.1s) — high tier only.
+  // Couple bob loop (±1.5px, 1.1s) — starts only once envelope opens (saves initial main-thread idle).
   useEffect(() => {
     if (tier === "low" || reduce) return;
-    const start = performance.now();
-    const tick = (now: number) => {
-      const el = coupleRef.current;
-      if (el) {
-        const walkY = Number(el.dataset.walkY ?? "6");
-        const walkScale = Number(el.dataset.walkScale ?? "1");
-        const t = ((now - start) % 1100) / 1100;
-        const bob = Math.sin(t * Math.PI * 2) * 1.5;
-        el.style.transform = `translate3d(-50%, calc(${walkY}% + ${bob}px), 0) scale(${walkScale})`;
-      }
+    const startLoop = () => {
+      const start = performance.now();
+      const tick = (now: number) => {
+        const el = coupleRef.current;
+        if (el) {
+          const walkY = Number(el.dataset.walkY ?? "6");
+          const walkScale = Number(el.dataset.walkScale ?? "1");
+          const t = ((now - start) % 1100) / 1100;
+          const bob = Math.sin(t * Math.PI * 2) * 1.5;
+          el.style.transform = `translate3d(-50%, calc(${walkY}% + ${bob}px), 0) scale(${walkScale})`;
+        }
+        bobRaf.current = requestAnimationFrame(tick);
+      };
       bobRaf.current = requestAnimationFrame(tick);
     };
-    bobRaf.current = requestAnimationFrame(tick);
+
+    const hasEnvelope = Boolean(document.querySelector('[data-envelope-overlay="1"]'));
+    let onUnlock: (() => void) | null = null;
+    if (hasEnvelope) {
+      onUnlock = () => startLoop();
+      window.addEventListener("kalash:envelope-done", onUnlock, { once: true });
+    } else {
+      startLoop();
+    }
     return () => {
+      if (onUnlock) window.removeEventListener("kalash:envelope-done", onUnlock);
       if (bobRaf.current) cancelAnimationFrame(bobRaf.current);
       bobRaf.current = null;
     };

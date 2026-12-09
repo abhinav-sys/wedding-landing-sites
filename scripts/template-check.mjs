@@ -93,6 +93,9 @@ async function run() {
     };
 
     checkAsset(cfg.opening.assets.paperTexture, 60 * 1024, "opening paper texture");
+    if (cfg.opening.assets.mandalaOverlay) {
+      checkAsset(cfg.opening.assets.mandalaOverlay, 60 * 1024, "opening mandala overlay");
+    }
     checkAsset(cfg.opening.assets.ganeshSvg, 60 * 1024, "opening ganesh SVG");
     checkAsset(cfg.audio.music, 300 * 1024, "background music loop");
     checkAsset(cfg.audio.ambienceBirds, 120 * 1024, "birds ambience");

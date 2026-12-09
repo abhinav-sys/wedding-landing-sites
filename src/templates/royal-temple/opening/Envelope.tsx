@@ -141,9 +141,13 @@ export function Envelope({
     }
 
     scheduleEnvelopeCuePreload(openCue);
+    const idleWarm = window.setTimeout(() => {
+      void import("gsap").catch(() => undefined);
+    }, 900);
     const hintTimer = window.setTimeout(() => setHintVisible(true), 600);
 
     return () => {
+      window.clearTimeout(idleWarm);
       window.clearTimeout(hintTimer);
     };
   }, [guest?.name, openCue, preview]);
@@ -199,6 +203,7 @@ export function Envelope({
       if (startedRef.current || mode === "done") return;
       startedRef.current = true;
       setMode("opening");
+      window.dispatchEvent(new Event("kalash:envelope-opening"));
 
       const muted = Boolean(reduceMotion || opts?.isSkip || opts?.autoSilent);
       if (!opts?.autoSilent) {
@@ -396,9 +401,6 @@ export function Envelope({
     : isHi
       ? "स्नेहमयी आमंत्रण"
       : "With warmth & blessings";
-  const a11yOpenLabel = isHi
-    ? `${groom} और ${bride} का विवाह निमंत्रण खोलें`
-    : `Open wedding invitation for ${coupleTitle}`;
 
   return (
     <div className="relative">
@@ -408,14 +410,20 @@ export function Envelope({
           role="dialog"
           aria-modal="true"
           aria-labelledby={titleId}
+          data-envelope-overlay="1"
           className="kl-env-stage"
         >
-          {/* Layer 1: Backdrop mandala + dust motes */}
-          <div
-            aria-hidden
-            className="kl-env-backdrop-veil"
-            style={{ backgroundImage: `url('/templates/royal-temple/layers/s3-mandala-800w.webp')` }}
-          />
+          {/* Layer 1: Backdrop geometric mandala SVG + dust motes */}
+          <div aria-hidden className="kl-env-backdrop-veil flex items-center justify-center">
+            <svg viewBox="0 0 400 400" className="h-[min(92vw,720px)] w-[min(92vw,720px)]" fill="none">
+              <circle cx="200" cy="200" r="180" stroke="#F2C45A" strokeWidth="1" strokeDasharray="4 6" />
+              <circle cx="200" cy="200" r="136" stroke="#F2C45A" strokeWidth="1.2" />
+              <circle cx="200" cy="200" r="92" stroke="#F2C45A" strokeWidth="1" strokeDasharray="2 5" />
+              <circle cx="200" cy="200" r="48" stroke="#F2C45A" strokeWidth="1.2" />
+              <polygon points="200,18 232,140 382,200 232,260 200,382 168,260 18,200 168,140" stroke="#F2C45A" strokeWidth="1" />
+              <polygon points="71,71 200,152 329,71 248,200 329,329 200,248 71,329 152,200" stroke="#F2C45A" strokeWidth="1" />
+            </svg>
+          </div>
           {!reduceMotion &&
             DUST_MOTES.map((m, idx) => (
               <span
@@ -460,7 +468,7 @@ export function Envelope({
             <button
               type="button"
               onClick={handleCardTap}
-              aria-label={a11yOpenLabel}
+              aria-labelledby={titleId}
               className="kl-env-hit"
               data-testid="envelope-open-btn"
             >
@@ -476,7 +484,7 @@ export function Envelope({
                     width={640}
                     height={960}
                     fetchPriority="high"
-                    className="h-full w-full object-cover opacity-65 mix-blend-multiply"
+                    className="h-full w-full object-cover opacity-35"
                   />
                 </picture>
                 <div className="kl-env-liner" aria-hidden>
@@ -565,7 +573,7 @@ export function Envelope({
                     aria-hidden
                     width={640}
                     height={560}
-                    className="h-full w-full object-cover opacity-55 mix-blend-multiply"
+                    className="h-full w-full object-cover opacity-30"
                   />
                 </picture>
                 <div className="kl-env-pocket-folds" aria-hidden />
@@ -637,7 +645,7 @@ export function Envelope({
                       alt=""
                       width={640}
                       height={480}
-                      className="h-full w-full object-cover opacity-55 mix-blend-multiply"
+                      className="h-full w-full object-cover opacity-30"
                     />
                   </picture>
                   <div className="relative z-10 flex h-full flex-col items-center justify-center pb-[12cqw]">

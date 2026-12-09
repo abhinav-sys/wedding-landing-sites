@@ -331,7 +331,7 @@ function PaidHome({
               <p className="mt-1 text-sm text-[var(--p-muted)]">{refStats.phaseDescription}</p>
               <Link
                 href="/dashboard/referrals"
-                className="mt-3 inline-flex items-center text-sm font-medium text-[var(--p-accent)] hover:underline"
+                className="mt-2 inline-flex min-h-[44px] items-center text-sm font-medium text-[var(--p-accent)] hover:underline"
               >
                 Open referral dashboard →
               </Link>

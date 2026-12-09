@@ -1,11 +1,16 @@
 "use client";
 
+import dynamic from "next/dynamic";
 import Image from "next/image";
 import { useState } from "react";
 import { useInvite, useRsvp } from "@/lib/invite";
-import { CelebrateParticles } from "@/components/effects/CelebrateParticles";
 import { THEMES } from "@/lib/themes";
 import { formatWeddingDate } from "@/lib/utils";
+
+const CelebrateParticles = dynamic(
+  () => import("@/components/effects/CelebrateParticles").then((m) => m.CelebrateParticles),
+  { ssr: false },
+);
 
 /** Compact RSVP: event chips + one guest count + one meal — never a block per event. */
 export function RsvpSection() {
@@ -101,7 +106,7 @@ export function RsvpSection() {
               </p>
               <button
                 type="button"
-                className="mt-4 text-sm text-[var(--kt-maroon)] underline"
+                className="mt-4 inline-flex min-h-[44px] items-center justify-center px-3 text-sm text-[var(--kt-maroon)] underline"
                 onClick={() => window.location.reload()}
               >
                 {t("rt.rsvp.edit")}

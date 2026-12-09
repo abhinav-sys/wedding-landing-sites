@@ -1,4 +1,4 @@
-import { parseTemplateConfig, type TemplateConfig } from "@/templates/engine/schema";
+import type { TemplateConfig } from "@/templates/engine/schema";
 
 const EN_MESSAGES: Record<string, string> = {
   "rt.loader.guestHi": "{guest} जी, आपको सादर आमंत्रण",
@@ -221,7 +221,7 @@ const HI_MESSAGES: Record<string, string> = {
   "rt.seconds": "सेकंड",
 };
 
-export const royalTempleConfig: TemplateConfig = parseTemplateConfig({
+export const royalTempleConfig: TemplateConfig = {
   meta: {
     id: "royal-temple",
     name: "Royal Temple",
@@ -275,7 +275,6 @@ export const royalTempleConfig: TemplateConfig = parseTemplateConfig({
     kind: "envelope",
     assets: {
       paperTexture: "/templates/royal-temple/ui/envelope-paper.avif",
-      mandalaOverlay: "/templates/royal-temple/layers/s3-mandala-800w.webp",
       ganeshSvg: "/templates/royal-temple/layers/s3-ganesh-lineart.svg",
     },
     timelineOverrides: {
@@ -394,4 +393,4 @@ export const royalTempleConfig: TemplateConfig = parseTemplateConfig({
     en: EN_MESSAGES,
     hi: HI_MESSAGES,
   },
-});
+};

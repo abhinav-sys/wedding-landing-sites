@@ -119,7 +119,7 @@ export function DashboardShell({
       <div className="flex min-w-0 flex-1 flex-col">
         {/* Mobile Top Bar */}
         <header className="sticky top-0 z-30 flex h-14 items-center justify-between border-b border-[var(--p-border)] bg-[var(--p-surface)]/95 px-4 backdrop-blur-md lg:hidden">
-          <Link href="/dashboard" className="flex items-center gap-2">
+          <Link href="/dashboard" className="flex min-h-[44px] items-center gap-2">
             <span
               className="inline-flex h-7 w-7 items-center justify-center rounded-[8px] bg-[var(--p-accent)] text-xs font-semibold text-white"
               aria-hidden
@@ -129,10 +129,10 @@ export function DashboardShell({
             <span className="font-serif text-lg font-semibold text-[var(--p-ink)]">Kalash</span>
           </Link>
           <form action="/api/auth/logout" method="post">
-            <button
-              type="submit"
-              className="inline-flex items-center gap-1.5 rounded-[var(--p-r-sm)] border border-[var(--p-border-strong)] px-3 py-1.5 text-xs font-medium text-[var(--p-ink)]"
-            >
+              <button
+                type="submit"
+                className="inline-flex min-h-[44px] items-center gap-1.5 rounded-[var(--p-r-sm)] border border-[var(--p-border-strong)] px-3 py-1.5 text-xs font-medium text-[var(--p-ink)]"
+              >
               Sign out
             </button>
           </form>

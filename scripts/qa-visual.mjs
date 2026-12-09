@@ -129,7 +129,8 @@ async function phoneFlatRatio(pngBuf, rect) {
 }
 
 async function checkCommon(page, route, viewport) {
-  const info = await page.evaluate(() => {
+  const isNarrow = viewport.startsWith("360") || viewport.startsWith("390");
+  const info = await page.evaluate((narrow) => {
     const overflow = document.documentElement.scrollWidth > window.innerWidth + 1;
     const imgs = Array.from(document.querySelectorAll("img"));
     const brokenImgs = imgs
@@ -142,8 +143,41 @@ async function checkCommon(page, route, viewport) {
     const badWa = Array.from(document.querySelectorAll('a[href*="wa.me"]'))
       .map((a) => a.getAttribute("href") || "")
       .filter((href) => !/^https:\/\/wa\.me\/(\d{10,15})?\?text=/.test(href));
-    return { overflow, brokenImgs, badWa, scrollWidth: document.documentElement.scrollWidth, innerWidth: window.innerWidth };
-  });
+    // Single-line pill buttons should not wrap awkwardly
+    const wrappedBtns = [];
+    for (const el of document.querySelectorAll("a.rt-pill-primary, a.rt-pill-secondary, a.rt-pill-gold, button.rt-pill-primary, button.rt-pill-secondary")) {
+      const r = el.getBoundingClientRect();
+      if (r.width < 20 || r.height < 20) continue;
+      const st = getComputedStyle(el);
+      const fs = parseFloat(st.fontSize) || 14;
+      if (r.height > fs * 3.8 && (el.textContent || "").trim().length > 0) {
+        wrappedBtns.push((el.textContent || "").trim().slice(0, 30));
+      }
+    }
+    const smallTargets = [];
+    if (narrow) {
+      for (const el of document.querySelectorAll("button, a[href]")) {
+        const r = el.getBoundingClientRect();
+        if (r.width === 0 || r.height === 0) continue;
+        const st = getComputedStyle(el);
+        if (st.visibility === "hidden" || st.display === "none") continue;
+        // Skip prose inline anchor links inside paragraphs/footers
+        if (el.tagName === "A" && el.closest("p, li, nav + div")) continue;
+        if (r.height < 30 && !el.closest('[data-section="gallery"]')) {
+          smallTargets.push(`${el.tagName}:${(el.textContent || "").trim().slice(0, 18)}(${Math.round(r.width)}x${Math.round(r.height)})`);
+        }
+      }
+    }
+    return {
+      overflow,
+      brokenImgs,
+      badWa,
+      wrappedBtns,
+      smallTargets: smallTargets.slice(0, 5),
+      scrollWidth: document.documentElement.scrollWidth,
+      innerWidth: window.innerWidth,
+    };
+  }, isNarrow);
 
   if (info.overflow) {
     addDefect("OVR", route, viewport, "no-horizontal-overflow", `scrollWidth ${info.scrollWidth} > ${info.innerWidth}`);
@@ -153,6 +187,12 @@ async function checkCommon(page, route, viewport) {
   }
   if (info.badWa.length > 0) {
     addDefect("D07", route, viewport, "valid-whatsapp-href", `Invalid wa.me href: ${info.badWa.join(", ")}`);
+  }
+  if (info.wrappedBtns.length > 0) {
+    addDefect("D14", route, viewport, "wrapped-button-text", `Wrapped buttons: ${info.wrappedBtns.join(", ")}`);
+  }
+  if (info.smallTargets.length > 0) {
+    addDefect("P1_HITBOX", route, viewport, "min-touch-target", `Small targets: ${info.smallTargets.join(", ")}`);
   }
 }
 
@@ -289,6 +329,13 @@ async function run() {
     };
 
     // --- Mobile /demo/royal-temple full journey ---
+    const preTapAudio = [];
+    let tapped = false;
+    mPage.on("request", (req) => {
+      if (!tapped && req.url().includes("/audio/")) {
+        preTapAudio.push(req.url());
+      }
+    });
     attachMonitors(mPage, "/demo/royal-temple", "390x844");
     await mPage.addInitScript(() => {
       window.__kalashLcp = 0;
@@ -302,7 +349,7 @@ async function run() {
     const navStart = Date.now();
     await mPage.goto(`${baseUrl}/demo/royal-temple`, { waitUntil: "domcontentloaded", timeout: 60000 });
 
-    // D08 & D01: Loader visible at t=0 + hero SSR names present
+    // D08 & D01: Envelope visible at t=0 + hero SSR names present
     const t0Check = await mPage.evaluate(() => {
       const dialog = document.querySelector('[role="dialog"]');
       const hero = document.querySelector('[data-cinematic-scene="approach"]');
@@ -310,7 +357,7 @@ async function run() {
       const preloads = document.querySelectorAll('link[rel="preload"][as="image"]').length;
       return { loaderVisible: Boolean(dialog), hasNames, preloads };
     });
-    if (!t0Check.loaderVisible) addDefect("D08", "/demo/royal-temple", "390x844", "loader-at-t0", "Loader dialog not visible at t=0");
+    if (!t0Check.loaderVisible) addDefect("D08", "/demo/royal-temple", "390x844", "loader-at-t0", "Envelope dialog not visible at t=0");
     if (!t0Check.hasNames) addDefect("D01", "/demo/royal-temple", "390x844", "ssr-hero-names", "Hero couple names missing in initial SSR DOM");
     if (t0Check.preloads < 2) addDefect("D01", "/demo/royal-temple", "390x844", "hero-preloads", `Expected preload links, found ${t0Check.preloads}`);
 
@@ -325,6 +372,12 @@ async function run() {
     await shotAt(6000, "demo m t=6s");
 
     await mPage.waitForLoadState("networkidle", { timeout: 60000 }).catch(() => {});
+
+    // Verify no loop audio requested before tap (only envelope-open.mp3 allowed)
+    const nonEnvelopeAudio = preTapAudio.filter((u) => !u.includes("envelope-open.mp3"));
+    if (nonEnvelopeAudio.length > 0) {
+      addDefect("D08", "/demo/royal-temple", "390x844", "no-pre-tap-loop-audio", `Fetched pre-tap audio: ${nonEnvelopeAudio.join(", ")}`);
+    }
 
     // Measure first styled & LCP & mobile hero weight
     const heroStats = await mPage.evaluate(() => {
@@ -350,11 +403,12 @@ async function run() {
       addDefect("D20", "/demo/royal-temple", "390x844", "mobile-hero-weight", `Hero image weight ${(heroStats.resBytes / 1024).toFixed(1)} KB > 700 KB`);
     }
 
-    // D08: Real user CTA tap -> music starts playing & button label is Pause music
-    const cta = mPage.getByRole("button", { name: /blessing|आशीर्वाद/i });
+    // D08: Real user envelope tap -> plays opening sequence & music starts playing
+    const cta = mPage.getByTestId("envelope-open-btn");
     await cta.waitFor({ state: "visible", timeout: 15000 });
+    tapped = true;
     await cta.click();
-    await mPage.waitForTimeout(1200);
+    await mPage.waitForTimeout(3200);
 
     const musicState = await mPage.evaluate(() => {
       const audio = document.querySelector("audio");
@@ -480,10 +534,14 @@ async function run() {
       addDefect("D06", "/demo/royal-temple", "390x844", "demo-rsvp-submit", `apiReqs=${rsvpApiRequests}, hasThanks=${rsvpResult.hasThanks}, notFound=${rsvpResult.hasNotFound}`);
     }
 
-    // D18: Switch to Hindi using top-bar हि pill and measure Devanagari line %
+    // D18: Switch to Hindi using top-bar हि pill and measure Devanagari line % + <html lang="hi">
     const hiBtn = mPage.locator("header button", { hasText: "हि" });
     await hiBtn.click();
     await mPage.waitForTimeout(350);
+    const htmlLang = await mPage.evaluate(() => document.documentElement.lang);
+    if (htmlLang !== "hi") {
+      addDefect("D18", "/demo/royal-temple", "390x844", "html-lang-sync", `Expected <html lang="hi">, got "${htmlLang}"`);
+    }
     const hindiStats = await mPage.evaluate(() => {
       const lines = (document.body.innerText || "")
         .split(/\n+/)
@@ -521,9 +579,10 @@ async function run() {
     const dPage = await deskCtx.newPage();
     attachMonitors(dPage, "/demo/royal-temple", "1440x900");
     await dPage.goto(`${baseUrl}/demo/royal-temple`, { waitUntil: "networkidle", timeout: 45000 });
-    const dCta = dPage.getByRole("button", { name: /blessing|आशीर्वाद/i });
+    const dCta = dPage.getByTestId("envelope-open-btn");
+    await dCta.waitFor({ state: "visible", timeout: 15000 });
     await dCta.click();
-    await dPage.waitForTimeout(1000);
+    await dPage.waitForTimeout(3200);
     const dHeroShot = await dPage.screenshot();
     saveRouteShot("/demo/royal-temple", "1440x900", dHeroShot);
     sheetTiles.push({ label: "demo d hero", route: "/demo/royal-temple", viewport: "1440x900", buf: dHeroShot });
@@ -575,7 +634,18 @@ async function run() {
     // ================= 3. PUBLIC PRODUCT & LEGAL ROUTES =================
     const publicRoutes = ["/", "/templates", "/about", "/contact", "/login", "/privacy", "/terms", "/refunds"];
     for (const r of publicRoutes) {
-      for (const vp of [{ key: "390x844", w: 390, h: 844, mob: true }, { key: "1440x900", w: 1440, h: 900, mob: false }]) {
+      const vps =
+        r === "/" || r === "/templates" || r === "/login"
+          ? [
+              { key: "360x800", w: 360, h: 800, mob: true },
+              { key: "390x844", w: 390, h: 844, mob: true },
+              { key: "1440x900", w: 1440, h: 900, mob: false },
+            ]
+          : [
+              { key: "390x844", w: 390, h: 844, mob: true },
+              { key: "1440x900", w: 1440, h: 900, mob: false },
+            ];
+      for (const vp of vps) {
         const ctx = await browser.newContext({ viewport: { width: vp.w, height: vp.h }, isMobile: vp.mob });
         const p = await ctx.newPage();
         attachMonitors(p, r, vp.key);

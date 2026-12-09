@@ -30,16 +30,39 @@ type LateMods = {
   Scene: ComponentType<SceneProps>;
 };
 
-function afterFirstPaint(cb: () => void): () => void {
+function whenUnlockedOrPaint(cb: () => void): () => void {
   let cancelled = false;
-  const id = window.requestAnimationFrame(() => {
-    window.requestAnimationFrame(() => {
-      if (!cancelled) cb();
+  let raf1 = 0;
+  let raf2 = 0;
+  const run = () => {
+    raf1 = window.requestAnimationFrame(() => {
+      raf2 = window.requestAnimationFrame(() => {
+        if (!cancelled) cb();
+      });
     });
-  });
+  };
+  const locked = Boolean(document.querySelector('[data-envelope-overlay="1"]'));
+  if (!locked) {
+    run();
+    return () => {
+      cancelled = true;
+      window.cancelAnimationFrame(raf1);
+      window.cancelAnimationFrame(raf2);
+    };
+  }
+  const onOpen = () => {
+    window.removeEventListener("kalash:envelope-opening", onOpen);
+    window.removeEventListener("kalash:envelope-done", onOpen);
+    run();
+  };
+  window.addEventListener("kalash:envelope-opening", onOpen, { once: true });
+  window.addEventListener("kalash:envelope-done", onOpen, { once: true });
   return () => {
     cancelled = true;
-    window.cancelAnimationFrame(id);
+    window.removeEventListener("kalash:envelope-opening", onOpen);
+    window.removeEventListener("kalash:envelope-done", onOpen);
+    window.cancelAnimationFrame(raf1);
+    window.cancelAnimationFrame(raf2);
   };
 }
 
@@ -74,10 +97,10 @@ export function SceneStage({
   >(null);
   const [late, setLate] = useState<LateMods | null>(null);
 
-  // Dynamic-import GSAP-heavy scenes only after first paint.
+  // Dynamic-import GSAP-heavy scenes only once envelope opens (or after paint if preview/unlocked).
   useEffect(() => {
     if (disabled || scenes.length === 0) return;
-    return afterFirstPaint(() => {
+    return whenUnlockedOrPaint(() => {
       void Promise.all([
         import("./InvitationScene"),
         import("./CelebrationsScene"),
@@ -98,7 +121,7 @@ export function SceneStage({
     let cancelled = false;
     let cleanup = () => {};
 
-    const cancelPaint = afterFirstPaint(() => {
+    const cancelPaint = whenUnlockedOrPaint(() => {
       void (async () => {
         const [{ default: gsap }, { ScrollTrigger }] = await Promise.all([
           import("gsap"),

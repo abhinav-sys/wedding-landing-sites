@@ -48,8 +48,8 @@ export function useReveal<T extends HTMLElement>(opts?: {
       }
     };
 
-    // Progressive enhancement: content stays readable before GSAP arms.
-    showFloor(targets(), 0.45);
+    // Progressive enhancement: keep full contrast/readability immediately.
+    showFloor(targets(), 1);
 
     // IO fallback — if JS/GSAP is slow, still reveal when the section enters view.
     const io = new IntersectionObserver(
@@ -64,7 +64,10 @@ export function useReveal<T extends HTMLElement>(opts?: {
     );
     io.observe(root);
 
-    (async () => {
+    let onUnlock: (() => void) | null = null;
+
+    const armGsap = async () => {
+      if (cancelled) return;
       let gsapMod: typeof import("gsap");
       let stMod: typeof import("gsap/ScrollTrigger");
       try {
@@ -137,10 +140,27 @@ export function useReveal<T extends HTMLElement>(opts?: {
         // After revert, keep content visible (never leave a blank section).
         showFull(targets());
       };
-    })();
+    };
+
+    const hasEnvelope = Boolean(document.querySelector('[data-envelope-overlay="1"]'));
+    if (hasEnvelope) {
+      onUnlock = () => {
+        window.removeEventListener("kalash:envelope-opening", onUnlock!);
+        window.removeEventListener("kalash:envelope-done", onUnlock!);
+        void armGsap();
+      };
+      window.addEventListener("kalash:envelope-opening", onUnlock, { once: true });
+      window.addEventListener("kalash:envelope-done", onUnlock, { once: true });
+    } else {
+      void armGsap();
+    }
 
     return () => {
       cancelled = true;
+      if (onUnlock) {
+        window.removeEventListener("kalash:envelope-opening", onUnlock);
+        window.removeEventListener("kalash:envelope-done", onUnlock);
+      }
       io.disconnect();
       cleanup();
     };

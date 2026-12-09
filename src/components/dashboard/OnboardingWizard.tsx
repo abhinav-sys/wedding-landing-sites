@@ -115,7 +115,7 @@ export function OnboardingWizard({ templates }: { templates: TemplateMeta[] }) {
                     <p className="mt-1.5 text-sm text-[var(--p-muted)]">{t.blurb}</p>
                     <Link
                       href={`/demo/${t.id}`}
-                      className="mt-2.5 inline-flex items-center gap-1 text-sm font-medium text-[var(--p-accent)] hover:underline"
+                      className="mt-1 inline-flex min-h-[44px] items-center gap-1 text-sm font-medium text-[var(--p-accent)] hover:underline"
                       target="_blank"
                     >
                       Preview demo →

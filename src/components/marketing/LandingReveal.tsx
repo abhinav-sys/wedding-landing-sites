@@ -2,49 +2,42 @@
 
 import { useEffect } from "react";
 
+/**
+ * Lightweight zero-dependency below-fold IntersectionObserver reveal for `/`
+ * so the landing hero paints and hydrates with zero GSAP/ScrollTrigger TBT cost.
+ */
 export function LandingReveal() {
   useEffect(() => {
+    if (typeof window === "undefined") return;
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
 
-    let cancelled = false;
-    let revert = () => {};
+    const targets = Array.from(document.querySelectorAll<HTMLElement>("[data-reveal]"));
+    if (!targets.length || typeof IntersectionObserver === "undefined") return;
 
-    void (async () => {
-      const [{ default: gsap }, { ScrollTrigger }] = await Promise.all([
-        import("gsap"),
-        import("gsap/ScrollTrigger"),
-      ]);
-      if (cancelled) return;
-      gsap.registerPlugin(ScrollTrigger);
+    const vh = window.innerHeight || 900;
+    const belowFold = targets.filter((el) => el.getBoundingClientRect().top > vh * 0.92);
+    for (const el of belowFold) {
+      el.style.opacity = "0";
+      el.style.transform = "translateY(14px)";
+      el.style.transition = "opacity 0.5s ease-out, transform 0.5s ease-out";
+    }
 
-      const ctx = gsap.context(() => {
-        const targets = gsap.utils.toArray<HTMLElement>("[data-reveal]");
-        targets.forEach((el) => {
-          gsap.fromTo(
-            el,
-            { y: 18, opacity: 0 },
-            {
-              y: 0,
-              opacity: 1,
-              duration: 0.65,
-              ease: "power2.out",
-              clearProps: "transform",
-              scrollTrigger: {
-                trigger: el,
-                start: "top 88%",
-                once: true,
-              },
-            },
-          );
-        });
-      });
-      revert = () => ctx.revert();
-    })();
+    const obs = new IntersectionObserver(
+      (entries) => {
+        for (const entry of entries) {
+          if (entry.isIntersecting) {
+            const el = entry.target as HTMLElement;
+            el.style.opacity = "1";
+            el.style.transform = "translateY(0)";
+            obs.unobserve(el);
+          }
+        }
+      },
+      { threshold: 0.08, rootMargin: "0px 0px -40px 0px" },
+    );
 
-    return () => {
-      cancelled = true;
-      revert();
-    };
+    for (const el of belowFold) obs.observe(el);
+    return () => obs.disconnect();
   }, []);
 
   return null;
