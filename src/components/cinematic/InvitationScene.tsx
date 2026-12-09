@@ -258,11 +258,11 @@ export function InvitationScene({
 
           <StaggerItem show={cardReveal} delay={0.24} className="mt-2 sm:mt-3">
             <p className="rt-eyebrow">{t("rt.invitation.withBlessings")}</p>
-            <p className="rt-body mt-1.5 text-sm opacity-90">
+            <p className="rt-body rt-person-name mt-1.5 text-sm opacity-90">
               {wedding.groomParents || "—"}
             </p>
             <p className="rt-script my-0.5 text-xl">&</p>
-            <p className="rt-body text-sm opacity-90">
+            <p className="rt-body rt-person-name text-sm opacity-90">
               {wedding.brideParents || "—"}
             </p>
           </StaggerItem>

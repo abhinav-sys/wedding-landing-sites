@@ -31,7 +31,7 @@ export function CountdownSection() {
     >
       <p className="rt-eyebrow text-[#F2C45A]">{t("rt.countdown.eyebrow")}</p>
       <h2
-        className="mx-auto mt-3 max-w-[320px] text-[38px] font-semibold leading-[1.08] text-[#FFF2D6] xl:max-w-[640px] xl:text-[56px]"
+        className="mx-auto mt-3 max-w-[340px] text-[38px] font-semibold leading-[1.08] text-[#FFF2D6] xl:max-w-[780px] xl:text-[56px]"
         style={{ fontFamily: "var(--font-cormorant), serif" }}
       >
         {state.phase === "live"
@@ -79,11 +79,18 @@ export function CountdownSection() {
       </span>
 
       <p
-        className="mt-6 text-[20px] italic text-[#F2C45A]"
+        className="mx-auto mt-6 max-w-[360px] text-[20px] italic text-[#F2C45A] sm:max-w-none"
         style={{ fontFamily: "var(--font-cormorant), serif" }}
       >
         {formatWeddingDate(wedding.data.weddingDate, lang)}
-        {wedding.data.weddingTime ? ` · ${wedding.data.weddingTime} IST` : ""}
+        {wedding.data.weddingTime ? (
+          <>
+            {" · "}
+            <span className="whitespace-nowrap">{wedding.data.weddingTime} IST</span>
+          </>
+        ) : (
+          ""
+        )}
       </p>
 
       {(links.google || links.ics) && state.phase === "before" && (

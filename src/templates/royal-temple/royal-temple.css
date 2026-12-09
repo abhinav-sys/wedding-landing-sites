@@ -10,6 +10,14 @@
   padding-bottom: calc(96px + env(safe-area-inset-bottom));
 }
 
+[data-template="royal-temple"] :is(h1, h2, h3, h4, .rt-h2, .rt-title, .rt-name, .rt-person-name) {
+  text-wrap: balance;
+}
+
+[data-template="royal-temple"] p {
+  text-wrap: pretty;
+}
+
 [data-template="royal-temple"] .rt-eyebrow {
   font-family: var(--font-cinzel-label), serif;
   font-weight: 500;
