@@ -4,37 +4,45 @@
   position: fixed;
   inset: 0;
   z-index: 100;
-  display: grid;
-  place-items: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 16px;
   overflow: hidden;
-  background: radial-gradient(
-    ellipse at 50% 42%,
-    #4c0f1b 0%,
-    #2d0810 56%,
-    #160408 100%
-  );
-  padding: env(safe-area-inset-top, 10px) 10px env(safe-area-inset-bottom, 10px);
+  background-color: #160408;
+  padding: max(48px, env(safe-area-inset-top, 16px)) 16px max(20px, env(safe-area-inset-bottom, 16px));
   user-select: none;
   -webkit-tap-highlight-color: transparent;
 }
 
-.kl-env-backdrop-veil {
+.kl-env-stage-bg {
   position: absolute;
   inset: 0;
   pointer-events: none;
-  opacity: 0.06;
-  background-position: center;
-  background-repeat: no-repeat;
-  background-size: min(92vw, 760px);
+  z-index: 0;
+}
+
+.kl-env-stage-vignette {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 1;
+  background: radial-gradient(
+    ellipse at 50% 48%,
+    rgba(22, 4, 8, 0.08) 38%,
+    rgba(16, 2, 5, 0.56) 100%
+  );
 }
 
 .kl-env-dust {
   position: absolute;
+  z-index: 2;
   width: 3px;
   height: 3px;
   border-radius: 999px;
   background: radial-gradient(circle, #fce7a8 0%, rgba(201, 154, 59, 0) 75%);
-  opacity: 0.45;
+  opacity: 0.5;
   pointer-events: none;
   animation: klDustDrift var(--dur, 7s) ease-in-out var(--delay, 0s) infinite alternate;
 }
@@ -42,10 +50,10 @@
 @keyframes klDustDrift {
   0% {
     transform: translate3d(0, 0, 0) scale(0.8);
-    opacity: 0.2;
+    opacity: 0.25;
   }
   50% {
-    opacity: 0.55;
+    opacity: 0.6;
   }
   100% {
     transform: translate3d(var(--dx, 12px), var(--dy, -22px), 0) scale(1.25);
@@ -55,17 +63,17 @@
 
 .kl-env-skip {
   position: fixed;
-  top: max(12px, env(safe-area-inset-top, 12px));
-  right: max(12px, env(safe-area-inset-right, 12px));
+  top: max(14px, env(safe-area-inset-top, 14px));
+  right: max(14px, env(safe-area-inset-right, 14px));
   z-index: 120;
   min-width: 44px;
   min-height: 44px;
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  padding: 0 16px;
+  padding: 0 18px;
   border-radius: 999px;
-  border: 1px solid rgba(255, 242, 214, 0.28);
+  border: 1px solid rgba(242, 196, 90, 0.42);
   background: rgba(24, 5, 9, 0.88);
   color: #fff2d6;
   font-family: var(--font-jost), system-ui, sans-serif;
@@ -78,31 +86,66 @@
 
 .kl-env-skip:hover,
 .kl-env-skip:focus-visible {
-  background: rgba(122, 31, 43, 0.9);
-  border-color: rgba(242, 196, 90, 0.65);
+  background: rgba(122, 31, 43, 0.92);
+  border-color: rgba(242, 196, 90, 0.78);
   outline: 2px solid #f2c45a;
   outline-offset: 2px;
 }
 
-/* Container-queried 9:16 physical card */
+/* Soft grounded elliptical table shadow beneath physical envelope */
+.kl-env-card-wrap {
+  position: relative;
+  z-index: 10;
+  display: grid;
+  place-items: center;
+  animation: klEnvelopeSettle 0.85s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+@keyframes klEnvelopeSettle {
+  0% {
+    transform: rotate(-2.5deg) translateY(8px) scale(0.975);
+    opacity: 0.85;
+  }
+  100% {
+    transform: rotate(0deg) translateY(0) scale(1);
+    opacity: 1;
+  }
+}
+
+.kl-env-contact-shadow {
+  position: absolute;
+  left: 6%;
+  right: 6%;
+  bottom: -18px;
+  height: 36px;
+  border-radius: 999px;
+  background: radial-gradient(ellipse at center, rgba(6, 1, 2, 0.78) 0%, rgba(6, 1, 2, 0.35) 55%, transparent 78%);
+  filter: blur(12px);
+  pointer-events: none;
+  z-index: 0;
+}
+
+/* Mobile <= 767: 0.71:1 portrait envelope (~62% vh) with >= 20px side margin so deckled edge & shadow read clearly */
 .kl-env-card {
   position: relative;
+  z-index: 2;
   container-type: size;
-  width: min(calc(100vw - 20px), 440px);
-  height: min(calc(100dvh - 20px), 780px);
-  border-radius: 18px;
+  width: min(calc(100vw - 44px), calc(62dvh * 0.71));
+  height: auto;
+  aspect-ratio: 587 / 832;
   perspective: 1400px;
   transform-style: preserve-3d;
-  box-shadow: 0 24px 52px rgba(0, 0, 0, 0.5);
+  filter: drop-shadow(0 18px 28px rgba(10, 2, 4, 0.62)) drop-shadow(0 6px 12px rgba(10, 2, 4, 0.42));
   touch-action: none;
 }
 
+/* Desktop >= 768: 1.38:1 landscape handmade envelope at 65% vh (~585px tall at 900px) */
 @media (min-width: 768px) {
   .kl-env-card {
     width: auto;
-    height: min(88dvh, 760px);
-    aspect-ratio: 9 / 16;
-    max-width: 92vw;
+    height: min(65dvh, 610px);
+    aspect-ratio: 829 / 600;
+    max-width: calc(100vw - 96px);
   }
 }
 
@@ -117,89 +160,90 @@
   display: block;
   text-align: center;
   outline: none;
-  border-radius: 18px;
 }
 
 .kl-env-hit:focus-visible {
   outline: 3px solid #f2c45a;
-  outline-offset: 4px;
+  outline-offset: 6px;
+  border-radius: 8px;
 }
 
-.kl-env-back {
+/* Photoreal sealed envelope surface (hides cleanly in 80ms as flap opens to reveal letter & pocket) */
+.kl-env-closed {
   position: absolute;
   inset: 0;
-  border-radius: 18px;
+  z-index: 7;
+  pointer-events: none;
+}
+
+/* Openable internal structure matching sealed proportions */
+.kl-env-back {
+  position: absolute;
+  inset: 1.5%;
+  border-radius: 10px;
   overflow: hidden;
-  background: #f5ead4;
-  border: 1px solid rgba(201, 154, 59, 0.45);
+  background: #f4e6cb;
+  border: 1px solid rgba(181, 129, 42, 0.55);
 }
 
 .kl-env-liner {
   position: absolute;
-  inset: 10px 10px 42% 10px;
-  border-radius: 12px 12px 0 0;
+  inset: 8px 8px 40% 8px;
+  border-radius: 8px 8px 0 0;
   background: radial-gradient(circle at 50% 25%, #8b2030 0%, #5b111c 75%, #3d0911 100%);
-  border: 1px solid rgba(242, 196, 90, 0.45);
+  border: 1px solid rgba(242, 196, 90, 0.5);
   overflow: hidden;
 }
 
+/* Rich embossed deckled letter card that blooms on open */
 .kl-env-letter {
   position: absolute;
-  left: 6%;
-  right: 6%;
-  top: 22%;
-  height: 68%;
-  border-radius: 10px;
-  background: linear-gradient(180deg, #fffaf0 0%, #f8edd6 100%);
-  border: 1px solid rgba(201, 154, 59, 0.65);
-  box-shadow: 0 12px 30px rgba(38, 12, 8, 0.26);
+  left: 7%;
+  right: 7%;
+  top: 10%;
+  height: 78%;
+  border-radius: 8px;
+  background: linear-gradient(180deg, #fffaf0 0%, #f7ebd2 100%);
+  border: 1px solid rgba(181, 129, 42, 0.72);
+  box-shadow: 0 14px 34px rgba(34, 10, 6, 0.34);
   display: flex;
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  padding: 6cqw 5cqw;
+  padding: 5cqw 5cqw;
   z-index: 2;
+  overflow: hidden;
   will-change: transform, opacity;
 }
 
 .kl-env-letter-frame {
   position: absolute;
-  inset: 3%;
-  border-radius: 7px;
-  border: 1px solid rgba(201, 154, 59, 0.42);
+  inset: 4%;
+  border-radius: 5px;
+  border: 1px solid rgba(181, 129, 42, 0.45);
   pointer-events: none;
 }
 
 .kl-env-pocket {
   position: absolute;
-  left: 0;
-  right: 0;
-  bottom: 0;
-  height: 70%;
-  border-radius: 0 0 18px 18px;
-  background: linear-gradient(180deg, #f9f0dc 0%, #f1e3c4 62%, #e6d1a9 100%);
-  clip-path: polygon(0 0, 50% 31.4%, 100% 0, 100% 100%, 0 100%);
+  left: 1.5%;
+  right: 1.5%;
+  bottom: 1.5%;
+  height: 66%;
+  border-radius: 0 0 10px 10px;
+  background: linear-gradient(180deg, #f8eed9 0%, #efe0be 64%, #e2cca2 100%);
+  clip-path: polygon(0 0, 50% 28%, 100% 0, 100% 100%, 0 100%);
   z-index: 4;
   overflow: hidden;
-  box-shadow: inset 0 18px 32px rgba(85, 42, 18, 0.14);
-}
-
-.kl-env-pocket-folds {
-  position: absolute;
-  inset: 0;
-  background:
-    linear-gradient(145deg, rgba(164, 118, 52, 0.14) 0%, transparent 45%),
-    linear-gradient(-145deg, rgba(164, 118, 52, 0.16) 0%, transparent 45%),
-    linear-gradient(0deg, rgba(96, 48, 22, 0.14) 0%, transparent 30%);
-  pointer-events: none;
+  box-shadow: inset 0 16px 28px rgba(85, 42, 18, 0.14);
 }
 
 .kl-env-flap-wrap {
   position: absolute;
-  left: 0;
-  right: 0;
-  top: 0;
-  height: 52%;
+  left: 1.5%;
+  right: 1.5%;
+  top: 1.5%;
+  height: 54%;
   z-index: 6;
   transform-origin: top center;
   transform-style: preserve-3d;
@@ -209,22 +253,34 @@
 .kl-env-flap-face {
   position: absolute;
   inset: 0;
-  border-radius: 18px 18px 0 0;
-  background: linear-gradient(180deg, #fcf5e6 0%, #f3e6ca 68%, #e6d2aa 100%);
-  clip-path: polygon(0 0, 100% 0, 100% 58%, 50% 100%, 0 58%);
-  border-top: 1px solid rgba(201, 154, 59, 0.55);
+  border-radius: 10px 10px 0 0;
+  background: linear-gradient(180deg, #fbf4e4 0%, #f1e2c4 68%, #e4cfab 100%);
+  clip-path: polygon(0 0, 100% 0, 100% 56%, 50% 100%, 0 56%);
+  border-top: 1px solid rgba(181, 129, 42, 0.58);
+  backface-visibility: hidden;
+}
+
+.kl-env-flap-inner {
+  position: absolute;
+  inset: 0;
+  border-radius: 10px 10px 0 0;
+  background: radial-gradient(circle at 50% 45%, #8b2030 0%, #59101a 78%, #3c0810 100%);
+  clip-path: polygon(0 0, 100% 0, 100% 56%, 50% 100%, 0 56%);
+  transform: rotateX(180deg);
+  backface-visibility: hidden;
+  border-top: 1px solid rgba(242, 196, 90, 0.55);
 }
 
 .kl-env-slit-glow {
   position: absolute;
-  left: 10%;
-  right: 10%;
-  top: 42%;
+  left: 12%;
+  right: 12%;
+  top: 48%;
   height: 12%;
   border-radius: 999px;
   background: radial-gradient(ellipse at center, rgba(255, 222, 140, 0.92) 0%, rgba(242, 196, 90, 0) 74%);
   opacity: 0;
-  z-index: 5;
+  z-index: 8;
   pointer-events: none;
 }
 
@@ -232,8 +288,8 @@
   position: absolute;
   left: -10%;
   right: -10%;
-  top: 6%;
-  height: 62%;
+  top: 4%;
+  height: 60%;
   z-index: 3;
   opacity: 0;
   pointer-events: none;
@@ -248,23 +304,30 @@
   mix-blend-mode: screen;
 }
 
+/* Seal >= 96px on mobile, >= 120px (128px) on desktop over flap tip */
 .kl-env-seal {
   position: absolute;
   left: 50%;
-  top: 51%;
-  width: 22cqw;
-  height: 22cqw;
-  min-width: 74px;
-  min-height: 74px;
-  max-width: 96px;
-  max-height: 96px;
-  margin-left: -11cqw;
-  margin-top: -11cqw;
-  z-index: 8;
+  top: 43%;
+  width: 96px;
+  height: 96px;
+  margin-left: -48px;
+  margin-top: -48px;
+  z-index: 10;
   display: grid;
   place-items: center;
   pointer-events: none;
   animation: klSealBreathe 2.4s ease-in-out infinite;
+}
+
+@media (min-width: 768px) {
+  .kl-env-seal {
+    top: 58%;
+    width: 128px;
+    height: 128px;
+    margin-left: -64px;
+    margin-top: -64px;
+  }
 }
 
 @keyframes klSealBreathe {
@@ -273,7 +336,7 @@
     transform: scale(1);
   }
   50% {
-    transform: scale(1.045);
+    transform: scale(1.04);
   }
 }
 
@@ -281,17 +344,17 @@
   position: absolute;
   inset: -12%;
   border-radius: 999px;
-  border: 1.5px solid rgba(201, 154, 59, 0.55);
+  border: 1.5px solid rgba(242, 196, 90, 0.65);
   animation: klRingPulse 2.4s ease-out infinite;
 }
 
 @keyframes klRingPulse {
   0% {
     transform: scale(0.88);
-    opacity: 0.72;
+    opacity: 0.78;
   }
   100% {
-    transform: scale(1.36);
+    transform: scale(1.38);
     opacity: 0;
   }
 }
@@ -327,20 +390,25 @@
   z-index: 9;
 }
 
-.kl-env-veil {
-  position: fixed;
-  inset: 0;
-  z-index: 105;
-  pointer-events: none;
-  opacity: 0;
-  background: radial-gradient(circle at 50% 46%, #fffaf0 0%, #f5e6c8 62%, #ebd3a6 100%);
+.kl-env-prompt {
+  position: relative;
+  z-index: 12;
+  margin-top: 8px;
+  font-family: var(--font-jost), var(--font-tiro), system-ui, sans-serif;
+  font-size: 14px;
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #f6e3b4;
+  text-shadow: 0 2px 10px rgba(8, 2, 4, 0.85);
 }
 
 @media (prefers-reduced-motion: reduce) {
   .kl-env-dust,
   .kl-env-seal,
   .kl-env-seal-ring,
-  .kl-env-foil {
+  .kl-env-foil,
+  .kl-env-card-wrap {
     animation: none !important;
   }
 }

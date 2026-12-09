@@ -51,6 +51,7 @@ export function ApproachScene({
   const titleRef = useRef<HTMLParagraphElement | null>(null);
   const openingRef = useRef<HTMLDivElement | null>(null);
   const bobRaf = useRef<number | null>(null);
+  const [heroSettled, setHeroSettled] = useState(false);
   const triggerRef = useRef<{ kill: () => void } | null>(null);
 
   const useMobile = viewport.w <= 1200 || tier === "low";
@@ -240,9 +241,14 @@ export function ApproachScene({
     const hasEnvelope = Boolean(document.querySelector('[data-envelope-overlay="1"]'));
     let onUnlock: (() => void) | null = null;
     if (hasEnvelope) {
-      onUnlock = () => startLoop();
+      setHeroSettled(false);
+      onUnlock = () => {
+        setHeroSettled(true);
+        startLoop();
+      };
       window.addEventListener("kalash:envelope-done", onUnlock, { once: true });
     } else {
+      setHeroSettled(true);
       startLoop();
     }
     return () => {
@@ -383,7 +389,7 @@ export function ApproachScene({
         })}
       </div>
 
-      {/* Opening sky-band titles — stay above protected temple spire */}
+      {/* Opening sky-band titles — start scaled up at opacity 0 under envelope, settle smoothly when envelope finishes */}
       <div
         ref={openingRef}
         className="rt-container--narrow pointer-events-none absolute inset-x-0 z-20 text-center"
@@ -393,6 +399,16 @@ export function ApproachScene({
           textShadow: "0 1px 12px rgba(255, 246, 229, 0.9), 0 0 24px rgba(255, 246, 229, 0.75)",
         }}
       >
+        <div
+          data-hero-reveal="1"
+          style={{
+            opacity: heroSettled ? 1 : 0,
+            transform: heroSettled ? "scale(1)" : "scale(1.04)",
+            transition: reduce
+              ? "opacity 0.15s ease"
+              : "opacity 0.5s ease-out, transform 0.5s cubic-bezier(0.22, 1, 0.36, 1)",
+          }}
+        >
         <p
           className="rt-hindi mb-2"
           style={{ color: "#9C5A2E" }}
@@ -457,6 +473,7 @@ export function ApproachScene({
             ? ` · ${(wedding.venueAddress || wedding.venueName || "").split(",")[0]}`
             : ""}
         </p>
+        </div>
       </div>
 
       {/* S2 approach — deferred until scrub so first-load stays on dawn plate only */}

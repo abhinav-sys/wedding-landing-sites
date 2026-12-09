@@ -23,8 +23,7 @@ import {
 import type { TemplateConfig } from "@/templates/engine/schema";
 
 const SESSION_KEY = "kalash-royal-temple-envelope-opened";
-const DEFAULT_PAPER = "/templates/royal-temple/ui/envelope-paper.avif";
-const DEFAULT_PAPER_WEBP = "/templates/royal-temple/ui/envelope-paper.webp";
+const UI_BASE = "/templates/royal-temple/ui";
 const DEFAULT_OPEN_CUE = "/templates/royal-temple/audio/envelope-open.mp3";
 const DEFAULT_GANESH = "/templates/royal-temple/layers/s3-ganesh-lineart.svg";
 
@@ -81,7 +80,6 @@ export function Envelope({
   const music = useMusic();
   const titleId = useId();
 
-  const paperAvif = opening?.assets.paperTexture || DEFAULT_PAPER;
   const openCue = opening?.cues.open || DEFAULT_OPEN_CUE;
   const ganeshSvg = opening?.assets.ganeshSvg || DEFAULT_GANESH;
 
@@ -89,12 +87,12 @@ export function Envelope({
     preview ? "done" : "sealed",
   );
   const [guestName, setGuestName] = useState("");
-  const [hintVisible, setHintVisible] = useState(false);
   const [reduceMotion, setReduceMotion] = useState(false);
   const [repeatVisit, setRepeatVisit] = useState(false);
 
   const stageRef = useRef<HTMLDivElement | null>(null);
   const cardRef = useRef<HTMLDivElement | null>(null);
+  const closedFaceRef = useRef<HTMLDivElement | null>(null);
   const flapRef = useRef<HTMLDivElement | null>(null);
   const sealRef = useRef<HTMLDivElement | null>(null);
   const sealLeftRef = useRef<HTMLDivElement | null>(null);
@@ -104,7 +102,7 @@ export function Envelope({
   const letterRef = useRef<HTMLDivElement | null>(null);
   const letterNamesRef = useRef<HTMLParagraphElement | null>(null);
   const pocketRef = useRef<HTMLDivElement | null>(null);
-  const veilRef = useRef<HTMLDivElement | null>(null);
+  const promptRef = useRef<HTMLParagraphElement | null>(null);
   const petalsRef = useRef<HTMLDivElement | null>(null);
 
   const dragStartY = useRef<number | null>(null);
@@ -144,11 +142,9 @@ export function Envelope({
     const idleWarm = window.setTimeout(() => {
       void import("gsap").catch(() => undefined);
     }, 900);
-    const hintTimer = window.setTimeout(() => setHintVisible(true), 600);
 
     return () => {
       window.clearTimeout(idleWarm);
-      window.clearTimeout(hintTimer);
     };
   }, [guest?.name, openCue, preview]);
 
@@ -230,19 +226,25 @@ export function Envelope({
         onComplete: finishOpening,
       });
 
-      // 0.00–0.35s: seal trembles & cracks along center line
+      // 0.00–0.35s: seal trembles & cracks along center line; prompt fades
+      if (promptRef.current) {
+        tl.to(promptRef.current, { opacity: 0, y: 6, duration: dur(0.22), ease: "power2.out" }, 0);
+      }
       if (sealLeftRef.current && sealRightRef.current) {
         tl.to(sealRef.current, { keyframes: [{ rotation: -2.2 }, { rotation: 2.2 }, { rotation: 0 }], duration: dur(0.14) }, 0)
           .to(
             sealLeftRef.current,
-            { x: -18, y: -8, rotation: -24, opacity: 0, scale: 0.9, duration: dur(0.32), ease: "power2.out" },
+            { x: -24, y: -10, rotation: -26, opacity: 0, scale: 0.9, duration: dur(0.32), ease: "power2.out" },
             dur(0.1),
           )
           .to(
             sealRightRef.current,
-            { x: 18, y: 10, rotation: 24, opacity: 0, scale: 0.9, duration: dur(0.32), ease: "power2.out" },
+            { x: 24, y: 12, rotation: 26, opacity: 0, scale: 0.9, duration: dur(0.32), ease: "power2.out" },
             dur(0.1),
           );
+      }
+      if (closedFaceRef.current) {
+        tl.to(closedFaceRef.current, { opacity: 0, duration: dur(0.18), ease: "power2.out" }, dur(0.24));
       }
 
       // 0.35–1.10s: top flap rotates back + slit light blooms
@@ -258,7 +260,7 @@ export function Envelope({
           .to(slitRef.current, { opacity: 0, duration: dur(0.45) }, dur(1.05));
       }
 
-      // 0.95–1.95s: cream letter slides smoothly upward out & blooms forward, petals float
+      // 0.92–1.90s: letter card blooms upward BEFORE/AS pocket slides down (never colliding)
       if (raysRef.current) {
         tl.to(raysRef.current, { opacity: 0.85, duration: dur(0.5), ease: "power2.out" }, dur(0.92));
       }
@@ -281,22 +283,22 @@ export function Envelope({
           ).to(el, { opacity: 0, duration: dur(0.35) }, dur(1.85));
         });
       }
-      if (letterRef.current) {
-        tl.to(
-          letterRef.current,
-          { yPercent: -14, scale: 1.05, duration: dur(0.85), ease: "power3.out" },
-          dur(0.95),
-        );
-      }
       if (pocketRef.current) {
         tl.to(
           pocketRef.current,
-          { yPercent: 58, opacity: 0, duration: dur(0.72), ease: "power2.in" },
-          dur(1.22),
+          { yPercent: 72, opacity: 0, duration: dur(0.58), ease: "power2.in" },
+          dur(0.88),
+        );
+      }
+      if (letterRef.current) {
+        tl.to(
+          letterRef.current,
+          { yPercent: -12, scale: 1.06, duration: dur(0.82), ease: "power3.out" },
+          dur(0.94),
         );
       }
 
-      // 1.95–2.60s: shared-element continuity move toward ApproachScene hero h1 + veil bloom
+      // 1.92–2.62s: Push-in into letter (scale 1.06 -> 1.8) + direct stage opacity fade 1 -> 0 into live hero beneath (no blank cream veil!)
       const heroH1 = document.querySelector<HTMLElement>('[data-scene="approach"] h1');
       if (letterNamesRef.current && heroH1) {
         const fromRect = letterNamesRef.current.getBoundingClientRect();
@@ -306,18 +308,24 @@ export function Envelope({
           const dy = toRect.top + toRect.height / 2 - (fromRect.top + fromRect.height / 2);
           tl.to(
             letterNamesRef.current,
-            { x: dx * 0.35, y: dy * 0.35, scale: 1.08, duration: dur(0.58), ease: "power2.inOut" },
+            { x: dx * 0.25, y: dy * 0.25, scale: 1.12, duration: dur(0.6), ease: "power2.inOut" },
             dur(1.92),
           );
         }
       }
-      if (veilRef.current) {
-        tl.to(veilRef.current, { opacity: 1, duration: dur(0.5), ease: "power2.inOut" }, dur(2.05));
+      if (letterRef.current) {
+        tl.to(
+          letterRef.current,
+          { scale: 1.8, duration: dur(0.62), ease: "power2.inOut" },
+          dur(1.92),
+        );
       }
-
-      // 2.60–2.85s: reveal ApproachScene seamlessly
       if (stageRef.current) {
-        tl.to(stageRef.current, { opacity: 0, duration: dur(0.28), ease: "power2.out" }, dur(2.58));
+        tl.to(
+          stageRef.current,
+          { opacity: 0, duration: dur(0.62), ease: "power2.inOut" },
+          dur(1.95),
+        );
       }
     },
     [finishOpening, mode, reduceMotion, repeatVisit, triggerAudioOnGesture],
@@ -390,9 +398,9 @@ export function Envelope({
 
   const coupleTitle = `${groom} & ${bride}`;
   const isHi = lang === "hi";
-  const shubhLabel = isHi ? "॥ श्री गणेशाय नमः ॥" : "॥ श्री गणेशाय नमः ॥";
+  const shubhLabel = "॥ श्री गणेशाय नमः ॥";
   const headingLabel = isHi ? "शुभ विवाह" : "Shubh Vivah";
-  const tapLabel = isHi ? "निमंत्रण खोलने के लिए मोहर स्पर्श करें" : "Tap the seal to open";
+  const tapLabel = isHi ? "निमंत्रण खोलने के लिए स्पर्श करें" : "Tap to open your invitation";
   const skipLabel = isHi ? "छोड़ें ›" : "Skip ›";
   const guestLine = guestName
     ? isHi
@@ -413,17 +421,29 @@ export function Envelope({
           data-envelope-overlay="1"
           className="kl-env-stage"
         >
-          {/* Layer 1: Backdrop geometric mandala SVG + dust motes */}
-          <div aria-hidden className="kl-env-backdrop-veil flex items-center justify-center">
-            <svg viewBox="0 0 400 400" className="h-[min(92vw,720px)] w-[min(92vw,720px)]" fill="none">
-              <circle cx="200" cy="200" r="180" stroke="#F2C45A" strokeWidth="1" strokeDasharray="4 6" />
-              <circle cx="200" cy="200" r="136" stroke="#F2C45A" strokeWidth="1.2" />
-              <circle cx="200" cy="200" r="92" stroke="#F2C45A" strokeWidth="1" strokeDasharray="2 5" />
-              <circle cx="200" cy="200" r="48" stroke="#F2C45A" strokeWidth="1.2" />
-              <polygon points="200,18 232,140 382,200 232,260 200,382 168,260 18,200 168,140" stroke="#F2C45A" strokeWidth="1" />
-              <polygon points="71,71 200,152 329,71 248,200 329,329 200,248 71,329 152,200" stroke="#F2C45A" strokeWidth="1" />
-            </svg>
-          </div>
+          {/* Layer 1: Staged maroon silk + carved teak table backdrop with diya glow & marigold petals */}
+          <picture className="kl-env-stage-bg">
+            <source
+              type="image/avif"
+              srcSet={`${UI_BASE}/env-stage-390w.avif 390w, ${UI_BASE}/env-stage-828w.avif 828w, ${UI_BASE}/env-stage-1600w.avif 1600w`}
+              sizes="100vw"
+            />
+            <source
+              type="image/webp"
+              srcSet={`${UI_BASE}/env-stage-390w.webp 390w, ${UI_BASE}/env-stage-828w.webp 828w, ${UI_BASE}/env-stage-1600w.webp 1600w`}
+              sizes="100vw"
+            />
+            <img
+              src={`${UI_BASE}/env-stage-1600w.webp`}
+              alt=""
+              aria-hidden
+              width={1600}
+              height={900}
+              fetchPriority="high"
+              className="h-full w-full object-cover"
+            />
+          </picture>
+          <div className="kl-env-stage-vignette" aria-hidden />
           {!reduceMotion &&
             DUST_MOTES.map((m, idx) => (
               <span
@@ -443,7 +463,7 @@ export function Envelope({
               />
             ))}
 
-          {/* Top-right Skip (>= 44x44px hit target) */}
+          {/* Top-right Skip (>= 44x44px hit target, clear of envelope margins) */}
           <button
             type="button"
             onClick={() => void runOpenSequence({ isSkip: true })}
@@ -453,264 +473,297 @@ export function Envelope({
             {skipLabel}
           </button>
 
-          {/* Warm veil for crossfade reveal */}
-          <div ref={veilRef} className="kl-env-veil" aria-hidden />
-
-          {/* Physical 9:16 Envelope Card */}
-          <div
-            ref={cardRef}
-            className="kl-env-card"
-            onPointerDown={onPointerDown}
-            onPointerMove={onPointerMove}
-            onPointerUp={onPointerUp}
-            onPointerCancel={onPointerUp}
-          >
-            <button
-              type="button"
-              onClick={handleCardTap}
-              aria-labelledby={titleId}
-              className="kl-env-hit"
-              data-testid="envelope-open-btn"
+          {/* Grounded physical envelope container with soft contact shadow */}
+          <div className="kl-env-card-wrap">
+            <div className="kl-env-contact-shadow" aria-hidden />
+            <div
+              ref={cardRef}
+              className="kl-env-card"
+              onPointerDown={onPointerDown}
+              onPointerMove={onPointerMove}
+              onPointerUp={onPointerUp}
+              onPointerCancel={onPointerUp}
             >
-              {/* Layer 2: Cotton handmade back + inner maroon paisley liner */}
-              <div className="kl-env-back">
-                <picture className="pointer-events-none absolute inset-0 block h-full w-full">
-                  <source srcSet={paperAvif} type="image/avif" />
-                  <source srcSet={DEFAULT_PAPER_WEBP} type="image/webp" />
-                  <img
-                    src={DEFAULT_PAPER_WEBP}
-                    alt=""
-                    aria-hidden
-                    width={640}
-                    height={960}
-                    fetchPriority="high"
-                    className="h-full w-full object-cover opacity-35"
-                  />
-                </picture>
-                <div className="kl-env-liner" aria-hidden>
-                  <svg viewBox="0 0 200 120" className="h-full w-full opacity-25" fill="none">
-                    <circle cx="100" cy="60" r="46" stroke="#F2C45A" strokeWidth="0.9" strokeDasharray="3 4" />
-                    <circle cx="100" cy="60" r="28" stroke="#F2C45A" strokeWidth="0.8" />
-                    <path d="M24 22 C44 10 66 28 50 48 C34 62 18 42 24 22Z" stroke="#F2C45A" strokeWidth="0.8" />
-                    <path d="M176 22 C156 10 134 28 150 48 C166 62 182 42 176 22Z" stroke="#F2C45A" strokeWidth="0.8" />
-                  </svg>
+              <button
+                type="button"
+                onClick={handleCardTap}
+                aria-labelledby={titleId}
+                className="kl-env-hit"
+                data-testid="envelope-open-btn"
+              >
+                {/* Layer 2: Embossed cotton back + inner maroon gold liner */}
+                <div className="kl-env-back">
+                  <picture className="pointer-events-none absolute inset-0 block h-full w-full">
+                    <source type="image/avif" srcSet={`${UI_BASE}/env-emboss-640w.avif 640w, ${UI_BASE}/env-emboss-1080w.avif 1080w`} sizes="85vw" />
+                    <source type="image/webp" srcSet={`${UI_BASE}/env-emboss-640w.webp 640w, ${UI_BASE}/env-emboss-1080w.webp 1080w`} sizes="85vw" />
+                    <img
+                      src={`${UI_BASE}/env-emboss-640w.webp`}
+                      alt=""
+                      aria-hidden
+                      width={640}
+                      height={640}
+                      className="h-full w-full object-cover opacity-80"
+                    />
+                  </picture>
+                  <div className="kl-env-liner" aria-hidden>
+                    <svg viewBox="0 0 200 120" className="h-full w-full opacity-35" fill="none">
+                      <circle cx="100" cy="60" r="46" stroke="#F2C45A" strokeWidth="0.9" strokeDasharray="3 4" />
+                      <circle cx="100" cy="60" r="28" stroke="#F2C45A" strokeWidth="0.8" />
+                      <path d="M24 22 C44 10 66 28 50 48 C34 62 18 42 24 22Z" stroke="#F2C45A" strokeWidth="0.8" />
+                      <path d="M176 22 C156 10 134 28 150 48 C166 62 182 42 176 22Z" stroke="#F2C45A" strokeWidth="0.8" />
+                    </svg>
+                  </div>
                 </div>
-              </div>
 
-              {/* Layer 8a: Light rays & rose petals */}
-              <div ref={raysRef} className="kl-env-rays" aria-hidden />
-              <div ref={petalsRef} aria-hidden>
-                {PETALS.map((p) => (
-                  <span
-                    key={p.id}
-                    data-petal=""
-                    data-dx={p.dx}
-                    data-dy={p.dy}
-                    data-rot={p.rot}
-                    className="kl-env-petal"
-                    style={{ background: p.color }}
-                  />
-                ))}
-              </div>
+                {/* Layer 8a: Light rays & rose petals */}
+                <div ref={raysRef} className="kl-env-rays" aria-hidden />
+                <div ref={petalsRef} aria-hidden>
+                  {PETALS.map((p) => (
+                    <span
+                      key={p.id}
+                      data-petal=""
+                      data-dx={p.dx}
+                      data-dy={p.dy}
+                      data-rot={p.rot}
+                      className="kl-env-petal"
+                      style={{ background: p.color }}
+                    />
+                  ))}
+                </div>
 
-              {/* Layer 3: Cream deckled-edge letter card */}
-              <div ref={letterRef} className="kl-env-letter">
-                <div className="kl-env-letter-frame" aria-hidden />
-                <Image
-                  src={ganeshSvg}
-                  alt=""
-                  aria-hidden
-                  width={54}
-                  height={80}
-                  unoptimized
-                  className="mb-2 h-[12cqw] max-h-14 w-auto opacity-85"
-                />
-                <p
-                  className="text-center font-medium text-[#7A1F2B]"
-                  style={{
-                    fontFamily: "var(--font-tiro), serif",
-                    fontSize: "clamp(13px, 3.6cqw, 16px)",
-                    lineHeight: 1.35,
-                  }}
-                >
-                  {shubhLabel}
-                </p>
-                <p
-                  ref={letterNamesRef}
-                  className="mt-2 text-center font-semibold tracking-tight text-[#2B1410]"
-                  style={{
-                    fontFamily: "var(--font-cormorant), serif",
-                    fontSize: "clamp(24px, 7.2cqw, 34px)",
-                    lineHeight: 1.15,
-                    textWrap: "balance",
-                  }}
-                >
-                  {coupleTitle}
-                </p>
-                <p
-                  className="mt-2 text-center text-[#5A2D24]"
-                  style={{
-                    fontFamily: "var(--font-jost), sans-serif",
-                    fontSize: "clamp(13px, 3.4cqw, 15px)",
-                  }}
-                >
-                  {formattedDate}
-                  {wedding.data.venueName ? ` · ${wedding.data.venueName}` : ""}
-                </p>
-              </div>
-
-              {/* Layer 8b: Golden slit glow */}
-              <div ref={slitRef} className="kl-env-slit-glow" aria-hidden />
-
-              {/* Layer 4 & 7: Embossed cotton pocket with foil typography */}
-              <div ref={pocketRef} className="kl-env-pocket">
-                <picture className="pointer-events-none absolute inset-0 block h-full w-full">
-                  <source srcSet={paperAvif} type="image/avif" />
-                  <source srcSet={DEFAULT_PAPER_WEBP} type="image/webp" />
-                  <img
-                    src={DEFAULT_PAPER_WEBP}
+                {/* Layer 3: Filled embossed deckled letter card inside */}
+                <div ref={letterRef} className="kl-env-letter">
+                  <picture className="pointer-events-none absolute inset-0 block h-full w-full">
+                    <source type="image/avif" srcSet={`${UI_BASE}/env-emboss-640w.avif 640w, ${UI_BASE}/env-emboss-1080w.avif 1080w`} sizes="80vw" />
+                    <source type="image/webp" srcSet={`${UI_BASE}/env-emboss-640w.webp 640w, ${UI_BASE}/env-emboss-1080w.webp 1080w`} sizes="80vw" />
+                    <img
+                      src={`${UI_BASE}/env-emboss-640w.webp`}
+                      alt=""
+                      aria-hidden
+                      width={640}
+                      height={640}
+                      className="h-full w-full object-cover opacity-55"
+                    />
+                  </picture>
+                  <div className="kl-env-letter-frame" aria-hidden />
+                  <Image
+                    src={ganeshSvg}
                     alt=""
                     aria-hidden
-                    width={640}
-                    height={560}
-                    className="h-full w-full object-cover opacity-30"
+                    width={56}
+                    height={80}
+                    unoptimized
+                    className="relative z-10 mb-2 h-[14%] max-h-14 w-auto opacity-90"
                   />
-                </picture>
-                <div className="kl-env-pocket-folds" aria-hidden />
-                <div
-                  aria-hidden
-                  className="pointer-events-none absolute inset-x-[4.5%] bottom-[4.5%] top-[24%] rounded-b-xl border border-[#B5812A]/35 border-t-0"
-                />
-
-                <div className="relative z-10 flex h-full flex-col items-center justify-end px-6 pb-[10cqw] pt-[30cqw] text-center">
                   <p
-                    className="kl-env-foil font-semibold"
+                    className="relative z-10 text-center font-medium text-[#7A1F2B]"
                     style={{
-                      fontFamily: isHi ? "var(--font-tiro), serif" : "var(--font-cormorant), serif",
-                      fontSize: "clamp(16px, 4.6cqw, 22px)",
-                      letterSpacing: "0.06em",
+                      fontFamily: "var(--font-cormorant), var(--font-tiro), serif",
+                      fontSize: "clamp(13px, 3cqw, 16px)",
+                      lineHeight: 1.4,
                     }}
                   >
-                    {headingLabel}
+                    {shubhLabel}
                   </p>
-
-                  <h2
-                    id={titleId}
-                    className="mt-1.5 font-semibold text-[#2B1410]"
+                  <span aria-hidden className="relative z-10 my-2 h-px w-16 bg-[#C99A3B]/60" />
+                  <p
+                    ref={letterNamesRef}
+                    className="relative z-10 text-center font-semibold tracking-tight text-[#2B1410]"
                     style={{
-                      fontFamily: "var(--font-cormorant), serif",
-                      fontSize: "clamp(26px, 8.2cqw, 38px)",
-                      lineHeight: 1.14,
+                      fontFamily: "var(--font-cormorant), var(--font-tiro), serif",
+                      fontSize: "clamp(26px, 6.2cqw, 40px)",
+                      lineHeight: 1.12,
                       textWrap: "balance",
                     }}
                   >
                     {coupleTitle}
-                  </h2>
-
-                  <p
-                    className="mt-2 text-[#5E2822]"
-                    style={{
-                      fontFamily: isHi
-                        ? "var(--font-tiro), serif"
-                        : "var(--font-pinyon), var(--font-cormorant), cursive",
-                      fontSize: isHi ? "clamp(16px, 4.4cqw, 20px)" : "clamp(21px, 6.2cqw, 28px)",
-                      lineHeight: 1.28,
-                      textWrap: "balance",
-                    }}
-                  >
-                    {guestLine}
                   </p>
-
-                  <span
-                    className="mt-4 inline-flex min-h-[34px] items-center rounded-full border border-[#8E5D1A]/40 bg-[#FFF8EB]/75 px-4 py-1 font-medium tracking-wide text-[#5C241E] shadow-sm transition-opacity duration-500"
+                  <p
+                    className="relative z-10 mt-2 text-center font-medium text-[#5A2D24]"
                     style={{
-                      fontFamily: "var(--font-jost), system-ui, sans-serif",
-                      fontSize: "clamp(13px, 3.4cqw, 15px)",
-                      opacity: hintVisible ? 1 : 0,
+                      fontFamily: "var(--font-jost), var(--font-tiro), sans-serif",
+                      fontSize: "clamp(13px, 2.5cqw, 16px)",
                     }}
                   >
-                    {tapLabel}
-                  </span>
+                    {formattedDate}
+                    {wedding.data.venueName ? ` · ${wedding.data.venueName}` : ""}
+                  </p>
                 </div>
-              </div>
 
-              {/* Layer 5: Top pointed hinged flap with gold filigree crest */}
-              <div ref={flapRef} className="kl-env-flap-wrap" aria-hidden>
-                <div className="kl-env-flap-face">
+                {/* Layer 8b: Golden slit glow */}
+                <div ref={slitRef} className="kl-env-slit-glow" aria-hidden />
+
+                {/* Layer 4: Openable cotton pocket with visible paper fiber */}
+                <div ref={pocketRef} className="kl-env-pocket" aria-hidden>
                   <picture className="pointer-events-none absolute inset-0 block h-full w-full">
-                    <source srcSet={paperAvif} type="image/avif" />
-                    <source srcSet={DEFAULT_PAPER_WEBP} type="image/webp" />
+                    <source type="image/avif" srcSet={`${UI_BASE}/env-emboss-640w.avif 640w, ${UI_BASE}/env-emboss-1080w.avif 1080w`} sizes="80vw" />
+                    <source type="image/webp" srcSet={`${UI_BASE}/env-emboss-640w.webp 640w, ${UI_BASE}/env-emboss-1080w.webp 1080w`} sizes="80vw" />
                     <img
-                      src={DEFAULT_PAPER_WEBP}
+                      src={`${UI_BASE}/env-emboss-640w.webp`}
                       alt=""
                       width={640}
-                      height={480}
-                      className="h-full w-full object-cover opacity-30"
+                      height={640}
+                      className="h-full w-full object-cover opacity-75"
                     />
                   </picture>
-                  <div className="relative z-10 flex h-full flex-col items-center justify-center pb-[12cqw]">
+                  <div
+                    className="pointer-events-none absolute inset-x-[4.5%] bottom-[4.5%] top-[24%] rounded-b-lg border border-[#B5812A]/45 border-t-0"
+                  />
+                </div>
+
+                {/* Layer 5: Openable pointed hinged flap with inner maroon/gold liner back */}
+                <div ref={flapRef} className="kl-env-flap-wrap" aria-hidden>
+                  <div className="kl-env-flap-inner" />
+                  <div className="kl-env-flap-face">
+                    <picture className="pointer-events-none absolute inset-0 block h-full w-full">
+                      <source type="image/avif" srcSet={`${UI_BASE}/env-emboss-640w.avif 640w, ${UI_BASE}/env-emboss-1080w.avif 1080w`} sizes="80vw" />
+                      <source type="image/webp" srcSet={`${UI_BASE}/env-emboss-640w.webp 640w, ${UI_BASE}/env-emboss-1080w.webp 1080w`} sizes="80vw" />
+                      <img
+                        src={`${UI_BASE}/env-emboss-640w.webp`}
+                        alt=""
+                        width={640}
+                        height={480}
+                        className="h-full w-full object-cover opacity-80"
+                      />
+                    </picture>
+                  </div>
+                </div>
+
+                {/* Layer 5b: REAL deckled cotton-rag closed envelope photographic shell + live gold foil typography */}
+                <div ref={closedFaceRef} className="kl-env-closed">
+                  <picture className="pointer-events-none block h-full w-full">
+                    <source
+                      media="(min-width: 768px)"
+                      type="image/avif"
+                      srcSet={`${UI_BASE}/env-desk-828w.avif 828w, ${UI_BASE}/env-desk-1600w.avif 1600w`}
+                      sizes="65vh"
+                    />
+                    <source
+                      media="(min-width: 768px)"
+                      type="image/webp"
+                      srcSet={`${UI_BASE}/env-desk-828w.webp 828w, ${UI_BASE}/env-desk-1600w.webp 1600w`}
+                      sizes="65vh"
+                    />
+                    <source
+                      type="image/avif"
+                      srcSet={`${UI_BASE}/env-mob-390w.avif 390w, ${UI_BASE}/env-mob-828w.avif 828w`}
+                      sizes="90vw"
+                    />
+                    <source
+                      type="image/webp"
+                      srcSet={`${UI_BASE}/env-mob-390w.webp 390w, ${UI_BASE}/env-mob-828w.webp 828w`}
+                      sizes="90vw"
+                    />
+                    <img
+                      src={`${UI_BASE}/env-desk-828w.webp`}
+                      alt=""
+                      aria-hidden
+                      width={829}
+                      height={600}
+                      fetchPriority="high"
+                      className="h-full w-full object-contain"
+                    />
+                  </picture>
+
+                  {/* Top flap sacred blessing text */}
+                  <p
+                    className="pointer-events-none absolute inset-x-0 top-[14%] z-10 text-center font-medium text-[#7A4B14] md:top-[17%]"
+                    style={{
+                      fontFamily: "var(--font-cormorant), var(--font-tiro), serif",
+                      fontSize: "clamp(13px, 2.4cqw, 15px)",
+                      letterSpacing: "0.06em",
+                    }}
+                  >
+                    {shubhLabel}
+                  </p>
+
+                  {/* Bottom pocket live HTML wedding names & guest invocation cleanly below seal */}
+                  <div className="pointer-events-none absolute inset-x-[9%] bottom-[8%] top-[56%] z-10 flex flex-col items-center justify-center text-center md:bottom-[6%] md:top-[72%]">
                     <p
-                      className="text-center font-medium text-[#7A4B14]"
+                      className="kl-env-foil font-semibold"
                       style={{
-                        fontFamily: "var(--font-tiro), serif",
-                        fontSize: "clamp(13px, 3.3cqw, 15px)",
-                        letterSpacing: "0.04em",
+                        fontFamily: "var(--font-cormorant), var(--font-tiro), serif",
+                        fontSize: "clamp(14px, 2.5cqw, 18px)",
+                        letterSpacing: "0.08em",
                       }}
                     >
-                      {shubhLabel}
+                      {headingLabel}
+                    </p>
+
+                    <h2
+                      id={titleId}
+                      className="mt-1 font-semibold text-[#2B1410]"
+                      style={{
+                        fontFamily: "var(--font-cormorant), var(--font-tiro), serif",
+                        fontSize: "clamp(24px, 4.6cqw, 34px)",
+                        lineHeight: 1.08,
+                        textWrap: "balance",
+                      }}
+                    >
+                      {coupleTitle}
+                    </h2>
+
+                    <p
+                      className="mt-1 text-[#5E2822]"
+                      style={{
+                        fontFamily: isHi
+                          ? "var(--font-tiro), serif"
+                          : "var(--font-pinyon), var(--font-cormorant), cursive",
+                        fontSize: isHi ? "clamp(15px, 2.6cqw, 18px)" : "clamp(20px, 3.8cqw, 26px)",
+                        lineHeight: 1.2,
+                        textWrap: "balance",
+                      }}
+                    >
+                      {guestLine}
                     </p>
                   </div>
                 </div>
-              </div>
 
-              {/* Layer 6: Split two-half 3D maroon wax seal with antique gold initials */}
-              <div ref={sealRef} className="kl-env-seal" aria-hidden>
-                {!reduceMotion && <span className="kl-env-seal-ring" />}
-                <div ref={sealLeftRef} className="absolute inset-0" style={{ clipPath: "inset(0 50% 0 0)" }}>
-                  <svg viewBox="0 0 100 100" className="h-full w-full drop-shadow-md">
-                    <defs>
-                      <radialGradient id="klWaxGradL" cx="38%" cy="32%" r="68%">
-                        <stop offset="0%" stopColor="#9C2636" />
-                        <stop offset="60%" stopColor="#721422" />
-                        <stop offset="100%" stopColor="#480912" />
-                      </radialGradient>
-                    </defs>
-                    <path
-                      d="M50 5 C61 4 71 9 79 15 C88 23 94 34 95 47 C96 60 90 72 82 82 C73 91 61 96 49 95 C37 94 24 90 16 80 C8 70 4 58 5 45 C6 33 11 21 20 13 C29 6 39 6 50 5 Z"
-                      fill="url(#klWaxGradL)"
-                    />
-                    <circle cx="50" cy="50" r="33" fill="none" stroke="#E7C266" strokeWidth="1.8" strokeOpacity="0.85" />
-                  </svg>
+                {/* Layer 6: Split 3D crimson wax seal photograph (>=120px desk / >=96px mob) */}
+                <div ref={sealRef} className="kl-env-seal" aria-hidden>
+                  {!reduceMotion && <span className="kl-env-seal-ring" />}
+                  <div ref={sealLeftRef} className="absolute inset-0" style={{ clipPath: "inset(0 50% 0 0)" }}>
+                    <picture className="block h-full w-full">
+                      <source type="image/avif" srcSet={`${UI_BASE}/env-wax-seal-256w.avif 256w, ${UI_BASE}/env-wax-seal-512w.avif 512w`} sizes="128px" />
+                      <source type="image/webp" srcSet={`${UI_BASE}/env-wax-seal-256w.webp 256w, ${UI_BASE}/env-wax-seal-512w.webp 512w`} sizes="128px" />
+                      <img src={`${UI_BASE}/env-wax-seal-256w.webp`} alt="" width={256} height={256} className="h-full w-full object-contain drop-shadow-md" />
+                    </picture>
+                    <span
+                      className="pointer-events-none absolute inset-0 flex items-center justify-center select-none font-semibold tracking-wider text-[#F4D584]"
+                      style={{
+                        fontFamily: "var(--font-cormorant), serif",
+                        fontSize: "clamp(20px, 3.6cqw, 28px)",
+                        textShadow: "0 1px 3px rgba(24,4,8,0.9)",
+                      }}
+                    >
+                      {monogramInitial(groom)}·{monogramInitial(bride)}
+                    </span>
+                  </div>
+                  <div ref={sealRightRef} className="absolute inset-0" style={{ clipPath: "inset(0 0 0 50%)" }}>
+                    <picture className="block h-full w-full">
+                      <source type="image/avif" srcSet={`${UI_BASE}/env-wax-seal-256w.avif 256w, ${UI_BASE}/env-wax-seal-512w.avif 512w`} sizes="128px" />
+                      <source type="image/webp" srcSet={`${UI_BASE}/env-wax-seal-256w.webp 256w, ${UI_BASE}/env-wax-seal-512w.webp 512w`} sizes="128px" />
+                      <img src={`${UI_BASE}/env-wax-seal-256w.webp`} alt="" width={256} height={256} className="h-full w-full object-contain drop-shadow-md" />
+                    </picture>
+                    <span
+                      className="pointer-events-none absolute inset-0 flex items-center justify-center select-none font-semibold tracking-wider text-[#F4D584]"
+                      style={{
+                        fontFamily: "var(--font-cormorant), serif",
+                        fontSize: "clamp(20px, 3.6cqw, 28px)",
+                        textShadow: "0 1px 3px rgba(24,4,8,0.9)",
+                      }}
+                    >
+                      {monogramInitial(groom)}·{monogramInitial(bride)}
+                    </span>
+                  </div>
                 </div>
-                <div ref={sealRightRef} className="absolute inset-0" style={{ clipPath: "inset(0 0 0 50%)" }}>
-                  <svg viewBox="0 0 100 100" className="h-full w-full drop-shadow-md">
-                    <defs>
-                      <radialGradient id="klWaxGradR" cx="38%" cy="32%" r="68%">
-                        <stop offset="0%" stopColor="#9C2636" />
-                        <stop offset="60%" stopColor="#721422" />
-                        <stop offset="100%" stopColor="#480912" />
-                      </radialGradient>
-                    </defs>
-                    <path
-                      d="M50 5 C61 4 71 9 79 15 C88 23 94 34 95 47 C96 60 90 72 82 82 C73 91 61 96 49 95 C37 94 24 90 16 80 C8 70 4 58 5 45 C6 33 11 21 20 13 C29 6 39 6 50 5 Z"
-                      fill="url(#klWaxGradR)"
-                    />
-                    <circle cx="50" cy="50" r="33" fill="none" stroke="#E7C266" strokeWidth="1.8" strokeOpacity="0.85" />
-                  </svg>
-                </div>
-                <span
-                  className="relative z-10 select-none font-semibold tracking-wider text-[#F4D584]"
-                  style={{
-                    fontFamily: "var(--font-cormorant), serif",
-                    fontSize: "clamp(16px, 4.6cqw, 22px)",
-                    textShadow: "0 1px 2px rgba(24,4,8,0.8)",
-                  }}
-                >
-                  {monogramInitial(groom)}·{monogramInitial(bride)}
-                </span>
-              </div>
-            </button>
+              </button>
+            </div>
           </div>
+
+          <p ref={promptRef} className="kl-env-prompt">
+            {tapLabel}
+          </p>
         </div>
       )}
       {children}
