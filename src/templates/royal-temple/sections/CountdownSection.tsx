@@ -71,7 +71,10 @@ export function CountdownSection() {
       )}
       <span className="kt-visually-hidden" aria-live="polite">
         {state.parts
-          ? `${state.parts.days} days ${state.parts.hours} hours remaining`
+          ? t("rt.countdown.aria", {
+              days: state.parts.days,
+              hours: state.parts.hours,
+            })
           : ""}
       </span>
 
