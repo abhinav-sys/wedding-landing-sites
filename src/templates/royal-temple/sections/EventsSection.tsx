@@ -155,21 +155,21 @@ export function EventsSection() {
                     <span aria-hidden className="text-[var(--kt-maroon)]">📍</span>
                     {event.venue}
                   </p>
-                  <div className="mt-3 flex flex-col gap-2 border-t border-[rgba(184,128,26,.25)] pt-3 sm:flex-row">
+                  <div className="mt-3 flex flex-col gap-2 border-t border-[rgba(184,128,26,.25)] pt-3">
                     {map && (
                       <a
                         href={map}
                         target="_blank"
                         rel="noreferrer"
-                        className="rt-pill-secondary w-full flex-1 text-center text-[13px]"
+                        className="rt-pill-secondary min-h-[44px] w-full whitespace-nowrap text-center text-[13px]"
                       >
                         {t("rt.events.route")}
                       </a>
                     )}
-                    <div className="relative w-full flex-1">
+                    <div className="relative w-full">
                       <button
                         type="button"
-                        className="rt-pill-primary w-full text-[13px]"
+                        className="rt-pill-primary min-h-[44px] w-full whitespace-nowrap text-[13px]"
                         onClick={() => setOpenCal((v) => (v === event.id ? null : event.id))}
                       >
                         {t("rt.events.calendar")}
