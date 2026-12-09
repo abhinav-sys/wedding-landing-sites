@@ -303,7 +303,7 @@ export function localizeDemoDataForLang(data: WeddingData, lang: "en" | "hi"): W
     },
     "Stay nearby": {
       title: "निकटवर्ती आवास",
-      text: "हवेली एनेक्स में अतिथियों हेतु कक्ष आरक्षित हैं; कोड VIHAANANANYA।",
+      text: "हवेली एनेक्स में अतिथियों हेतु कक्ष आरक्षित हैं; कोड: विहान-अनन्या।",
     },
   };
 

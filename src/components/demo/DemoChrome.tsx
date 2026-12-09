@@ -13,8 +13,10 @@ export function DemoChrome({ templateId }: { templateId: string }) {
   useEffect(() => {
     setIsIframePreview(new URLSearchParams(window.location.search).get("preview") === "1");
     try {
+      const urlLang = new URLSearchParams(window.location.search).get("lang");
       const stored = window.localStorage.getItem("kalash-invite-lang");
-      if (stored === "hi" || stored === "en") setLang(stored);
+      if (urlLang === "hi" || urlLang === "en") setLang(urlLang);
+      else if (stored === "hi" || stored === "en") setLang(stored);
     } catch {
       /* ignore */
     }

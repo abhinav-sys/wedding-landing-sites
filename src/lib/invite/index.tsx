@@ -137,12 +137,23 @@ export function InviteProvider({
       return;
     }
     try {
+      const urlLang = new URLSearchParams(window.location.search).get("lang");
+      if (urlLang === "en" || urlLang === "hi") {
+        setLangState(urlLang);
+        window.dispatchEvent(new CustomEvent("kalash:lang-change", { detail: urlLang }));
+        return;
+      }
       const stored = window.localStorage.getItem(LANG_KEY) as Lang | null;
       if (stored === "en" || stored === "hi") setLangState(stored);
     } catch {
       /* ignore */
     }
   }, [langLocked, siteLanguage]);
+
+  useEffect(() => {
+    if (typeof document === "undefined") return;
+    document.documentElement.lang = lang === "hi" ? "hi" : "en";
+  }, [lang]);
 
   const setLang = useCallback(
     (next: Lang) => {

@@ -86,7 +86,11 @@ export function CountdownSection() {
         {wedding.data.weddingTime ? (
           <>
             {" · "}
-            <span className="whitespace-nowrap">{wedding.data.weddingTime} IST</span>
+            <span className="whitespace-nowrap">
+              {lang === "hi"
+                ? `${wedding.data.weddingTime} (भा.मा.स.)`
+                : `${wedding.data.weddingTime} IST`}
+            </span>
           </>
         ) : (
           ""
