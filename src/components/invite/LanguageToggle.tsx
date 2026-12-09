@@ -16,7 +16,7 @@ export function LanguageToggle({
   const active = onDark ? "text-[#F2C45A]" : "text-[var(--kt-maroon-deep,#4A0E1E)]";
   const idle = onDark ? "text-[rgba(255,242,214,.7)]" : "text-[var(--kt-muted,#6B4A45)]";
   const btn =
-    "inline-flex min-h-11 min-w-11 items-center justify-center px-2 text-[12px] tracking-wide focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2";
+    "inline-flex min-h-11 min-w-11 items-center justify-center px-2 text-[length:var(--rt-fs-label,13px)] tracking-wide focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2";
 
   return (
     <div
@@ -32,7 +32,7 @@ export function LanguageToggle({
       >
         {t("invite.lang.en")}
       </button>
-      <span aria-hidden className="opacity-60">
+      <span aria-hidden className="text-[length:var(--rt-fs-label,13px)] opacity-60">
         |
       </span>
       <button

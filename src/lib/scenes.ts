@@ -34,11 +34,20 @@ export type SceneLayer = {
   group?: LayerGroup;
 };
 
+export type ProtectedRect = {
+  label: string;
+  x: number;
+  y: number;
+  w: number;
+  h: number;
+};
+
 export type SceneConfig = {
   id: string;
   layers: SceneLayer[];
   pin: boolean;
   durationVh: number;
+  protectedRects?: ProtectedRect[];
 };
 
 function clampDepth(depth: number): number {
@@ -177,6 +186,9 @@ export const ROYAL_TEMPLE_SCENES: SceneConfig[] = [
     id: "approach",
     pin: true,
     durationVh: 140,
+    protectedRects: [
+      { label: "temple-spire", x: 32, y: 54, w: 36, h: 46 },
+    ],
     layers: [
       ...s1DollyLayers,
       layer({
@@ -224,6 +236,9 @@ export const ROYAL_TEMPLE_SCENES: SceneConfig[] = [
     id: "invitation",
     pin: true,
     durationVh: 120,
+    protectedRects: [
+      { label: "jharokha-crown", x: 30, y: 0, w: 40, h: 14 },
+    ],
     layers: [
       layer({
         src: `${RT}/scenes/s4-garden-pavilion-2560w.avif`,
@@ -257,6 +272,9 @@ export const ROYAL_TEMPLE_SCENES: SceneConfig[] = [
     id: "celebrations",
     pin: true,
     durationVh: 100,
+    protectedRects: [
+      { label: "pavilion-dome", x: 26, y: 34, w: 48, h: 46 },
+    ],
     layers: [
       layer({
         src: `${RT}/scenes/s4-garden-pavilion-2560w.avif`,
@@ -303,6 +321,9 @@ export const ROYAL_TEMPLE_SCENES: SceneConfig[] = [
     id: "mandap",
     pin: true,
     durationVh: 120,
+    protectedRects: [
+      { label: "mandap-dome", x: 24, y: 40, w: 52, h: 56 },
+    ],
     layers: [
       layer({
         src: `${RT}/scenes/s5-courtyard-2560w.avif`,
@@ -358,6 +379,9 @@ export const ROYAL_TEMPLE_SCENES: SceneConfig[] = [
     id: "lotus-pond",
     pin: true,
     durationVh: 120,
+    protectedRects: [
+      { label: "elephant-headdress", x: 36, y: 54, w: 36, h: 42 },
+    ],
     layers: [
       layer({
         src: `${RT}/scenes/s6-lotus-pond-2560w.avif`,

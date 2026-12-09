@@ -52,20 +52,22 @@ export function StorySection() {
     <section
       ref={ref}
       data-section="story"
-      className="relative px-4 pb-12 pt-2 sm:pb-16 sm:pt-4"
+      className="rt-sec relative"
       style={{
         backgroundImage:
           "url('/templates/royal-temple/ui/paper-grain-512w.webp'), linear-gradient(180deg,#e9c8aa 0%,#FBE3DC 22%,#FFF6E5 65%,#F6EEDB 100%)",
         backgroundSize: "256px 256px, 100% 100%",
       }}
     >
-      <div className="mx-auto max-w-[390px] text-center xl:max-w-[720px]">
-        <p className="rt-hindi text-[14px] text-[var(--kt-gold-text)]">{t("rt.story.hi")}</p>
-        <p className="rt-eyebrow mt-1 text-[var(--kt-maroon)]">{t("rt.story.eyebrow")}</p>
-        <h2 className="rt-h2 mx-auto mt-3 max-w-[340px] lg:max-w-none">{t("rt.story.title")}</h2>
+      <div className="rt-container--narrow">
+        <div className="rt-head">
+          <p className="rt-hindi text-[var(--kt-gold-text)]">{t("rt.story.hi")}</p>
+          <p className="rt-eyebrow text-[var(--kt-maroon)]">{t("rt.story.eyebrow")}</p>
+          <h2 className="rt-h2">{t("rt.story.title")}</h2>
+        </div>
       </div>
 
-      <div className="mx-auto mt-8 max-w-[390px] lg:mt-10 lg:grid lg:max-w-[920px] lg:grid-cols-[320px_1fr] lg:items-center lg:gap-12">
+      <div className="rt-container lg:grid lg:grid-cols-[360px_1fr] lg:items-center lg:gap-12">
         {data.heroPhotoUrl && (
           <div className="relative mx-auto w-[300px]" data-reveal>
             <div
@@ -128,17 +130,11 @@ export function StorySection() {
                   className="absolute -left-10 top-1 h-4 w-4 rounded-full border-[3px] border-[var(--kt-maroon)] bg-[#F2C45A]"
                 />
                 {m.year && (
-                  <p
-                    className="text-[18px] italic text-[var(--kt-gold-text)]"
-                    style={{ fontFamily: "var(--font-cormorant), serif" }}
-                  >
+                  <p className="rt-lead italic text-[var(--kt-gold-text)]">
                     {m.year}
                   </p>
                 )}
-                <h3
-                  className="text-[24px] font-semibold leading-[1.15] text-[var(--kt-maroon-deep)]"
-                  style={{ fontFamily: "var(--font-cormorant), serif" }}
-                >
+                <h3 className="rt-h3 font-semibold text-[var(--kt-maroon-deep)]">
                   {lang === "hi" ? (DEMO_STORY_HI[m.title]?.title ?? m.title) : m.title}
                 </h3>
                 <p className="rt-body mt-1">

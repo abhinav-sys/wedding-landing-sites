@@ -93,17 +93,11 @@ export function ScratchSaveDate({
   return (
     <div className="mx-auto mt-6 max-w-[336px] text-center">
       <div className="relative mx-auto flex h-[112px] w-full flex-col items-center justify-center overflow-hidden rounded-2xl border border-[#F2C45A]/65 bg-[#FFF7E6] px-4 shadow-md">
-        <p
-          className="text-[21px] font-semibold leading-tight text-[#4A0E1E]"
-          style={{ fontFamily: "var(--font-cormorant), serif" }}
-        >
+        <p className="rt-lead font-semibold text-[#4A0E1E]">
           {dateText}
         </p>
         {venueText && (
-          <p
-            className="mt-1 text-[13px] font-medium text-[#7A1F2B]"
-            style={{ fontFamily: "var(--font-jost), sans-serif" }}
-          >
+          <p className="rt-label mt-1 text-[#7A1F2B]">
             {venueText}
           </p>
         )}
@@ -135,8 +129,7 @@ export function ScratchSaveDate({
         <button
           type="button"
           onClick={() => setRevealed(true)}
-          className="mt-2.5 inline-flex min-h-[44px] items-center justify-center rounded-full border border-[#F2C45A]/45 bg-[#FFF2D6]/10 px-4 text-[13px] font-medium text-[#FFF2D6] hover:bg-[#FFF2D6]/20"
-          style={{ fontFamily: "var(--font-jost), sans-serif" }}
+          className="rt-label mt-2.5 inline-flex min-h-[44px] items-center justify-center rounded-full border border-[#F2C45A]/45 bg-[#FFF2D6]/10 px-4 text-[#FFF2D6] hover:bg-[#FFF2D6]/20"
           aria-live="polite"
         >
           {lang === "hi" ? revealBtnLabel : revealBtnLabel}

@@ -167,6 +167,8 @@ export function InvitationScene({
     <section
       ref={rootRef}
       data-cinematic-scene="invitation"
+      data-scene="invitation"
+      data-protected-rects={scene.protectedRects ? JSON.stringify(scene.protectedRects) : undefined}
       className="theme-royal-temple relative h-[100vh] w-full overflow-hidden"
       style={{ opacity: 1, background: theme.ivory }}
       aria-label="Wedding invitation blessing"
@@ -197,6 +199,7 @@ export function InvitationScene({
 
       {/* Ivory invitation card */}
       <div
+        data-card-scale="cqw"
         className="absolute z-[2] overflow-hidden text-center"
         style={{
           left: cx,

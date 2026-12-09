@@ -20,18 +20,17 @@ export function GallerySection() {
       id="gallery"
       ref={ref}
       data-section="gallery"
-      className="scroll-mt-28 px-0 pt-28 pb-10 sm:pt-32 sm:pb-16"
+      className="rt-sec"
       style={{ background: "linear-gradient(180deg,#FFF6E5,#F6EEDB)" }}
     >
-      <div className="px-4 text-center">
-        <p className="rt-hindi text-[14px] text-[var(--kt-gold-text)]">{t("rt.gallery.hi")}</p>
-        <p className="rt-eyebrow mt-1 text-[var(--kt-maroon)]">{t("rt.gallery.eyebrow")}</p>
-        <h2 className="rt-h2 mt-3">{t("rt.gallery.title")}</h2>
-      </div>
+      <div className="rt-container">
+        <div className="rt-head">
+          <p className="rt-hindi text-[var(--kt-gold-text)]">{t("rt.gallery.hi")}</p>
+          <p className="rt-eyebrow text-[var(--kt-maroon)]">{t("rt.gallery.eyebrow")}</p>
+          <h2 className="rt-h2">{t("rt.gallery.title")}</h2>
+        </div>
 
-      <div
-        className="mt-8 grid grid-cols-2 gap-3.5 px-4 pb-4 xl:mx-auto xl:max-w-[1200px] xl:grid-cols-4 xl:gap-6 xl:px-20"
-      >
+        <div className="grid grid-cols-2 gap-[var(--rt-card-gap)] pb-4 xl:grid-cols-4">
         {items.map((item, i) => (
           <button
             key={item.id}
@@ -40,7 +39,7 @@ export function GallerySection() {
               setActive(i);
               setLightbox(true);
             }}
-            className="relative aspect-[3/4] w-full overflow-hidden border-2 border-[#B8801A] bg-[#FFF6E5]"
+            className="rt-card relative aspect-[3/4] w-full overflow-hidden border-2 border-[#B8801A] bg-[#FFF6E5] p-0 text-left"
             style={{
               borderRadius: i % 2 === 0 ? "130px 130px 20px 20px" : "20px",
               boxShadow: "var(--kt-shadow-card)",
@@ -62,17 +61,11 @@ export function GallerySection() {
         ))}
       </div>
 
-      <div className="mt-2 flex flex-col items-center gap-2 px-4">
-        <p
-          className="text-[13px] tracking-[0.18em] text-[var(--kt-gold-text)]"
-          style={{ fontFamily: "var(--font-cinzel-label), serif" }}
-        >
+      <div className="mt-4 flex flex-col items-center gap-2">
+        <p className="rt-caption text-[var(--kt-gold-text)]">
           {String(active + 1).padStart(2, "0")} / {String(items.length).padStart(2, "0")}
         </p>
-        <p
-          className="max-w-[280px] text-center text-[15px] italic text-[var(--kt-muted)]"
-          style={{ fontFamily: "var(--font-cormorant), serif" }}
-        >
+        <p className="rt-lead text-center text-[var(--kt-muted)]">
           {items[active]?.caption}
         </p>
         {all.length > 8 && (
@@ -80,6 +73,7 @@ export function GallerySection() {
             {t("rt.gallery.viewAll")}
           </button>
         )}
+      </div>
       </div>
 
       {lightbox && (

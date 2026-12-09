@@ -29,10 +29,9 @@ function SideCard({
   return (
     <article
       data-reveal
-      className="rt-card relative mx-auto w-full max-w-[342px] overflow-hidden text-center xl:max-w-[576px]"
+      className="rt-card relative w-full overflow-hidden text-center"
       style={{
         borderTop: "none",
-        paddingTop: 24,
       }}
     >
       <div
@@ -41,17 +40,9 @@ function SideCard({
         style={{ background: "linear-gradient(90deg,#7A1F2B,#B8801A)" }}
       />
       <p className="rt-eyebrow">{label}</p>
-      <h3
-        className="mt-2 text-[24px] font-semibold text-[var(--kt-maroon-deep)]"
-        style={{ fontFamily: "var(--font-cormorant), serif" }}
-      >
-        {parents}
-      </h3>
+      <h3 className="rt-h3 mt-2">{parents}</h3>
       {grandparents && (
-        <p
-          className="mt-2 text-[16px] italic text-[var(--kt-muted)]"
-          style={{ fontFamily: "var(--font-cormorant), serif" }}
-        >
+        <p className="rt-lead mt-2 text-[var(--kt-muted)]">
           {grandparents}
         </p>
       )}
@@ -63,7 +54,7 @@ function SideCard({
             {shown.map((name) => (
               <span
                 key={name}
-                className="inline-flex h-8 items-center rounded-full border border-[rgba(184,128,26,.35)] bg-[var(--kt-parchment)] px-3 text-[13px] text-[var(--kt-ink)]"
+                className="rt-caption inline-flex h-8 items-center rounded-full border border-[rgba(184,128,26,.35)] bg-[var(--kt-parchment)] px-3 text-[var(--kt-ink)]"
               >
                 {name}
               </span>
@@ -71,7 +62,7 @@ function SideCard({
             {more > 0 && (
               <button
                 type="button"
-                className="inline-flex h-11 items-center rounded-full border border-[rgba(184,128,26,.35)] px-4 text-[13px]"
+                className="rt-caption inline-flex min-h-[44px] items-center rounded-full border border-[rgba(184,128,26,.35)] px-4"
                 onClick={() => setExpanded(true)}
               >
                 +{more} {t("rt.family.more")}
@@ -98,43 +89,34 @@ export function FamilySection() {
     <section
       ref={ref}
       data-section="family"
-      className="px-4 py-10 sm:py-16"
+      className="rt-sec"
       style={{ background: "linear-gradient(180deg,#F6EEDB,#FBE3DC)" }}
     >
-      <div className="text-center" data-reveal>
-        <p className="rt-hindi text-[14px] text-[var(--kt-gold-text)]">{t("rt.family.hi")}</p>
-        <p className="rt-eyebrow mt-1 text-[var(--kt-maroon)]">{t("rt.family.eyebrow")}</p>
-        <h2 className="rt-h2 mt-3">{t("rt.family.title")}</h2>
-        <p
-          className="mt-2 text-[15px] italic text-[var(--kt-muted)]"
-          style={{ fontFamily: "var(--font-cormorant), serif" }}
-        >
-          {t("rt.family.sub")}
-        </p>
-      </div>
-      <div className="relative mx-auto mt-10 flex max-w-[1200px] flex-col gap-8 xl:flex-row xl:justify-center xl:gap-16">
-        <SideCard
-          side="left"
-          label={t("rt.family.sonOf")}
-          parents={groom?.parents}
-          grandparents={groom?.grandparents}
-          relatives={[...(groom?.siblings || []), ...(groom?.relatives || [])]}
-          note={groom?.note}
-        />
-        <span
-          aria-hidden
-          className="mx-auto hidden text-2xl text-[var(--kt-gold)] xl:absolute xl:left-1/2 xl:top-1/2 xl:block xl:-translate-x-1/2 xl:-translate-y-1/2"
-        >
-          ❖
-        </span>
-        <SideCard
-          side="right"
-          label={t("rt.family.daughterOf")}
-          parents={bride?.parents}
-          grandparents={bride?.grandparents}
-          relatives={[...(bride?.siblings || []), ...(bride?.relatives || [])]}
-          note={bride?.note}
-        />
+      <div className="rt-container">
+        <div className="rt-head" data-reveal>
+          <p className="rt-hindi text-[var(--kt-gold-text)]">{t("rt.family.hi")}</p>
+          <p className="rt-eyebrow text-[var(--kt-maroon)]">{t("rt.family.eyebrow")}</p>
+          <h2 className="rt-h2">{t("rt.family.title")}</h2>
+          <p className="rt-lead text-[var(--kt-muted)]">{t("rt.family.sub")}</p>
+        </div>
+        <div className="relative grid gap-[var(--rt-card-gap)] xl:grid-cols-2">
+          <SideCard
+            side="left"
+            label={t("rt.family.sonOf")}
+            parents={groom?.parents}
+            grandparents={groom?.grandparents}
+            relatives={[...(groom?.siblings || []), ...(groom?.relatives || [])]}
+            note={groom?.note}
+          />
+          <SideCard
+            side="right"
+            label={t("rt.family.daughterOf")}
+            parents={bride?.parents}
+            grandparents={bride?.grandparents}
+            relatives={[...(bride?.siblings || []), ...(bride?.relatives || [])]}
+            note={bride?.note}
+          />
+        </div>
       </div>
     </section>
   );

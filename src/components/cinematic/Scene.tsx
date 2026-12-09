@@ -206,6 +206,8 @@ export function Scene({
             : undefined
       }
       data-cinematic-scene={scene.id}
+      data-scene={scene.id}
+      data-protected-rects={scene.protectedRects ? JSON.stringify(scene.protectedRects) : undefined}
     >
       {sceneLayers.map(({ layer, src, w, h }, i) => {
         const isPlate = layer.src.includes("/scenes/");
@@ -263,41 +265,20 @@ export function Scene({
 
       {scene.id === "mandap" && (
         <div
-          className="pointer-events-none absolute left-0 right-0 z-20 px-6 text-center"
+          className="rt-container--narrow pointer-events-none absolute inset-x-0 z-20 text-center"
           style={{
-            top: isNarrow ? "max(106px, 12.5svh)" : "max(114px, 14svh)",
+            top: "var(--rt-top-safe)",
             textShadow: "0 1px 16px rgba(255, 246, 229, 0.96), 0 0 28px rgba(255, 246, 229, 0.9)",
           }}
         >
-          <p
-            className="rt-eyebrow"
-            style={{ color: "#4A0E1E", fontSize: isNarrow ? 12 : 13 }}
-          >
+          <p className="rt-eyebrow" style={{ color: "#4A0E1E" }}>
             {t("rt.mandap.eyebrow")}
           </p>
-          <p
-            style={{
-              fontFamily: "var(--font-cormorant), serif",
-              fontWeight: 600,
-              fontStyle: "italic",
-              fontSize: isNarrow ? "2rem" : "3rem",
-              color: "#4A0E1E",
-              marginTop: 6,
-              textShadow: "0 1px 12px rgba(255,246,229,.8)",
-            }}
-          >
+          <h2 className="rt-h2 mt-[var(--rt-gap-eye)]" style={{ fontStyle: "italic" }}>
             {t("rt.mandap.title")}
-          </p>
+          </h2>
           {dateLine && (
-            <p
-              style={{
-                fontFamily: "var(--font-cormorant), serif",
-                fontStyle: "italic",
-                fontSize: isNarrow ? 15 : 18,
-                color: "#6E1F2A",
-                marginTop: 4,
-              }}
-            >
+            <p className="rt-lead mt-[var(--rt-gap-sub)]" style={{ color: "#6E1F2A" }}>
               {dateLine}
             </p>
           )}
@@ -306,39 +287,24 @@ export function Scene({
 
       {scene.id === "lotus-pond" && (
         <div
-          className="absolute left-0 right-0 z-20 px-6 text-center"
-          style={{ top: "max(114px, 14svh)" }}
+          className="rt-container--narrow absolute inset-x-0 z-20 text-center"
+          style={{ top: "var(--rt-top-safe)" }}
         >
-          <p
-            className="rt-eyebrow pointer-events-none"
-            style={{ color: "#4A0E1E", fontSize: isNarrow ? 12 : 13 }}
-          >
+          <p className="rt-eyebrow pointer-events-none" style={{ color: "#4A0E1E" }}>
             {t("rt.lotus.eyebrow")}
           </p>
-          <p
-            className="pointer-events-none"
+          <h2
+            className="rt-h2 pointer-events-none mt-[var(--rt-gap-eye)]"
             style={{
-              fontFamily: "var(--font-cormorant), serif",
-              fontWeight: 600,
               fontStyle: "italic",
-              fontSize: isNarrow ? "1.875rem" : "2.75rem",
-              color: "#4A0E1E",
-              margin: "6px 0 14px",
-              textShadow: "0 1px 12px rgba(255,246,229,.8)",
+              textShadow: "0 1px 12px rgba(255,246,229,.85)",
             }}
           >
             {t("rt.lotus.title")}
-          </p>
+          </h2>
           <a
             href="#rsvp"
-            className="inline-block rounded-full px-7 py-3 text-xs uppercase tracking-[0.26em]"
-            style={{
-              fontFamily: "var(--font-marcellus-sc), serif",
-              color: "#FFF6DC",
-              background: "linear-gradient(180deg,#8A2A36,#6E1F2A)",
-              border: "1px solid #D9B35E",
-              boxShadow: "0 6px 18px rgba(110,31,42,.35)",
-            }}
+            className="rt-pill-primary mt-[var(--rt-gap-sub)] min-h-[48px] px-7"
           >
             {t("rt.lotus.cta")}
           </a>

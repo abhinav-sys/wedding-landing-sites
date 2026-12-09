@@ -263,6 +263,8 @@ export function ApproachScene({
     <section
       ref={rootRef}
       data-cinematic-scene="approach"
+      data-scene="approach"
+      data-protected-rects={scene.protectedRects ? JSON.stringify(scene.protectedRects) : undefined}
       className="theme-royal-temple relative h-[100vh] w-full overflow-hidden"
       style={{
         opacity: 1,
@@ -381,34 +383,25 @@ export function ApproachScene({
         })}
       </div>
 
-      {/* Opening sky-band titles — stay in top 25% after Darshan ends */}
+      {/* Opening sky-band titles — stay above protected temple spire */}
       <div
         ref={openingRef}
-        className="pointer-events-none absolute left-0 right-0 z-20 px-6 text-center"
+        className="rt-container--narrow pointer-events-none absolute inset-x-0 z-20 text-center"
         style={{
-          top: "max(114px, 14svh)",
-          maxHeight: "28%",
+          top: "var(--rt-top-safe)",
+          maxHeight: "34%",
           textShadow: "0 1px 12px rgba(255, 246, 229, 0.9), 0 0 24px rgba(255, 246, 229, 0.75)",
         }}
       >
         <p
-          className="rt-hindi"
-          style={{
-            color: "#9C5A2E",
-            fontSize: isNarrow ? 14 : 15,
-            marginBottom: 8,
-          }}
+          className="rt-hindi mb-2"
+          style={{ color: "#9C5A2E" }}
         >
           {t("rt.hero.shri")}
         </p>
         <p
-          className="rt-eyebrow"
-          style={{
-            color: "#8C6A2E",
-            fontSize: 13,
-            letterSpacing: isNarrow ? "0.2em" : "0.26em",
-            marginBottom: 6,
-          }}
+          className="rt-eyebrow mb-2"
+          style={{ color: "#8C6A2E" }}
         >
           {t("rt.hero.together")}
         </p>
@@ -431,49 +424,33 @@ export function ApproachScene({
             />
           </div>
         )}
-        <p
+        <h1
+          className="rt-display"
           style={{
-            fontFamily: "var(--font-cormorant), serif",
-            fontWeight: 500,
             color: theme.brown,
-            fontSize: isNarrow ? "clamp(2.2rem, 16.5vw, 3.4rem)" : "clamp(3.2rem, 9vh, 7rem)",
-            lineHeight: 0.92,
             textShadow: "0 1px 0 rgba(255,241,193,.35)",
           }}
         >
           {wedding.groomName}
-        </p>
+        </h1>
         <p
-          className="rt-script"
-          style={{
-            color: "#9C7531",
-            fontSize: isNarrow ? "clamp(1.2rem, 9vw, 1.9rem)" : "clamp(1.8rem, 5vh, 3.5rem)",
-            lineHeight: 1,
-            marginTop: -2,
-          }}
+          className="rt-script rt-lead"
+          style={{ color: "#9C7531" }}
         >
           {t("rt.hero.weds")}
         </p>
         <p
+          className="rt-display"
           style={{
-            fontFamily: "var(--font-cormorant), serif",
-            fontWeight: 500,
             color: theme.brown,
-            fontSize: isNarrow ? "clamp(2.2rem, 16.5vw, 3.4rem)" : "clamp(3.2rem, 9vh, 7rem)",
-            lineHeight: 0.92,
             textShadow: "0 1px 0 rgba(255,241,193,.35)",
           }}
         >
           {wedding.brideName}
         </p>
         <p
-          style={{
-            fontFamily: "var(--font-cormorant), serif",
-            fontStyle: "italic",
-            color: theme.brown,
-            fontSize: isNarrow ? 17 : 19,
-            marginTop: 10,
-          }}
+          className="rt-lead mt-3 italic"
+          style={{ color: theme.brown }}
         >
           {formatWeddingDate(wedding.weddingDate, lang)}
           {wedding.venueAddress || wedding.venueName
@@ -546,20 +523,16 @@ export function ApproachScene({
 
       <p
         ref={titleRef}
-        className="pointer-events-none absolute z-20 opacity-0"
+        className="rt-h3 pointer-events-none absolute z-20 italic opacity-0"
         style={{
-          fontFamily: "var(--font-cormorant), serif",
-          fontStyle: "italic",
           fontWeight: 600,
           color: "#4A0E1E",
-          fontSize: isNarrow ? "1.3rem" : "2rem",
-          lineHeight: 1.2,
-          top: isNarrow ? "max(124px, 15svh)" : "max(128px, 15svh)",
+          top: "var(--rt-top-safe)",
           left: "50%",
           transform: "translateX(-50%)",
           textAlign: "center",
           width: "max-content",
-          maxWidth: "min(90vw, 680px)",
+          maxWidth: "calc(100vw - 2 * var(--rt-gutter))",
           padding: isNarrow ? "8px 18px" : "10px 28px",
           borderRadius: 9999,
           background: "rgba(255, 246, 229, 0.88)",

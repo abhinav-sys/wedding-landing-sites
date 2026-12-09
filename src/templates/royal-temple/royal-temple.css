@@ -1,5 +1,6 @@
 /* Royal Temple v2 — imported only from the royal-temple template (not globals). */
 @import "./tokens.css";
+@import "./rt-system.css";
 
 [data-template="royal-temple"].theme-royal-temple,
 [data-template="royal-temple"] .theme-royal-temple {
@@ -23,73 +24,19 @@
   text-wrap: pretty;
 }
 
-[data-template="royal-temple"] .rt-eyebrow {
-  font-family: var(--font-cinzel-label), serif;
-  font-weight: 500;
-  font-size: 13px;
-  letter-spacing: 0.22em;
-  text-transform: uppercase;
-  color: var(--kt-gold-text);
-}
-
 [data-template="royal-temple"] .rt-title {
-  font-family: var(--font-cormorant), serif;
-  font-weight: 500;
-  font-size: clamp(2rem, 5vw, 3.6rem);
-  line-height: 1.15;
+  font-family: var(--font-cormorant), var(--font-tiro), serif;
+  font-weight: 600;
+  font-size: var(--rt-fs-h2);
+  line-height: 1.1;
+  letter-spacing: -0.01em;
   color: var(--kt-maroon-deep);
   text-wrap: balance;
 }
 
 [data-template="royal-temple"] .rt-script {
-  font-family: var(--font-pinyon), cursive;
+  font-family: var(--font-pinyon), var(--font-cormorant), var(--font-tiro), cursive;
   font-weight: 400;
-  color: var(--kt-gold-text);
-}
-
-[data-template="royal-temple"] .rt-h2 {
-  font-family: var(--font-cormorant), serif;
-  font-weight: 600;
-  font-size: 38px;
-  line-height: 1.12;
-  color: var(--kt-maroon-deep);
-  letter-spacing: -0.01em;
-  text-wrap: balance;
-}
-
-[data-template="royal-temple"] .rt-hindi,
-[data-template="royal-temple"] :lang(hi) {
-  font-family: var(--font-tiro), serif;
-  font-weight: 400;
-  line-height: 1.65;
-}
-
-[data-template="royal-temple"] .rt-hindi {
-  color: var(--kt-crimson);
-}
-
-[data-template="royal-temple"] .rt-body {
-  font-family: var(--font-jost), system-ui, sans-serif;
-  font-size: clamp(15px, 1.05vw, 17px);
-  line-height: 1.55;
-  color: var(--kt-muted);
-  max-width: 34ch;
-}
-
-[data-template="royal-temple"] .rt-name {
-  font-family: var(--font-cormorant), serif;
-  font-weight: 600;
-  font-size: 60px;
-  line-height: 0.95;
-  letter-spacing: -0.01em;
-  color: var(--kt-maroon-deep);
-}
-
-[data-template="royal-temple"] .rt-weds {
-  font-family: var(--font-cormorant), serif;
-  font-weight: 400;
-  font-style: italic;
-  font-size: 20px;
   color: var(--kt-gold-text);
 }
 
@@ -98,7 +45,7 @@
   border-radius: var(--kt-r-lg);
   border: 1px solid rgba(184, 128, 26, 0.45);
   box-shadow: var(--kt-shadow-card);
-  padding: 20px;
+  padding: var(--rt-card-pad);
 }
 
 [data-template="royal-temple"] .rt-pill-primary {
@@ -106,14 +53,16 @@
   align-items: center;
   justify-content: center;
   min-height: 44px;
-  padding: 0 22px;
+  padding: 0 var(--rt-s5);
   border-radius: var(--kt-r-pill);
   background: linear-gradient(180deg, #7a1f2b, #4a0e1e);
   color: var(--kt-on-dark);
   border: 1.5px solid rgba(242, 196, 90, 0.6);
-  font-family: var(--font-jost), system-ui, sans-serif;
-  font-weight: 600;
-  font-size: 15px;
+  font-family: var(--font-jost), var(--font-tiro), system-ui, sans-serif;
+  font-weight: 500;
+  font-size: var(--rt-fs-label);
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
   text-decoration: none;
 }
 
@@ -122,14 +71,16 @@
   align-items: center;
   justify-content: center;
   min-height: 44px;
-  padding: 0 18px;
+  padding: 0 var(--rt-s4);
   border-radius: var(--kt-r-pill);
   background: transparent;
   color: var(--kt-maroon);
   border: 1.5px solid var(--kt-maroon);
-  font-family: var(--font-jost), system-ui, sans-serif;
-  font-weight: 600;
-  font-size: 14px;
+  font-family: var(--font-jost), var(--font-tiro), system-ui, sans-serif;
+  font-weight: 500;
+  font-size: var(--rt-fs-label);
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
   text-decoration: none;
 }
 
@@ -138,14 +89,16 @@
   align-items: center;
   justify-content: center;
   min-height: 48px;
-  padding: 0 22px;
+  padding: 0 var(--rt-s5);
   border-radius: var(--kt-r-pill);
   background: linear-gradient(180deg, #f2c45a, #e0a62e);
   color: var(--kt-maroon-deep);
   border: none;
-  font-family: var(--font-jost), system-ui, sans-serif;
+  font-family: var(--font-jost), var(--font-tiro), system-ui, sans-serif;
   font-weight: 600;
-  font-size: 15px;
+  font-size: var(--rt-fs-label);
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
 }
 
 [data-template="royal-temple"] .rt-arch-card {

@@ -33,7 +33,7 @@ export function FooterSection() {
               "linear-gradient(180deg, #FFF6E5 0%, rgba(20,15,63,.76) 20%, #140F3F 44%, #140F3F 100%)",
           }}
         />
-        <div className="relative z-[1] flex min-h-[500px] flex-col items-center justify-end px-4 pb-10 pt-28 xl:min-h-[560px] xl:pt-32">
+        <div className="rt-container--narrow relative z-[1] flex min-h-[500px] flex-col items-center justify-end pb-16 pt-28 xl:min-h-[560px] xl:pt-32">
           <Image
             src="/templates/royal-temple/layers/motif-kalash.webp"
             alt=""
@@ -42,30 +42,18 @@ export function FooterSection() {
             height={48}
             unoptimized
           />
-          <p
-            className="mt-3 text-[64px] font-semibold leading-none text-[#F2C45A]"
-            style={{ fontFamily: "var(--font-cormorant), serif" }}
-          >
+          <p className="rt-h2 mt-4" style={{ color: "#F2C45A" }}>
             {mono}
           </p>
           {data.hashtag && (
-            <p
-              className="mt-3 text-[13px] tracking-[0.22em]"
-              style={{ fontFamily: "var(--font-cinzel-label), serif" }}
-            >
+            <p className="rt-label mt-3 text-[#FFF2D6]">
               {data.hashtag}
             </p>
           )}
-          <p
-            className="mt-4 text-[22px] text-[#F2C45A]"
-            style={{ fontFamily: "var(--font-tiro), serif" }}
-          >
+          <p className="rt-lead mt-4 text-[#F2C45A]">
             {t("rt.footer.thanks")}
           </p>
-          <p
-            className="mt-2 max-w-[320px] text-[20px] italic xl:max-w-[720px]"
-            style={{ fontFamily: "var(--font-cormorant), serif" }}
-          >
+          <p className="rt-lead mt-2 text-[#FFF2D6]">
             {t("rt.footer.love", { families: families || "Sharma & Mehta" })}
           </p>
           <div className="mt-6 flex flex-col items-center gap-3">
@@ -76,7 +64,7 @@ export function FooterSection() {
             <button
               type="button"
               aria-label={t("rt.footer.top")}
-              className="flex h-11 w-11 items-center justify-center rounded-full border border-[rgba(242,196,90,.6)]"
+              className="rt-body flex h-11 w-11 items-center justify-center rounded-full border border-[rgba(242,196,90,.6)] text-[#FFF2D6]"
               onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })}
             >
               ↑
@@ -85,8 +73,7 @@ export function FooterSection() {
           <LanguageToggle className="mt-5" onDark />
           <Link
             href="/?ref=invite"
-            className="mt-4 inline-flex min-h-[44px] items-center justify-center px-3 pb-4 text-[12px] text-[rgba(255,242,214,.78)]"
-            style={{ fontFamily: "var(--font-jost), system-ui, sans-serif" }}
+            className="rt-caption mt-4 inline-flex min-h-[44px] items-center justify-center px-3 pb-4 text-[rgba(255,242,214,.84)]"
           >
             {t("rt.footer.made")}
           </Link>

@@ -147,6 +147,8 @@ export function CelebrationsScene({
       <section
         ref={pinRef}
         data-cinematic-scene="celebrations"
+        data-scene="celebrations"
+        data-protected-rects={scene.protectedRects ? JSON.stringify(scene.protectedRects) : undefined}
         className="theme-royal-temple relative h-[100svh] w-full overflow-hidden"
         style={{ opacity: 1, background: theme.ivory || "#F9DCC6" }}
         aria-label="The celebrations garden"
@@ -211,31 +213,22 @@ export function CelebrationsScene({
 
         <div
           ref={titleRef}
-          className="absolute left-0 right-0 z-[3] px-6 text-center opacity-0"
-          style={{ top: "max(114px, 14svh)" }}
+          className="rt-container--narrow pointer-events-none absolute inset-x-0 z-[3] text-center opacity-0"
+          style={{ top: "var(--rt-top-safe)" }}
         >
           <div
-            className="mx-auto inline-block rounded-[28px] px-6 py-4"
+            className="mx-auto inline-block rounded-[28px] px-[var(--rt-card-pad)] py-[var(--rt-s4)]"
             style={{
               background:
-                "linear-gradient(180deg, rgba(255,246,229,.92), rgba(255,246,229,.72))",
+                "linear-gradient(180deg, rgba(255,246,229,.94), rgba(255,246,229,.78))",
             }}
           >
             <p className="rt-eyebrow" style={{ color: "#8A5F0E" }}>
               {t("rt.events.eyebrow")}
             </p>
-            <p
-              className="mt-2"
-              style={{
-                fontFamily: "var(--font-cormorant), serif",
-                fontStyle: "italic",
-                fontWeight: 600,
-                fontSize: "clamp(1.5rem, 4vw, 2.4rem)",
-                color: "#4A0E1E",
-              }}
-            >
+            <h2 className="rt-h2 mt-[var(--rt-gap-eye)]">
               {t("rt.celebrations.subtitle")}
-            </p>
+            </h2>
           </div>
         </div>
       </section>

@@ -45,8 +45,8 @@ export function RsvpSection() {
   };
 
   return (
-    <section data-section="rsvp" className="relative z-[2] pb-16" id="rsvp">
-      <div className="relative h-[260px] overflow-hidden">
+    <section data-section="rsvp" className="rt-sec relative z-[2] pt-0" id="rsvp">
+      <div className="relative min-h-[260px] overflow-hidden">
         <Image
           src="/templates/royal-temple/scenes/s6-lotus-pond-m-1080w.avif"
           alt=""
@@ -58,29 +58,26 @@ export function RsvpSection() {
         <div
           className="absolute inset-0"
           style={{
-            background: "linear-gradient(180deg, transparent 40%, #FFF6E5 100%)",
+            background: "linear-gradient(180deg, rgba(255,246,229,0.2) 20%, #FFF6E5 100%)",
           }}
         />
-        <div className="absolute inset-x-0 bottom-10 px-4 text-center">
-          <p className="rt-eyebrow text-[var(--kt-maroon)]">{t("rt.rsvp.eyebrow")}</p>
-          <h2 className="rt-h2 mx-auto mt-2 max-w-[320px] text-[36px] text-[var(--kt-maroon-deep)]">
-            {t("rt.rsvp.title")}
-          </h2>
-          {deadline && (
-            <p
-              className="mx-auto mt-3 inline-flex rounded-full bg-[#FFF6E5] px-3.5 py-1 text-[12px] tracking-[0.14em] text-[var(--kt-gold-text)] xl:text-[13px]"
-              style={{ fontFamily: "var(--font-cinzel-label), serif" }}
-            >
-              {t("rt.rsvp.deadline", { date: deadline })}
-            </p>
-          )}
+        <div className="rt-container--narrow relative z-[1] pt-16 pb-14">
+          <div className="rt-head mb-0">
+            <p className="rt-eyebrow text-[var(--kt-maroon)]">{t("rt.rsvp.eyebrow")}</p>
+            <h2 className="rt-h2">{t("rt.rsvp.title")}</h2>
+            {deadline && (
+              <p className="rt-label mt-3 inline-flex rounded-full bg-[#FFF6E5] px-4 py-1 text-[var(--kt-gold-text)]">
+                {t("rt.rsvp.deadline", { date: deadline })}
+              </p>
+            )}
+          </div>
         </div>
       </div>
 
-      <div className="relative z-[2] mx-auto -mt-12 max-w-[342px] px-4 xl:grid xl:max-w-[1200px] xl:grid-cols-12 xl:gap-8 xl:px-20">
-        <div className="rt-card relative mx-auto w-full p-6 shadow-[var(--kt-shadow-lift)] xl:col-span-7 xl:max-w-[640px] xl:justify-self-end">
+      <div className="rt-container--narrow relative z-[2] -mt-8">
+        <div className="rt-card w-full shadow-[var(--kt-shadow-lift)]">
           {rsvp.status === "closed" ? (
-            <p className="text-center text-[var(--kt-maroon-deep)]">
+            <p className="rt-body mx-auto text-center text-[var(--kt-maroon-deep)]">
               {t("rt.rsvp.closed", { couple })}
             </p>
           ) : rsvp.status === "success" ? (
@@ -95,10 +92,7 @@ export function RsvpSection() {
                 />
                 <circle cx="32" cy="16" r="4" fill="#FFF2D6" stroke="#B8801A" />
               </svg>
-              <h3
-                className="mt-3 text-[28px] font-semibold text-[var(--kt-maroon-deep)]"
-                style={{ fontFamily: "var(--font-cormorant), serif" }}
-              >
+              <h3 className="rt-h3 mt-3">
                 {t("rt.rsvp.thanks", { name: rsvp.fields.name || "friend" })}
               </h3>
               <p className="rt-body mx-auto mt-2">
@@ -106,7 +100,7 @@ export function RsvpSection() {
               </p>
               <button
                 type="button"
-                className="mt-4 inline-flex min-h-[44px] items-center justify-center px-3 text-sm text-[var(--kt-maroon)] underline"
+                className="rt-label mt-4 inline-flex min-h-[44px] items-center justify-center px-3 text-[var(--kt-maroon)] underline"
                 onClick={() => window.location.reload()}
               >
                 {t("rt.rsvp.edit")}
@@ -126,7 +120,7 @@ export function RsvpSection() {
                   required
                   value={rsvp.fields.name}
                   onChange={(e) => rsvp.setField("name", e.target.value)}
-                  className="mt-1 h-[52px] w-full rounded-[14px] border border-[rgba(184,128,26,.45)] bg-[#FFFDF6] px-3 text-[16px] text-[var(--kt-ink)]"
+                  className="rt-body mt-1 h-[52px] w-full rounded-[14px] border border-[rgba(184,128,26,.45)] bg-[#FFFDF6] px-3 text-[var(--kt-ink)]"
                 />
               </label>
               <label className="block">
@@ -134,7 +128,7 @@ export function RsvpSection() {
                 <input
                   value={rsvp.fields.phone}
                   onChange={(e) => rsvp.setField("phone", e.target.value)}
-                  className="mt-1 h-[52px] w-full rounded-[14px] border border-[rgba(184,128,26,.45)] bg-[#FFFDF6] px-3 text-[16px]"
+                  className="rt-body mt-1 h-[52px] w-full rounded-[14px] border border-[rgba(184,128,26,.45)] bg-[#FFFDF6] px-3 text-[var(--kt-ink)]"
                 />
               </label>
 
@@ -145,7 +139,7 @@ export function RsvpSection() {
               >
                 <button
                   type="button"
-                  className="h-[52px] flex-1 rounded-full text-[14px] font-semibold"
+                  className="rt-label h-[52px] flex-1 rounded-full"
                   style={{
                     background: rsvp.attending
                       ? "linear-gradient(180deg,#7A1F2B,#4A0E1E)"
@@ -158,7 +152,7 @@ export function RsvpSection() {
                 </button>
                 <button
                   type="button"
-                  className="h-[52px] flex-1 rounded-full text-[14px] font-semibold"
+                  className="rt-label h-[52px] flex-1 rounded-full"
                   style={{
                     background: !rsvp.attending
                       ? "linear-gradient(180deg,#7A1F2B,#4A0E1E)"
@@ -194,18 +188,18 @@ export function RsvpSection() {
                     <div className="flex items-center justify-center gap-4">
                       <button
                         type="button"
-                        className="flex h-11 w-11 items-center justify-center rounded-full border border-[rgba(184,128,26,.45)] text-lg"
+                        className="rt-body flex h-11 w-11 items-center justify-center rounded-full border border-[rgba(184,128,26,.45)]"
                         aria-label="Fewer guests"
                         onClick={() => syncGuestCount((rsvp.fields.guests || 1) - 1)}
                       >
                         −
                       </button>
-                      <span className="min-w-[2ch] text-center text-[22px] font-semibold text-[var(--kt-maroon-deep)]">
+                      <span className="rt-lead min-w-[2ch] text-center text-[var(--kt-maroon-deep)]">
                         {rsvp.fields.guests || 1}
                       </span>
                       <button
                         type="button"
-                        className="flex h-11 w-11 items-center justify-center rounded-full border border-[rgba(184,128,26,.45)] text-lg"
+                        className="rt-body flex h-11 w-11 items-center justify-center rounded-full border border-[rgba(184,128,26,.45)]"
                         aria-label="More guests"
                         onClick={() => syncGuestCount((rsvp.fields.guests || 1) + 1)}
                       >
@@ -221,7 +215,7 @@ export function RsvpSection() {
                         <button
                           key={meal}
                           type="button"
-                          className="h-11 min-w-[72px] flex-1 rounded-full px-3 text-sm font-medium"
+                          className="rt-label h-11 min-w-[72px] flex-1 rounded-full px-3"
                           style={{
                             background:
                               rsvp.fields.mealChoice === meal ? "#F2C45A" : "transparent",
@@ -248,15 +242,15 @@ export function RsvpSection() {
                   value={rsvp.fields.message}
                   maxLength={500}
                   onChange={(e) => rsvp.setField("message", e.target.value)}
-                  className="mt-1 h-24 w-full rounded-[14px] border border-[rgba(184,128,26,.45)] bg-[#FFFDF6] p-3 text-[16px]"
+                  className="rt-body mt-1 h-24 w-full rounded-[14px] border border-[rgba(184,128,26,.45)] bg-[#FFFDF6] p-3 text-[var(--kt-ink)]"
                 />
-                <span className="text-[13px] text-[var(--kt-muted)]">
+                <span className="rt-caption text-[var(--kt-muted)]">
                   {rsvp.fields.message.length}/500
                 </span>
               </label>
 
               {rsvp.error && (
-                <p className="text-[13px] text-[var(--kt-crimson)]" role="alert">
+                <p className="rt-caption text-[var(--kt-crimson)]" role="alert">
                   {rsvp.error}
                 </p>
               )}
@@ -298,7 +292,7 @@ function EventChip({
     <button
       type="button"
       aria-pressed={on}
-      className="h-11 rounded-full px-4 text-[13px] font-semibold"
+      className="rt-label h-11 rounded-full px-4"
       style={{
         background: on ? "linear-gradient(180deg,#7A1F2B,#4A0E1E)" : "#FFFDF6",
         color: on ? "#FFF2D6" : "#7A1F2B",
