@@ -14,6 +14,7 @@ import {
 import { buildIcsAll, calendarLinks } from "@/lib/calendar";
 import { localizeDemoDataForLang } from "@/lib/demo-data";
 import { guestMaxParty } from "@/lib/invite/guest";
+import { stopActiveCues } from "@/lib/invite/sound";
 import { respectDoNotTrack } from "@/lib/invite/track-utils";
 import { createT, type Lang } from "@/lib/i18n";
 import { isRsvpDeadlinePassed } from "@/lib/rsvp";
@@ -584,17 +585,18 @@ function useMusicController(ctx: InviteContextValue): MusicHook {
       await enable();
       return;
     }
-    setState((prev) => {
-      const next = prev === "on" ? "off" : "on";
-      if (next === "on") {
-        if (typeof window !== "undefined") {
-          window.dispatchEvent(new Event("kalash:music-unlock"));
-        }
-        postTrackEvent(ctx, "music_on");
+    const next = state === "on" ? "off" : "on";
+    persistConsent(next === "on");
+    setState(next);
+    if (next === "on") {
+      if (typeof window !== "undefined") {
+        window.dispatchEvent(new Event("kalash:music-unlock"));
       }
-      return next;
-    });
-  }, [ctx, enable, hasConsent, preview]);
+      postTrackEvent(ctx, "music_on");
+    } else {
+      stopActiveCues();
+    }
+  }, [ctx, enable, hasConsent, persistConsent, preview, state]);
 
   const decline = useCallback(() => {
     if (preview) return;
