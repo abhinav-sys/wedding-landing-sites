@@ -37,24 +37,24 @@ export function SiteFooter({ variant = "marketing" }: { variant?: "marketing" | 
             <p className="text-xs font-semibold uppercase tracking-wider text-[var(--p-ink)]">
               Product
             </p>
-            <ul className="mt-3 space-y-2.5 text-sm text-[var(--p-muted)]">
+            <ul className="mt-2 space-y-0.5 text-sm text-[var(--p-muted)]">
               <li>
-                <Link href="/templates" className="hover:text-[var(--p-ink)]">
+                <Link href="/templates" className="inline-flex min-h-[44px] items-center hover:text-[var(--p-ink)]">
                   Royal Temple template
                 </Link>
               </li>
               <li>
-                <Link href="/demo/royal-temple" className="hover:text-[var(--p-ink)]">
+                <Link href="/demo/royal-temple" className="inline-flex min-h-[44px] items-center hover:text-[var(--p-ink)]">
                   Live demo
                 </Link>
               </li>
               <li>
-                <Link href="/#pricing" className="hover:text-[var(--p-ink)]">
+                <Link href="/#pricing" className="inline-flex min-h-[44px] items-center hover:text-[var(--p-ink)]">
                   Pricing
                 </Link>
               </li>
               <li>
-                <Link href="/login" className="hover:text-[var(--p-ink)]">
+                <Link href="/login" className="inline-flex min-h-[44px] items-center hover:text-[var(--p-ink)]">
                   Dashboard
                 </Link>
               </li>
@@ -65,29 +65,29 @@ export function SiteFooter({ variant = "marketing" }: { variant?: "marketing" | 
             <p className="text-xs font-semibold uppercase tracking-wider text-[var(--p-ink)]">
               Company &amp; Support
             </p>
-            <ul className="mt-3 space-y-2.5 text-sm text-[var(--p-muted)]">
+            <ul className="mt-2 space-y-0.5 text-sm text-[var(--p-muted)]">
               <li>
-                <Link href="/about" className="hover:text-[var(--p-ink)]">
+                <Link href="/about" className="inline-flex min-h-[44px] items-center hover:text-[var(--p-ink)]">
                   About
                 </Link>
               </li>
               <li>
-                <Link href="/contact" className="hover:text-[var(--p-ink)]">
+                <Link href="/contact" className="inline-flex min-h-[44px] items-center hover:text-[var(--p-ink)]">
                   Contact
                 </Link>
               </li>
               <li>
-                <Link href="/terms" className="hover:text-[var(--p-ink)]">
+                <Link href="/terms" className="inline-flex min-h-[44px] items-center hover:text-[var(--p-ink)]">
                   Terms
                 </Link>
               </li>
               <li>
-                <Link href="/privacy" className="hover:text-[var(--p-ink)]">
+                <Link href="/privacy" className="inline-flex min-h-[44px] items-center hover:text-[var(--p-ink)]">
                   Privacy
                 </Link>
               </li>
               <li>
-                <Link href="/refunds" className="hover:text-[var(--p-ink)]">
+                <Link href="/refunds" className="inline-flex min-h-[44px] items-center hover:text-[var(--p-ink)]">
                   Refunds
                 </Link>
               </li>
@@ -96,7 +96,7 @@ export function SiteFooter({ variant = "marketing" }: { variant?: "marketing" | 
                   href={whatsappLink(wa, "Hi Kalash! I want a wedding invitation site.")}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="font-medium text-[var(--p-accent)] hover:underline"
+                  className="inline-flex min-h-[44px] items-center font-medium text-[var(--p-accent)] hover:underline"
                 >
                   WhatsApp support
                 </a>

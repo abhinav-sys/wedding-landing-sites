@@ -83,7 +83,7 @@ export function FooterSection() {
           <LanguageToggle className="mt-5" onDark />
           <Link
             href="/?ref=invite"
-            className="mt-6 pb-8 text-[12px] text-[rgba(255,242,214,.7)]"
+            className="mt-4 inline-flex min-h-[44px] items-center justify-center px-3 pb-4 text-[12px] text-[rgba(255,242,214,.78)]"
             style={{ fontFamily: "var(--font-jost), system-ui, sans-serif" }}
           >
             {t("rt.footer.made")}

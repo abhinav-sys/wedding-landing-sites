@@ -51,7 +51,7 @@ export function HeroChrome() {
         <div className="flex items-center gap-1.5">
           {showLangPill && (
             <div
-              className="inline-flex h-8 items-center rounded-full border border-[rgba(184,128,26,.4)] bg-[rgba(255,246,229,.9)] p-0.5 text-[12px] font-semibold"
+              className="inline-flex h-8 items-center rounded-full border border-[rgba(184,128,26,.4)] bg-[rgba(255,246,229,.9)] px-0.5 text-[12px] font-semibold"
               role="group"
               aria-label="Language"
             >
@@ -59,38 +59,48 @@ export function HeroChrome() {
                 type="button"
                 aria-pressed={lang === "en"}
                 onClick={() => setLang("en")}
-                className="inline-flex h-6 items-center rounded-full px-2 transition"
-                style={{
-                  background: lang === "en" ? "#4A0E1E" : "transparent",
-                  color: lang === "en" ? "#F2C45A" : "#4A0E1E",
-                }}
+                className="inline-flex min-h-[44px] min-w-[44px] items-center justify-center"
               >
-                EN
+                <span
+                  className="inline-flex h-6 items-center rounded-full px-2.5 transition"
+                  style={{
+                    background: lang === "en" ? "#4A0E1E" : "transparent",
+                    color: lang === "en" ? "#F2C45A" : "#4A0E1E",
+                  }}
+                >
+                  EN
+                </span>
               </button>
               <button
                 type="button"
                 lang="hi"
                 aria-pressed={lang === "hi"}
                 onClick={() => setLang("hi")}
-                className="inline-flex h-6 items-center rounded-full px-2 transition"
-                style={{
-                  background: lang === "hi" ? "#4A0E1E" : "transparent",
-                  color: lang === "hi" ? "#F2C45A" : "#4A0E1E",
-                }}
+                className="inline-flex min-h-[44px] min-w-[44px] items-center justify-center"
               >
-                हि
+                <span
+                  className="inline-flex h-6 items-center rounded-full px-2.5 transition"
+                  style={{
+                    background: lang === "hi" ? "#4A0E1E" : "transparent",
+                    color: lang === "hi" ? "#F2C45A" : "#4A0E1E",
+                  }}
+                >
+                  हि
+                </span>
               </button>
             </div>
           )}
           <a
             href="#rsvp"
-            className="inline-flex min-h-[44px] items-center rounded-full px-3.5 text-[12px] font-semibold tracking-[0.16em] text-[#F2C45A]"
-            style={{
-              background: "linear-gradient(180deg,#7A1F2B,#4A0E1E)",
-              fontFamily: "var(--font-cinzel-label), serif",
-            }}
+            className="inline-flex min-h-[44px] min-w-[44px] items-center justify-center text-[12px] font-semibold tracking-[0.16em] text-[#F2C45A]"
+            style={{ fontFamily: "var(--font-cinzel-label), serif" }}
           >
-            {t("rt.hero.rsvp")}
+            <span
+              className="inline-flex h-7 items-center whitespace-nowrap rounded-full px-3"
+              style={{ background: "linear-gradient(180deg,#7A1F2B,#4A0E1E)" }}
+            >
+              {t("rt.hero.rsvp")}
+            </span>
           </a>
         </div>
       </header>

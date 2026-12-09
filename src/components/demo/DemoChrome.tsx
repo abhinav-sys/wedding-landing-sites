@@ -39,13 +39,15 @@ export function DemoChrome({ templateId }: { templateId: string }) {
       {!scrolled && (
         <Link
           href="/templates"
-          className="fixed left-3 z-[70] inline-flex h-7 items-center rounded-full border border-[rgba(184,128,26,.35)] bg-[rgba(255,246,229,.85)] px-3 text-[12px] text-[var(--kt-maroon-deep,#4A0E1E)] backdrop-blur-[14px]"
+          className="fixed left-3 z-[70] inline-flex min-h-[44px] min-w-[44px] items-center"
           style={{
-            top: "calc(10px + env(safe-area-inset-top))",
+            top: "calc(2px + env(safe-area-inset-top))",
             fontFamily: "var(--font-jost), system-ui, sans-serif",
           }}
         >
-          {lang === "hi" ? "← सभी टेम्पलेट" : "← All templates"}
+          <span className="inline-flex h-7 items-center whitespace-nowrap rounded-full border border-[rgba(184,128,26,.35)] bg-[rgba(255,246,229,.85)] px-3 text-[12px] text-[var(--kt-maroon-deep,#4A0E1E)] backdrop-blur-[14px]">
+            {lang === "hi" ? "← सभी टेम्पलेट" : "← All templates"}
+          </span>
         </Link>
       )}
       <Link

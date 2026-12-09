@@ -19,7 +19,7 @@ export function SiteHeader({
       }`}
     >
       <div className="product-container flex h-16 items-center justify-between gap-4">
-        <Link href="/" className="flex items-center gap-2.5">
+        <Link href="/" className="flex min-h-[44px] items-center gap-2.5">
           <span
             className="inline-flex h-8 w-8 items-center justify-center rounded-[10px] bg-[var(--p-accent)] text-sm font-semibold text-white"
             aria-hidden
@@ -38,19 +38,19 @@ export function SiteHeader({
         <nav className="flex items-center gap-2 sm:gap-5" aria-label="Main navigation">
           <Link
             href="/templates"
-            className="hidden text-sm font-medium text-[var(--p-muted)] transition hover:text-[var(--p-ink)] sm:inline-block"
+            className="hidden min-h-[44px] items-center px-1.5 text-sm font-medium text-[var(--p-muted)] transition hover:text-[var(--p-ink)] sm:inline-flex"
           >
             Templates
           </Link>
           <Link
             href="/#how-it-works"
-            className="hidden text-sm font-medium text-[var(--p-muted)] transition hover:text-[var(--p-ink)] md:inline-block"
+            className="hidden min-h-[44px] items-center px-1.5 text-sm font-medium text-[var(--p-muted)] transition hover:text-[var(--p-ink)] md:inline-flex"
           >
             How it works
           </Link>
           <Link
             href="/#pricing"
-            className="hidden text-sm font-medium text-[var(--p-muted)] transition hover:text-[var(--p-ink)] sm:inline-block"
+            className="hidden min-h-[44px] items-center px-1.5 text-sm font-medium text-[var(--p-muted)] transition hover:text-[var(--p-ink)] sm:inline-flex"
           >
             Pricing
           </Link>
