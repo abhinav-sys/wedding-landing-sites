@@ -1,6 +1,7 @@
 import { SignJWT, jwtVerify } from "jose";
 import { cookies } from "next/headers";
-import type { NextResponse } from "next/server";
+import type { NextRequest, NextResponse } from "next/server";
+import { isSecureRequest } from "@/lib/http";
 import { getUserById, upsertUser } from "@/lib/store";
 
 const COOKIE = "kalash_session";
@@ -43,9 +44,39 @@ export async function setSessionCookie(user: SessionUser) {
 }
 
 /** Attach kalash_session onto a Route Handler redirect/response (OpenNext-safe). */
-export async function attachSessionCookie(response: NextResponse, user: SessionUser) {
+export async function attachSessionCookie(
+  response: NextResponse,
+  user: SessionUser,
+  req?: NextRequest,
+) {
   const token = await signSession(user);
-  response.cookies.set(COOKIE, token, sessionCookieOptions);
+  response.cookies.set(COOKIE, token, {
+    ...sessionCookieOptions,
+    secure: req ? isSecureRequest(req) : sessionCookieOptions.secure,
+  });
+  return response;
+}
+
+/** Clear kalash_session and any Supabase cookies directly on a Route Handler response. */
+export function detachSessionCookie(response: NextResponse, req?: NextRequest) {
+  const secure = req ? isSecureRequest(req) : sessionCookieOptions.secure;
+  response.cookies.set(COOKIE, "", {
+    ...sessionCookieOptions,
+    secure,
+    maxAge: 0,
+  });
+  if (req) {
+    for (const c of req.cookies.getAll()) {
+      if (c.name.startsWith("sb-")) {
+        response.cookies.set(c.name, "", {
+          path: "/",
+          sameSite: "lax",
+          secure,
+          maxAge: 0,
+        });
+      }
+    }
+  }
   return response;
 }
 

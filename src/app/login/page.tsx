@@ -125,11 +125,15 @@ function LoginForm() {
                 message={
                   error === "invalid_token"
                     ? "That magic link is invalid or expired."
-                    : error === "google"
-                      ? "Google sign-in failed, try again"
-                      : error === "google_unconfigured"
-                        ? "Google sign-in needs Supabase Auth to be configured."
-                        : "Sign-in link problem. Please try again."
+                    : error === "exchange_failed"
+                      ? "Google sign-in session expired or could not be verified. Please try again."
+                      : error === "no_email"
+                        ? "Your Google account did not share an email address. Please try another account."
+                        : error === "google_failed" || error === "google"
+                          ? "Google sign-in failed, please try again."
+                          : error === "google_unconfigured"
+                            ? "Google sign-in needs Supabase Auth to be configured."
+                            : "Sign-in link problem. Please try again."
                 }
               />
             </div>

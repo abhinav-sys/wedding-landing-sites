@@ -29,3 +29,30 @@ export function appUrl(path = "") {
   const normalized = base.startsWith("http") ? base : `https://${base}`;
   return `${normalized}${path.startsWith("/") ? path : `/${path}`}`;
 }
+
+export function requestOrigin(req: Request): string {
+  const fwdHost = req.headers.get("x-forwarded-host")?.split(",")[0]?.trim();
+  const host = fwdHost || req.headers.get("host")?.split(",")[0]?.trim();
+  if (host) {
+    const fwdProto = req.headers.get("x-forwarded-proto")?.split(",")[0]?.trim();
+    const proto =
+      fwdProto ||
+      (req.url.startsWith("https://")
+        ? "https"
+        : host.startsWith("localhost") || host.startsWith("127.0.0.1")
+          ? "http"
+          : "https");
+    return `${proto}://${host}`;
+  }
+  try {
+    return new URL(req.url).origin;
+  } catch {
+    return appUrl("");
+  }
+}
+
+export function isSecureRequest(req: Request): boolean {
+  const fwdProto = req.headers.get("x-forwarded-proto")?.split(",")[0]?.trim();
+  if (fwdProto) return fwdProto === "https";
+  return req.url.startsWith("https://");
+}

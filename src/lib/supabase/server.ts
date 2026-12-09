@@ -2,6 +2,7 @@ import { createServerClient, type CookieOptions } from "@supabase/ssr";
 import { cookies } from "next/headers";
 import { type NextRequest, NextResponse } from "next/server";
 import { supabaseEnv } from "@/lib/env";
+import { isSecureRequest } from "@/lib/http";
 
 export async function createSupabaseServer() {
   const { url, anon } = supabaseEnv();
@@ -56,7 +57,7 @@ export function createRouteCookieBridge(request: NextRequest) {
         cookieOptions: {
           path: "/",
           sameSite: "lax",
-          secure: process.env.NODE_ENV === "production",
+          secure: isSecureRequest(request),
         },
         cookies: {
           getAll() {
