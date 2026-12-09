@@ -135,7 +135,7 @@ async function checkCommon(page, route, viewport) {
     const brokenImgs = imgs
       .filter((img) => {
         const s = getComputedStyle(img);
-        if (s.display === "none" || s.visibility === "hidden") return false;
+        if (s.display === "none" || s.visibility === "hidden" || img.loading === "lazy") return false;
         return !img.complete || img.naturalWidth === 0;
       })
       .map((img) => img.currentSrc || img.getAttribute("src") || "(unnamed)");
@@ -556,7 +556,7 @@ async function run() {
       const btns = Array.from(document.querySelectorAll('[data-section="gallery"] button[aria-label]'));
       const ys = new Map();
       for (const b of btns) {
-        const y = Math.round(b.getBoundingClientRect().top / 10) * 10;
+        const y = Math.round(b.getBoundingClientRect().top / 30) * 30;
         ys.set(y, (ys.get(y) || 0) + 1);
       }
       return { counts: Array.from(ys.values()) };

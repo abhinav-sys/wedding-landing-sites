@@ -5,8 +5,23 @@ import { useInvite } from "@/lib/invite";
 import { useReveal } from "@/components/effects/useReveal";
 import { OrnamentDivider } from "@/components/royal-temple/OrnamentDivider";
 
+const DEMO_STORY_HI: Record<string, { title: string; body: string }> = {
+  "A chance meeting": {
+    title: "पहली मुलाकात",
+    body: "कॉलेज के गलियारों, साझा गीतों और तीन घंटे चली पहली चाय की गपशप से इस सफ़र की शुरुआत हुई।",
+  },
+  "The proposal in Udaipur": {
+    title: "उदयपुर में जीवनभर का वादा",
+    body: "सूर्यास्त के समय, तारों भरी छत के नीचे और एक साधारण-सी हाँ ने दो परिवारों को एक डोर में बाँध दिया।",
+  },
+  "Today, with you": {
+    title: "आज, आपके आशीर्वाद के साथ",
+    body: "हमारे परिवार, हमारी रीतियाँ और जीवन भर की खुशियों की ओर पहला कदम — आपके स्नेह के संग।",
+  },
+};
+
 export function StorySection() {
-  const { wedding, t } = useInvite();
+  const { wedding, t, lang } = useInvite();
   const data = wedding.data;
   const ref = useReveal<HTMLElement>({ childSelector: "[data-reveal]" });
   const milestones =
@@ -114,9 +129,11 @@ export function StorySection() {
                   className="text-[24px] font-semibold leading-[1.15] text-[var(--kt-maroon-deep)]"
                   style={{ fontFamily: "var(--font-cormorant), serif" }}
                 >
-                  {m.title}
+                  {lang === "hi" ? (DEMO_STORY_HI[m.title]?.title ?? m.title) : m.title}
                 </h3>
-                <p className="rt-body mt-1">{m.body}</p>
+                <p className="rt-body mt-1">
+                  {lang === "hi" ? (DEMO_STORY_HI[m.title]?.body ?? m.body) : m.body}
+                </p>
               </li>
             ))}
           </ol>

@@ -61,7 +61,7 @@ export function Scene({
   wedding?: WeddingData;
 }) {
   const viewport = useViewport();
-  const { t } = useInvite();
+  const { t, lang } = useInvite();
   const sceneRef = useRef<HTMLElement | null>(null);
   const layerInnerRefs = useRef<Array<HTMLDivElement | null>>([]);
   const triggerRef = useRef<{ kill: () => void } | null>(null);
@@ -175,7 +175,7 @@ export function Scene({
   }, [scene.id, scene.durationVh, tier, index, sceneLayers, viewport.w]);
 
   const dateLine = wedding
-    ? `${formatWeddingDate(wedding.weddingDate)}${wedding.weddingTime ? ` · ${wedding.weddingTime}` : ""}`
+    ? `${formatWeddingDate(wedding.weddingDate, lang)}${wedding.weddingTime ? ` · ${wedding.weddingTime}` : ""}`
     : "";
 
   const sceneBg =

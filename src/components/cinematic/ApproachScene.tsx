@@ -35,7 +35,7 @@ export function ApproachScene({
   disabledParticles?: boolean;
 }) {
   const viewport = useViewport();
-  const { t } = useInvite();
+  const { t, lang } = useInvite();
   const reduce = useReducedMotion();
   const [loadS2, setLoadS2] = useState(false);
   const loadS2Ref = useRef(false);
@@ -410,7 +410,7 @@ export function ApproachScene({
             marginTop: 10,
           }}
         >
-          {formatWeddingDate(wedding.weddingDate)}
+          {formatWeddingDate(wedding.weddingDate, lang)}
           {wedding.venueAddress || wedding.venueName
             ? ` · ${(wedding.venueAddress || wedding.venueName || "").split(",")[0]}`
             : ""}

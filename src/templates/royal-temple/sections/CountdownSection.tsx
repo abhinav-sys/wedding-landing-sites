@@ -10,7 +10,7 @@ function pad(n: number | undefined) {
 }
 
 export function CountdownSection() {
-  const { wedding, t } = useInvite();
+  const { wedding, t, lang } = useInvite();
   const state = useCountdown(wedding.data.weddingDate);
   const calendar = useCalendar();
   const featured = wedding.data.events?.find((e) => e.featured) || wedding.data.events?.[0];
@@ -79,7 +79,7 @@ export function CountdownSection() {
         className="mt-6 text-[20px] italic text-[#F2C45A]"
         style={{ fontFamily: "var(--font-cormorant), serif" }}
       >
-        {formatWeddingDate(wedding.data.weddingDate)}
+        {formatWeddingDate(wedding.data.weddingDate, lang)}
         {wedding.data.weddingTime ? ` · ${wedding.data.weddingTime} IST` : ""}
       </p>
 

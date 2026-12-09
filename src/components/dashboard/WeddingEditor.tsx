@@ -92,7 +92,12 @@ export function WeddingEditor({
   const [saveState, setSaveState] = useState<"saved" | "saving" | "error">("saved");
   const [message, setMessage] = useState("");
   const [showPreview, setShowPreview] = useState(false);
+  const [siteHost, setSiteHost] = useState("kalash.kalash-weddings.workers.dev");
   const [, startTransition] = useTransition();
+
+  useEffect(() => {
+    setSiteHost(getSiteHost());
+  }, []);
 
   const patch = useCallback(
     async (body: Record<string, unknown>) => {
@@ -386,7 +391,7 @@ export function WeddingEditor({
                 <Input
                   label="Custom URL slug"
                   value={slug}
-                  hint={`Your invite will live at ${getSiteHost()}/w/${slug}`}
+                  hint={`Your invite will live at ${siteHost}/w/${slug}`}
                   onChange={(e) => setSlug(e.target.value.toLowerCase().replace(/[^a-z0-9-]/g, "-"))}
                   placeholder="vihaan-ananya"
                 />

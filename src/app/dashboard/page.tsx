@@ -215,7 +215,7 @@ function PaidHome({
       <Card
         variant="elevated"
         padding="lg"
-        className="border-[var(--p-border-strong)] bg-gradient-to-br from-[#2B1418] to-[#581623] text-white"
+        className="border-[var(--p-border-strong)] bg-[#2B1418] bg-gradient-to-br from-[#2B1418] to-[#581623] text-white"
       >
         <div className="flex flex-col justify-between gap-6 lg:flex-row lg:items-center">
           <div>

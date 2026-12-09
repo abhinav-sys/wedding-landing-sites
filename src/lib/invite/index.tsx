@@ -149,6 +149,7 @@ export function InviteProvider({
       setLangState(next);
       try {
         window.localStorage.setItem(LANG_KEY, next);
+        window.dispatchEvent(new CustomEvent("kalash:lang-change", { detail: next }));
       } catch {
         /* ignore */
       }

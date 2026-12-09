@@ -8,13 +8,28 @@ import { PRICE_INR } from "@/lib/utils";
 export function DemoChrome({ templateId }: { templateId: string }) {
   const [scrolled, setScrolled] = useState(false);
   const [isIframePreview, setIsIframePreview] = useState(false);
+  const [lang, setLang] = useState<"en" | "hi">("en");
 
   useEffect(() => {
     setIsIframePreview(new URLSearchParams(window.location.search).get("preview") === "1");
+    try {
+      const stored = window.localStorage.getItem("kalash-invite-lang");
+      if (stored === "hi" || stored === "en") setLang(stored);
+    } catch {
+      /* ignore */
+    }
+    const onLang = (e: Event) => {
+      const detail = (e as CustomEvent<"en" | "hi">).detail;
+      if (detail === "hi" || detail === "en") setLang(detail);
+    };
     const onScroll = () => setScrolled(window.scrollY > 24);
     onScroll();
     window.addEventListener("scroll", onScroll, { passive: true });
-    return () => window.removeEventListener("scroll", onScroll);
+    window.addEventListener("kalash:lang-change", onLang);
+    return () => {
+      window.removeEventListener("scroll", onScroll);
+      window.removeEventListener("kalash:lang-change", onLang);
+    };
   }, []);
 
   if (isIframePreview) return null;
@@ -30,7 +45,7 @@ export function DemoChrome({ templateId }: { templateId: string }) {
             fontFamily: "var(--font-jost), system-ui, sans-serif",
           }}
         >
-          ← All templates
+          {lang === "hi" ? "← सभी टेम्पलेट" : "← All templates"}
         </Link>
       )}
       <Link
@@ -42,7 +57,7 @@ export function DemoChrome({ templateId }: { templateId: string }) {
           fontFamily: "var(--font-jost), system-ui, sans-serif",
         }}
       >
-        <span>Use this invite</span>
+        <span>{lang === "hi" ? "यह निमंत्रण अपनाएँ" : "Use this invite"}</span>
         <span className="inline-flex h-[30px] items-center rounded-full bg-[var(--kt-gold-light,#F2C45A)] px-3 text-[14px] font-bold text-[var(--kt-maroon-deep,#4A0E1E)]">
           ₹{PRICE_INR}
         </span>

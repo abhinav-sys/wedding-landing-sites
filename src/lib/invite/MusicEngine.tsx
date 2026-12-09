@@ -93,7 +93,7 @@ export function MusicEngine() {
       ref={audioRef}
       src={music.src}
       loop
-      preload="none"
+      preload="metadata"
       aria-hidden
       playsInline
       title={wedding.data.musicTitle || "Wedding music"}

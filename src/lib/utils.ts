@@ -1,5 +1,6 @@
 import { tz } from "@date-fns/tz";
 import { format } from "date-fns";
+import { hi as hiLocale } from "date-fns/locale/hi";
 import { clsx, type ClassValue } from "clsx";
 import { twMerge } from "tailwind-merge";
 import { WEDDING_TZ } from "@/lib/calendar";
@@ -9,9 +10,12 @@ export function cn(...inputs: ClassValue[]) {
 }
 
 /** Deterministic IST date label — avoid Intl en-IN SSR/client mismatches. */
-export function formatWeddingDate(iso: string) {
+export function formatWeddingDate(iso: string, lang: "en" | "hi" = "en") {
   try {
-    return format(new Date(iso), "EEEE, d MMMM yyyy", { in: tz(WEDDING_TZ) });
+    return format(new Date(iso), "EEEE, d MMMM yyyy", {
+      in: tz(WEDDING_TZ),
+      ...(lang === "hi" ? { locale: hiLocale } : {}),
+    });
   } catch {
     return iso;
   }

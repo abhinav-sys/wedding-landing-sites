@@ -56,7 +56,7 @@ export function InvitationScene({
   tier: PerfTier;
 }) {
   const viewport = useViewport();
-  const { t } = useInvite();
+  const { t, lang } = useInvite();
   const rootRef = useRef<HTMLElement | null>(null);
   const frameRef = useRef<HTMLDivElement | null>(null);
   const riseRef = useRef<HTMLDivElement | null>(null);
@@ -297,7 +297,7 @@ export function InvitationScene({
           </StaggerItem>
 
           <StaggerItem show={cardReveal} delay={0.48} className="mt-3 sm:mt-4">
-            <p className="rt-eyebrow">{formatWeddingDate(wedding.weddingDate)}</p>
+            <p className="rt-eyebrow">{formatWeddingDate(wedding.weddingDate, lang)}</p>
             {venueLine && (
               <p className="rt-body mt-1.5 text-xs sm:text-sm" style={{ color: "#3D1C22" }}>
                 {venueLine}

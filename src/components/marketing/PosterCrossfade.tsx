@@ -51,6 +51,7 @@ export function PosterCrossfade({
           height={844}
           sizes={sizes}
           priority={priority && i === 0}
+          loading="eager"
           unoptimized
           className="absolute inset-0 h-full w-full object-cover object-top transition-opacity duration-1000 ease-in-out"
           style={{ opacity: i === idx ? 1 : 0 }}
