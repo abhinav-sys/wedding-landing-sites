@@ -1,7 +1,42 @@
+import { jwtVerify } from "jose";
 import { NextResponse, type NextRequest } from "next/server";
 import { REFERRAL_COOKIE, REFERRAL_COOKIE_MAX_AGE_SECONDS } from "@/lib/referral";
+import type { TemplateId } from "@/lib/schema";
+import { isTemplateListed, TEMPLATE_META_SYNC } from "@/templates/registry";
 
-export function proxy(request: NextRequest) {
+const SESSION_COOKIE = "kalash_session";
+const SECRET = new TextEncoder().encode(
+  process.env.AUTH_SECRET || "kalash-dev-secret-change-me-in-production",
+);
+
+async function isAdminCookie(request: NextRequest): Promise<boolean> {
+  const token = request.cookies.get(SESSION_COOKIE)?.value;
+  if (!token) return false;
+  try {
+    const { payload } = await jwtVerify(token, SECRET);
+    return payload.role === "admin";
+  } catch {
+    return false;
+  }
+}
+
+export async function proxy(request: NextRequest) {
+  const { pathname } = request.nextUrl;
+
+  // Draft template gate: only live listed templates are public on /demo/<id>.
+  // Draft templates 404 on live unless localhost dev or signed-in ADMIN_EMAIL.
+  if (pathname.startsWith("/demo/")) {
+    const seg = pathname.slice("/demo/".length).split("/")[0];
+    const meta = TEMPLATE_META_SYNC[seg as TemplateId];
+    if (!meta || !isTemplateListed(meta)) {
+      const host = (request.headers.get("host") || "").toLowerCase();
+      const isLocal = host.includes("localhost") || host.startsWith("127.0.0.1");
+      if (!isLocal && !(await isAdminCookie(request))) {
+        return NextResponse.rewrite(new URL("/404-draft-blocked", request.url), { status: 404 });
+      }
+    }
+  }
+
   const response = NextResponse.next();
   const ref = request.nextUrl.searchParams.get("ref");
   if (ref && /^[a-zA-Z0-9]{4,16}$/.test(ref)) {

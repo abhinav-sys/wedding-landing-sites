@@ -1,9 +1,7 @@
-import { headers } from "next/headers";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { DemoChrome } from "@/components/demo/DemoChrome";
 import WeddingSite from "@/components/wedding/WeddingSite";
-import { getSession } from "@/lib/auth";
 import { DEMO_COUPLE, TEMPLATE_META, listedTemplateMeta } from "@/lib/demo-data";
 import { TEMPLATE_IDS, type TemplateId, type WeddingData } from "@/lib/schema";
 import { preloadRoyalTempleHero } from "@/templates/royal-temple/preload-hero";
@@ -59,21 +57,6 @@ export default async function DemoTemplatePage({ params }: Props) {
   const { templateId } = await params;
   if (!TEMPLATE_IDS.includes(templateId as TemplateId)) notFound();
   const id = templateId as TemplateId;
-  const meta = TEMPLATE_META[id];
-  const isLive = meta && meta.listed !== false && (meta.status === "live" || meta.status === "ready");
-
-  if (!isLive) {
-    const hdrs = await headers();
-    const host = (hdrs.get("host") || "").toLowerCase();
-    const isLocal = host.includes("localhost") || host.startsWith("127.0.0.1");
-    if (!isLocal) {
-      const session = await getSession();
-      if (session?.role !== "admin") {
-        notFound();
-      }
-    }
-  }
-
   const isRoyal = id === "royal-temple";
 
   if (isRoyal) {
