@@ -23,8 +23,8 @@ export const TEMPLATE_META_SYNC: Record<TemplateId, TemplateMeta> = {
     priceTierInr: 999,
     previewCard: "/templates/royal-temple/scenes/s1-sky-m-1080w.webp",
     supportsHindi: true,
-    status: "ready",
-    accent: "#C5A059",
+    status: "live",
+    accent: "#7A1F2B",
     previewGradient: "from-[#FDFBF7] via-[#F3E4D0] to-[#E8C9A0]",
     listed: true,
   },
@@ -37,7 +37,7 @@ export const TEMPLATE_META_SYNC: Record<TemplateId, TemplateMeta> = {
     priceTierInr: 999,
     previewCard: "",
     supportsHindi: true,
-    status: "preview",
+    status: "draft",
     accent: "#4A5D4E",
     previewGradient: "from-[#F7FBF8] via-[#DCE9DF] to-[#B7CFC0]",
     listed: false,
@@ -51,7 +51,7 @@ export const TEMPLATE_META_SYNC: Record<TemplateId, TemplateMeta> = {
     priceTierInr: 999,
     previewCard: "",
     supportsHindi: true,
-    status: "preview",
+    status: "draft",
     accent: "#CC7755",
     previewGradient: "from-[#FDF8F3] via-[#F0D7C4] to-[#E2B089]",
     listed: false,
@@ -65,7 +65,7 @@ export const TEMPLATE_META_SYNC: Record<TemplateId, TemplateMeta> = {
     priceTierInr: 999,
     previewCard: "",
     supportsHindi: true,
-    status: "preview",
+    status: "draft",
     accent: "#8B4513",
     previewGradient: "from-[#FBF8F2] via-[#E6D7B8] to-[#C4A574]",
     listed: false,
@@ -79,7 +79,7 @@ export const TEMPLATE_META_SYNC: Record<TemplateId, TemplateMeta> = {
     priceTierInr: 999,
     previewCard: "",
     supportsHindi: true,
-    status: "preview",
+    status: "draft",
     accent: "#D48C9A",
     previewGradient: "from-[#FFF9FB] via-[#F5E4E8] to-[#E8C9D1]",
     listed: false,
@@ -93,7 +93,7 @@ export const TEMPLATE_META_SYNC: Record<TemplateId, TemplateMeta> = {
     priceTierInr: 999,
     previewCard: "",
     supportsHindi: false,
-    status: "preview",
+    status: "draft",
     accent: "#C45C26",
     previewGradient: "from-[#FFF8F0] via-[#F5D9B8] to-[#E8B57A]",
     listed: false,
@@ -107,7 +107,7 @@ export const TEMPLATE_META_SYNC: Record<TemplateId, TemplateMeta> = {
     priceTierInr: 999,
     previewCard: "",
     supportsHindi: true,
-    status: "preview",
+    status: "draft",
     accent: "#3E6B58",
     previewGradient: "from-[#F8FBFC] via-[#E5F2EE] to-[#F3D5DF]",
     listed: false,
@@ -121,7 +121,7 @@ export const TEMPLATE_META_SYNC: Record<TemplateId, TemplateMeta> = {
     priceTierInr: 999,
     previewCard: "",
     supportsHindi: true,
-    status: "preview",
+    status: "draft",
     accent: "#1F6B5A",
     previewGradient: "from-[#F7F4EF] via-[#EFE6DA] to-[#E4EFE9]",
     listed: false,
@@ -129,7 +129,10 @@ export const TEMPLATE_META_SYNC: Record<TemplateId, TemplateMeta> = {
 };
 
 export function isTemplateListed(meta: TemplateMeta): boolean {
-  return meta.listed !== false;
+  return (
+    meta.listed !== false &&
+    (meta.status === "live" || meta.status === "ready")
+  );
 }
 
 export function listedTemplateMeta(): TemplateMeta[] {

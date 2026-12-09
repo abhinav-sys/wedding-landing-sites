@@ -12,7 +12,7 @@ export type TemplateMeta = {
   previewCard: string;
   ogBase?: string;
   supportsHindi: boolean;
-  status?: "ready" | "preview";
+  status?: "draft" | "preview" | "ready" | "live";
   /** Public gallery / picker visibility; defaults to true when omitted. */
   listed?: boolean;
   /** Legacy marketing fields kept for existing consumers. */
