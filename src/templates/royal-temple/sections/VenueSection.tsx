@@ -159,9 +159,9 @@ export function VenueSection() {
           {(travel.length > 0 || know.length > 0) && (
             <ul className="mt-8 grid grid-cols-2 gap-3">
               {[...travel, ...know].slice(0, 4).map((item) => (
-                <li key={item.id} className="rounded-2xl border border-[rgba(184,128,26,.3)] bg-[#FFF8EA] p-3 text-center xl:text-left">
-                  <p className="text-[13px] font-semibold text-[var(--kt-maroon-deep)]">{item.title}</p>
-                  <p className="mt-1 text-[12px] text-[var(--kt-muted)]">{item.text}</p>
+                <li key={item.id} className="rounded-2xl border border-[rgba(184,128,26,.3)] bg-[#FFF8EA] p-3.5 text-center xl:text-left">
+                  <p className="text-[14px] font-semibold text-[var(--kt-maroon-deep)] xl:text-[15px]">{item.title}</p>
+                  <p className="mt-1 text-[13px] text-[var(--kt-muted)] xl:text-[14px]">{item.text}</p>
                 </li>
               ))}
             </ul>

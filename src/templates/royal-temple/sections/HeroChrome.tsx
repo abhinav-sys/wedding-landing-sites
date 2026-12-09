@@ -51,7 +51,7 @@ export function HeroChrome() {
         <div className="flex items-center gap-1.5">
           {showLangPill && (
             <div
-              className="inline-flex h-7 items-center rounded-full border border-[rgba(184,128,26,.4)] bg-[rgba(255,246,229,.9)] p-0.5 text-[11px] font-semibold"
+              className="inline-flex h-8 items-center rounded-full border border-[rgba(184,128,26,.4)] bg-[rgba(255,246,229,.9)] p-0.5 text-[12px] font-semibold"
               role="group"
               aria-label="Language"
             >
@@ -84,7 +84,7 @@ export function HeroChrome() {
           )}
           <a
             href="#rsvp"
-            className="inline-flex h-7 items-center rounded-full px-3 text-[11px] font-semibold tracking-[0.18em] text-[#F2C45A]"
+            className="inline-flex min-h-[44px] items-center rounded-full px-3.5 text-[12px] font-semibold tracking-[0.16em] text-[#F2C45A]"
             style={{
               background: "linear-gradient(180deg,#7A1F2B,#4A0E1E)",
               fontFamily: "var(--font-cinzel-label), serif",

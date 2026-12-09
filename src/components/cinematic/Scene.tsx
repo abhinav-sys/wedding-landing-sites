@@ -271,7 +271,7 @@ export function Scene({
         >
           <p
             className="rt-eyebrow"
-            style={{ color: "#4A0E1E", fontSize: isNarrow ? 10 : 12 }}
+            style={{ color: "#4A0E1E", fontSize: isNarrow ? 12 : 13 }}
           >
             {t("rt.mandap.eyebrow")}
           </p>
@@ -311,7 +311,7 @@ export function Scene({
         >
           <p
             className="rt-eyebrow pointer-events-none"
-            style={{ color: "#4A0E1E", fontSize: isNarrow ? 10 : 12 }}
+            style={{ color: "#4A0E1E", fontSize: isNarrow ? 12 : 13 }}
           >
             {t("rt.lotus.eyebrow")}
           </p>

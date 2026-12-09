@@ -286,7 +286,7 @@ export function Loader({ children }: { children: ReactNode }) {
                 />
               </div>
               <p
-                className="mt-2 text-[10px] tracking-[0.24em] text-[rgba(242,196,90,.7)]"
+                className="mt-2 text-[12px] tracking-[0.2em] text-[rgba(242,196,90,.85)]"
                 style={{ fontFamily: "var(--font-cinzel-label), serif" }}
               >
                 {t("rt.loader.progress", { pct })}

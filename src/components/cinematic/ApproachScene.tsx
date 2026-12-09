@@ -369,8 +369,8 @@ export function ApproachScene({
           className="rt-eyebrow"
           style={{
             color: "#8C6A2E",
-            fontSize: isNarrow ? 9 : 11,
-            letterSpacing: isNarrow ? "0.22em" : "0.32em",
+            fontSize: isNarrow ? 12 : 13,
+            letterSpacing: isNarrow ? "0.2em" : "0.26em",
             marginBottom: 6,
           }}
         >

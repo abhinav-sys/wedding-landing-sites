@@ -60,7 +60,7 @@ export function CountdownSection() {
                 {pad(tile.value)}
               </span>
               <span
-                className="mt-1.5 text-[9px] tracking-[0.2em] text-[rgba(255,242,214,.85)] xl:mt-2 xl:text-[11px]"
+                className="mt-1.5 text-[12px] tracking-[0.16em] text-[rgba(255,242,214,.9)] xl:mt-2 xl:text-[13px]"
                 style={{ fontFamily: "var(--font-cinzel-label), serif" }}
               >
                 {tile.label}

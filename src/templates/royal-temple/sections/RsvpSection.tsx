@@ -63,7 +63,7 @@ export function RsvpSection() {
           </h2>
           {deadline && (
             <p
-              className="mx-auto mt-3 inline-flex rounded-full bg-[#FFF6E5] px-3 py-1 text-[10px] tracking-[0.18em] text-[var(--kt-gold-text)]"
+              className="mx-auto mt-3 inline-flex rounded-full bg-[#FFF6E5] px-3.5 py-1 text-[12px] tracking-[0.14em] text-[var(--kt-gold-text)] xl:text-[13px]"
               style={{ fontFamily: "var(--font-cinzel-label), serif" }}
             >
               {t("rt.rsvp.deadline", { date: deadline })}

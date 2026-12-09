@@ -75,9 +75,9 @@ export function InvitationScene({
   const bg = layers.find((l) => l.layer.group === "bg");
   const frame = layers.find((l) => l.layer.group === "frame");
 
-  const cw = viewport.w * (isNarrow ? 0.76 : 0.34);
-  const ch = viewport.h * (isNarrow ? 0.62 : 0.7);
-  const cy = viewport.h * (isNarrow ? 0.27 : 0.215);
+  const cw = viewport.w * (isNarrow ? 0.76 : 0.36);
+  const ch = viewport.h * (isNarrow ? 0.62 : 0.72);
+  const cy = viewport.h * (isNarrow ? 0.25 : 0.16);
   const cx = (viewport.w - cw) / 2;
   const radiusTop = cw / 2;
   const radiusElliptic = cw * 0.42;
@@ -226,16 +226,15 @@ export function InvitationScene({
         />
 
         <div
-          className="relative z-[1] flex h-full flex-col items-center px-6 pb-6 sm:px-6"
-          style={{ paddingTop: isNarrow ? "10%" : "7.5%" }}
+          className="relative z-[1] flex h-full flex-col items-center justify-center px-6 py-6 sm:px-8 sm:py-8"
         >
           <StaggerItem show={cardReveal} delay={0}>
             <div
               className="mx-auto mb-1"
               style={{
-                height: isNarrow ? viewport.h * 0.1 : viewport.h * 0.12,
+                height: isNarrow ? viewport.h * 0.095 : viewport.h * 0.125,
                 width:
-                  (isNarrow ? viewport.h * 0.1 : viewport.h * 0.12) * (1186 / 1760),
+                  (isNarrow ? viewport.h * 0.095 : viewport.h * 0.125) * (1186 / 1760),
               }}
             >
               <GaneshStroke
@@ -249,20 +248,20 @@ export function InvitationScene({
 
           <StaggerItem show={cardReveal} delay={0.12}>
             <p
-              className="rt-hindi text-sm sm:text-base"
+              className="rt-hindi text-[clamp(14px,1.2vw,19px)]"
               style={{ color: "#8A5C12" }}
             >
               ॥ श्री गणेशाय नमः ॥
             </p>
           </StaggerItem>
 
-          <StaggerItem show={cardReveal} delay={0.24} className="mt-2 sm:mt-3">
+          <StaggerItem show={cardReveal} delay={0.24} className="mt-2 sm:mt-3.5">
             <p className="rt-eyebrow">{t("rt.invitation.withBlessings")}</p>
-            <p className="rt-body rt-person-name mt-1.5 text-sm opacity-90">
+            <p className="rt-body rt-person-name mt-1.5 text-[clamp(14px,1.1vw,17px)] opacity-90">
               {wedding.groomParents || "—"}
             </p>
-            <p className="rt-script my-0.5 text-xl">&</p>
-            <p className="rt-body rt-person-name text-sm opacity-90">
+            <p className="rt-script my-0.5 text-[clamp(18px,1.4vw,24px)]">&</p>
+            <p className="rt-body rt-person-name text-[clamp(14px,1.1vw,17px)] opacity-90">
               {wedding.brideParents || "—"}
             </p>
           </StaggerItem>
@@ -274,20 +273,20 @@ export function InvitationScene({
               style={{
                 fontFamily: "var(--font-cormorant), serif",
                 fontWeight: 500,
-                fontSize: "clamp(1.6rem, 3.5vw, 2.4rem)",
+                fontSize: "clamp(1.75rem, 3.6vw, 2.75rem)",
                 color: theme.brown,
               }}
             >
               {wedding.groomName}
             </p>
-            <p className="rt-script my-1 text-2xl">{t("rt.invitation.and")}</p>
+            <p className="rt-script my-1 text-[clamp(22px,1.8vw,30px)]">{t("rt.invitation.and")}</p>
             <FoilText
               as="p"
               className="leading-none"
               style={{
                 fontFamily: "var(--font-cormorant), serif",
                 fontWeight: 600,
-                fontSize: "clamp(1.65rem, 3.6vw, 2.45rem)",
+                fontSize: "clamp(1.8rem, 3.7vw, 2.8rem)",
                 textShadow: "0 1px 0 rgba(74, 14, 30, 0.25)",
               }}
               sweep={cardReveal}
@@ -299,7 +298,7 @@ export function InvitationScene({
           <StaggerItem show={cardReveal} delay={0.48} className="mt-3 sm:mt-4">
             <p className="rt-eyebrow">{formatWeddingDate(wedding.weddingDate, lang)}</p>
             {venueLine && (
-              <p className="rt-body mt-1.5 text-xs sm:text-sm" style={{ color: "#3D1C22" }}>
+              <p className="rt-body mt-1.5 text-[clamp(13px,1.05vw,16px)]" style={{ color: "#3D1C22" }}>
                 {venueLine}
               </p>
             )}

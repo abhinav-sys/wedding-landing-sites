@@ -64,7 +64,7 @@ export function GallerySection() {
 
       <div className="mt-2 flex flex-col items-center gap-2 px-4">
         <p
-          className="text-[11px] tracking-[0.2em] text-[var(--kt-gold-text)]"
+          className="text-[12px] tracking-[0.18em] text-[var(--kt-gold-text)] xl:text-[13px]"
           style={{ fontFamily: "var(--font-cinzel-label), serif" }}
         >
           {String(active + 1).padStart(2, "0")} / {String(items.length).padStart(2, "0")}

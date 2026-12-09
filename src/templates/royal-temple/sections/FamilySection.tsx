@@ -58,7 +58,7 @@ function SideCard({
       {chips.length > 0 && (
         <>
           <div className="my-4 h-px bg-[rgba(184,128,26,.35)]" />
-          <p className="rt-eyebrow text-[9.5px]">{t("rt.family.withLove")}</p>
+          <p className="rt-eyebrow">{t("rt.family.withLove")}</p>
           <div className="mt-3 flex flex-wrap justify-center gap-2">
             {shown.map((name) => (
               <span

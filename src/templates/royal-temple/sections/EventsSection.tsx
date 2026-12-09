@@ -106,7 +106,7 @@ export function EventsSection() {
                     sizes="(max-width:768px) 100vw, 400px"
                   />
                   <span
-                    className="absolute left-3 top-3 rounded-full px-2 py-1 text-[9px] tracking-[0.16em] text-[#F2C45A]"
+                    className="absolute left-3 top-3 rounded-full px-2.5 py-1 text-[12px] tracking-[0.12em] text-[#F2C45A]"
                     style={{
                       background: "var(--kt-maroon)",
                       fontFamily: "var(--font-cinzel-label), serif",
@@ -116,42 +116,42 @@ export function EventsSection() {
                   </span>
                 </div>
               )}
-              <div className="flex gap-3 p-5">
+              <div className="flex gap-3 p-5 xl:gap-4 xl:p-6">
                 <time
                   dateTime={chip.datetime}
-                  className="flex h-[88px] w-[72px] shrink-0 flex-col items-center justify-center rounded-[20px]"
+                  className="flex h-[94px] w-[76px] shrink-0 flex-col items-center justify-center rounded-[20px] xl:h-[104px] xl:w-[82px]"
                   style={{
                     background: accentFor(event, i),
                     color: darkChip ? "#FFF2D6" : "#4A0E1E",
                   }}
                 >
-                  <span className="text-[10px] tracking-[0.2em]" style={{ fontFamily: "var(--font-cinzel-label), serif" }}>
+                  <span className="text-[12px] tracking-[0.14em]" style={{ fontFamily: "var(--font-cinzel-label), serif" }}>
                     {chip.weekday}
                   </span>
-                  <span className="text-[34px] font-semibold tabular-nums" style={{ fontFamily: "var(--font-cormorant), serif", fontVariantNumeric: "oldstyle-nums" }}>
+                  <span className="text-[34px] font-semibold tabular-nums xl:text-[38px]" style={{ fontFamily: "var(--font-cormorant), serif", fontVariantNumeric: "oldstyle-nums" }}>
                     {chip.day}
                   </span>
-                  <span className="text-[10px] tracking-[0.2em]" style={{ fontFamily: "var(--font-cinzel-label), serif" }}>
+                  <span className="text-[12px] tracking-[0.14em]" style={{ fontFamily: "var(--font-cinzel-label), serif" }}>
                     {chip.month}
                   </span>
                 </time>
                 <div className="min-w-0 flex-1">
-                  <p className="rt-eyebrow text-[9.5px]">{t("rt.events.day", { n: i + 1 })}</p>
+                  <p className="rt-eyebrow">{t("rt.events.day", { n: i + 1 })}</p>
                   <h3
                     id={`ev-${event.id}`}
-                    className="text-[34px] font-semibold leading-none text-[var(--kt-maroon-deep)] xl:text-[40px]"
+                    className="text-[34px] font-semibold leading-none text-[var(--kt-maroon-deep)] xl:text-[42px]"
                     style={{ fontFamily: "var(--font-cormorant), serif" }}
                   >
                     {lang === "hi" && event.hindiName ? event.hindiName : event.name}
                   </h3>
                   {event.hindiName && lang !== "hi" && (
-                    <p className="rt-hindi mt-1 text-[15px]">{event.hindiName}</p>
+                    <p className="rt-hindi mt-1 text-[15px] xl:text-[16px]">{event.hindiName}</p>
                   )}
-                  <p className="mt-2 flex items-center gap-2 text-[15px] font-medium text-[var(--kt-ink)]">
+                  <p className="mt-2 flex items-center gap-2 text-[15px] font-medium text-[var(--kt-ink)] xl:text-[16px]">
                     <span aria-hidden className="text-[var(--kt-gold-text)]">◷</span>
                     {event.time}
                   </p>
-                  <p className="mt-1 flex items-start gap-2 text-[14px] text-[var(--kt-muted)]">
+                  <p className="mt-1 flex items-start gap-2 text-[14px] text-[var(--kt-muted)] xl:text-[15px]">
                     <span aria-hidden className="text-[var(--kt-maroon)]">📍</span>
                     {event.venue}
                   </p>

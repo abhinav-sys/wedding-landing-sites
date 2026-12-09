@@ -50,7 +50,7 @@ export function DemoChrome({ templateId }: { templateId: string }) {
       )}
       <Link
         href={`/login?template=${templateId}`}
-        className="fixed left-[13px] right-[74px] z-[60] inline-flex h-[46px] items-center justify-between rounded-full border border-[rgba(242,196,90,.6)] px-5 text-[15px] font-semibold text-[var(--kt-on-dark,#FFF2D6)] shadow-[0_8px_24px_rgba(74,14,30,0.28)]"
+        className="fixed left-[13px] right-[74px] z-[60] inline-flex h-[46px] items-center justify-between whitespace-nowrap rounded-full border border-[rgba(242,196,90,.6)] px-5 text-[15px] font-semibold text-[var(--kt-on-dark,#FFF2D6)] shadow-[0_8px_24px_rgba(74,14,30,0.28)] lg:left-1/2 lg:right-auto lg:w-full lg:max-w-[560px] lg:-translate-x-1/2"
         style={{
           bottom: "var(--kt-chrome-bottom, calc(16px + env(safe-area-inset-bottom)))",
           background: "linear-gradient(180deg,#7A1F2B,#4A0E1E)",
