@@ -23,7 +23,7 @@ const SIZE_CLASSES: Record<ButtonSize, string> = {
 };
 
 const BASE_CLASSES =
-  "inline-flex items-center justify-center font-medium whitespace-nowrap transition duration-150 ease-out active:scale-[0.985] disabled:pointer-events-none disabled:opacity-50 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2";
+  "inline-flex items-center justify-center leading-none font-medium whitespace-nowrap transition duration-150 ease-out active:scale-[0.985] disabled:pointer-events-none disabled:opacity-50 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2";
 
 type SharedProps = {
   variant?: ButtonVariant;

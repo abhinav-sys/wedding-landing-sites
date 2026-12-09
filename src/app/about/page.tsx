@@ -56,8 +56,8 @@ export default function AboutPage() {
       </section>
 
       <section className="py-12 sm:py-16">
-        <div className="product-container grid gap-6 md:grid-cols-3">
-          <Card variant="default" padding="lg">
+        <div className="product-container grid items-stretch gap-6 md:grid-cols-3">
+          <Card variant="default" padding="lg" className="flex h-full flex-col">
             <div className="flex h-10 w-10 items-center justify-center rounded-[10px] bg-[var(--p-accent-soft)] text-[var(--p-accent)]">
               <Sparkles className="h-5 w-5" aria-hidden />
             </div>

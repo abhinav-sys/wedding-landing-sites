@@ -216,9 +216,9 @@ export default async function HomePage({
             </h2>
           </div>
 
-          <div className="mt-10 grid gap-6 md:grid-cols-3">
+          <div className="mt-10 grid items-stretch gap-6 md:grid-cols-3">
             {STEPS.map((item) => (
-              <Card key={item.step} variant="subtle" padding="lg" className="relative" data-reveal>
+              <Card key={item.step} variant="subtle" padding="lg" className="relative flex h-full flex-col" data-reveal>
                 <span className="text-xs font-semibold tracking-wider text-[var(--p-accent)]">
                   STEP {item.step}
                 </span>
@@ -240,7 +240,7 @@ export default async function HomePage({
             </h2>
           </div>
 
-          <div className="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+          <div className="mt-10 grid items-stretch gap-6 sm:grid-cols-2 lg:grid-cols-3">
             {FEATURES.map((feat) => {
               const Icon = feat.icon;
               return (
@@ -248,7 +248,7 @@ export default async function HomePage({
                   key={feat.title}
                   variant="default"
                   padding="md"
-                  className="flex flex-col justify-between"
+                  className="flex h-full flex-col justify-between"
                   data-reveal
                 >
                   <div>

@@ -93,11 +93,12 @@ function LoginForm() {
           <div className="mb-6 flex items-center gap-3.5 rounded-[var(--p-r-md)] border border-[var(--p-border)] bg-[var(--p-surface-subtle)] p-3">
             <div className="h-14 w-11 shrink-0 overflow-hidden rounded-[8px] border border-[var(--p-border)] bg-[#FFF6E5]">
               <Image
-                src="/templates/royal-temple/scenes/s1-sky-m-1080w.webp"
+                src="/marketing/rt-poster-1.webp"
                 alt="Royal Temple invite preview"
                 width={88}
                 height={112}
-                className="h-full w-full object-cover"
+                unoptimized
+                className="h-full w-full object-cover object-top"
               />
             </div>
             <div className="min-w-0">
@@ -114,7 +115,7 @@ function LoginForm() {
           <h1 className="font-serif text-2xl font-semibold tracking-tight text-[var(--p-ink)] sm:text-3xl">
             Sign in to Kalash
           </h1>
-          <p className="mt-1.5 text-sm text-[var(--p-muted)]">
+          <p className="mt-1.5 max-w-[40ch] text-sm text-[var(--p-muted)]">
             No password needed — sign in with Google or a magic link.
           </p>
 
