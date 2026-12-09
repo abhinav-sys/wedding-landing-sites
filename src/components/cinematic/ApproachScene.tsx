@@ -18,16 +18,12 @@ import { ROYAL_TEMPLE_HERO_LQIP } from "@/templates/royal-temple/hero-lqip";
 import { ResponsiveArt } from "./ResponsiveArt";
 import {
   anchorPosition,
-  clamp01,
-  lerp,
   resolveLayer,
-  smoothstep01,
   useViewport,
 } from "./sceneUtils";
 
 export function ApproachScene({
   scene,
-  theme,
   tier,
   wedding,
   disabledParticles,
@@ -117,87 +113,125 @@ export function ApproachScene({
       if (!root) return;
       triggerRef.current?.kill?.();
 
-      triggerRef.current = ScrollTrigger.create({
-        trigger: root,
-        start: "top top",
-        end: () =>
-          "+=" + Math.round(window.innerHeight * scene.durationVh / 100),
-        scrub: window.innerWidth < 768 ? 0.4 : 0.6,
-        pin: true,
-        pinSpacing: true,
-        anticipatePin: 1,
-        invalidateOnRefresh: true,
-        fastScrollEnd: true,
-        onUpdate: (self) => {
-          const p = self.progress;
-          const dollyT = smoothstep01(clamp01(p / 0.45));
-          const namesFadeT = smoothstep01(clamp01((p - 0.18) / 0.14));
-          const crossT = smoothstep01(clamp01((p - 0.34) / 0.22));
-          const titleFadeT = smoothstep01(clamp01((p - 0.42) / 0.18));
-          const walkT = smoothstep01(clamp01((p - 0.45) / 0.55));
-
-          // Continuity: never fade the outgoing scene out.
-          root.style.opacity = "1";
-          if (p > 0.2 && !loadS2Ref.current) {
-            loadS2Ref.current = true;
-            setLoadS2(true);
-          }
-
-          if (s1Ref.current) {
-            const scale = lerp(1, 1.35, dollyT);
-            const yPct = lerp(0, -8, dollyT);
-            s1Ref.current.style.transform = `translate3d(0, ${yPct}%, 0) scale(${scale})`;
-            s1Ref.current.style.opacity = String(1 - crossT);
-          }
-
-          if (s2Ref.current) {
-            s2Ref.current.style.opacity = String(crossT);
-            const s2Scale = lerp(1.06, 1, crossT);
-            s2Ref.current.style.transform = `scale(${s2Scale})`;
-          }
-
-          if (coupleRef.current) {
-            const yPct = lerp(6, -4, walkT);
-            const scale = lerp(1, 0.86, walkT);
-            coupleRef.current.dataset.walkY = String(yPct);
-            coupleRef.current.dataset.walkScale = String(scale);
-            coupleRef.current.style.opacity = String(crossT);
-            if (!bobRaf.current) {
-              coupleRef.current.style.transform = `translate3d(-50%, ${yPct}%, 0) scale(${scale})`;
-            }
-          }
-
-          if (titleRef.current) {
-            titleRef.current.style.opacity = String(titleFadeT);
-          }
-
-          if (openingRef.current) {
-            // D13: Fade opening names to 0 strictly before courtyard plate reaches 50% opacity.
-            openingRef.current.style.opacity = String(1 - namesFadeT);
-          }
-        },
-        onEnter: () => {
-          if (s1Ref.current) s1Ref.current.style.willChange = "transform, opacity";
-          if (s2Ref.current) s2Ref.current.style.willChange = "transform, opacity";
-          if (coupleRef.current) coupleRef.current.style.willChange = "transform, opacity";
-        },
-        onLeave: () => {
-          if (s1Ref.current) s1Ref.current.style.willChange = "";
-          if (s2Ref.current) s2Ref.current.style.willChange = "";
-          if (coupleRef.current) coupleRef.current.style.willChange = "";
-        },
-        onLeaveBack: () => {
-          if (s1Ref.current) s1Ref.current.style.willChange = "";
-          if (s2Ref.current) s2Ref.current.style.willChange = "";
-          if (coupleRef.current) coupleRef.current.style.willChange = "";
+      const walkState = { yPct: 6, scale: 1 };
+      const tl = gsap.timeline({
+        scrollTrigger: {
+          trigger: root,
+          start: "top top",
+          end: () =>
+            "+=" + Math.round((window.innerHeight * Math.max(190, scene.durationVh)) / 100),
+          scrub: 0.5,
+          pin: true,
+          pinSpacing: true,
+          anticipatePin: 1,
+          invalidateOnRefresh: true,
+          fastScrollEnd: true,
+          onEnter: () => {
+            if (s1Ref.current) s1Ref.current.style.willChange = "transform, opacity";
+            if (s2Ref.current) s2Ref.current.style.willChange = "transform, opacity";
+            if (coupleRef.current) coupleRef.current.style.willChange = "transform, opacity";
+          },
+          onLeave: () => {
+            if (s1Ref.current) s1Ref.current.style.willChange = "";
+            if (s2Ref.current) s2Ref.current.style.willChange = "";
+            if (coupleRef.current) coupleRef.current.style.willChange = "";
+          },
+          onLeaveBack: () => {
+            if (s1Ref.current) s1Ref.current.style.willChange = "";
+            if (s2Ref.current) s2Ref.current.style.willChange = "";
+            if (coupleRef.current) coupleRef.current.style.willChange = "";
+          },
         },
       });
+
+      // Single master timeline with non-overlapping labeled stages: names -> cross -> title -> walk
+      tl.addLabel("names", 0);
+      if (openingRef.current) {
+        tl.fromTo(
+          openingRef.current,
+          { opacity: 1 },
+          { opacity: 0, duration: 0.22, ease: "none" },
+          "names",
+        );
+      }
+      if (s1Ref.current) {
+        tl.fromTo(
+          s1Ref.current,
+          { scale: 1, yPercent: 0 },
+          { scale: 1.24, yPercent: -5, duration: 0.24, ease: "none" },
+          "names",
+        );
+      }
+
+      tl.addLabel("cross", 0.26);
+      if (s2Ref.current) {
+        tl.fromTo(
+          s2Ref.current,
+          { opacity: 0, scale: 1.06 },
+          { opacity: 1, scale: 1, duration: 0.30, ease: "none" },
+          "cross",
+        );
+      }
+      if (coupleRef.current) {
+        tl.fromTo(
+          coupleRef.current,
+          { opacity: 0 },
+          { opacity: 1, duration: 0.26, ease: "none" },
+          "cross+=0.04",
+        );
+      }
+
+      tl.addLabel("title", 0.58);
+      if (s1Ref.current) {
+        // Switch s1 off smoothly AFTER s2 (z-10) is already at opacity 1
+        tl.to(s1Ref.current, { opacity: 0, duration: 0.30, ease: "none" }, "title");
+      }
+      if (titleRef.current) {
+        tl.fromTo(
+          titleRef.current,
+          { opacity: 0 },
+          { opacity: 1, duration: 0.22, ease: "none" },
+          "title",
+        );
+      }
+
+      tl.addLabel("walk", 0.62);
+      tl.to(
+        walkState,
+        {
+          yPct: -4,
+          scale: 0.86,
+          duration: 0.38,
+          ease: "none",
+          onUpdate: () => {
+            const el = coupleRef.current;
+            if (!el) return;
+            el.dataset.walkY = String(walkState.yPct);
+            el.dataset.walkScale = String(walkState.scale);
+            if (!bobRaf.current) {
+              el.style.transform = `translate3d(-50%, ${walkState.yPct}%, 0) scale(${walkState.scale})`;
+            }
+          },
+        },
+        "walk",
+      );
+
+      triggerRef.current = {
+        kill: () => {
+          tl.scrollTrigger?.kill();
+          tl.kill();
+        },
+      };
     };
 
     const hasEnvelope = Boolean(document.querySelector('[data-envelope-overlay="1"]'));
     let onUnlock: (() => void) | null = null;
     if (hasEnvelope) {
       onUnlock = () => {
+        if (!loadS2Ref.current) {
+          loadS2Ref.current = true;
+          setLoadS2(true);
+        }
         window.removeEventListener("kalash:envelope-opening", onUnlock!);
         window.removeEventListener("kalash:envelope-done", onUnlock!);
         void arm();
@@ -205,6 +239,10 @@ export function ApproachScene({
       window.addEventListener("kalash:envelope-opening", onUnlock, { once: true });
       window.addEventListener("kalash:envelope-done", onUnlock, { once: true });
     } else {
+      if (!loadS2Ref.current) {
+        loadS2Ref.current = true;
+        setLoadS2(true);
+      }
       void arm();
     }
 
@@ -284,7 +322,7 @@ export function ApproachScene({
       {/* S1 dolly group */}
       <div
         ref={s1Ref}
-        className="absolute inset-0 origin-center"
+        className="absolute inset-0 z-0 origin-center"
         style={{ transformOrigin: "50% 60%" }}
       >
         {s1Layers.map(({ layer, src, w, h, isScenePlate }) => {
@@ -293,6 +331,7 @@ export function ApproachScene({
           const isMist = layer.src.includes("mist");
           const isBackMist = layer.src.includes("mist-back");
           const isTemple = layer.src.includes("s1-temple");
+          const isFlag = layer.src.includes("s1-flag");
           const mistRatioW = useMobile && layer.refWMobile ? layer.refWMobile : layer.refW;
           const mistRatioH = useMobile && layer.refHMobile ? layer.refHMobile : layer.refH;
           const mistStyle = isMist
@@ -309,7 +348,7 @@ export function ApproachScene({
                   "linear-gradient(180deg, transparent 0%, black 42%, black 100%)",
               }
             : null;
-          // Art preview: mobile temple ~102% viewport width, bottom-aligned (no crop).
+          // Art preview: mobile temple ~102% viewport width; desktop 39% bottom-aligned below protected hero sky.
           const templeStyle = isTemple
             ? isNarrow
               ? {
@@ -322,11 +361,27 @@ export function ApproachScene({
                 }
               : {
                   left: "50%",
-                  bottom: "-3%",
-                  width: "42%",
+                  bottom: "-6%",
+                  width: "39%",
                   height: "auto",
                   aspectRatio: `${layer.refW} / ${layer.refH}`,
                   transform: "translateX(-50%)",
+                }
+            : null;
+          // Plant the temple dhwaj flagpole cleanly atop the central kalash spire (never hanging from top header).
+          const flagStyle = isFlag
+            ? isNarrow
+              ? {
+                  left: "calc(50% - 1px)",
+                  bottom: "33.5%",
+                  width: 24,
+                  height: 28,
+                }
+              : {
+                  left: "calc(50% - 1px)",
+                  bottom: "40.5%",
+                  width: 30,
+                  height: 35,
                 }
             : null;
           return (
@@ -341,13 +396,15 @@ export function ApproachScene({
                     ? mistStyle
                     : templeStyle
                       ? templeStyle
-                      : {
-                          width: w,
-                          height: h,
-                          left: pos.left,
-                          top: pos.top,
-                          transform: pos.transform,
-                        }),
+                      : flagStyle
+                        ? flagStyle
+                        : {
+                            width: w,
+                            height: h,
+                            left: pos.left,
+                            top: pos.top,
+                            transform: pos.transform,
+                          }),
               }}
             >
               {fullBleed ? (
@@ -389,18 +446,18 @@ export function ApproachScene({
         })}
       </div>
 
-      {/* Opening sky-band titles — start scaled up at opacity 0 under envelope, settle smoothly when envelope finishes */}
+      {/* Opening sky-band titles — radial cream scrim, strict vertical stack clearing protected spire */}
       <div
         ref={openingRef}
         className="rt-container--narrow pointer-events-none absolute inset-x-0 z-20 text-center"
         style={{
           top: "var(--rt-top-safe)",
-          maxHeight: "34%",
-          textShadow: "0 1px 12px rgba(255, 246, 229, 0.9), 0 0 24px rgba(255, 246, 229, 0.75)",
+          maxHeight: "38%",
         }}
       >
         <div
           data-hero-reveal="1"
+          className="relative"
           style={{
             opacity: heroSettled ? 1 : 0,
             transform: heroSettled ? "scale(1)" : "scale(1.04)",
@@ -409,21 +466,34 @@ export function ApproachScene({
               : "opacity 0.5s ease-out, transform 0.5s cubic-bezier(0.22, 1, 0.36, 1)",
           }}
         >
+          <div
+            aria-hidden
+            className="pointer-events-none absolute"
+            style={{
+              left: "-10%",
+              width: "120%",
+              top: "-28px",
+              bottom: "-32px",
+              opacity: 0.55,
+              background:
+                "radial-gradient(ellipse 52% 54% at 50% 48%, rgba(255, 248, 234, 0.98) 0%, rgba(255, 246, 229, 0.78) 54%, rgba(255, 246, 229, 0) 78%)",
+            }}
+          />
         <p
-          className="rt-hindi mb-2"
-          style={{ color: "#9C5A2E" }}
+          className="rt-hindi relative z-10"
+          style={{ color: "#4A0E1E" }}
         >
           {t("rt.hero.shri")}
         </p>
         <p
-          className="rt-eyebrow mb-2"
-          style={{ color: "#8C6A2E" }}
+          className="rt-eyebrow relative z-10 mt-4"
+          style={{ color: "#4A0E1E" }}
         >
           {t("rt.hero.together")}
         </p>
         {wedding.heroPhotoUrl && !wedding.heroPhotoUrl.includes("s2-couple-") && (
           <div
-            className="mx-auto mb-3 overflow-hidden border-2 border-[#C99A3B] bg-[#FFF8EA] shadow-lg"
+            className="relative z-10 mx-auto my-3 overflow-hidden border-2 border-[#C99A3B] bg-[#FFF8EA] shadow-lg"
             style={{
               width: isNarrow ? 112 : 144,
               height: isNarrow ? 136 : 176,
@@ -441,32 +511,32 @@ export function ApproachScene({
           </div>
         )}
         <h1
-          className="rt-display"
+          className="rt-display relative z-10 mt-6"
           style={{
-            color: theme.brown,
-            textShadow: "0 1px 0 rgba(255,241,193,.35)",
+            color: "#4A0E1E",
+            textShadow: "0 1px 1px rgba(255, 248, 234, 0.7)",
           }}
         >
           {wedding.groomName}
         </h1>
         <p
-          className="rt-script rt-lead"
-          style={{ color: "#9C7531" }}
+          className="rt-script rt-lead relative z-10 -my-2"
+          style={{ color: "#5A1722" }}
         >
           {t("rt.hero.weds")}
         </p>
         <p
-          className="rt-display"
+          className="rt-display relative z-10"
           style={{
-            color: theme.brown,
-            textShadow: "0 1px 0 rgba(255,241,193,.35)",
+            color: "#4A0E1E",
+            textShadow: "0 1px 1px rgba(255, 248, 234, 0.7)",
           }}
         >
           {wedding.brideName}
         </p>
         <p
-          className="rt-lead mt-3 italic"
-          style={{ color: theme.brown }}
+          className="rt-lead relative z-10 mt-6 italic"
+          style={{ color: "#4A0E1E" }}
         >
           {formatWeddingDate(wedding.weddingDate, lang)}
           {wedding.venueAddress || wedding.venueName
@@ -476,14 +546,16 @@ export function ApproachScene({
         </div>
       </div>
 
-      {/* S2 approach — deferred until scrub so first-load stays on dawn plate only */}
-      <div ref={s2Ref} className="absolute inset-0 opacity-0">
+      {/* S2 approach — preloads right when envelope unlocks so crossfade has zero undecoded images */}
+      <div ref={s2Ref} className="absolute inset-0 z-10 opacity-0">
         {loadS2 && s2Plate && (
           <div className="absolute inset-0">
             <Image
               src={s2Plate.src}
               alt={s2Plate.layer.alt}
               unoptimized
+              priority
+              decoding="sync"
               sizes="100vw"
               fill
               style={{ objectFit: "cover" }}
@@ -540,7 +612,7 @@ export function ApproachScene({
 
       <p
         ref={titleRef}
-        className="rt-h3 pointer-events-none absolute z-20 italic opacity-0"
+        className="rt-lead pointer-events-none absolute z-20 italic opacity-0"
         style={{
           fontWeight: 600,
           color: "#4A0E1E",
@@ -552,7 +624,7 @@ export function ApproachScene({
           maxWidth: "calc(100vw - 2 * var(--rt-gutter))",
           padding: isNarrow ? "8px 18px" : "10px 28px",
           borderRadius: 9999,
-          background: "rgba(255, 246, 229, 0.88)",
+          background: "rgba(255, 246, 229, 0.94)",
           border: "1px solid rgba(184, 128, 26, 0.35)",
           boxShadow: "0 8px 24px rgba(74, 14, 30, 0.14)",
           backdropFilter: "blur(8px)",

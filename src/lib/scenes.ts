@@ -185,7 +185,7 @@ export const ROYAL_TEMPLE_SCENES: SceneConfig[] = [
   {
     id: "approach",
     pin: true,
-    durationVh: 140,
+    durationVh: 190,
     protectedRects: [
       { label: "temple-spire", x: 32, y: 54, w: 36, h: 46 },
     ],
