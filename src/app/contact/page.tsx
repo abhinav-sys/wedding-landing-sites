@@ -13,6 +13,8 @@ import {
 } from "@/lib/business";
 import { whatsappLink } from "@/lib/utils";
 
+export const dynamic = "force-static";
+
 export const metadata: Metadata = {
   title: "Contact",
   description: `Reach ${brandName} on WhatsApp or email. We usually reply within 24 hours.`,

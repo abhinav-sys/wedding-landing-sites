@@ -5,6 +5,8 @@ import { SiteHeader } from "@/components/marketing/SiteHeader";
 import { TemplatesGallery } from "@/components/marketing/TemplatesGallery";
 import { LISTED_TEMPLATE_LIST } from "@/lib/demo-data";
 
+export const dynamic = "force-static";
+
 export const metadata: Metadata = {
   title: "Royal Temple Template",
   description:

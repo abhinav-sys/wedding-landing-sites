@@ -7,6 +7,8 @@ import { SiteHeader } from "@/components/marketing/SiteHeader";
 import { Button, Card } from "@/components/ui";
 import { brandName, legalEntity, priceInr, proprietorName } from "@/lib/business";
 
+export const dynamic = "force-static";
+
 export const metadata: Metadata = {
   title: "About",
   description: `${brandName} — premium animated Indian wedding invitation websites by ${proprietorName}.`,

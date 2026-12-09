@@ -35,22 +35,27 @@ export async function proxy(request: NextRequest) {
         return NextResponse.rewrite(new URL("/404-draft-blocked", request.url), { status: 404 });
       }
     }
+    if (!request.nextUrl.searchParams.has("ref")) {
+      return NextResponse.next();
+    }
+  }
+
+  const ref = request.nextUrl.searchParams.get("ref");
+  if (!ref || !/^[a-zA-Z0-9]{4,16}$/.test(ref)) {
+    return NextResponse.next();
   }
 
   const response = NextResponse.next();
-  const ref = request.nextUrl.searchParams.get("ref");
-  if (ref && /^[a-zA-Z0-9]{4,16}$/.test(ref)) {
-    response.cookies.set(REFERRAL_COOKIE, ref.toUpperCase(), {
-      httpOnly: true,
-      sameSite: "lax",
-      secure: process.env.NODE_ENV === "production",
-      path: "/",
-      maxAge: REFERRAL_COOKIE_MAX_AGE_SECONDS,
-    });
-  }
+  response.cookies.set(REFERRAL_COOKIE, ref.toUpperCase(), {
+    httpOnly: true,
+    sameSite: "lax",
+    secure: process.env.NODE_ENV === "production",
+    path: "/",
+    maxAge: REFERRAL_COOKIE_MAX_AGE_SECONDS,
+  });
   return response;
 }
 
 export const config = {
-  matcher: ["/((?!_next/static|_next/image|favicon.ico|uploads/|.*\\..*).*)"],
+  matcher: ["/demo/:path*", "/"],
 };

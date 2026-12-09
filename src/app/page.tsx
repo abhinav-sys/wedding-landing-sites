@@ -20,8 +20,9 @@ import { RoyalTemplePhonePreview } from "@/components/marketing/RoyalTemplePhone
 import { SiteFooter } from "@/components/marketing/SiteFooter";
 import { SiteHeader } from "@/components/marketing/SiteHeader";
 import { Badge, Button, Card } from "@/components/ui";
-import { recordReferralClick } from "@/lib/store";
 import { PRICE_INR, whatsappLink } from "@/lib/utils";
+
+export const dynamic = "force-static";
 
 const STEPS = [
   {
@@ -141,13 +142,7 @@ const SHOWCASE_SCENES = [
   },
 ];
 
-export default async function HomePage({
-  searchParams,
-}: {
-  searchParams: Promise<{ ref?: string }>;
-}) {
-  const params = await searchParams;
-  if (params.ref) await recordReferralClick(params.ref, "/");
+export default function HomePage() {
   const wa = process.env.NEXT_PUBLIC_WHATSAPP || "919999999999";
   const waHref = whatsappLink(wa, "Namaste Kalash! I'd like a wedding invitation website.");
 

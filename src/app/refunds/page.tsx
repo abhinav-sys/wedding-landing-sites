@@ -3,6 +3,8 @@ import Link from "next/link";
 import { PolicyPageShell } from "@/components/marketing/PolicyPageShell";
 import { brandName } from "@/lib/business";
 
+export const dynamic = "force-static";
+
 export const metadata: Metadata = {
   title: "Refunds & Cancellation",
   description: `Refund and cancellation policy for ${brandName} wedding invitation websites.`,

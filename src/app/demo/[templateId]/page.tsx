@@ -39,6 +39,8 @@ function demoDataFor(templateId: TemplateId): WeddingData {
   };
 }
 
+export const dynamic = "force-static";
+
 export async function generateStaticParams() {
   return listedTemplateMeta().map((m) => ({ templateId: m.id }));
 }

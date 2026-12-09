@@ -3,6 +3,8 @@ import Link from "next/link";
 import { PolicyPageShell } from "@/components/marketing/PolicyPageShell";
 import { brandName, legalEntity } from "@/lib/business";
 
+export const dynamic = "force-static";
+
 export const metadata: Metadata = {
   title: "Privacy Policy",
   description: `How ${brandName} collects and uses personal data for wedding invitation sites.`,

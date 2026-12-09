@@ -3,6 +3,8 @@ import Link from "next/link";
 import { PolicyPageShell } from "@/components/marketing/PolicyPageShell";
 import { brandName, legalEntity, priceInr } from "@/lib/business";
 
+export const dynamic = "force-static";
+
 export const metadata: Metadata = {
   title: "Terms of Service",
   description: `Terms of service for ${brandName} wedding invitation websites.`,
