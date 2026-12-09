@@ -98,8 +98,8 @@ export function useReveal<T extends HTMLElement>(opts?: {
         }
 
         const isMobile = window.innerWidth < 768;
-        const fromY = isMobile ? Math.min(y, 28) : y;
-        const fromAlpha = 0.4;
+        const fromY = isMobile ? Math.min(y, 20) : y;
+        const fromAlpha = 1;
 
         const rect = root.getBoundingClientRect();
         const vh = window.innerHeight || 1;

@@ -96,6 +96,7 @@ export function StorySection() {
             <Image
               src="/templates/royal-temple/layers/motif-floral-corner.webp"
               alt=""
+              aria-hidden
               width={90}
               height={90}
               unoptimized
@@ -104,6 +105,7 @@ export function StorySection() {
             <Image
               src="/templates/royal-temple/layers/motif-floral-corner.webp"
               alt=""
+              aria-hidden
               width={90}
               height={90}
               unoptimized

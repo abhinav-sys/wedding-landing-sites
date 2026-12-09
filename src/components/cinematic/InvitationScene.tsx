@@ -185,6 +185,7 @@ export function InvitationScene({
           <Image
             src={bg.src}
             alt=""
+            aria-hidden
             unoptimized
             fill
             sizes="100vw"

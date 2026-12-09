@@ -111,6 +111,7 @@ export function CountdownSection() {
       <Image
         src="/templates/royal-temple/layers/motif-kalash.webp"
         alt=""
+        aria-hidden
         width={56}
         height={56}
         unoptimized

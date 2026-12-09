@@ -65,6 +65,7 @@ export function DressSection() {
                 {event.dressPalette.map((sw) => (
                   <span
                     key={sw.hex}
+                    role="img"
                     title={sw.name}
                     aria-label={sw.name}
                     className="h-7 w-7 rounded-full border-[1.5px] border-[#B8801A] xl:h-8 xl:w-8"

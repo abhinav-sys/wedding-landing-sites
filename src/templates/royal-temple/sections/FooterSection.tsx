@@ -20,6 +20,7 @@ export function FooterSection() {
         <Image
           src="/templates/royal-temple/scenes/s0-night-m-1080w.avif"
           alt=""
+          aria-hidden
           fill
           unoptimized
           className="object-cover"
@@ -36,6 +37,7 @@ export function FooterSection() {
           <Image
             src="/templates/royal-temple/layers/motif-kalash.webp"
             alt=""
+            aria-hidden
             width={48}
             height={48}
             unoptimized

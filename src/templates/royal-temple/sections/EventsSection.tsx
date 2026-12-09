@@ -100,6 +100,7 @@ export function EventsSection() {
                   <Image
                     src="/templates/royal-temple/scenes/s5-courtyard-m-1080w.avif"
                     alt=""
+                    aria-hidden
                     fill
                     unoptimized
                     className="object-cover"

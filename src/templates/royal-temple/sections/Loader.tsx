@@ -310,6 +310,7 @@ export function Loader({ children }: { children: ReactNode }) {
                 className="mt-3 h-[2px] w-[140px] overflow-hidden rounded-full"
                 style={{ background: "rgba(255,242,214,.25)" }}
                 role="progressbar"
+                aria-labelledby={labelId}
                 aria-valuenow={pct}
                 aria-valuemin={0}
                 aria-valuemax={100}

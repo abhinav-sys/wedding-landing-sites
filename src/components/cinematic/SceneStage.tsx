@@ -111,8 +111,11 @@ export function SceneStage({
         const isWebdriver =
           typeof navigator !== "undefined" &&
           Boolean((navigator as Navigator & { webdriver?: boolean }).webdriver);
+        const reduceMotion =
+          typeof window !== "undefined" &&
+          window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
-        if (!isWebdriver) {
+        if (!isWebdriver && !reduceMotion) {
           const { default: Lenis } = await import("lenis");
           if (cancelled) return;
 

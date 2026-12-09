@@ -460,6 +460,7 @@ export function ApproachScene({
             <Image
               src={s2Mist.src}
               alt=""
+              aria-hidden
               unoptimized
               sizes="100vw"
               fill

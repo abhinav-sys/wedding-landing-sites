@@ -90,6 +90,7 @@ export function ResponsiveArt({
         key={dropSources ? "webp-retry" : "initial"}
         src={fallback}
         alt={alt}
+        aria-hidden={alt === "" || undefined}
         className={className}
         style={imgStyle}
         loading={loading}

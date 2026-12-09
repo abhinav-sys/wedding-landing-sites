@@ -156,6 +156,7 @@ export default async function HomePage({
       <LandingReveal />
       <SiteHeader />
 
+      <main>
       {/* Hero: 2-column with large ~560px phone mockup + tilted secondary phone */}
       <section className="relative overflow-hidden border-b border-[var(--p-border)] bg-[var(--p-bg)] py-10 sm:py-14 lg:py-16">
         <div className="product-container grid items-center gap-10 lg:grid-cols-[1.08fr_0.92fr] lg:gap-12">
@@ -453,6 +454,7 @@ export default async function HomePage({
           </div>
         </div>
       </section>
+      </main>
 
       <SiteFooter />
     </MarketingShell>
