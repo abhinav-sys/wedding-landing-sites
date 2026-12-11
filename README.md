@@ -121,9 +121,10 @@ Every variable is listed in [`.env.example`](.env.example).
 | `RESEND_API_KEY`, `EMAIL_FROM` | Receipts |
 | `LLM_BASE_URL`, `LLM_API_KEY`, `LLM_MODEL` | Optional AI copy assist |
 
-## Agent / next polish
+## Agent / first-class design
 
-Hand-off prompt for the next UI/UX + perf run: [docs/ANTIGRAVITY_NEXT_PROMPT.md](docs/ANTIGRAVITY_NEXT_PROMPT.md).
+- **Paste this:** [docs/ANTIGRAVITY_NEXT_PROMPT.md](docs/ANTIGRAVITY_NEXT_PROMPT.md) (fonts, colours, type, pipeline, D1–D7).
+- Skills: `.agent/skills/kalash-design`, `.agent/skills/kalash-template-pipeline` (+ mirrors under `.cursor/skills/`).
 
 ## Notes
 

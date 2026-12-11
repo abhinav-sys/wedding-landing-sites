@@ -1,128 +1,79 @@
-# Kalash — Antigravity polish run (UI/UX first, no questions)
+# Kalash — FIRST-CLASS DESIGN RUN (no questions)
 
-Repo: `abhinav-sys/wedding-landing-sites`, branch `cursor/production-saas-6248`.  
-Live: https://kalash.kalash-weddings.workers.dev  
-Stack: Next.js 16 + Supabase + Cloudflare Workers (`@opennextjs/cloudflare`).  
-Only live/listed template: **royal-temple**. Draft templates stay 404 on live.
+Repo `abhinav-sys/wedding-landing-sites` · branch `cursor/production-saas-6248` · live `https://kalash.kalash-weddings.workers.dev` · Next 16 + CF Workers.  
+**Goal:** raise invite+product from ~1/10 to first-class. Design is the product.  
+**Read first:** `.agent/skills/kalash-design/SKILL.md` + `.agent/skills/kalash-template-pipeline/SKILL.md` + `.agent/skills/frontend-design/SKILL.md`. Obey them.
 
-Resume polish **from Item 5** (Items 1–4 already landed). Work the phases below **in order**. Do not ask questions; decide, write the decision in the report, keep going. If one item takes more than 45 minutes, note it and move on.
-
-Read and follow the skills in `.agent/skills/` (frontend-design, web-design-guidelines, react-best-practices) for every UI change.
-
-## Hard rules
-
-- Never commit `.env.local` / `.dev.vars`. Never print secrets.
-- Personal accounts only (`abhinav-sys` GitHub, Cloudflare account `263f65d7963ac5880d2ae8dd8c273b1d`). Never inchbrick / techkhaata.
-- No paid plans, no domain purchase, no Razorpay / Cashfree / Resend work. **Manual UPI stays.** No new templates.
-- One commit per item (`fix(<area>): …`), push after every 3–4 commits.
-- Every visual item needs **BEFORE and AFTER** screenshots at **390×844** and **1440×900** in `qa-out/next/<item-number>-<slug>/`. "Gates pass" is not proof — screenshots are. For the invite use the real path: envelope → open → scroll to the exact spot.
-- QA and deploy must use the **same** build (OpenNext / Cloudflare). Prefer `npm run build` (`next build --webpack`) then the OpenNext path for deploy; do not claim green on a Turbopack-only local pass.
-- Do **not** loosen thresholds in `qa:empty`, `qa:align`, `qa:transitions`, `qa:type`, `qa:size`, `qa:visual-regress`, `qa:a11y`, or Lighthouse CI. Fix the site, not the gate.
-- Every polish item must pass CI (`.github/workflows/quality.yml`) before it counts as done.
-
-## UX rules (apply on every screen you touch)
-
-- One alignment per section (no mixed centre + left in the same block).
-- Interactive hit areas ≥ **44×44px** (visual size can stay smaller).
-- Labels / eyebrows ≥ **13px**; invite body readable at 1440.
-- `text-wrap: balance` on headings and names; `text-wrap: pretty` on paragraphs.
-- 8-pt spacing via `rt-system` tokens; no flat colour band taller than **40px**.
-- Visible focus ring; honour `prefers-reduced-motion`.
-- Sticky chrome (header / mobile CTA / invite footer) must never cover CTAs or last paragraphs.
-- Hindi: `?lang=hi` starts in Hindi, `<html lang>` matches, no mixed-script half-lines.
-
-Design targets for Item 5 live in `docs/targets/item5-390.png` and `docs/targets/item5-1440.png`. Type/spacing source of truth: `docs/reviews/next/TYPE-SYSTEM.md` and `src/templates/royal-temple/rt-system.css`.
+Hard: no secrets; abhinav-sys only; manual UPI; no paid plans; no Razorpay/Cashfree; **do not loosen QA gates**; same-build QA as deploy (`next build --webpack` / OpenNext); 1 commit/item; screenshots BEFORE/AFTER at **390×844 + 1440×900** in `qa-out/next/<n>-<slug>/`; push every 3–4; report `docs/reviews/NEXT-REPORT.md`.
 
 ---
 
-## Phase 1 — Design system rollout (UI/UX core)
+## DESIGN LAW (copy into every decision)
 
-### Item 5 — `.rt-head` + container/gutter on every section
-Apply centred `.rt-head` headings and `.rt-container` / gutter / spacing tokens to Story, Events, Countdown, Venue, Family, Dress, Gallery, Shagun, RSVP, Footer. Capture 360, 390, 768, 1440.
+### Two systems — never cross-contaminate
+| | Product (`product.css`) | Invite (`[data-template]`) |
+|---|---|---|
+| Fonts | Inter + Fraunces | Cormorant, Pinyon, Cinzel/Marcellus, Jost, Tiro |
+| Surfaces | `#FBF8F3` / `#FFF` | cream `#FFF6E5` / parchment `#F6EEDB` + illustrated scenes |
+| Accent | maroon `#7A1F2B` · gold `#C99A3B` | maroon `#7A1F2B` · gold `#B8801A`/`#F2C45A` · ink `#2B1418` |
 
-**Done when:** every section uses the system; no ad-hoc padding that fights `--rt-sec-py` / `--rt-gutter`; screenshots show consistent rhythm.
+### Royal-temple type (exact px — `rt-system.css`)
+display **56/80/104** · h2 **36/48/64** · h3 **28/32/36** · lead **20/22/24** · body **16/17/18** · label/caption **≥13/14/14**  
+gutter **20/32/48** · container **/720/1200** · narrow **/640/720** · sec-py **64/96/128** · space 4→128  
+`.rt-head` = centered section titles. Classes only — no one-off font sizes.
 
-### Item 6 — Invite mobile-first flow audit
-Walk envelope → hero → story → events → venue → RSVP → share. Each step has one clear CTA. Fix any sticky-bar overlap (Share button, policy last paragraph). Fix remaining orphans / mixed alignment if still visible.
+### Composition
+- First viewport = **one** composition: names/brand dominant, 1 line support, 1 CTA group, full-bleed art. No cards/stats/chips in hero.
+- One job per section. One alignment per section. Art is the story; flat bands ≤40px.
+- Event colour worlds: Haldi yellow · Mehendi green · Sangeet rose · Pheras crimson · Reception plum.
+- Motion: envelope = hero moment; then 2–3 GSAP beats max; honour `prefers-reduced-motion`.
+- Forbidden AI slop: purple glow SaaS, generic cream+terracotta kit, Inter on invites, pill clusters, floating hero badges, crushed button text, orphan last words.
 
-**Done when:** 360 + 390 scroll has zero covered CTAs and one alignment per section.
-
-### Item 7 — Hindi parity pass
-`/demo/royal-temple?lang=hi` full scroll: every user-visible string translated (Latin names OK). Card venue line and time phrases in Hindi. `<html lang="hi">` while Hindi is active.
-
-**Done when:** Hindi coverage gate / manual spot-check ≥ previous 98% with no mixed-script lines.
-
----
-
-## Phase 2 — Performance
-
-### Item 8 — Client JS / TBT cut
-Live mobile Lighthouse (baseline from 10X report): home perf ~67, invite ~**59**, TBT home ~2.9 s / invite ~**11.4 s**.  
-Targets after this item: invite perf **≥ 80**, home **≥ 85**, TBT **≤ 300 ms**, LCP already ~1.6 s — keep it.
-
-Actions:
-- Keep **zod server-only** (client uses `rsvp-client` / hand checks; `qa:size` must not find ZodError in client chunks).
-- Drop or lazy-load **framer-motion** where GSAP already covers motion.
-- Hydrate below-fold scenes lazily (`LazySceneGate`); avoid mounting all scenes on first paint.
-- Split marketing vs dashboard vendor chunks where webpack allows.
-
-**Done when:** `npm run qa:size` passes; `npm run qa:weight` within budgets; live (or same-build) Lighthouse mobile meets targets above. Numbers go in the report.
+### UX floor
+44×44 hits · sticky never covers CTA · `text-wrap:balance/pretty` · IST nowrap with time · `?lang=hi` + `<html lang>` · contrast ≥4.5:1 on labels.
 
 ---
 
-## Phase 3 — Product surfaces (UI/UX)
+## WORK ORDER
 
-### Item 9 — Landing + pricing
-Add a real `/pricing` route **or** a stable `#pricing` redirect so `/pricing` is not a bare 404. Fix any remaining sample links that 404 (prefer `/demo/royal-temple`). Honest proof/FAQ only — no fake testimonials.
+### D1 — System lock (royal-temple)
+Apply `.rt-*` + tokens to Story/Events/Countdown/Venue/Family/Dress/Gallery/Shagun/RSVP/Footer. Kill mixed alignment, crushed desktop event CTAs, footer-over-Share, ghost seams/plates, washed captions. Match `docs/targets/item5-*.png`.
 
-### Item 10 — `/templates/[id]` detail
-Editorial detail page for `royal-temple`: live preview iframe, palette swatches, feature list, Create / Preview CTAs. Draft template ids stay 404 on live (existing proxy gate).
+### D2 — Envelope → scroll film (feel)
+Opening must feel physical (paper, seal, flap) at 390+1440; open CTA ≤3s Fast-3G; below-fold lazy. Contact sheet of open + first 3 scenes.
 
-### Item 11 — Dashboard polish
-Guest CSV import, RSVP insights (simple charts/KPIs), account/settings page, editor icon rail, empty / loading / error states + toasts. Auth-gated screenshots at 390 and 1440 (`KALASH_FORCE_LOCAL=1` for local seed).
+### D3 — Desktop 1440 invite scale
+Labels ≥13–14; invitation card vertically balanced (no 80px empty); “Use this invite” = centred pill max ~560px ≥1024px; no orphans (“Phere”, “IST”, family names).
 
-### Item 12 — Share / WhatsApp / OG
-Confirm per-wedding OG image routes work; WhatsApp share text includes couple + link; spot-check link preview.
+### D4 — Product surfaces to same bar
+Landing hero: brand-first, live preview honest; `/pricing` real route or redirect; `/templates` editorial not card-grid junk; login/dashboard parchment→product tokens already — fix leftover invite fonts/classes; empty/loading/error states.
+
+### D5 — Perf that serves design
+Invite Lighthouse mobile perf ≥80, home ≥85, TBT ≤300ms; zod off client; lazy framer/scenes; `qa:size` green. Beauty that won’t load is not first-class.
+
+### D6 — Template pipeline ready (not 7 new templates yet)
+Prove factory: `template:check royal-temple` green; document DNA table in pipeline skill applied to draft folders (tokens stub per draft id); keep drafts `listed:false`. **Do not** ship a second live template until D1–D5 pass visual review.
+
+### D7 — Gate + deploy
+`typecheck lint test build` → `qa:visual-regress qa:a11y qa:size` → `deploy:cf` → `qa:live-errors` + Lighthouse numbers in report + `qa-out/next/SUMMARY.jpg`.
 
 ---
 
-## Phase 4 — Content and assets
+## Template DNA (when promoting later — do not invent new stacks)
 
-### Item 13 — Audio + licenses
-Replace temp CC0 veena loop with a cleared soft **shehnai** / ceremonial instrumental (30–60 s, MP3/AAC ≤ 400 KB, seamless loop). Replace the four SFX still marked Unknown in `docs/MUSIC.md` with clearly licensed clips. Update `docs/MUSIC.md` and `docs/ASSET_LICENSES.md`.
+| id | World |
+|---|---|
+| peacock-garden | teal/emerald + gold filigree |
+| rajasthani-palace | sandstone + indigo night + brass |
+| kerala-temple | lamp-gold + teak + green |
+| lotus-pond | blush + mist teal |
+| minimal-floral | ivory + charcoal botanical |
+| anand-karaj | saffron + navy, restrained |
+| mughal-marble | marble + jade inlay |
 
-### Item 14 — README truth (if still stale)
-Keep README aligned with: one listed template, manual UPI primary, Cloudflare Workers deploy, CI scripts. Do not reintroduce "eight templates / Razorpay required" as the default path.
+Scaffold: `npm run template:new <id>` → unique `[data-template]` CSS + art pack + EN/HI → `template:check` → screens → then `live`.
 
 ---
 
-## Phase 5 — Gate, deploy, report
-
-1. Local gates: `npm run typecheck`, `npm run lint`, `npm test`, `npm run build`.
-2. Visual / a11y: `npm run qa:visual-regress`, `npm run qa:a11y` (same server build).
-3. Layout gates: `qa:empty`, `qa:align`, `qa:transitions`, `qa:type` against that server (and again on live after deploy).
-4. Deploy: Node 22, `npm run deploy:cf`, worker name `kalash`, keep existing secrets.
-5. Post-deploy: `npm run qa:live-errors`, `npm run qa:lhci` (or recorded Lighthouse mobile on `/` and `/demo/royal-temple`).
-6. Re-scroll live invite at 390 and 1440; save frames in `qa-out/next/live-final/`. Contact sheet `qa-out/next/SUMMARY.jpg` for Items 5–8 at minimum.
-7. Report: `docs/reviews/NEXT-REPORT.md`
-
-### Report format (`docs/reviews/NEXT-REPORT.md`)
-
-For each item number:
-- status: `done` / `partial` / `skipped` + why
-- commit hash
-- before/after screenshot paths
-
-Plus:
-- Lighthouse mobile before/after for `/` and `/demo/royal-temple` (perf, LCP, TBT, CLS)
-- `qa:visual-regress` / `qa:a11y` / `qa:size` results
-- deploy version id
-- short honest **"still not perfect"** list
-
-## Owner-only (do not block on these)
-
-Abhinav will: Google login end-to-end on phone; OAuth consent screen branding; GitHub secrets `SUPABASE_DB_URL` + `BACKUP_PASSPHRASE`. Payments stay manual UPI.
-
-## Out of scope this run
-
-New templates, paid Cloudflare/Supabase upgrades, Cashfree/Razorpay go-live, domain purchase, loosening any QA gate.
+## Done = first-class when
+Phone guest opens envelope and feels a real invitation (not a website); desktop invite reads large and calm; product shell looks like a premium studio tool; zero layout defects at 360/390/1440; Hindi parity; CI green; honest “still not perfect” list in `docs/reviews/NEXT-REPORT.md`.
