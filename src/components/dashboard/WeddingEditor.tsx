@@ -11,6 +11,7 @@ import {
   Loader2,
   Plus,
   Save,
+  Sparkles,
   Trash2,
 } from "lucide-react";
 import { LivePreview } from "@/components/dashboard/LivePreview";
@@ -67,6 +68,58 @@ function emptyEvent() {
   };
 }
 
+function AiTextareaField({
+  id,
+  label,
+  rows,
+  value,
+  placeholder,
+  busy,
+  disabled,
+  onChange,
+  onGenerate,
+}: {
+  id: string;
+  label: string;
+  rows: number;
+  value: string;
+  placeholder: string;
+  busy: boolean;
+  disabled: boolean;
+  onChange: (value: string) => void;
+  onGenerate: () => void;
+}) {
+  return (
+    <div className="space-y-1.5">
+      <div className="flex items-center justify-between gap-2">
+        <label htmlFor={id} className="block text-sm font-medium text-[var(--p-ink)]">
+          {label}
+        </label>
+        <button
+          type="button"
+          disabled={disabled}
+          onClick={onGenerate}
+          className="inline-flex items-center gap-1 rounded-[var(--p-r-sm)] px-2 py-1 text-xs font-medium text-[var(--p-accent)] transition hover:bg-[var(--p-accent-soft)] disabled:opacity-50"
+        >
+          {busy ? (
+            <Loader2 className="h-3.5 w-3.5 animate-spin" aria-hidden />
+          ) : (
+            <Sparkles className="h-3.5 w-3.5" aria-hidden />
+          )}
+          Write with AI
+        </button>
+      </div>
+      <Textarea
+        id={id}
+        rows={rows}
+        value={value}
+        onChange={(e) => onChange(e.target.value)}
+        placeholder={placeholder}
+      />
+    </div>
+  );
+}
+
 export function WeddingEditor({
   wedding,
   suggestedReferralCode = "",
@@ -91,6 +144,7 @@ export function WeddingEditor({
   const [testOrderId, setTestOrderId] = useState("");
   const [saveState, setSaveState] = useState<"saved" | "saving" | "error">("saved");
   const [message, setMessage] = useState("");
+  const [aiBusyField, setAiBusyField] = useState<string | null>(null);
   const [showPreview, setShowPreview] = useState(false);
   const [siteHost, setSiteHost] = useState("kalash.kalash-weddings.workers.dev");
   const didMountRef = useRef(false);
@@ -138,6 +192,47 @@ export function WeddingEditor({
 
   function update<K extends keyof WeddingData>(key: K, value: WeddingData[K]) {
     setData((d) => ({ ...d, [key]: value }));
+  }
+
+  async function generateWithAi(
+    task: "invitationLine" | "coupleBio" | "loveStory" | "tagline",
+  ) {
+    setAiBusyField(task);
+    setMessage("");
+    try {
+      const res = await fetch("/api/ai", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          task,
+          groomName: data.groomName,
+          brideName: data.brideName,
+          groomParents: data.groomParents,
+          brideParents: data.brideParents,
+          weddingDate: data.weddingDate,
+          venueName: data.venueName,
+          venueAddress: data.venueAddress,
+          language: data.language,
+        }),
+      });
+      const json = (await res.json()) as {
+        ok?: boolean;
+        text?: string;
+        model?: string;
+        routedVia?: string | null;
+        error?: string;
+      };
+      if (!res.ok || !json.text) {
+        throw new Error(json.error || "Could not generate copy");
+      }
+      update(task, json.text);
+      const via = json.routedVia || json.model;
+      setMessage(via ? `Drafted with AI (${via})` : "Drafted with AI");
+    } catch (err) {
+      setMessage(err instanceof Error ? err.message : "AI generation failed");
+    } finally {
+      setAiBusyField(null);
+    }
   }
 
   async function uploadImage(file: File, as: "hero" | "gallery") {
@@ -402,12 +497,16 @@ export function WeddingEditor({
                 />
               </div>
               <div className="sm:col-span-2">
-                <Textarea
+                <AiTextareaField
+                  id="textarea-invitation-line"
                   label="Invitation line"
                   rows={2}
                   value={data.invitationLine}
-                  onChange={(e) => update("invitationLine", e.target.value)}
                   placeholder="Together with our families, we joyfully invite you…"
+                  busy={aiBusyField === "invitationLine"}
+                  disabled={aiBusyField !== null}
+                  onChange={(v) => update("invitationLine", v)}
+                  onGenerate={() => void generateWithAi("invitationLine")}
                 />
               </div>
             </div>
@@ -502,26 +601,38 @@ export function WeddingEditor({
           {/* Step 2: Story & Photos */}
           {step === 2 && (
             <div className="mt-6 space-y-4">
-              <Textarea
+              <AiTextareaField
+                id="textarea-couple-bio"
                 label="Couple bio"
                 rows={3}
                 value={data.coupleBio}
-                onChange={(e) => update("coupleBio", e.target.value)}
                 placeholder="A short note about the two of you"
+                busy={aiBusyField === "coupleBio"}
+                disabled={aiBusyField !== null}
+                onChange={(v) => update("coupleBio", v)}
+                onGenerate={() => void generateWithAi("coupleBio")}
               />
-              <Textarea
+              <AiTextareaField
+                id="textarea-our-story"
                 label="Our story"
                 rows={3}
                 value={data.loveStory}
-                onChange={(e) => update("loveStory", e.target.value)}
                 placeholder="How you met and your journey together"
+                busy={aiBusyField === "loveStory"}
+                disabled={aiBusyField !== null}
+                onChange={(v) => update("loveStory", v)}
+                onGenerate={() => void generateWithAi("loveStory")}
               />
-              <Textarea
+              <AiTextareaField
+                id="textarea-tagline"
                 label="Tagline"
                 rows={2}
                 value={data.tagline}
-                onChange={(e) => update("tagline", e.target.value)}
                 placeholder="Two families, one celebration"
+                busy={aiBusyField === "tagline"}
+                disabled={aiBusyField !== null}
+                onChange={(v) => update("tagline", v)}
+                onGenerate={() => void generateWithAi("tagline")}
               />
 
               <div className="grid gap-4 sm:grid-cols-2">
