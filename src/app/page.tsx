@@ -27,8 +27,8 @@ export const dynamic = "force-static";
 const STEPS = [
   {
     step: "01",
-    title: "Preview Royal Temple live",
-    body: "Explore our hand-illustrated, scroll-animated invitation world on mobile and desktop before you sign up.",
+    title: "Preview a template live",
+    body: "Explore hand-illustrated invitation worlds — Royal Temple, Peacock Garden, and more — before you sign up.",
   },
   {
     step: "02",
@@ -87,7 +87,7 @@ const FEATURES: Array<{
 ];
 
 const PRICING_INCLUDED = [
-  "Full Royal Temple animated invitation",
+  "Full animated invitation (any listed template)",
   "Unlimited guests & personal WhatsApp links",
   "Event-wise RSVP dashboard & CSV export",
   "Bilingual Hindi & English support",

@@ -1,0 +1,21 @@
+{
+  "id": "anand-karaj",
+  "motif": "geometric",
+  "tint": {
+    "hue": 210,
+    "sat": 0.85,
+    "bright": 1
+  },
+  "assets": {
+    "hero": "/templates/anand-karaj/scenes/hero-m-576w",
+    "pavilion": "/templates/anand-karaj/scenes/pavilion-1024w",
+    "medallion": "/templates/anand-karaj/ui/medallion-640w",
+    "galleryDemo": [
+      "/templates/anand-karaj/demo/gallery-1.webp",
+      "/templates/anand-karaj/demo/gallery-2.webp",
+      "/templates/anand-karaj/demo/gallery-3.webp",
+      "/templates/anand-karaj/demo/gallery-4.webp"
+    ]
+  },
+  "violations": []
+}

@@ -108,6 +108,7 @@ export const eventArtEntrySchema = z.object({
   hindiLabel: z.string(),
 });
 
+/** Legacy cinematic config (royal-temple). Volume-line templates use TemplateDef in kernel/def.ts. */
 export const templateConfigSchema = z.object({
   meta: templateMetaConfigSchema,
   tokens: templateTokensSchema,

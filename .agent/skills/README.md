@@ -13,3 +13,12 @@ Installed quality and design skills for Kalash UI & Next.js development:
 Cursor mirrors (cloud): `.cursor/skills/kalash-design`, `.cursor/skills/kalash-template-pipeline`.
 
 Master execution prompt: [`docs/ANTIGRAVITY_NEXT_PROMPT.md`](../../docs/ANTIGRAVITY_NEXT_PROMPT.md).
+
+## Required per kernel template
+1. `frontend-design` — commit to one bold aesthetic (see BRIEF.md)
+2. `kalash-design` — tokens / type floors
+3. `web-design-guidelines` — audit pass on `index.tsx` + CSS
+4. `gsap-core` / `gsap-scrolltrigger` — only when adding motion beyond CSS
+5. `kalash-template-pipeline` — `template:new` → `kit:new` → `template:check` → preview
+
+Volume-line path: `src/templates/defs/<id>.ts` + `KernelRender`. Royal Temple stays bespoke.

@@ -1,15 +1,11 @@
 ﻿"use client";
 
-import { GenericTemplate, type TemplateRenderProps } from "@/templates/generic/GenericTemplate";
-import { TEMPLATE_META_SYNC } from "@/templates/registry";
-import type { TemplateModule } from "@/templates/types";
+import { createKernelModule } from "@/templates/kernel/createKernelModule";
+import { keralaTempleDef } from "@/templates/defs/kerala-temple";
 
-export const id = "kerala-temple" as const;
-export const meta = TEMPLATE_META_SYNC["kerala-temple"];
-
-export function Render(props: TemplateRenderProps) {
-  return <GenericTemplate {...props} templateId={"kerala-temple"} />;
-}
-
-const mod: TemplateModule = { id, meta, Render };
+const mod = createKernelModule(keralaTempleDef);
+export const id = mod.id;
+export const meta = mod.meta;
+export const Render = mod.Render;
+export const registerMessages = mod.registerMessages;
 export default mod;

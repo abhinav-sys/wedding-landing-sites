@@ -1,0 +1,21 @@
+{
+  "id": "minimal-floral",
+  "motif": "scallop",
+  "tint": {
+    "hue": 330,
+    "sat": 0.75,
+    "bright": 1
+  },
+  "assets": {
+    "hero": "/templates/minimal-floral/scenes/hero-m-576w",
+    "pavilion": "/templates/minimal-floral/scenes/pavilion-1024w",
+    "medallion": "/templates/minimal-floral/ui/medallion-640w",
+    "galleryDemo": [
+      "/templates/minimal-floral/demo/gallery-1.webp",
+      "/templates/minimal-floral/demo/gallery-2.webp",
+      "/templates/minimal-floral/demo/gallery-3.webp",
+      "/templates/minimal-floral/demo/gallery-4.webp"
+    ]
+  },
+  "violations": []
+}

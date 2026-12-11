@@ -39,7 +39,7 @@ export default defineConfig({
   projects: [
     {
       name: "m390",
-      testMatch: /tests[\\/]visual[\\/]invite\.spec\.ts/,
+      testMatch: /tests[\\/]visual[\\/](invite|kernel-smoke)\.spec\.ts/,
       snapshotPathTemplate: "{testDir}/visual/invite.spec.ts-snapshots/{arg}-{projectName}{ext}",
       use: {
         ...devices["Desktop Chrome"],
@@ -53,7 +53,7 @@ export default defineConfig({
     },
     {
       name: "d1440",
-      testMatch: /tests[\\/]visual[\\/]invite\.spec\.ts/,
+      testMatch: /tests[\\/]visual[\\/](invite|kernel-smoke)\.spec\.ts/,
       snapshotPathTemplate: "{testDir}/visual/invite.spec.ts-snapshots/{arg}-{projectName}{ext}",
       use: {
         ...devices["Desktop Chrome"],

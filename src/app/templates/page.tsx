@@ -8,9 +8,9 @@ import { LISTED_TEMPLATE_LIST } from "@/lib/demo-data";
 export const dynamic = "force-static";
 
 export const metadata: Metadata = {
-  title: "Royal Temple Template",
+  title: "Wedding invite templates",
   description:
-    "Explore Royal Temple — our hand-illustrated, scroll-animated Indian wedding invitation template.",
+    "Browse Kalash wedding invitation templates — Royal Temple, Peacock Garden, Rajasthani Palace, Kerala Temple, and more.",
 };
 
 export default function TemplatesPage() {
@@ -20,12 +20,13 @@ export default function TemplatesPage() {
       <section className="border-b border-[var(--p-border)] bg-[var(--p-surface)] py-12 sm:py-16">
         <div className="product-container">
           <p className="product-eyebrow">The Collection</p>
-          <h1 className="product-display-section mt-3 max-w-2xl">
-            Royal Temple — hand-illustrated for Indian weddings.
+          <h1 className="product-display-section mt-3 max-w-3xl">
+            Hand-illustrated Indian wedding invites — pick a world, then make it yours.
           </h1>
           <p className="mt-3 max-w-2xl text-base text-[var(--p-muted)]">
-            Every scene is illustrated from scratch and animated on scroll. Personalise your names,
-            events, venue map, and music for free — pay ₹999 only when you publish.
+            Every template shares the same guest experience: opening ritual, bilingual copy,
+            events, RSVP, venue map. The art, palette, and gate change. Personalise free — pay
+            ₹999 only when you publish.
           </p>
         </div>
       </section>

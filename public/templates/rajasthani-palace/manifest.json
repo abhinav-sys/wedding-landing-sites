@@ -1,0 +1,21 @@
+{
+  "id": "rajasthani-palace",
+  "motif": "jharokha",
+  "tint": {
+    "hue": 25,
+    "sat": 1.2,
+    "bright": 1
+  },
+  "assets": {
+    "hero": "/templates/rajasthani-palace/scenes/hero-m-576w",
+    "pavilion": "/templates/rajasthani-palace/scenes/pavilion-1024w",
+    "medallion": "/templates/rajasthani-palace/ui/medallion-640w",
+    "galleryDemo": [
+      "/templates/rajasthani-palace/demo/gallery-1.webp",
+      "/templates/rajasthani-palace/demo/gallery-2.webp",
+      "/templates/rajasthani-palace/demo/gallery-3.webp",
+      "/templates/rajasthani-palace/demo/gallery-4.webp"
+    ]
+  },
+  "violations": []
+}

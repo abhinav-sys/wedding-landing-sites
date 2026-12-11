@@ -1,15 +1,11 @@
 ﻿"use client";
 
-import { GenericTemplate, type TemplateRenderProps } from "@/templates/generic/GenericTemplate";
-import { TEMPLATE_META_SYNC } from "@/templates/registry";
-import type { TemplateModule } from "@/templates/types";
+import { createKernelModule } from "@/templates/kernel/createKernelModule";
+import { anandKarajDef } from "@/templates/defs/anand-karaj";
 
-export const id = "anand-karaj" as const;
-export const meta = TEMPLATE_META_SYNC["anand-karaj"];
-
-export function Render(props: TemplateRenderProps) {
-  return <GenericTemplate {...props} templateId={"anand-karaj"} />;
-}
-
-const mod: TemplateModule = { id, meta, Render };
+const mod = createKernelModule(anandKarajDef);
+export const id = mod.id;
+export const meta = mod.meta;
+export const Render = mod.Render;
+export const registerMessages = mod.registerMessages;
 export default mod;

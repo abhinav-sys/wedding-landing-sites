@@ -1,5 +1,8 @@
 # Kalash · कलश
 
+Volume-line templates: `src/templates/defs/*` + `KernelRender`. Royal Temple stays bespoke. `npm run kit:new` / `template:check`.
+
+
 Premium Indian wedding invitation websites. **₹999 once per site.** No monthly fee if you stay on the free tiers below.
 
 **Live demo:** https://kalash.kalash-weddings.workers.dev  

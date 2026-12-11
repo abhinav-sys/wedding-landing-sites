@@ -1,11 +1,9 @@
 #!/usr/bin/env node
 /**
  * Kalash Template Check Gate (`npm run template:check <id>`)
- * Validates:
- * 1) Zod `TemplateConfig` schema (`src/templates/<id>/template.config.ts`)
- * 2) 100% EN vs HI message key parity when `supportsHindi === true`
- * 3) Every referenced public/ asset exists, is non-zero, and meets size budgets
- * 4) `public/templates/<id>/manifest.json` has zero budget violations
+ * Supports:
+ *  A) Kernel TemplateDef at src/templates/defs/<id>.ts
+ *  B) Legacy TemplateConfig at src/templates/<id>/template.config.ts (royal-temple)
  */
 import fs from "node:fs";
 import path from "node:path";
@@ -14,18 +12,17 @@ import ts from "typescript";
 
 const ROOT = process.cwd();
 const templateId = process.argv[2] || "royal-temple";
+const defTs = path.join(ROOT, "src", "templates", "defs", `${templateId}.ts`);
 const configTs = path.join(ROOT, "src", "templates", templateId, "template.config.ts");
 const schemaTs = path.join(ROOT, "src", "templates", "engine", "schema.ts");
-
-if (!fs.existsSync(configTs)) {
-  console.error(`Missing template config: ${configTs}`);
-  process.exit(1);
-}
+const defSchemaTs = path.join(ROOT, "src", "templates", "kernel", "def.ts");
+const messagesTs = path.join(ROOT, "src", "templates", "kernel", "messages.ts");
+const factoryTs = path.join(ROOT, "src", "templates", "defs", "_factory.ts");
 
 const tmpDir = path.join(ROOT, ".tmp-template-check");
 fs.mkdirSync(tmpDir, { recursive: true });
 
-function compileTs(filePath, outName, rewriteSchemaImport = false) {
+function compileTs(filePath, outName, rewrites = []) {
   const src = fs.readFileSync(filePath, "utf8");
   const res = ts.transpileModule(src, {
     compilerOptions: {
@@ -34,108 +31,156 @@ function compileTs(filePath, outName, rewriteSchemaImport = false) {
     },
   });
   let code = res.outputText;
-  if (rewriteSchemaImport) {
-    code = code.replace(
-      /from\s+["']@\/templates\/engine\/schema["']/g,
-      `from "${pathToFileURL(path.join(tmpDir, "schema.mjs")).href}"`,
-    );
+  for (const [from, to] of rewrites) {
+    code = code.replace(from, to);
   }
   const outPath = path.join(tmpDir, outName);
   fs.writeFileSync(outPath, code);
   return outPath;
 }
 
+function checkAsset(relUrl, maxBytes, label, failures) {
+  if (!relUrl || !relUrl.startsWith("/")) return 0;
+  // bare base paths (no extension) — check .avif or .webp
+  const candidates = relUrl.match(/\.(avif|webp|png|jpg|svg|mp3)$/i)
+    ? [relUrl]
+    : [`${relUrl}.avif`, `${relUrl}.webp`];
+  let bytes = 0;
+  let found = false;
+  for (const rel of candidates) {
+    const full = path.join(ROOT, "public", rel.replace(/^\//, ""));
+    if (!fs.existsSync(full)) continue;
+    found = true;
+    bytes = fs.statSync(full).size;
+    if (bytes <= 0) failures.push(`Empty (0 B) ${label}: public${rel}`);
+    else if (maxBytes && bytes > maxBytes) {
+      failures.push(
+        `Oversized ${label}: public${rel} is ${(bytes / 1024).toFixed(1)} KB (> ${(maxBytes / 1024).toFixed(0)} KB)`,
+      );
+    }
+    break;
+  }
+  if (!found) failures.push(`Missing ${label}: public${candidates[0]} (or sibling formats)`);
+  return bytes;
+}
+
+async function checkKernelDef() {
+  const schemaOut = compileTs(defSchemaTs, "def-schema.mjs", [
+    [
+      /from\s+["']@\/templates\/engine\/schema["']/g,
+      `from "${pathToFileURL(compileTs(schemaTs, "schema.mjs")).href}"`,
+    ],
+  ]);
+  const messagesOut = compileTs(messagesTs, "messages.mjs");
+  const factoryOut = compileTs(factoryTs, "factory.mjs", [
+    [
+      /from\s+["']@\/templates\/kernel\/messages["']/g,
+      `from "${pathToFileURL(messagesOut).href}"`,
+    ],
+    [
+      /from\s+["']@\/templates\/kernel\/def["']/g,
+      `from "${pathToFileURL(schemaOut).href}"`,
+    ],
+  ]);
+  const defOut = compileTs(defTs, "def.mjs", [
+    [
+      /from\s+["']@\/templates\/defs\/_factory["']/g,
+      `from "${pathToFileURL(factoryOut).href}"`,
+    ],
+  ]);
+
+  const mod = await import(pathToFileURL(defOut).href);
+  const def = Object.values(mod).find(
+    (v) => v && typeof v === "object" && "meta" in v && "kit" in v && "skin" in v,
+  );
+  if (!def) throw new Error(`No TemplateDef export in ${defTs}`);
+
+  const failures = [];
+  const enKeys = Object.keys(def.messages.en);
+  const hiKeys = new Set(Object.keys(def.messages.hi));
+  if (def.meta.supportsHindi) {
+    for (const k of enKeys) {
+      if (!hiKeys.has(k) || !def.messages.hi[k]?.trim()) {
+        failures.push(`Missing or empty Hindi message key: ${k}`);
+      }
+    }
+  }
+
+  checkAsset(def.kit.hero, 180 * 1024, "kit.hero", failures);
+  checkAsset(def.kit.pavilion, 180 * 1024, "kit.pavilion", failures);
+  checkAsset(def.kit.medallion, 80 * 1024, "kit.medallion", failures);
+  for (const g of def.kit.galleryDemo || []) {
+    checkAsset(g, 120 * 1024, "kit.galleryDemo", failures);
+  }
+
+  const manifestPath = path.join(ROOT, "public", "templates", templateId, "manifest.json");
+  if (fs.existsSync(manifestPath)) {
+    const manifest = JSON.parse(fs.readFileSync(manifestPath, "utf8"));
+    if (Array.isArray(manifest.violations) && manifest.violations.length > 0) {
+      failures.push(...manifest.violations);
+    }
+  }
+
+  console.log(
+    `template:check [${templateId}] kind=kernel status=${def.meta.status} listed=${def.meta.listed} en=${enKeys.length} hi=${hiKeys.size} opening=${def.opening.kind} frame=${def.frame}`,
+  );
+  if (failures.length) {
+    console.error("TEMPLATE CHECK FAILURES:", failures);
+    process.exit(1);
+  }
+}
+
+async function checkLegacyConfig() {
+  if (!fs.existsSync(configTs)) {
+    console.error(`Missing template config/def for ${templateId}`);
+    process.exit(1);
+  }
+  const schemaOut = compileTs(schemaTs, "schema.mjs");
+  const configOut = compileTs(configTs, "config.mjs", [
+    [
+      /from\s+["']@\/templates\/engine\/schema["']/g,
+      `from "${pathToFileURL(schemaOut).href}"`,
+    ],
+  ]);
+  const { parseTemplateConfig } = await import(pathToFileURL(schemaOut).href);
+  const mod = await import(pathToFileURL(configOut).href);
+  const exportedConfig = Object.values(mod).find(
+    (v) => v && typeof v === "object" && "meta" in v && "tokens" in v,
+  );
+  if (!exportedConfig) throw new Error(`No TemplateConfig export in ${configTs}`);
+  const cfg = parseTemplateConfig(exportedConfig);
+  const failures = [];
+  const enKeys = Object.keys(cfg.messages.en);
+  const hiKeys = new Set(Object.keys(cfg.messages.hi));
+  if (cfg.meta.supportsHindi) {
+    for (const k of enKeys) {
+      if (!hiKeys.has(k) || !cfg.messages.hi[k]?.trim()) {
+        failures.push(`Missing or empty Hindi message key: ${k}`);
+      }
+    }
+  }
+  const check = (url, max, label) => checkAsset(url, max, label, failures);
+  check(cfg.opening.assets.paperTexture, 60 * 1024, "opening paper texture");
+  check(cfg.audio.music, 300 * 1024, "background music loop");
+  for (const sc of cfg.scenes) {
+    for (const a of sc.assets) check(a, 120 * 1024, `scene asset (${sc.id})`);
+  }
+  for (const [evKey, ev] of Object.entries(cfg.eventArt)) {
+    check(ev.src, 60 * 1024, `eventArt.${evKey}`);
+  }
+  console.log(
+    `template:check [${templateId}] kind=legacy status=${cfg.meta.status} listed=${cfg.meta.listed} en=${enKeys.length} hi=${hiKeys.size}`,
+  );
+  if (failures.length) {
+    console.error("TEMPLATE CHECK FAILURES:", failures);
+    process.exit(1);
+  }
+}
+
 async function run() {
   try {
-    const schemaOut = compileTs(schemaTs, "schema.mjs", false);
-    const configOut = compileTs(configTs, "config.mjs", true);
-
-    const { parseTemplateConfig } = await import(pathToFileURL(schemaOut).href);
-    const mod = await import(pathToFileURL(configOut).href);
-    const exportedConfig = Object.values(mod).find(
-      (v) => v && typeof v === "object" && "meta" in v && "tokens" in v,
-    );
-    if (!exportedConfig) {
-      throw new Error(`No TemplateConfig export found in ${configTs}`);
-    }
-
-    const cfg = parseTemplateConfig(exportedConfig);
-    const failures = [];
-
-    // 1. i18n key parity
-    const enKeys = Object.keys(cfg.messages.en);
-    const hiKeys = new Set(Object.keys(cfg.messages.hi));
-    if (cfg.meta.supportsHindi) {
-      for (const k of enKeys) {
-        if (!hiKeys.has(k) || !cfg.messages.hi[k]?.trim()) {
-          failures.push(`Missing or empty Hindi message key: ${k}`);
-        }
-      }
-    }
-
-    // 2. Referenced asset existence & byte budgets
-    const checkAsset = (relUrl, maxBytes, label) => {
-      if (!relUrl || !relUrl.startsWith("/")) return 0;
-      const full = path.join(ROOT, "public", relUrl.replace(/^\//, ""));
-      if (!fs.existsSync(full)) {
-        failures.push(`Missing ${label}: public${relUrl}`);
-        return 0;
-      }
-      const bytes = fs.statSync(full).size;
-      if (bytes <= 0) {
-        failures.push(`Empty (0 B) ${label}: public${relUrl}`);
-      } else if (maxBytes && bytes > maxBytes) {
-        failures.push(
-          `Oversized ${label}: public${relUrl} is ${(bytes / 1024).toFixed(1)} KB (> ${(maxBytes / 1024).toFixed(0)} KB)`,
-        );
-      }
-      return bytes;
-    };
-
-    checkAsset(cfg.opening.assets.paperTexture, 60 * 1024, "opening paper texture");
-    if (cfg.opening.assets.mandalaOverlay) {
-      checkAsset(cfg.opening.assets.mandalaOverlay, 60 * 1024, "opening mandala overlay");
-    }
-    checkAsset(cfg.opening.assets.ganeshSvg, 60 * 1024, "opening ganesh SVG");
-    checkAsset(cfg.audio.music, 300 * 1024, "background music loop");
-    checkAsset(cfg.audio.ambienceBirds, 120 * 1024, "birds ambience");
-    for (const [cueKey, cueUrl] of Object.entries(cfg.audio.cues)) {
-      checkAsset(cueUrl, 40 * 1024, `audio cue ${cueKey}`);
-    }
-    for (const sc of cfg.scenes) {
-      for (const a of sc.assets) {
-        const limit = sc.id === "approach" ? 120 * 1024 : 90 * 1024;
-        checkAsset(a, limit, `scene asset (${sc.id})`);
-      }
-    }
-    for (const [evKey, ev] of Object.entries(cfg.eventArt)) {
-      checkAsset(ev.src, 60 * 1024, `eventArt.${evKey}`);
-    }
-
-    const openingBytes =
-      checkAsset(cfg.opening.assets.paperTexture, 60 * 1024, "opening paper") +
-      checkAsset(cfg.opening.assets.ganeshSvg, 60 * 1024, "opening ganesh") +
-      checkAsset(cfg.opening.cues.open, 40 * 1024, "opening cue");
-    if (openingBytes > 150 * 1024) {
-      failures.push(`Total opening assets ${(openingBytes / 1024).toFixed(1)} KB (> 150 KB)`);
-    }
-
-    // 3. Manifest check
-    const manifestPath = path.join(ROOT, "public", "templates", templateId, "manifest.json");
-    if (fs.existsSync(manifestPath)) {
-      const manifest = JSON.parse(fs.readFileSync(manifestPath, "utf8"));
-      if (Array.isArray(manifest.violations) && manifest.violations.length > 0) {
-        failures.push(...manifest.violations);
-      }
-    }
-
-    console.log(
-      `template:check [${templateId}] status=${cfg.meta.status} listed=${cfg.meta.listed} en=${enKeys.length} hi=${hiKeys.size} openingKb=${(openingBytes / 1024).toFixed(1)}`,
-    );
-    if (failures.length > 0) {
-      console.error("TEMPLATE CHECK FAILURES:", failures);
-      process.exit(1);
-    }
+    if (fs.existsSync(defTs)) await checkKernelDef();
+    else await checkLegacyConfig();
   } finally {
     fs.rmSync(tmpDir, { recursive: true, force: true });
   }

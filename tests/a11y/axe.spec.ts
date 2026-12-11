@@ -61,6 +61,24 @@ test.describe("accessibility (axe)", () => {
     await assertNoSeriousOrCritical(page, "/demo/royal-temple");
   });
 
+  for (const id of ["peacock-garden", "rajasthani-palace", "anand-karaj"] as const) {
+    test(`kernel template ${id} has no serious or critical violations`, async ({ page }) => {
+      test.setTimeout(90_000);
+      await page.addInitScript((key) => {
+        try {
+          window.sessionStorage.setItem(key, "1");
+        } catch {
+          /* noop */
+        }
+      }, id === "peacock-garden" ? "pg-gate-open" : `${id}-gate-open`);
+      await page.goto(`/demo/${id}`, { waitUntil: "domcontentloaded" });
+      await page.waitForSelector("[data-kernel]", { timeout: 30_000 });
+      await page.evaluate(() => document.fonts.ready);
+      await page.waitForTimeout(400);
+      await assertNoSeriousOrCritical(page, `/demo/${id}`);
+    });
+  }
+
   test("landing page has no serious or critical violations", async ({ page }) => {
     await page.goto("/", { waitUntil: "networkidle" });
     await page.evaluate(() => document.fonts.ready);

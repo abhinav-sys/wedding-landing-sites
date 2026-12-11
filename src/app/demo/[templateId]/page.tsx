@@ -19,24 +19,21 @@ const RT_GALLERY = [
   "/templates/royal-temple/demo/gallery-4.webp",
 ];
 
-const PG_GALLERY = [1, 2, 3, 4].map((n) => `/templates/peacock-garden/demo/gallery-${n}.webp`);
+function kitGallery(templateId: TemplateId): string[] {
+  return [1, 2, 3, 4].map((n) => `/templates/${templateId}/demo/gallery-${n}.webp`);
+}
 
 function demoDataFor(templateId: TemplateId): WeddingData {
-  if (templateId === "peacock-garden") {
+  if (templateId !== "royal-temple") {
+    const gallery = kitGallery(templateId);
     return {
       ...DEMO_COUPLE,
       whatsappNumber: "919876543210",
       heroPhotoUrl: "",
       gallery: DEMO_COUPLE.gallery.map((item, i) => ({
         ...item,
-        url: PG_GALLERY[i % PG_GALLERY.length],
+        url: gallery[i % gallery.length],
       })),
-    };
-  }
-  if (templateId !== "royal-temple") {
-    return {
-      ...DEMO_COUPLE,
-      whatsappNumber: "919876543210",
     };
   }
   return {
