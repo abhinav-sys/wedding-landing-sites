@@ -1,11 +1,40 @@
 import {
   Cinzel,
   Cormorant_Garamond,
+  Great_Vibes,
   Jost,
+  Lora,
   Marcellus_SC,
   Pinyon_Script,
+  Playfair_Display,
   Tiro_Devanagari_Hindi,
 } from "next/font/google";
+
+/* Peacock Garden: Playfair (display) · Great Vibes (script) · Lora (body). */
+const playfair = Playfair_Display({
+  weight: ["500", "600", "700"],
+  style: ["normal", "italic"],
+  subsets: ["latin"],
+  variable: "--font-playfair",
+  display: "swap",
+  preload: false,
+});
+
+const greatVibes = Great_Vibes({
+  weight: "400",
+  subsets: ["latin"],
+  variable: "--font-great-vibes",
+  display: "swap",
+  preload: false,
+});
+
+const lora = Lora({
+  weight: ["400", "500", "600"],
+  subsets: ["latin"],
+  variable: "--font-lora",
+  display: "swap",
+  preload: false,
+});
 
 const cinzelLabel = Cinzel({
   weight: ["500", "600"],
@@ -62,4 +91,7 @@ export const inviteFontClassName = [
   marcellusSc.variable,
   jost.variable,
   tiro.variable,
+  playfair.variable,
+  greatVibes.variable,
+  lora.variable,
 ].join(" ");
