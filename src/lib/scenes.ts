@@ -235,7 +235,7 @@ export const ROYAL_TEMPLE_SCENES: SceneConfig[] = [
   {
     id: "invitation",
     pin: true,
-    durationVh: 120,
+    durationVh: 130,
     protectedRects: [
       { label: "jharokha-crown", x: 30, y: 0, w: 40, h: 14 },
     ],

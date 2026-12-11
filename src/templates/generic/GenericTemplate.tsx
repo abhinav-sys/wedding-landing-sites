@@ -1,5 +1,6 @@
 "use client";
 
+import dynamic from "next/dynamic";
 import {
   CornerToran,
   DiyaFlame,
@@ -8,7 +9,11 @@ import {
   MarigoldBloom,
   ThemeFooter,
 } from "@/components/art/Motifs";
-import { CelebrateParticles } from "@/components/effects/CelebrateParticles";
+
+const CelebrateParticles = dynamic(
+  () => import("@/components/effects/CelebrateParticles").then((m) => m.CelebrateParticles),
+  { ssr: false },
+);
 import { Reveal } from "@/components/effects/Reveal";
 import { AddAllToCalendar } from "@/components/wedding/AddToCalendar";
 import { Countdown } from "@/components/wedding/Countdown";
@@ -18,7 +23,10 @@ import { MusicToggle } from "@/components/wedding/MusicToggle";
 import { PhotoCarousel } from "@/components/wedding/PhotoCarousel";
 import { ScrollStage } from "@/components/wedding/ScrollStage";
 import { SceneStage } from "@/components/cinematic/SceneStage";
-import { GuestPhotoWall } from "@/components/wedding/GuestPhotoWall";
+const GuestPhotoWall = dynamic(
+  () => import("@/components/wedding/GuestPhotoWall").then((m) => m.GuestPhotoWall),
+  { ssr: false },
+);
 import { GenericRsvp } from "@/components/invite/GenericRsvp";
 import { GuestGreeting } from "@/components/invite/GuestGreeting";
 import { LanguageToggle } from "@/components/invite/LanguageToggle";

@@ -1,3 +1,4 @@
+import { mealChoiceLabels, isRsvpDeadlinePassed } from "@/lib/rsvp-client";
 import { sanitizeGuestName } from "@/lib/invite/guest";
 import {
   MEAL_CHOICES,
@@ -10,13 +11,7 @@ import {
 } from "@/lib/schema";
 import { z } from "zod";
 
-export { sanitizeGuestName };
-
-export const mealChoiceLabels: Record<MealChoice, string> = {
-  veg: "Veg",
-  non_veg: "Non-veg",
-  jain: "Jain",
-};
+export { sanitizeGuestName, mealChoiceLabels, isRsvpDeadlinePassed };
 
 export const rsvpSubmitFunctionSchema = rsvpFunctionSchema;
 
@@ -195,10 +190,4 @@ export function clampRsvpGuestCounts(
   }));
   void body.guestId;
   return { guests, functions };
-}
-
-export function isRsvpDeadlinePassed(deadlineIso: string | undefined, now = Date.now()): boolean {
-  if (!deadlineIso) return false;
-  const d = new Date(deadlineIso.includes("T") ? deadlineIso : `${deadlineIso}T23:59:59+05:30`);
-  return Number.isFinite(d.getTime()) && d.getTime() < now;
 }

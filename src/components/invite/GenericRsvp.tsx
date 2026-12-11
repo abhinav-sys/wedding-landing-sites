@@ -1,7 +1,7 @@
 "use client";
 
 import type { ThemeTokens } from "@/lib/themes";
-import { mealChoiceLabels } from "@/lib/rsvp";
+import { mealChoiceLabels } from "@/lib/rsvp-client";
 import { useInvite, useRsvp } from "@/lib/invite";
 
 export function GenericRsvp({ theme }: { theme: ThemeTokens }) {

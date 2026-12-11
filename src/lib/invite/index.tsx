@@ -17,7 +17,7 @@ import { guestMaxParty } from "@/lib/invite/guest";
 import { stopActiveCues } from "@/lib/invite/sound";
 import { respectDoNotTrack } from "@/lib/invite/track-utils";
 import { createT, type Lang } from "@/lib/i18n";
-import { isRsvpDeadlinePassed } from "@/lib/rsvp";
+import { isRsvpDeadlinePassed } from "@/lib/rsvp-client";
 import type { MealChoice, RsvpRecord, WeddingEvent } from "@/lib/schema";
 import { whatsappLink } from "@/lib/utils";
 import type {

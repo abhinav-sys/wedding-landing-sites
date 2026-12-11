@@ -2,7 +2,7 @@
 
 import { FormEvent, useEffect, useMemo, useState } from "react";
 import type { MealChoice, WeddingEvent } from "@/lib/schema";
-import { mealChoiceLabels } from "@/lib/rsvp";
+import { mealChoiceLabels } from "@/lib/rsvp-client";
 import type { ThemeTokens } from "@/lib/themes";
 import { whatsappLink } from "@/lib/utils";
 

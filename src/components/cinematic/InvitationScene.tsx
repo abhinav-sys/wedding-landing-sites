@@ -15,7 +15,6 @@ import {
   clamp01,
   lerp,
   resolveLayer,
-  smoothstep01,
   useViewport,
 } from "./sceneUtils";
 
@@ -59,6 +58,7 @@ export function InvitationScene({
   const { t, lang } = useInvite();
   const rootRef = useRef<HTMLElement | null>(null);
   const frameRef = useRef<HTMLDivElement | null>(null);
+  const cardMoveRef = useRef<HTMLDivElement | null>(null);
   const riseRef = useRef<HTMLDivElement | null>(null);
   const triggerRef = useRef<{ kill: () => void } | null>(null);
   const [cardReveal, setCardReveal] = useState(false);
@@ -75,12 +75,21 @@ export function InvitationScene({
   const bg = layers.find((l) => l.layer.group === "bg");
   const frame = layers.find((l) => l.layer.group === "frame");
 
-  const cw = viewport.w * (isNarrow ? 0.76 : 0.36);
-  const ch = viewport.h * (isNarrow ? 0.62 : 0.72);
-  const cy = viewport.h * (isNarrow ? 0.25 : 0.16);
-  const cx = (viewport.w - cw) / 2;
-  const radiusTop = cw / 2;
-  const radiusElliptic = cw * 0.42;
+  // Card dimensions per Item 5 spec:
+  // Mobile = container width (350px at 390), height 62svh.
+  // Desktop = min(46vw, 640px), height min(84svh, 780px), centered inside jharokha opening (>=16px side margin).
+  const cw = isNarrow
+    ? Math.min(350, Math.max(280, viewport.w - 40))
+    : Math.min(viewport.w * 0.46, 640);
+  const ch = isNarrow
+    ? Math.round(viewport.h * 0.62)
+    : Math.min(Math.round(viewport.h * 0.84), 780);
+  const cy = isNarrow
+    ? Math.round(viewport.h * 0.22)
+    : Math.max(82, Math.round((viewport.h - ch) * 0.56));
+  // Smooth 15-point Mughal arch clip-path matching borderRadius 50% / 34% so card rises cleanly without faceted corners
+  const archClip =
+    "polygon(0% 100%, 0% 34%, 2% 24%, 7% 16%, 14% 10%, 23% 5%, 35% 2%, 50% 0%, 65% 2%, 77% 5%, 86% 10%, 93% 16%, 98% 24%, 100% 34%, 100% 100%)";
 
   useEffect(() => {
     let cancelled = false;
@@ -97,38 +106,52 @@ export function InvitationScene({
       if (!root) return;
       triggerRef.current?.kill?.();
 
-      triggerRef.current = ScrollTrigger.create({
+      const applyProgress = (p: number) => {
+        root.style.opacity = "1";
+        // Stage 1 (0.00 -> 0.35): Jharokha frame settles from 1.45 -> 1.0 BEFORE card starts rising
+        const frameT = clamp01(p / 0.35);
+        const frameScale = lerp(1.45, 1, frameT);
+        if (frameRef.current) {
+          frameRef.current.style.opacity = "1";
+          frameRef.current.style.transform = `translate3d(-50%, -50%, 0) scale(${frameScale})`;
+        }
+
+        // Stage 2 (0.35 -> 0.72): Rising card slides up smoothly INSIDE the arch-clipped aperture
+        const cardT = clamp01((p - 0.35) / 0.37);
+        if (cardMoveRef.current) {
+          const yPct = lerp(100, 0, cardT);
+          cardMoveRef.current.style.transform = `translate3d(0, ${yPct}%, 0)`;
+          cardMoveRef.current.style.opacity = String(clamp01(cardT * 1.4));
+        }
+        if (riseRef.current) {
+          const ry = lerp(28, 0, cardT);
+          riseRef.current.style.transform = `translate3d(0, ${ry}%, 0)`;
+          riseRef.current.style.opacity = String(cardT);
+        }
+        if (p >= 0.35) {
+          setCardReveal(true);
+          setDrawGanesh(true);
+        }
+      };
+
+      applyProgress(0);
+      const st = ScrollTrigger.create({
         trigger: root,
         start: "top top",
         end: () =>
-          "+=" + Math.round(window.innerHeight * scene.durationVh / 100),
-        scrub: window.innerWidth < 768 ? 0.4 : 0.6,
+          "+=" + Math.round((window.innerHeight * Math.max(130, scene.durationVh)) / 100),
+        scrub: 0.4,
         pin: true,
         pinSpacing: true,
         anticipatePin: 1,
         invalidateOnRefresh: true,
         fastScrollEnd: true,
-        onUpdate: (self) => {
-          const p = self.progress;
-          root.style.opacity = "1";
-
-          const frameT = smoothstep01(clamp01(p / 0.55));
-          const scale = lerp(3.2, 1, frameT);
-          if (frameRef.current) {
-            frameRef.current.style.transform = `translate(-50%, -50%) scale(${scale})`;
-          }
-
-          const riseT = smoothstep01(clamp01((p - 0.35) / 0.4));
-          if (riseRef.current) {
-            const y = lerp(30, 0, riseT);
-            riseRef.current.style.transform = `translateY(${y}%)`;
-            riseRef.current.style.opacity = String(riseT);
-          }
-
-          if (p > 0.28) setCardReveal(true);
-          if (p > 0.32) setDrawGanesh(true);
-        },
+        onUpdate: (self) => applyProgress(self.progress),
       });
+
+      triggerRef.current = {
+        kill: () => st.kill(),
+      };
     })();
 
     return () => {
@@ -138,18 +161,18 @@ export function InvitationScene({
     };
   }, [scene.durationVh]);
 
-  // Fallback reveal when pin scrub hasn't advanced yet (e.g. visual-test scroll).
+  // Ensure card content renders inside cardMoveRef if user enters at bottom without scrolling through Stage 1
   useEffect(() => {
     const root = rootRef.current;
     if (!root || typeof IntersectionObserver === "undefined") return;
     const io = new IntersectionObserver(
       ([entry]) => {
-        if (entry?.isIntersecting && entry.intersectionRatio > 0.4) {
+        if (entry?.isIntersecting && entry.intersectionRatio > 0.65) {
           setCardReveal(true);
           setDrawGanesh(true);
         }
       },
-      { threshold: [0.4, 0.6] },
+      { threshold: [0.65] },
     );
     io.observe(root);
     return () => io.disconnect();
@@ -175,13 +198,13 @@ export function InvitationScene({
     >
       {bg && (
         <div
-          className="absolute pointer-events-none"
+          className="pointer-events-none absolute"
           style={{
-            left: "-3%",
-            top: "-3%",
-            width: "106%",
-            height: "106%",
-            filter: "blur(5px) saturate(0.9) brightness(1.04)",
+            left: "-2%",
+            top: "-2%",
+            width: "104%",
+            height: "104%",
+            filter: "blur(1.5px) saturate(0.95) brightness(1.02)",
           }}
         >
           <Image
@@ -192,125 +215,172 @@ export function InvitationScene({
             fill
             sizes="100vw"
             style={{ objectFit: "cover" }}
-            loading="lazy"
+            priority
+            decoding="sync"
           />
         </div>
       )}
 
-      {/* Ivory invitation card */}
+      {/* Arch-clipped opening aperture so card rises strictly inside jharokha and never shows over empty sky */}
       <div
-        data-card-scale="cqw"
-        className="absolute z-[2] overflow-hidden text-center"
+        data-jharokha-aperture="1"
+        className="pointer-events-none absolute left-1/2 z-[2] -translate-x-1/2 overflow-hidden"
         style={{
-          left: cx,
           top: cy,
           width: cw,
           height: ch,
-          background: `radial-gradient(ellipse at 50% 20%, #FFFDF7 0%, ${theme.ivory} 55%, ${theme.parchment ?? theme.accentSoft} 100%)`,
-          borderRadius: `${radiusTop}px ${radiusTop}px 10px 10px / ${radiusElliptic}px ${radiusElliptic}px 10px 10px`,
-          border: `1px solid ${theme.gold}8c`,
-          boxShadow: "0 18px 50px rgba(74,16,24,.12)",
+          borderRadius: `50% 50% 12px 12px / 34% 34% 12px 12px`,
+          clipPath: archClip,
+          WebkitClipPath: archClip,
         }}
       >
         <div
-          className="pointer-events-none absolute"
+          ref={cardMoveRef}
+          data-card-scale="cqw"
+          className="pointer-events-auto relative h-full w-full overflow-hidden text-center"
           style={{
-            inset: 8,
-            borderRadius: `${radiusTop - 6}px ${radiusTop - 6}px 6px 6px / ${radiusElliptic - 4}px ${radiusElliptic - 4}px 6px 6px`,
-            border: `1px solid ${theme.gold}55`,
+            containerType: "inline-size",
+            background: `radial-gradient(ellipse at 50% 22%, #FFFDF7 0%, ${theme.ivory} 55%, ${theme.parchment ?? theme.accentSoft} 100%)`,
+            borderRadius: `50% 50% 12px 12px / 34% 34% 12px 12px`,
+            border: `1px solid ${theme.gold}8c`,
+            boxShadow: "0 18px 50px rgba(74,16,24,.14)",
           }}
-        />
-        <div
-          className="pointer-events-none absolute inset-0 opacity-[0.32] mix-blend-multiply"
-          style={{
-            backgroundImage: 'url("/templates/royal-temple/ui/paper-grain-512w.webp")',
-            backgroundSize: "256px",
-          }}
-          aria-hidden
-        />
-
-        <div
-          className="relative z-[1] flex h-full flex-col items-center justify-center px-6 py-6 sm:px-8 sm:py-8"
         >
-          <StaggerItem show={cardReveal} delay={0}>
-            <div
-              className="mx-auto mb-1"
-              style={{
-                height: isNarrow ? viewport.h * 0.095 : viewport.h * 0.125,
-                width:
-                  (isNarrow ? viewport.h * 0.095 : viewport.h * 0.125) * (1186 / 1760),
-              }}
-            >
-              <GaneshStroke
-                active={drawGanesh}
-                className="h-full w-full"
-                stroke="#8A5C12"
-                durationMs={1600}
-              />
-            </div>
-          </StaggerItem>
+          <div
+            className="pointer-events-none absolute"
+            style={{
+              inset: 8,
+              borderRadius: `50% 50% 8px 8px / 33% 33% 8px 8px`,
+              border: `1px solid ${theme.gold}55`,
+            }}
+          />
+          <div
+            className="pointer-events-none absolute inset-0 opacity-[0.38] mix-blend-multiply"
+            style={{
+              backgroundImage: 'url("/templates/royal-temple/ui/paper-grain-512w.webp")',
+              backgroundSize: "256px",
+            }}
+            aria-hidden
+          />
 
-          <StaggerItem show={cardReveal} delay={0.12}>
-            <p
-              className="rt-hindi text-[clamp(14px,1.2vw,19px)]"
-              style={{ color: "#8A5C12" }}
-            >
-              ॥ श्री गणेशाय नमः ॥
-            </p>
-          </StaggerItem>
-
-          <StaggerItem show={cardReveal} delay={0.24} className="mt-2 sm:mt-3.5">
-            <p className="rt-eyebrow">{t("rt.invitation.withBlessings")}</p>
-            <p className="rt-body rt-person-name mt-1.5 text-[clamp(14px,1.1vw,17px)] opacity-90">
-              {wedding.groomParents || "—"}
-            </p>
-            <p className="rt-script my-0.5 text-[clamp(18px,1.4vw,24px)]">&</p>
-            <p className="rt-body rt-person-name text-[clamp(14px,1.1vw,17px)] opacity-90">
-              {wedding.brideParents || "—"}
-            </p>
-          </StaggerItem>
-
-          <StaggerItem show={cardReveal} delay={0.36} className="mt-3 sm:mt-4">
-            <OrnamentDivider className="mb-2 sm:mb-3" />
-            <p
-              className="leading-none"
-              style={{
-                fontFamily: "var(--font-cormorant), serif",
-                fontWeight: 500,
-                fontSize: "clamp(1.75rem, 3.6vw, 2.75rem)",
-                color: theme.brown,
-              }}
-            >
-              {wedding.groomName}
-            </p>
-            <p className="rt-script my-1 text-[clamp(22px,1.8vw,30px)]">{t("rt.invitation.and")}</p>
-            <FoilText
-              as="p"
-              className="leading-none"
-              style={{
-                fontFamily: "var(--font-cormorant), serif",
-                fontWeight: 600,
-                fontSize: "clamp(1.8rem, 3.7vw, 2.8rem)",
-                textShadow: "0 1px 0 rgba(74, 14, 30, 0.25)",
-              }}
-              sweep={cardReveal}
-            >
-              {wedding.brideName}
-            </FoilText>
-          </StaggerItem>
-
-          <StaggerItem show={cardReveal} delay={0.48} className="mt-3 sm:mt-4">
-            <p className="rt-eyebrow">{formatWeddingDate(wedding.weddingDate, lang)}</p>
-            {venueLine && (
-              <p className="rt-body mt-1.5 text-[clamp(13px,1.05vw,16px)]" style={{ color: "#3D1C22" }}>
-                {venueLine}
+          <div className="relative z-[1] flex h-full flex-col items-center justify-center gap-5 px-[6cqw] py-[6cqw]">
+            <StaggerItem show={cardReveal} delay={0} className="flex flex-col items-center">
+              <div
+                className="mx-auto mb-1"
+                style={{
+                  height: "16cqw",
+                  width: "calc(16cqw * 1186 / 1760)",
+                  maxHeight: 96,
+                  maxWidth: 65,
+                }}
+              >
+                <GaneshStroke
+                  active={drawGanesh}
+                  className="h-full w-full"
+                  stroke="#8A5C12"
+                  durationMs={1400}
+                />
+              </div>
+              <p
+                className="rt-hindi"
+                style={{
+                  fontSize: "max(13px, 3.6cqw)",
+                  lineHeight: 1.4,
+                  color: "#8A5C12",
+                }}
+              >
+                ॥ श्री गणेशाय नमः ॥
               </p>
-            )}
-          </StaggerItem>
+            </StaggerItem>
+
+            <StaggerItem show={cardReveal} delay={0.1}>
+              <p
+                className="rt-eyebrow"
+                style={{ fontSize: "max(13px, 3.6cqw)", lineHeight: 1.3 }}
+              >
+                {t("rt.invitation.withBlessings")}
+              </p>
+              <p
+                className="rt-body rt-person-name mt-2 opacity-90"
+                style={{ fontSize: "max(14px, 3.8cqw)", lineHeight: 1.45 }}
+              >
+                {wedding.groomParents || "—"}
+              </p>
+              <p
+                className="rt-script my-0.5"
+                style={{ fontSize: "max(16px, 4.6cqw)", lineHeight: 1.2 }}
+              >
+                &
+              </p>
+              <p
+                className="rt-body rt-person-name opacity-90"
+                style={{ fontSize: "max(14px, 3.8cqw)", lineHeight: 1.45 }}
+              >
+                {wedding.brideParents || "—"}
+              </p>
+            </StaggerItem>
+
+            <StaggerItem show={cardReveal} delay={0.2} className="w-full">
+              <OrnamentDivider className="mb-3" />
+              <p
+                className="leading-none"
+                style={{
+                  fontFamily: "var(--font-cormorant), var(--font-tiro), serif",
+                  fontWeight: 600,
+                  fontSize: "max(28px, 10cqw)",
+                  lineHeight: 0.96,
+                  color: theme.brown,
+                }}
+              >
+                {wedding.groomName}
+              </p>
+              <p
+                className="rt-script my-1"
+                style={{ fontSize: "max(18px, 5cqw)", lineHeight: 1.15 }}
+              >
+                {t("rt.invitation.and")}
+              </p>
+              <FoilText
+                as="p"
+                className="leading-none"
+                style={{
+                  fontFamily: "var(--font-cormorant), var(--font-tiro), serif",
+                  fontWeight: 600,
+                  fontSize: "max(28px, 10cqw)",
+                  lineHeight: 0.96,
+                  textShadow: "0 1px 0 rgba(74, 14, 30, 0.22)",
+                }}
+                sweep={cardReveal}
+              >
+                {wedding.brideName}
+              </FoilText>
+            </StaggerItem>
+
+            <StaggerItem show={cardReveal} delay={0.3}>
+              <p
+                className="rt-eyebrow"
+                style={{ fontSize: "max(13px, 3.6cqw)", lineHeight: 1.3 }}
+              >
+                {formatWeddingDate(wedding.weddingDate, lang)}
+              </p>
+              {venueLine && (
+                <p
+                  className="rt-body mt-1.5"
+                  style={{
+                    fontSize: "max(14px, 4.2cqw)",
+                    lineHeight: 1.4,
+                    color: "#3D1C22",
+                  }}
+                >
+                  {venueLine}
+                </p>
+              )}
+            </StaggerItem>
+          </div>
         </div>
       </div>
 
-      {/* Rising pavilion silhouettes — kept behind ivory card (z-[1]) so date/time stay unobstructed */}
+      {/* Rising pavilion silhouettes — kept behind arch opening */}
       <div
         ref={riseRef}
         className="pointer-events-none absolute inset-x-0 bottom-0 z-[1] h-[22%] opacity-0"
@@ -332,21 +402,26 @@ export function InvitationScene({
         </svg>
       </div>
 
-      {/* Jharokha frame — scales 3.2 → 1 */}
+      {/* Jharokha carved frame — wider on mobile (126vw) so 350px card fits cleanly inside stone pillars with >=16px margin */}
       {frame && (
         <div
           ref={frameRef}
-          className="pointer-events-none absolute left-1/2 top-1/2 z-[5] h-full w-full"
-          style={{ transform: "translate(-50%, -50%) scale(3.2)", transformOrigin: "50% 50%" }}
+          className="pointer-events-none absolute left-1/2 top-1/2 z-[5]"
+          style={{
+            width: isNarrow ? "126vw" : "106vw",
+            height: isNarrow ? "112vh" : "104vh",
+            transformOrigin: "50% 50%",
+          }}
         >
           <Image
             src={frame.src}
             alt={frame.layer.alt}
             unoptimized
             fill
-            sizes="100vw"
+            sizes="126vw"
             style={{ objectFit: "cover" }}
-            loading="lazy"
+            priority
+            decoding="sync"
           />
         </div>
       )}
