@@ -1,0 +1,71 @@
+name: Nightly Database Backup
+
+on:
+  schedule:
+    # 02:30 IST = 21:00 UTC
+    - cron: "0 21 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  backup:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+
+    steps:
+      - name: Check required secrets
+        id: secrets
+        env:
+          SUPABASE_DB_URL: ${{ secrets.SUPABASE_DB_URL }}
+          BACKUP_PASSPHRASE: ${{ secrets.BACKUP_PASSPHRASE }}
+        run: |
+          if [ -z "$SUPABASE_DB_URL" ] || [ -z "$BACKUP_PASSPHRASE" ]; then
+            echo "::notice::Skipping database backup because SUPABASE_DB_URL or BACKUP_PASSPHRASE GitHub secret is missing."
+            echo "ready=false" >> "$GITHUB_OUTPUT"
+          else
+            echo "ready=true" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Install PostgreSQL 17 client
+        if: steps.secrets.outputs.ready == 'true'
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y curl ca-certificates gnupg lsb-release
+          sudo install -d /usr/share/postgresql-common/pgdg
+          sudo curl -fsSL https://www.postgresql.org/media/keys/ACCC4CF8.asc -o /usr/share/postgresql-common/pgdg/apt.postgresql.org.asc
+          echo "deb [signed-by=/usr/share/postgresql-common/pgdg/apt.postgresql.org.asc] https://apt.postgresql.org/pub/repos/apt $(lsb_release -cs)-pgdg main" | sudo tee /etc/apt/sources.list.d/pgdg.list > /dev/null
+          sudo apt-get update
+          sudo apt-get install -y postgresql-client-17
+
+      - name: Dump and encrypt database
+        if: steps.secrets.outputs.ready == 'true'
+        env:
+          SUPABASE_DB_URL: ${{ secrets.SUPABASE_DB_URL }}
+          BACKUP_PASSPHRASE: ${{ secrets.BACKUP_PASSPHRASE }}
+        run: |
+          set -euo pipefail
+          RAW_DUMP="$(mktemp /tmp/kalash-raw-XXXXXX.dump)"
+          cleanup() {
+            rm -f "$RAW_DUMP"
+          }
+          trap cleanup EXIT
+
+          mkdir -p encrypted-backup
+          STAMP="$(date -u +%Y-%m-%dT%H%M%SZ)"
+          OUT_FILE="encrypted-backup/kalash-${STAMP}.dump.gpg"
+
+          pg_dump "$SUPABASE_DB_URL" --no-owner --no-privileges -Fc -f "$RAW_DUMP"
+          gpg --symmetric --cipher-algo AES256 --batch --yes --passphrase "$BACKUP_PASSPHRASE" -o "$OUT_FILE" "$RAW_DUMP"
+          rm -f "$RAW_DUMP"
+          ls -lh encrypted-backup/
+
+      - name: Upload encrypted backup artifact
+        if: steps.secrets.outputs.ready == 'true'
+        uses: actions/upload-artifact@v4
+        with:
+          name: kalash-db-backup-${{ github.run_id }}
+          path: encrypted-backup/*.dump.gpg
+          retention-days: 14
+          if-no-files-found: error

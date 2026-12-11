@@ -4,12 +4,12 @@ const port = process.env.KALASH_PORT || "3000";
 const baseURL = process.env.PLAYWRIGHT_BASE_URL || `http://127.0.0.1:${port}`;
 
 export default defineConfig({
-  testDir: "./tests/visual",
+  testDir: "./tests",
   fullyParallel: false,
   forbidOnly: !!process.env.CI,
   retries: process.env.CI ? 1 : 0,
   workers: 1,
-  reporter: [["list"]],
+  reporter: [["list"], ["html", { open: "never" }]],
   timeout: 90_000,
   expect: {
     toHaveScreenshot: {
@@ -38,7 +38,41 @@ export default defineConfig({
   },
   projects: [
     {
+      name: "m390",
+      testMatch: /tests[\\/]visual[\\/]invite\.spec\.ts/,
+      snapshotPathTemplate: "{testDir}/visual/invite.spec.ts-snapshots/{arg}-{projectName}{ext}",
+      use: {
+        ...devices["Desktop Chrome"],
+        browserName: "chromium",
+        viewport: { width: 390, height: 844 },
+        deviceScaleFactor: 2,
+        userAgent: devices["iPhone 13"].userAgent,
+        isMobile: true,
+        hasTouch: true,
+      },
+    },
+    {
+      name: "d1440",
+      testMatch: /tests[\\/]visual[\\/]invite\.spec\.ts/,
+      snapshotPathTemplate: "{testDir}/visual/invite.spec.ts-snapshots/{arg}-{projectName}{ext}",
+      use: {
+        ...devices["Desktop Chrome"],
+        browserName: "chromium",
+        viewport: { width: 1440, height: 900 },
+      },
+    },
+    {
+      name: "a11y",
+      testMatch: /tests[\\/]a11y[\\/]axe\.spec\.ts/,
+      use: {
+        ...devices["Desktop Chrome"],
+        browserName: "chromium",
+        viewport: { width: 1440, height: 900 },
+      },
+    },
+    {
       name: "mobile-390",
+      testMatch: /tests[\\/]visual[\\/]royal-temple.*\.spec\.ts/,
       use: {
         ...devices["Desktop Chrome"],
         browserName: "chromium",
@@ -49,6 +83,7 @@ export default defineConfig({
     },
     {
       name: "desktop-1440",
+      testMatch: /tests[\\/]visual[\\/]royal-temple.*\.spec\.ts/,
       use: {
         ...devices["Desktop Chrome"],
         browserName: "chromium",
