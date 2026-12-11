@@ -4,6 +4,9 @@ name: Update visual snapshots (Linux)
 # after an intentional visual change, then review the committed PNG diff.
 on:
   workflow_dispatch:
+  push:
+    branches: [cursor/production-saas-6248]
+    paths: [.github/workflows/update-visual-snapshots.yml]
 
 permissions:
   contents: write
