@@ -1,14 +1,58 @@
 import type { Metadata } from "next";
-import Link from "next/link";
 import { notFound } from "next/navigation";
+import { DemoChrome } from "@/components/demo/DemoChrome";
 import WeddingSite from "@/components/wedding/WeddingSite";
-import { DEMO_COUPLE, TEMPLATE_META } from "@/lib/demo-data";
-import { TEMPLATE_IDS, type TemplateId } from "@/lib/schema";
+import { DEMO_COUPLE, TEMPLATE_META, listedTemplateMeta } from "@/lib/demo-data";
+import { TEMPLATE_IDS, type TemplateId, type WeddingData } from "@/lib/schema";
+import { preloadRoyalTempleHero } from "@/templates/royal-temple/preload-hero";
 
-type Props = { params: Promise<{ templateId: string }> };
+type Props = {
+  params: Promise<{ templateId: string }>;
+};
+
+/** Local couple plate & distinct demo gallery crops (see docs/ASSET_LICENSES.md). */
+const RT_COUPLE = "/templates/royal-temple/layers/s2-couple-700w.webp";
+const RT_GALLERY = [
+  "/templates/royal-temple/demo/gallery-1.webp",
+  "/templates/royal-temple/demo/gallery-2.webp",
+  "/templates/royal-temple/demo/gallery-3.webp",
+  "/templates/royal-temple/demo/gallery-4.webp",
+];
+
+function kitGallery(templateId: TemplateId): string[] {
+  return [1, 2, 3, 4].map((n) => `/templates/${templateId}/demo/gallery-${n}.webp`);
+}
+
+function demoDataFor(templateId: TemplateId): WeddingData {
+  if (templateId !== "royal-temple") {
+    const gallery = kitGallery(templateId);
+    return {
+      ...DEMO_COUPLE,
+      whatsappNumber: "919876543210",
+      heroPhotoUrl: "",
+      gallery: DEMO_COUPLE.gallery.map((item, i) => ({
+        ...item,
+        url: gallery[i % gallery.length],
+      })),
+    };
+  }
+  return {
+    ...DEMO_COUPLE,
+    whatsappNumber: "919876543210",
+    musicUrl: DEMO_COUPLE.musicUrl || "/templates/royal-temple/audio/shehnai-loop.mp3",
+    heroPhotoUrl: RT_COUPLE,
+    gallery: DEMO_COUPLE.gallery.map((item, i) => ({
+      ...item,
+      url: RT_GALLERY[i % RT_GALLERY.length],
+      caption: item.caption || `Moment ${i + 1}`,
+    })),
+  };
+}
+
+export const dynamic = "force-static";
 
 export async function generateStaticParams() {
-  return TEMPLATE_IDS.map((templateId) => ({ templateId }));
+  return listedTemplateMeta().map((m) => ({ templateId: m.id }));
 }
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
@@ -25,35 +69,24 @@ export default async function DemoTemplatePage({ params }: Props) {
   const { templateId } = await params;
   if (!TEMPLATE_IDS.includes(templateId as TemplateId)) notFound();
   const id = templateId as TemplateId;
-  const meta = TEMPLATE_META[id];
+  const isRoyal = id === "royal-temple";
+
+  if (isRoyal) {
+    preloadRoyalTempleHero();
+  }
 
   return (
-    <div className="min-h-screen bg-forest-deep">
-      <div className="sticky top-0 z-30 flex items-center justify-between gap-3 border-b border-gold/20 bg-forest-deep/95 px-4 py-3 backdrop-blur">
-        <div>
-          <p className="font-display text-[10px] uppercase tracking-[0.25em] text-gold">
-            Kalash demo
-          </p>
-          <p className="font-cormorant text-lg text-ivory">
-            {meta.name} · {meta.hindiName}
-          </p>
-        </div>
-        <div className="flex gap-2">
-          <Link href="/templates" className="btn-ghost !px-3 !py-2 text-xs">
-            All templates
-          </Link>
-          <Link
-            href={`/login?template=${id}`}
-            className="btn-gold !px-3 !py-2 text-xs"
-          >
-            Use this
-          </Link>
-        </div>
-      </div>
+    <div
+      className="min-h-screen"
+      style={{ background: isRoyal ? "var(--kt-cream, #FFF6E5)" : undefined }}
+      data-demo-template={id}
+    >
+      <DemoChrome templateId={id} />
       <WeddingSite
-        data={DEMO_COUPLE}
+        data={demoDataFor(id)}
         templateId={id}
-        preview
+        preview={false}
+        demo
         showWatermark={false}
         slug={`demo-${id}`}
       />

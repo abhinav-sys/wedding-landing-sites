@@ -1,91 +1,88 @@
+import { cookies } from "next/headers";
 import { NextRequest } from "next/server";
 import { nanoid } from "nanoid";
 import { requireSession } from "@/lib/auth";
-import { getWeddingById, updateWedding } from "@/lib/store";
-import { PRICE_INR, PREMIUM_PRICE_INR } from "@/lib/utils";
+import { paymentStubAllowed, razorpayConfigured } from "@/lib/env";
 import { forbidden, jsonError, jsonOk, notFound, unauthorized } from "@/lib/http";
+import { REFERRAL_COOKIE } from "@/lib/referral";
+import { assignWeddingReferral, getWeddingById, updateWedding } from "@/lib/store";
 
 type Ctx = { params: Promise<{ id: string }> };
 
-export async function POST(_req: NextRequest, ctx: Ctx) {
+export async function POST(req: NextRequest, ctx: Ctx) {
   try {
     const session = await requireSession();
     const { id } = await ctx.params;
     const wedding = await getWeddingById(id);
     if (!wedding) return notFound("Wedding not found");
-    if (wedding.userId !== session.id && session.role !== "admin") {
-      return forbidden();
+    if (wedding.userId !== session.id && session.role !== "admin") return forbidden();
+    if (wedding.paymentStatus === "paid" && !wedding.refunded) {
+      return jsonOk({ ok: true, alreadyPaid: true, weddingId: id });
     }
 
-    const amount =
-      wedding.plan === "premium" ? PREMIUM_PRICE_INR : PRICE_INR;
-    const amountPaise = amount * 100;
-    const keyId = process.env.RAZORPAY_KEY_ID || process.env.NEXT_PUBLIC_RAZORPAY_KEY_ID;
-    const keySecret = process.env.RAZORPAY_KEY_SECRET;
+    const body = (await req.json().catch(() => ({}))) as { referralCode?: string };
+    const jar = await cookies();
+    const assigned = await assignWeddingReferral({
+      weddingId: id,
+      payerUserId: wedding.userId,
+      explicitCode: body.referralCode,
+      cookieCode: jar.get(REFERRAL_COOKIE)?.value,
+    });
+    const amountPaise = assigned?.amountPaise || 99900;
 
-    if (!keyId || !keySecret) {
-      const orderId = `order_test_${nanoid(12)}`;
-      const paymentId = `pay_test_${nanoid(12)}`;
-      const { markPaid } = await import("@/lib/store");
-      await markPaid(id, {
-        method: "razorpay",
-        orderId,
-        paymentId,
-      });
+    if (!razorpayConfigured()) {
+      if (!paymentStubAllowed()) {
+        return jsonError("Razorpay is not configured yet. Use UPI and ask Abhinav to approve it.", 503);
+      }
       return jsonOk({
         ok: true,
         testMode: true,
-        autoPaid: true,
+        keyId: "rzp_test_stub",
         order: {
-          id: orderId,
+          id: `order_test_${nanoid(10)}`,
           amount: amountPaise,
           currency: "INR",
-          receipt: `kalash_${id}`,
+          receipt: `kalash_${id}`.slice(0, 40),
         },
-        keyId: keyId || "rzp_test_kalash",
-        weddingId: id,
-        message: "Razorpay keys missing — test mode auto-marked paid.",
+        amountPaise,
+        referralCode: assigned?.code || "",
+        discountPaise: assigned?.discountPaise || 0,
       });
     }
 
-    try {
-      const Razorpay = (await import("razorpay")).default;
-      const client = new Razorpay({ key_id: keyId, key_secret: keySecret });
-      const order = await client.orders.create({
-        amount: amountPaise,
-        currency: "INR",
-        receipt: `kalash_${id}`.slice(0, 40),
-        notes: { weddingId: id, plan: wedding.plan },
-      });
-      await updateWedding(id, { razorpayOrderId: String(order.id) });
-      return jsonOk({
-        ok: true,
-        testMode: false,
-        order,
-        keyId,
+    const keyId = process.env.NEXT_PUBLIC_RAZORPAY_KEY_ID || process.env.RAZORPAY_KEY_ID || "";
+    const Razorpay = (await import("razorpay")).default;
+    const razorpay = new Razorpay({
+      key_id: process.env.RAZORPAY_KEY_ID as string,
+      key_secret: process.env.RAZORPAY_KEY_SECRET as string,
+    });
+    const order = await razorpay.orders.create({
+      amount: amountPaise,
+      currency: "INR",
+      receipt: `kalash_${id}`.slice(0, 40),
+      notes: {
         weddingId: id,
-      });
-    } catch {
-      const orderId = `order_fallback_${nanoid(12)}`;
-      await updateWedding(id, { razorpayOrderId: orderId });
-      return jsonOk({
-        ok: true,
-        testMode: true,
-        order: {
-          id: orderId,
-          amount: amountPaise,
-          currency: "INR",
-          receipt: `kalash_${id}`,
-        },
-        keyId,
-        weddingId: id,
-        message: "Razorpay order create failed — test stub returned.",
-      });
-    }
+        referralCode: assigned?.code || "",
+      },
+    });
+    await updateWedding(id, {
+      razorpayOrderId: String(order.id),
+      amountPaise,
+      discountPaise: assigned?.discountPaise || 0,
+      referralCode: assigned?.code || "",
+    });
+    return jsonOk({
+      ok: true,
+      testMode: keyId.startsWith("rzp_test"),
+      keyId,
+      order,
+      amountPaise,
+      referralCode: assigned?.code || "",
+      discountPaise: assigned?.discountPaise || 0,
+    });
   } catch (err) {
-    if (err instanceof Error && err.message === "UNAUTHORIZED") {
-      return unauthorized();
-    }
+    if (err instanceof Error && err.message === "UNAUTHORIZED") return unauthorized();
+    console.error(err);
     return jsonError("Could not create payment order", 500);
   }
 }

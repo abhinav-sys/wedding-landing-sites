@@ -1,0 +1,49 @@
+html {
+  scroll-behavior: auto; /* Lenis owns smooth scrolling */
+}
+
+:focus-visible {
+  outline: 3px solid rgba(242, 196, 90, 0.9);
+  outline-offset: 2px;
+}
+
+.kt-visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+.kt-arch {
+  --arch-w: 342px;
+  border-radius: calc(var(--arch-w) / 2) calc(var(--arch-w) / 2) var(--kt-r-lg) var(--kt-r-lg);
+}
+
+.kt-scallop-top {
+  position: relative;
+}
+
+.kt-scallop-top::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: -22px;
+  height: 24px;
+  background: radial-gradient(circle at 50% 0, currentColor 22px, transparent 23px) 0 0 /
+    44px 24px repeat-x;
+  pointer-events: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .kt-anim,
+  .kt-anim * {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}

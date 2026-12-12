@@ -1,0 +1,131 @@
+/* Product Console Layout Helpers (uses product.css tokens) */
+.dash-app {
+  min-height: 100vh;
+  background: var(--p-bg);
+  color: var(--p-ink);
+  font-family: var(--font-inter), system-ui, -apple-system, sans-serif;
+}
+
+.dash-app .dash-card {
+  background: var(--p-surface);
+  border: 1px solid var(--p-border);
+  border-radius: var(--p-r-md);
+  box-shadow: var(--p-shadow-sm);
+}
+
+.dash-app .dash-eyebrow {
+  font-size: var(--p-text-xs);
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--p-accent);
+}
+
+.dash-app .dash-h1 {
+  font-family: var(--font-fraunces), Georgia, serif;
+  font-weight: 600;
+  font-size: clamp(1.875rem, 3vw, 2.5rem);
+  line-height: 1.1;
+  color: var(--p-ink);
+}
+
+.dash-app .dash-h2 {
+  font-family: var(--font-fraunces), Georgia, serif;
+  font-weight: 600;
+  font-size: 1.5rem;
+  color: var(--p-ink);
+}
+
+.dash-app .dash-muted {
+  color: var(--p-muted);
+  font-size: 0.875rem;
+}
+
+.dash-app .dash-btn-primary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  min-height: 44px;
+  padding: 0 1.25rem;
+  border-radius: var(--p-r-sm);
+  font-size: 0.875rem;
+  font-weight: 500;
+  background: var(--p-accent);
+  color: var(--p-accent-ink);
+  box-shadow: var(--p-shadow-xs);
+  transition: background 0.15s ease;
+}
+
+.dash-app .dash-btn-primary:hover {
+  background: var(--p-accent-hover);
+}
+
+.dash-app .dash-btn-gold {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  min-height: 44px;
+  padding: 0 1.25rem;
+  border-radius: var(--p-r-sm);
+  font-size: 0.875rem;
+  font-weight: 500;
+  background: var(--p-accent);
+  color: var(--p-accent-ink);
+}
+
+.dash-app .dash-btn-ghost {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  min-height: 44px;
+  padding: 0 1.25rem;
+  border-radius: var(--p-r-sm);
+  font-size: 0.875rem;
+  font-weight: 500;
+  background: var(--p-surface);
+  color: var(--p-ink);
+  border: 1px solid var(--p-border-strong);
+}
+
+.dash-app .dash-btn-ghost:hover {
+  background: var(--p-surface-subtle);
+}
+
+.dash-app .dash-input {
+  width: 100%;
+  min-height: 44px;
+  border-radius: var(--p-r-sm);
+  border: 1px solid var(--p-border-strong);
+  background: var(--p-surface);
+  padding: 0.625rem 0.875rem;
+  font-size: 0.875rem;
+  color: var(--p-ink);
+}
+
+.dash-app .dash-input:focus {
+  outline: none;
+  border-color: var(--p-accent);
+  box-shadow: 0 0 0 3px var(--p-accent-soft);
+}
+
+.dash-app .dash-label {
+  display: block;
+  margin-bottom: 0.375rem;
+  font-size: 0.875rem;
+  font-weight: 500;
+  color: var(--p-ink);
+}
+
+.dash-app .dash-badge {
+  display: inline-flex;
+  align-items: center;
+  border-radius: var(--p-r-pill);
+  padding: 0.25rem 0.625rem;
+  font-size: 0.75rem;
+  font-weight: 500;
+  background: var(--p-surface-subtle);
+  color: var(--p-ink-secondary);
+}

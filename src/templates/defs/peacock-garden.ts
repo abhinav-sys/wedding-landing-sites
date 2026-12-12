@@ -1,0 +1,67 @@
+import { FONT_CLASSIC, makeDef, premiumArt } from "@/templates/defs/_factory";
+
+export const peacockGardenDef = makeDef({
+  meta: {
+    id: "peacock-garden",
+    name: "Peacock Garden",
+    hindiName: "मोर बाग",
+    blurb: "Twilight peacocks, a jaali garden gate, and jewel-teal gold — a Mughal-miniature evening.",
+    religion: "hindu-north",
+    priceTierInr: 299,
+    tier: "royal",
+    status: "preview",
+    listed: true,
+    supportsHindi: true,
+    previewCard: "/templates/peacock-garden/scenes/hero-m-576w.webp",
+    accent: "#0B3B3A",
+    previewGradient: "from-[#F6F1E4] via-[#CFE0D6] to-[#0B3B3A]",
+  },
+  skin: {
+    colors: {
+      bg: "#F6F1E4",
+      paper: "#E6EEE3",
+      ink: "#10211F",
+      muted: "#46605A",
+      accent: "#0B3B3A",
+      accentSoft: "#14624F",
+      gold: "#B8912E",
+      goldLight: "#F0D98C",
+      onDark: "#F6F1E4",
+      onDarkMuted: "#CFE0D6",
+      rose: "#C9607A",
+      plum: "#3B2A5C",
+    },
+    fonts: FONT_CLASSIC,
+    eventAccents: {
+      haldi: "linear-gradient(160deg, #f0d98c, #d9a21f)",
+      mehendi: "linear-gradient(160deg, #3f9b6a, #14624f)",
+      sangeet: "linear-gradient(160deg, #e08aa0, #b24562)",
+      pheras: "linear-gradient(160deg, #1b7c8a, #0b3b3a)",
+      reception: "linear-gradient(160deg, #6a54a0, #3b2a5c)",
+    },
+  },
+  opening: { kind: "image-doors", storageKey: "pg-gate-open" },
+  frame: "arch",
+  layout: { hero: "full-bleed", events: "cards" },
+  art: premiumArt("peacock-garden"),
+  shloka: {
+    en: "With the blessings of both families, a garden opens.",
+    hi: "दोनों परिवारों के आशीर्वाद से एक बाग खुलता है।",
+  },
+  messageOverrides: {
+    en: {
+      "kn.gate.greet": "A garden of two families awaits you",
+      "kn.gate.greetGuest": "{guest}, a garden of two families awaits you",
+      "kn.gate.cta": "Open the garden gate",
+      "kn.story.title": "How two families found one garden",
+      "kn.rsvp.title": "Will you grace our garden?",
+    },
+    hi: {
+      "kn.gate.greet": "दो परिवारों का बाग आपका इंतज़ार कर रहा है",
+      "kn.gate.greetGuest": "{guest}, दो परिवारों का बाग आपका इंतज़ार कर रहा है",
+      "kn.gate.cta": "बाग का द्वार खोलें",
+      "kn.story.title": "जब दो परिवारों ने एक बाग पाया",
+      "kn.rsvp.title": "क्या आप हमारे बाग में आएँगे?",
+    },
+  },
+});

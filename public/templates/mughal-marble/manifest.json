@@ -1,0 +1,17 @@
+{
+  "id": "mughal-marble",
+  "premium": true,
+  "assets": {
+    "hero": "/templates/mughal-marble/scenes/hero-m-576w",
+    "pavilion": "/templates/mughal-marble/scenes/pavilion-1024w",
+    "medallion": "/templates/mughal-marble/ui/medallion-640w",
+    "art": "/templates/mughal-marble/art",
+    "galleryDemo": [
+      "/templates/mughal-marble/demo/gallery-1.webp",
+      "/templates/mughal-marble/demo/gallery-2.webp",
+      "/templates/mughal-marble/demo/gallery-3.webp",
+      "/templates/mughal-marble/demo/gallery-4.webp"
+    ]
+  },
+  "violations": []
+}

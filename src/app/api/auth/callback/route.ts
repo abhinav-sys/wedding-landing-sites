@@ -2,6 +2,7 @@ import { NextRequest, NextResponse } from "next/server";
 import { setSessionCookie } from "@/lib/auth";
 import { consumeMagicLink } from "@/lib/store";
 import { appUrl } from "@/lib/http";
+import { attributeFromCookies } from "@/lib/referral-cookie";
 
 export async function GET(req: NextRequest) {
   const token = req.nextUrl.searchParams.get("token");
@@ -20,6 +21,7 @@ export async function GET(req: NextRequest) {
     name: user.name || "",
     role: user.role,
   });
+  await attributeFromCookies(user.id);
 
   return NextResponse.redirect(appUrl("/dashboard"));
 }

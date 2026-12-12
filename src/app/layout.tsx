@@ -1,72 +1,40 @@
 import type { Metadata } from "next";
-import {
-  Cinzel_Decorative,
-  Cormorant_Garamond,
-  Great_Vibes,
-  Lora,
-  Montserrat,
-  Playfair_Display,
-} from "next/font/google";
+import { Fraunces, Inter } from "next/font/google";
+import { inviteFontClassName } from "@/lib/invite/fonts";
 import "./globals.css";
 
-const greatVibes = Great_Vibes({
-  weight: "400",
+const inter = Inter({
   subsets: ["latin"],
-  variable: "--font-great-vibes",
+  variable: "--font-inter",
   display: "swap",
 });
 
-const cinzel = Cinzel_Decorative({
-  weight: ["400", "700"],
+const fraunces = Fraunces({
+  weight: ["500", "600"],
   subsets: ["latin"],
-  variable: "--font-cinzel",
-  display: "swap",
-});
-
-const playfair = Playfair_Display({
-  subsets: ["latin"],
-  variable: "--font-playfair",
-  display: "swap",
-});
-
-const cormorant = Cormorant_Garamond({
-  weight: ["400", "500", "600", "700"],
-  subsets: ["latin"],
-  variable: "--font-cormorant",
-  display: "swap",
-});
-
-const lora = Lora({
-  subsets: ["latin"],
-  variable: "--font-lora",
-  display: "swap",
-});
-
-const montserrat = Montserrat({
-  subsets: ["latin"],
-  variable: "--font-montserrat",
+  variable: "--font-fraunces",
   display: "swap",
 });
 
 export const metadata: Metadata = {
+  metadataBase: new URL(process.env.NEXT_PUBLIC_APP_URL || "http://localhost:3000"),
   title: {
-    default: "Kalash · कलश — Premium Indian Wedding Invitations",
+    default: "Kalash — Premium Indian Wedding Invitations",
     template: "%s · Kalash",
   },
   description:
-    "Kalash (कलश) — elegant digital wedding invitations for Indian celebrations. Templates, RSVP, and WhatsApp-ready sharing from ₹999.",
+    "Kalash — elegant digital wedding invitations for Indian celebrations. Build & edit free; pay ₹299 (GST included) only to publish. Site stays live for 1 year.",
   keywords: [
     "Indian wedding invitation",
     "digital wedding card",
     "Kalash",
-    "कलश",
     "online wedding website",
     "RSVP",
   ],
   openGraph: {
-    title: "Kalash · कलश",
+    title: "Kalash",
     description:
-      "Premium Indian wedding invitation websites — live in minutes, from ₹999.",
+      "Premium Indian wedding invitation websites — build free, publish for ₹299 (GST included).",
     locale: "en_IN",
     type: "website",
   },
@@ -79,9 +47,7 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="en">
-      <body
-        className={`${greatVibes.variable} ${cinzel.variable} ${playfair.variable} ${cormorant.variable} ${lora.variable} ${montserrat.variable} antialiased`}
-      >
+      <body className={`${inter.variable} ${fraunces.variable} ${inviteFontClassName} antialiased`}>
         {children}
       </body>
     </html>

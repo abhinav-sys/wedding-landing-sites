@@ -1,0 +1,17 @@
+{
+  "id": "anand-karaj",
+  "premium": true,
+  "assets": {
+    "hero": "/templates/anand-karaj/scenes/hero-m-576w",
+    "pavilion": "/templates/anand-karaj/scenes/pavilion-1024w",
+    "medallion": "/templates/anand-karaj/ui/medallion-640w",
+    "art": "/templates/anand-karaj/art",
+    "galleryDemo": [
+      "/templates/anand-karaj/demo/gallery-1.webp",
+      "/templates/anand-karaj/demo/gallery-2.webp",
+      "/templates/anand-karaj/demo/gallery-3.webp",
+      "/templates/anand-karaj/demo/gallery-4.webp"
+    ]
+  },
+  "violations": []
+}

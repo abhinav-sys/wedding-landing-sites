@@ -1,0 +1,17 @@
+{
+  "id": "minimal-floral",
+  "premium": true,
+  "assets": {
+    "hero": "/templates/minimal-floral/scenes/hero-m-576w",
+    "pavilion": "/templates/minimal-floral/scenes/pavilion-1024w",
+    "medallion": "/templates/minimal-floral/ui/medallion-640w",
+    "art": "/templates/minimal-floral/art",
+    "galleryDemo": [
+      "/templates/minimal-floral/demo/gallery-1.webp",
+      "/templates/minimal-floral/demo/gallery-2.webp",
+      "/templates/minimal-floral/demo/gallery-3.webp",
+      "/templates/minimal-floral/demo/gallery-4.webp"
+    ]
+  },
+  "violations": []
+}

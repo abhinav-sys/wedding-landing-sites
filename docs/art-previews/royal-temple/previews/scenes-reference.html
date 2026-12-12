@@ -1,0 +1,121 @@
+<!doctype html><html><head><meta charset="utf-8"><style>
+@font-face{font-family:Cormorant;src:url(fonts/Cormorant.ttf)}@font-face{font-family:Pinyon;src:url(fonts/Pinyon.ttf)}
+@font-face{font-family:MarcellusSC;src:url(fonts/MarcellusSC.ttf)}@font-face{font-family:Tiro;src:url(fonts/Tiro.ttf)}
+html,body{margin:0;height:100%;overflow:hidden;background:#000}
+.stage{position:relative;width:100vw;height:100vh;overflow:hidden}
+.stage img{position:absolute;display:block}
+.plate{inset:0;width:100%;height:100%;object-fit:cover}
+.grain{position:absolute;inset:0;opacity:.07;mix-blend-mode:multiply;pointer-events:none;background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='220' height='220'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>")}
+.t{position:absolute;left:0;right:0;text-align:center}
+.shloka{font-family:Tiro;color:#9C5A2E}.eyebrow{font-family:MarcellusSC;letter-spacing:.32em;color:#8C6A2E}
+.n{font-family:Cormorant;font-weight:500;line-height:.92;color:#6E1F2A;text-shadow:0 1px 0 rgba(255,241,193,.35)}
+.w{font-family:Pinyon;color:#9C7531;filter:drop-shadow(0 1px 0 rgba(74,16,24,.25))}
+.date{font-family:Cormorant;font-style:italic;color:#6E1F2A}
+.glow{position:absolute;border-radius:50%;background:radial-gradient(circle,rgba(255,214,140,.55) 0%,rgba(255,170,80,.22) 35%,rgba(255,140,60,0) 70%);mix-blend-mode:screen}
+.inv1{font-family:Tiro;color:#F1D27A}.inv2{font-family:Cormorant;font-style:italic;color:#F3E7D3}
+.tap{display:inline-block;font-family:MarcellusSC;letter-spacing:.28em;color:#FFF1C1;border:1px solid rgba(241,210,122,.7);padding:10px 22px;border-radius:999px;background:rgba(110,31,42,.35)}
+.title2{font-family:Cormorant;font-weight:500;color:#6E1F2A;text-shadow:0 0 18px rgba(255,241,210,.9)}
+.card{position:absolute;background:radial-gradient(ellipse at 50% 35%,#FFFDF7 0%,#FBF6EC 55%,#F3E7D3 100%);border:1px solid rgba(184,137,59,.55);box-shadow:0 0 0 6px rgba(251,246,236,.35),0 18px 40px rgba(60,30,20,.28);text-align:center;box-sizing:border-box}
+.card .in{position:absolute;inset:8px;border:1px solid rgba(184,137,59,.35);border-radius:inherit}
+.par{font-family:Cormorant;color:#5A2A22}.req{font-family:Cormorant;font-style:italic;color:#7A5A3A}
+.eyebrow2{font-family:MarcellusSC;letter-spacing:.32em;color:#6E1F2A;text-shadow:0 0 10px rgba(255,243,215,.95),0 0 3px rgba(255,243,215,.9)}
+.title4{font-family:Cormorant;font-weight:500;font-style:italic;color:#6E1F2A;text-shadow:0 0 18px rgba(255,241,210,.95),0 0 4px rgba(255,241,210,.8)}
+.card::after{content:'';position:absolute;inset:0;border-radius:inherit;background:url(layers/ui-paper-grain.png);background-size:256px;mix-blend-mode:multiply;opacity:.32;pointer-events:none}
+.rsvp{display:inline-block;font-family:MarcellusSC;letter-spacing:.26em;color:#FFF6DC;background:linear-gradient(180deg,#8A2A36,#6E1F2A);border:1px solid #D9B35E;padding:12px 28px;border-radius:999px;box-shadow:0 6px 18px rgba(110,31,42,.35)}
+</style></head><body><div class="stage" id="s"></div>
+<script>
+const q=new URLSearchParams(location.search),scene=q.get('scene'),W=innerWidth,H=innerHeight,mob=W<600,S=document.getElementById('s');
+const L='layers/';
+function img(src,x,y,w,extra={}){const e=document.createElement('img');e.src=L+src;Object.assign(e.style,{left:x+'px',top:y+'px',width:w+'px'},extra);S.appendChild(e);return e}
+function plate(src){const e=document.createElement('img');e.src=L+src;e.className='plate';S.appendChild(e)}
+function div(cls,html,style){const e=document.createElement('div');e.className=cls;e.innerHTML=html;Object.assign(e.style,style);S.appendChild(e);return e}
+const D={md:[1730,1609],dl:[1148,2560],dr:[1051,2560],el:[1718,1489],lf:[2560,697],pl:[2025,1262],pr:[1583,1600],hz:[2560,520],temple:[1797,1354],flag:[1640,1905],tl:[1000,2426],tr:[955,2440],bell:[980,3149],cl:[1376,1754],cr:[1422,1800],fgl:[1365,959],fgr:[1398,971],diya:[1239,1580],couple:[1625,2149],mb:[2560,489],mf:[2560,894]};
+const h=(k,w)=>w*D[k][1]/D[k][0];
+if(scene==='intro'){
+  if(mob){plate('s0-night-m.png')}else{const pw=W*1.3;img('s0-night.png',W/2-0.618*pw,-(pw*9/16-H)*0.2,pw);}
+  const dw=mob?W*0.30:W*0.085, dh=h('diya',dw), dx=(W-dw)/2, dy=H*(mob?0.80:0.80)-dh;
+  const g=div('glow','',{left:(W/2-dw*1.6)+'px',top:(dy-dw*0.9)+'px',width:dw*3.2+'px',height:dw*3.2+'px'});
+  img('s0-diya.png',dx,dy,dw);
+  div('t',`<div class="inv1" style="font-size:${mob?20:24}px">शर्मा परिवार जी, आपको सादर आमंत्रण</div><div class="inv2" style="font-size:${mob?19:22}px;margin-top:6px">The Sharma family is warmly invited</div>`,{top:(mob?H*0.12:H*0.10)+'px'});
+  div('t',`<span class="tap" style="font-size:${mob?11:12}px">TAP TO RECEIVE THE BLESSING</span>`,{top:(H*0.86)+'px'});
+}
+if(scene==='opening'){
+  plate('s1-sky.png');
+  const tw=mob?W*1.02:W*0.42, th=h('temple',tw), tx=(W-tw)/2, ty=H-th+(mob?H*0.01:H*0.03);
+  img('s1-mist-back.png',-W*0.05,ty+th*(mob?0.05:0.18)-h('mb',W*1.1)*0.6,W*1.1,{opacity:.55});
+  img('s1-temple.png',tx,ty,tw);
+  const fh=th*(mob?0.15:0.14), fw=fh*D.flag[0]/D.flag[1]; img('s1-flag.png',tx+tw*0.499-fw*0.026,ty-fh*0.95,fw);
+  img('s1-mist-front.png',-W*0.06,H-h('mf',W*1.12)*(mob?0.55:0.75),W*1.12,{opacity:.85});
+  const gw=mob?W*0.62:W*0.34; img('s1-fg-left.png',-gw*0.06,H-h('fgl',gw)*0.96,gw); const gwr=gw*1.02; img('s1-fg-right.png',W-gwr*0.94,H-h('fgr',gwr)*0.96,gwr);
+  const cw=mob?W*0.42:W*0.19; img('s1-corner-left.png',-cw*0.05,-cw*0.03,cw); const cwr=cw*0.98; img('s1-corner-right.png',W-cwr*0.95,-cwr*0.03,cwr);
+  const toh=mob?H*0.50:H*0.78, tow=toh*D.tl[0]/D.tl[1], tox=mob?0:W*0.045; img('s1-toran-left.png',tox,-toh*0.02,tow);
+  const tow2=toh*0.98*D.tr[0]/D.tr[1]; img('s1-toran-right.png',W-tox-tow2,-toh*0.02,tow2,{height:toh*0.98+'px'});
+  const bw=mob?W*0.115:W*0.054, by=mob?H*0.06:H*0.14, bx=mob?W*0.215:W*0.135;
+  img('s1-bell-long.png',bx-bw/2,by,bw,{transform:'rotate(2deg)',transformOrigin:'50% 0'}); img('s1-bell-long.png',W-bx-bw*0.95/2,by+H*0.015,bw*0.95,{transform:'rotate(-1.5deg)',transformOrigin:'50% 0'});
+  const big=mob?W*0.165:H*0.09;
+  div('t',`<div class="shloka" style="font-size:${mob?14:15}px">॥ श्री गणेशाय नमः ॥</div><div class="eyebrow" style="font-size:${mob?9:11}px;margin:8px 0 6px;${mob?'letter-spacing:.22em':''}">${mob?'TOGETHER WITH OUR FAMILIES':'TOGETHER WITH THEIR FAMILIES'}</div><div class="n" style="font-size:${big}px">Vihaan</div><div class="w" style="font-size:${big*.55}px">weds</div><div class="n" style="font-size:${big}px">Ananya</div><div class="date" style="font-size:${mob?17:19}px;margin-top:10px">Sunday, 14 February 2027 · Jaipur</div>${mob?'<div class="eyebrow" style="font-size:9px;margin-top:22px;letter-spacing:.3em;opacity:.8">SCROLL TO BEGIN THE JOURNEY<br>⌄</div>':''}`,{top:(mob?H*0.2:H*0.045)+'px'});
+}
+if(scene==='approach'){
+  plate(mob?'s2-approach-m.png':'s2-approach.png');
+  const ch=mob?H*0.30:H*0.40, cw=ch*D.couple[0]/D.couple[1]; img('s2-couple.png',(W-cw)/2,H*(mob?0.93:0.96)-ch,cw);
+  img('s1-mist-front.png',-W*0.06,H-h('mf',W*1.12)*0.45,W*1.12,{opacity:.6});
+  div('t',`<div class="title2" style="font-size:${mob?24:40}px;font-style:italic;line-height:1.05">Two families,${mob?" ":"<br>"}one journey</div>`,mob?{top:(H*0.012)+'px',fontSize:'1px'}:{top:(H*0.30)+'px',left:(W*0.04)+'px',right:'auto',textAlign:'left'});
+}
+if(scene==='opening-haze'){
+  plate('s1-sky.png');
+  const tw=mob?W*1.02:W*0.42, th=h('temple',tw), tx=(W-tw)/2, ty=H-th+(mob?H*0.01:H*0.03);
+  img('mist-back-haze.png',-W*0.05,ty+th*(mob?0.05:0.18)-h('hz',W*1.1)*0.6,W*1.1,{opacity:.9});
+  img('s1-temple.png',tx,ty,tw);
+  const fh=th*(mob?0.15:0.14), fw=fh*D.flag[0]/D.flag[1]; img('s1-flag.png',tx+tw*0.499-fw*0.026,ty-fh*0.95,fw);
+  img('s1-mist-front.png',-W*0.06,H-h('mf',W*1.12)*(mob?0.55:0.75),W*1.12,{opacity:.85});
+  const gw=mob?W*0.52:W*0.29; img('s1-fg-left.png',-gw*0.06,H-h('fgl',gw)*0.96,gw); const gwr=gw*1.02; img('s1-fg-right.png',W-gwr*0.94,H-h('fgr',gwr)*0.96,gwr);
+  const cw=mob?W*0.42:W*0.19; img('s1-corner-left.png',-cw*0.05,-cw*0.03,cw); const cwr=cw*0.98; img('s1-corner-right.png',W-cwr*0.95,-cwr*0.03,cwr);
+  const toh=mob?H*0.50:H*0.78, tow=toh*D.tl[0]/D.tl[1], tox=mob?0:W*0.045; img('s1-toran-left.png',tox,-toh*0.02,tow);
+  const tow2=toh*0.98*D.tr[0]/D.tr[1]; img('s1-toran-right.png',W-tox-tow2,-toh*0.02,tow2,{height:toh*0.98+'px'});
+  const bw=mob?W*0.115:W*0.054, by=mob?H*0.06:H*0.14, bx=mob?W*0.215:W*0.135;
+  img('s1-bell-long.png',bx-bw/2,by,bw,{transform:'rotate(2deg)',transformOrigin:'50% 0'}); img('s1-bell-long.png',W-bx-bw*0.95/2,by+H*0.015,bw*0.95,{transform:'rotate(-1.5deg)',transformOrigin:'50% 0'});
+  const big=mob?W*0.165:H*0.09;
+  div('t',`<div class="shloka" style="font-size:${mob?14:15}px">॥ श्री गणेशाय नमः ॥</div><div class="eyebrow" style="font-size:${mob?9:11}px;margin:8px 0 6px;${mob?'letter-spacing:.22em':''}">${mob?'TOGETHER WITH OUR FAMILIES':'TOGETHER WITH THEIR FAMILIES'}</div><div class="n" style="font-size:${big}px">Vihaan</div><div class="w" style="font-size:${big*.55}px">weds</div><div class="n" style="font-size:${big}px">Ananya</div><div class="date" style="font-size:${mob?17:19}px;margin-top:10px">Sunday, 14 February 2027 · Jaipur</div>`,{top:(mob?H*0.2:H*0.045)+'px'});
+}
+if(scene==='blessing'){
+  const bg=img(mob?'s4-garden-m.png':'s4-garden.png',-W*0.03,-H*0.03,W*1.06,{height:H*1.06+'px',objectFit:'cover',filter:'blur(5px) saturate(.9) brightness(1.04)'});
+  const cw=mob?W*0.76:W*0.34, ch=mob?H*0.62:H*0.70, cx=(W-cw)/2, cy=mob?H*0.27:H*0.215;
+  const c=div('card','<div class="in"></div>',{left:cx+'px',top:cy+'px',width:cw+'px',height:ch+'px',borderRadius:`${cw/2}px ${cw/2}px 10px 10px / ${cw*0.42}px ${cw*0.42}px 10px 10px`});
+  const gh=mob?H*0.17:H*0.19;
+  div('t',`<img src="layers/s3-ganesh-gold.svg" style="position:static;display:inline-block;height:${gh}px;width:auto">`
+   +`<div class="shloka" style="font-size:${mob?12:15}px;line-height:1.55;margin-top:${mob?6:8}px">वक्रतुण्ड महाकाय सूर्यकोटि समप्रभ ।<br>निर्विघ्नं कुरु मे देव सर्वकार्येषु सर्वदा ॥</div>`
+   +`<div class="eyebrow" style="font-size:${mob?9:11}px;margin:${mob?10:14}px 0 6px">WITH THE BLESSINGS OF</div>`
+   +`<div class="par" style="font-size:${mob?16:19}px;line-height:1.45">Smt. Meera &amp; Shri Rajesh Sharma<br><span style="font-size:.8em;color:#9C7531">&amp;</span><br>Smt. Kavita &amp; Shri Anil Mehta</div>`
+   +`<div class="req" style="font-size:${mob?13.5:17}px;margin-top:${mob?8:12}px">request the pleasure of your presence<br>at the wedding of their children</div>`
+   +`<div class="n" style="font-size:${mob?34:44}px;margin-top:${mob?14:10}px">Vihaan <span class="w" style="font-size:.6em">&amp;</span> Ananya</div>`,
+   {left:cx+'px',right:'auto',width:cw+'px',top:(cy+ch*(mob?0.11:0.075))+'px'});
+  plate(mob?'s3-jharokha-m.png':'s3-jharokha.png');
+}
+if(scene==='garden'){
+  plate(mob?'s4-garden-m.png':'s4-garden.png');
+  const ly=mob?(H*0.775+2):H*0.875;
+  const pw=mob?W*0.56:W*0.25, ph=h('pl',pw); img('s4-peacock-left.png',(mob?W*0.17:W*0.165)-pw*0.80,ly-ph*0.93,pw);
+  const rh=ph*(mob?1.08:1.08), rw=rh*D.pr[0]/D.pr[1]; img('s4-peacock-right.png',(mob?W*0.85:W*0.84)-rw*0.36,ly-rh*0.97,rw);
+  if(!mob) img('s1-mist-front.png',-W*0.06,H-h('mf',W*1.12)*0.30,W*1.12,{opacity:.45});
+  div('t',`<div class="eyebrow2" style="font-size:${mob?10:12}px">THE CELEBRATIONS</div><div class="title4" style="font-size:${mob?30:46}px;line-height:1.05;margin-top:8px">Mehendi, Sangeet${mob?'<br>':' '}&amp; the Pheras</div><div class="eyebrow2" style="font-size:${mob?9:11}px;margin-top:10px;opacity:.9">13 – 14 FEBRUARY 2027 · JAIPUR</div>`,{top:(mob?H*0.07:H*0.07)+'px'});
+}
+if(scene==='mandap'){
+  plate(mob?'s5-courtyard-m.png':'s5-courtyard.png');
+  const mw=mob?W*0.98:W*0.44, mh=h('md',mw), my=H*(mob?0.90:0.965)-mh; 
+  div('glow','',{left:(W/2-mw*0.45)+'px',top:(my+mh*0.15)+'px',width:mw*0.9+'px',height:mw*0.9+'px',opacity:.55});
+  img('s5-mandap.png',(W-mw)/2,my,mw);
+  const dh=mob?H*0.66:H*1.02, dlw=dh*D.dl[0]/D.dl[1], drw=dh*D.dr[0]/D.dr[1], off=mob?0.42:0.08;
+  img('s5-drape-left.png',-dlw*off,-H*0.01,dlw,{height:dh+'px'}); img('s5-drape-right.png',W-drw*(mob?0.5:0.92),-H*0.01,drw*(mob?0.86:1),{height:dh*(mob?0.86:1)+'px'});
+  div('t',`<div class="eyebrow" style="font-size:${mob?10:12}px;color:#6E1F2A">THE SACRED SEVEN VOWS</div><div class="title2" style="font-size:${mob?32:48}px;font-style:italic;margin-top:6px">Saat Phere</div><div class="date" style="font-size:${mob?15:18}px;margin-top:4px">Sunday, 14 February 2027 · 7:30 PM</div>`,{top:(mob?H*0.05:H*0.05)+'px'});
+}
+if(scene==='pond'){
+  plate(mob?'s6-lotus-pond-m.png':'s6-lotus-pond.png');
+  const eh=mob?H*0.23:H*0.40, ew=eh*D.el[0]/D.el[1], ex=mob?W*0.5-ew*0.5:W*0.60, ey=H*(mob?0.70:0.84)-eh;
+  img('s6-elephant.png',ex,ey+eh*0.985,ew,{transform:'scaleY(-1)',transformOrigin:'50% 0',opacity:.28,filter:'blur(1.5px)',WebkitMaskImage:'linear-gradient(180deg,#000 0%,transparent 55%)',maskImage:'linear-gradient(180deg,#000 0%,transparent 55%)'});
+  img('s6-elephant.png',ex,ey,ew,{WebkitMaskImage:'linear-gradient(180deg,#000 92%,transparent 99%)',maskImage:'linear-gradient(180deg,#000 92%,transparent 99%)'});
+  div('','',{position:'absolute',left:(ex+ew*0.05)+'px',top:(ey+eh*0.95)+'px',width:ew*0.9+'px',height:eh*0.07+'px',borderRadius:'50%',border:'1.5px solid rgba(255,244,214,.45)',boxShadow:'0 0 10px rgba(255,236,190,.35)'});
+  const fw=W*(mob?1.9:1.04), fh=h('lf',fw); img('s6-lotus-fg.png',(W-fw)/2,H-fh*(mob?0.98:0.66),fw);
+  div('t',`<div class="eyebrow" style="font-size:${mob?10:12}px;color:#6E1F2A">WITH LOVE, WE AWAIT YOU</div><div class="title2" style="font-size:${mob?30:44}px;font-style:italic;margin:6px 0 14px">Will you bless us?</div><span class="rsvp" style="font-size:${mob?11:12}px">RSVP · KINDLY REPLY</span>`,{top:(mob?H*0.07:H*0.06)+'px'});
+}
+div('grain','',{});
+</script></body></html>

@@ -15,46 +15,63 @@ export type ThemeTokens = {
   fontDisplay: string;
   fontScript: string;
   fontBody: string;
+  /** Royal-temple: Marcellus SC eyebrows */
+  fontEyebrow?: string;
+  /** Royal-temple: Tiro Devanagari Hindi */
+  fontHindi?: string;
+  /** Royal-temple parchment panel fill */
+  parchment?: string;
+  /** Royal-temple deep maroon (CTA / ink emphasis) */
+  deepMaroon?: string;
+  /** Royal-temple highlight gold (#F1D27A) */
+  highlightGold?: string;
   motifs: {
-    hero: "temple" | "peacock" | "palace" | "kerala" | "floral" | "anand";
-    footer: "elephant" | "lotus" | "diya" | "palms" | "rose" | "marigold";
-    ornaments: "bells" | "toran" | "jharokha" | "lamps" | "petals" | "phulkari";
+    hero: "temple" | "peacock" | "palace" | "kerala" | "floral" | "anand" | "lotus" | "mughal";
+    footer: "elephant" | "lotus" | "diya" | "palms" | "rose" | "marigold" | "jaali";
+    ornaments: "bells" | "toran" | "jharokha" | "lamps" | "petals" | "phulkari" | "pond" | "marble";
   };
 };
 
 export const THEMES: Record<TemplateId, ThemeTokens> = {
   "royal-temple": {
     id: "royal-temple",
-    ivory: "#FDFBF7",
-    brown: "#3E2723",
-    gold: "#C5A059",
-    terracotta: "#CC7755",
-    green: "#4A5D4E",
+    ivory: "#FBF6EC",
+    brown: "#6E1F2A",
+    gold: "#B8893B",
+    terracotta: "#E0752D",
+    green: "#3F5B3A",
     pink: "#D48C9A",
-    heroOverlay: "linear-gradient(180deg,#f7efe3 0%,#f3e0c8 45%,#e8c9a0 100%)",
-    accentSoft: "#F3E4D0",
-    frame: "#C5A059",
-    cta: "#4A5D4E",
-    fontDisplay: "var(--font-cinzel)",
-    fontScript: "var(--font-great-vibes)",
-    fontBody: "var(--font-lora)",
+    heroOverlay: "linear-gradient(180deg,#FBF6EC 0%,#F3E7D3 48%,#E8D4B0 100%)",
+    accentSoft: "#F3E7D3",
+    frame: "#B8893B",
+    cta: "#4A1018",
+    fontDisplay: "var(--font-cormorant)",
+    fontScript: "var(--font-pinyon)",
+    fontBody: "var(--font-jost)",
+    fontEyebrow: "var(--font-marcellus-sc)",
+    fontHindi: "var(--font-tiro)",
+    parchment: "#F3E7D3",
+    deepMaroon: "#4A1018",
+    highlightGold: "#F1D27A",
     motifs: { hero: "temple", footer: "elephant", ornaments: "bells" },
   },
   "peacock-garden": {
     id: "peacock-garden",
-    ivory: "#F7FBF8",
-    brown: "#243028",
-    gold: "#BFA46A",
-    terracotta: "#B86B4B",
-    green: "#2F5D4A",
-    pink: "#D48C9A",
-    heroOverlay: "linear-gradient(180deg,#eef6f0 0%,#d5e8dc 50%,#b7cfc0 100%)",
-    accentSoft: "#DCE9DF",
-    frame: "#2F5D4A",
-    cta: "#2F5D4A",
-    fontDisplay: "var(--font-cinzel)",
+    ivory: "#F6F1E4",
+    brown: "#0B3B3A",
+    gold: "#B8912E",
+    terracotta: "#C9607A",
+    green: "#14624F",
+    pink: "#C9607A",
+    heroOverlay: "linear-gradient(180deg,#0B3B3A 0%,#12506B 60%,#F0D98C 100%)",
+    accentSoft: "#E6EEE3",
+    frame: "#B8912E",
+    cta: "#0B3B3A",
+    fontDisplay: "var(--font-playfair)",
     fontScript: "var(--font-great-vibes)",
     fontBody: "var(--font-lora)",
+    fontEyebrow: "var(--font-cinzel-label)",
+    fontHindi: "var(--font-tiro)",
     motifs: { hero: "peacock", footer: "lotus", ornaments: "toran" },
   },
   "rajasthani-palace": {
@@ -124,5 +141,58 @@ export const THEMES: Record<TemplateId, ThemeTokens> = {
     fontScript: "var(--font-great-vibes)",
     fontBody: "var(--font-lora)",
     motifs: { hero: "anand", footer: "marigold", ornaments: "phulkari" },
+  },
+  "lotus-pond": {
+    id: "lotus-pond",
+    ivory: "#F8FBFC",
+    brown: "#1E3330",
+    gold: "#C6A15B",
+    terracotta: "#C47A8A",
+    green: "#3E6B58",
+    pink: "#E7A0B4",
+    heroOverlay: "linear-gradient(180deg,#e7f3f6 0%,#d5ebe4 42%,#f3d5df 100%)",
+    accentSoft: "#E5F2EE",
+    frame: "#3E6B58",
+    cta: "#1E3330",
+    fontDisplay: "var(--font-playfair)",
+    fontScript: "var(--font-great-vibes)",
+    fontBody: "var(--font-cormorant)",
+    motifs: { hero: "lotus", footer: "elephant", ornaments: "pond" },
+  },
+  "mughal-marble": {
+    id: "mughal-marble",
+    ivory: "#F7F4EF",
+    brown: "#2C2420",
+    gold: "#B08D57",
+    terracotta: "#8C3A3A",
+    green: "#1F6B5A",
+    pink: "#D7A3A3",
+    heroOverlay: "linear-gradient(180deg,#fbf8f3 0%,#f0e6d8 48%,#e4efe9 100%)",
+    accentSoft: "#EFE6DA",
+    frame: "#1F6B5A",
+    cta: "#8C3A3A",
+    fontDisplay: "var(--font-cinzel)",
+    fontScript: "var(--font-great-vibes)",
+    fontBody: "var(--font-cormorant)",
+    motifs: { hero: "mughal", footer: "jaali", ornaments: "marble" },
+  },
+  "sindoor-maroon": {
+    id: "sindoor-maroon",
+    ivory: "#FBF3EA",
+    brown: "#6E1A24",
+    gold: "#C99A3B",
+    terracotta: "#9B3040",
+    green: "#3F5B3A",
+    pink: "#C9607A",
+    heroOverlay: "linear-gradient(180deg,#6E1A24 0%,#9B3040 55%,#F2C45A 100%)",
+    accentSoft: "#F7E7DC",
+    frame: "#C99A3B",
+    cta: "#6E1A24",
+    fontDisplay: "var(--font-cormorant)",
+    fontScript: "var(--font-pinyon)",
+    fontBody: "var(--font-jost)",
+    fontEyebrow: "var(--font-cinzel-label)",
+    fontHindi: "var(--font-tiro)",
+    motifs: { hero: "temple", footer: "lotus", ornaments: "toran" },
   },
 };

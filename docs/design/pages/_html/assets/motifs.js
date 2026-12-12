@@ -1,0 +1,8 @@
+// inline SVG motifs (original): kalash, lotus, diamond, mandala
+window.KM={
+kalash:(s=48)=>`<svg width="${s}" height="${s*1.15}" viewBox="0 0 48 56"><defs><linearGradient id="kg" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#F6CF6B"/><stop offset="1" stop-color="#C98A1E"/></linearGradient></defs><path d="M17 12c2-5 12-5 14 0" fill="#6B8E3A"/><path d="M14 13c-4-3-8-2-10 1 4 1 7 1 10-1zM34 13c4-3 8-2 10 1-4 1-7 1-10-1z" fill="#5E8A34"/><circle cx="24" cy="10" r="5.5" fill="#8A5A2B"/><rect x="17" y="15" width="14" height="4" rx="2" fill="url(#kg)"/><path d="M12 30c0-7 5-11 12-11s12 4 12 11-5 15-12 15-12-8-12-15z" fill="url(#kg)"/><path d="M13 29h22" stroke="#A32638" stroke-width="2"/><circle cx="24" cy="33" r="2.2" fill="#A32638"/><rect x="18" y="44" width="12" height="5" rx="1.5" fill="url(#kg)"/></svg>`,
+lotus:(s=40,c='#B8801A')=>`<svg width="${s}" height="${s*.6}" viewBox="0 0 40 24" fill="none" stroke="${c}" stroke-width="1.3"><path d="M20 2c4 5 4 13 0 20-4-7-4-15 0-20z"/><path d="M20 22c-3-6-9-9-15-8 2 5 8 8 15 8zM20 22c3-6 9-9 15-8-2 5-8 8-15 8z"/><path d="M2 22h36"/></svg>`,
+diamond:(s=10,c='#A32638')=>`<svg width="${s}" height="${s}" viewBox="0 0 10 10"><path d="M5 0l5 5-5 5-5-5z" fill="${c}"/></svg>`,
+mandala:(s=120,c='#B8801A',o=.25)=>`<svg width="${s}" height="${s}" viewBox="0 0 120 120" fill="none" stroke="${c}" stroke-opacity="${o}" stroke-width="1">${Array.from({length:12},(_,i)=>`<ellipse cx="60" cy="30" rx="9" ry="26" transform="rotate(${i*30} 60 60)"/>`).join('')}<circle cx="60" cy="60" r="12"/><circle cx="60" cy="60" r="44"/><circle cx="60" cy="60" r="56"/></svg>`
+};
+document.querySelectorAll('[data-m]').forEach(e=>{const [n,...a]=e.dataset.m.split(',');e.innerHTML=KM[n](...a.map(x=>isNaN(x)?x:+x))});

@@ -1,0 +1,388 @@
+/* Royal Temple v2 — imported only from the royal-temple template (not globals). */
+@import "./tokens.css";
+@import "./rt-system.css";
+
+[data-template="royal-temple"].theme-royal-temple,
+[data-template="royal-temple"] .theme-royal-temple {
+  --rt-cream: var(--kt-cream);
+  background: var(--kt-cream);
+  color: var(--kt-ink);
+  font-family: var(--font-jost), system-ui, sans-serif;
+  padding-bottom: calc(96px + env(safe-area-inset-bottom));
+}
+
+[data-template="royal-temple"] [data-section] {
+  content-visibility: auto;
+  contain-intrinsic-size: auto 640px;
+}
+
+[data-template="royal-temple"] :is(h1, h2, h3, h4, .rt-h2, .rt-title, .rt-name, .rt-person-name) {
+  text-wrap: balance;
+}
+
+[data-template="royal-temple"] p {
+  text-wrap: pretty;
+}
+
+[data-template="royal-temple"] .rt-title {
+  font-family: var(--font-cormorant), var(--font-tiro), serif;
+  font-weight: 600;
+  font-size: var(--rt-fs-h2);
+  line-height: 1.1;
+  letter-spacing: -0.01em;
+  color: var(--kt-maroon-deep);
+  text-wrap: balance;
+}
+
+[data-template="royal-temple"] .rt-script {
+  font-family: var(--font-pinyon), var(--font-cormorant), var(--font-tiro), cursive;
+  font-weight: 400;
+  color: var(--kt-gold-text);
+}
+
+[data-template="royal-temple"] .rt-card {
+  background: #fff8ea;
+  border-radius: var(--kt-r-lg);
+  border: 1px solid rgba(184, 128, 26, 0.45);
+  box-shadow: var(--kt-shadow-card);
+  padding: var(--rt-card-pad);
+}
+
+[data-template="royal-temple"] .rt-pill-primary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  padding: 0 var(--rt-s5);
+  border-radius: var(--kt-r-pill);
+  background: linear-gradient(180deg, #7a1f2b, #4a0e1e);
+  color: var(--kt-on-dark);
+  border: 1.5px solid rgba(242, 196, 90, 0.6);
+  font-family: var(--font-jost), var(--font-tiro), system-ui, sans-serif;
+  font-weight: 500;
+  font-size: var(--rt-fs-label);
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  text-decoration: none;
+}
+
+[data-template="royal-temple"] .rt-pill-secondary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  padding: 0 var(--rt-s4);
+  border-radius: var(--kt-r-pill);
+  background: transparent;
+  color: var(--kt-maroon);
+  border: 1.5px solid var(--kt-maroon);
+  font-family: var(--font-jost), var(--font-tiro), system-ui, sans-serif;
+  font-weight: 500;
+  font-size: var(--rt-fs-label);
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  text-decoration: none;
+}
+
+[data-template="royal-temple"] .rt-pill-gold {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 48px;
+  padding: 0 var(--rt-s5);
+  border-radius: var(--kt-r-pill);
+  background: linear-gradient(180deg, #f2c45a, #e0a62e);
+  color: var(--kt-maroon-deep);
+  border: none;
+  font-family: var(--font-jost), var(--font-tiro), system-ui, sans-serif;
+  font-weight: 600;
+  font-size: var(--rt-fs-label);
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+}
+
+[data-template="royal-temple"] .rt-arch-card {
+  --arch-w: 342px;
+  width: min(100%, var(--arch-w));
+  border-radius: calc(var(--arch-w) / 2) calc(var(--arch-w) / 2) 28px 28px;
+  background: linear-gradient(180deg, #fffbf1, #fff3dc);
+  border: 1px solid rgba(242, 196, 90, 0.5);
+  box-shadow: var(--kt-shadow-lift);
+}
+
+[data-template="royal-temple"] .rt-garland {
+  display: none;
+}
+
+[data-template="royal-temple"] .rt-garland--left {
+  left: 0;
+}
+
+[data-template="royal-temple"] .rt-garland--right {
+  right: 0;
+}
+
+[data-template="royal-temple"] [data-section],
+[data-template="royal-temple"] .rt-card {
+  position: relative;
+  z-index: 2;
+}
+
+@media (max-width: 430px) {
+  [data-template="royal-temple"] .rt-garland {
+    width: 18px;
+    max-width: 4.5vw;
+    opacity: 0.55;
+  }
+  [data-template="royal-temple"] .rt-garland::after {
+    display: none;
+  }
+}
+
+[data-template="royal-temple"] .rt-garland::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  top: 28%;
+  width: 18px;
+  height: 22px;
+  transform: translateX(-50%);
+  border-radius: 40% 40% 45% 45%;
+  background: linear-gradient(180deg, #f2c45a, #b8801a);
+  box-shadow: 0 10px 0 -4px #8a5f0e;
+}
+
+@keyframes rt-garland-sway {
+  from {
+    transform: rotate(-1.2deg);
+  }
+  to {
+    transform: rotate(1.2deg);
+  }
+}
+
+[data-template="royal-temple"] .rt-diya-flame {
+  transform-origin: 50% 100%;
+  animation: rt-flame 1.1s ease-in-out infinite alternate;
+}
+
+@keyframes rt-flame {
+  from {
+    transform: scaleY(0.94) skewX(-2deg);
+  }
+  to {
+    transform: scaleY(1.06) skewX(2deg);
+  }
+}
+
+@keyframes rt-wave {
+  from {
+    transform: scaleY(0.4);
+  }
+  to {
+    transform: scaleY(1);
+  }
+}
+
+[data-template="royal-temple"] .rt-seam {
+  position: relative;
+  z-index: 25;
+  height: 64px;
+  min-height: 64px;
+  margin-top: -56px;
+  pointer-events: none;
+  overflow: hidden;
+  background: linear-gradient(
+    180deg,
+    rgba(255, 246, 229, 0) 0%,
+    rgba(249, 220, 198, 0.72) 58%,
+    #e9c8aa 100%
+  );
+}
+
+[data-template="royal-temple"] .rt-seam__mist {
+  position: absolute;
+  inset: 0 -8%;
+  background: radial-gradient(
+    ellipse at 50% 55%,
+    rgba(255, 246, 229, 0.9),
+    rgba(249, 220, 198, 0.45) 55%,
+    transparent 82%
+  );
+  opacity: 0.92;
+}
+
+[data-template="royal-temple"] .rt-scallop-blush {
+  color: #fbe3dc;
+}
+
+@media (min-width: 1280px) {
+  [data-template="royal-temple"] .rt-name {
+    font-size: clamp(96px, 9vw, 140px);
+  }
+  [data-template="royal-temple"] .rt-h2 {
+    font-size: 64px;
+  }
+  [data-template="royal-temple"] .rt-weds {
+    font-size: 32px;
+  }
+  [data-template="royal-temple"] .rt-body {
+    font-size: 17px;
+    max-width: 60ch;
+  }
+  [data-template="royal-temple"] .rt-garland {
+    width: 96px;
+    max-width: 96px;
+    height: 70%;
+    opacity: 0.9;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  [data-template="royal-temple"] .rt-garland,
+  [data-template="royal-temple"] .rt-diya-flame {
+    animation: none !important;
+  }
+}
+
+/* Template-scoped foil, paper grain, ornament & petal effects */
+[data-template="royal-temple"] .foil {
+  position: relative;
+  display: inline-block;
+  background-image:
+    url("/templates/royal-temple/ui/gold-foil-1024w.webp"),
+    linear-gradient(105deg, #4a2b0e 0%, #7d5117 28%, #5e380f 55%, #8a5c1c 72%, #4a2b0e 100%);
+  background-size: 256px 256px, 100% 100%;
+  background-position: center, 0 50%;
+  background-blend-mode: soft-light, normal;
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  color: transparent !important;
+  filter: drop-shadow(0 1px 0 #4a0e1e);
+}
+
+@keyframes foil-sweep {
+  0% { background-position: center, -100% 50%; }
+  100% { background-position: center, 200% 50%; }
+}
+
+[data-template="royal-temple"] .foil-sweep {
+  background-image:
+    url("/templates/royal-temple/ui/gold-foil-1024w.webp"),
+    linear-gradient(105deg, #4a2b0e 0%, #7d5117 22%, #9a6922 40%, #5e380f 55%, #7d5117 72%, #4a2b0e 100%);
+  background-size: 256px 256px, 220% 100%;
+  background-position: center, -100% 50%;
+  background-blend-mode: soft-light, normal;
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  color: transparent !important;
+  filter: drop-shadow(0 1px 0 #4a0e1e);
+  animation: foil-sweep 1.4s cubic-bezier(0.22, 1, 0.36, 1) 1 both;
+}
+
+[data-template="royal-temple"] .rt-paper-grain {
+  pointer-events: none;
+  position: fixed;
+  inset: 0;
+  z-index: 2;
+  background: url("/templates/royal-temple/ui/paper-grain-512w.webp") 0 0 / 256px repeat;
+  opacity: 0.14;
+  mix-blend-mode: multiply;
+}
+
+[data-template="royal-temple"] .rt-ornament {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.75rem;
+  width: 100%;
+  max-width: 18rem;
+  margin-inline: auto;
+  color: var(--kt-gold, #b8893b);
+}
+
+[data-template="royal-temple"] .rt-ornament::before,
+[data-template="royal-temple"] .rt-ornament::after {
+  content: "";
+  flex: 1;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, currentColor 20%, currentColor 80%, transparent);
+  opacity: 0.85;
+}
+
+[data-template="royal-temple"] .rt-ornament__glyph {
+  flex-shrink: 0;
+  width: 1.25rem;
+  height: 1.25rem;
+}
+
+@keyframes kalash-foil-shine {
+  0% { background-position: 0% 50%; }
+  100% { background-position: 200% 50%; }
+}
+
+[data-template="royal-temple"] .kalash-foil {
+  background-image: linear-gradient(
+    105deg,
+    #3e2723 0%,
+    #3e2723 36%,
+    #f3e2b0 47%,
+    #c5a059 52%,
+    #3e2723 63%,
+    #3e2723 100%
+  );
+  background-size: 220% 100%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent !important;
+  animation: kalash-foil-shine 5.5s linear infinite;
+}
+
+@keyframes kalash-flame-flicker {
+  0%, 100% { transform: scaleY(1) translateY(0); opacity: 0.95; }
+  40% { transform: scaleY(1.08) translateY(-1px); opacity: 1; }
+  70% { transform: scaleY(0.94) translateY(1px); opacity: 0.85; }
+}
+
+[data-template="royal-temple"] .kalash-flame {
+  transform-origin: 32px 48px;
+  animation: kalash-flame-flicker 1.6s ease-in-out infinite;
+}
+
+[data-template="royal-temple"] .kalash-diya .kalash-flame:nth-of-type(2) {
+  animation-duration: 1.15s;
+  animation-delay: 0.2s;
+}
+
+@keyframes kalash-fall {
+  0% { transform: translateY(-10vh) rotate(0deg); opacity: 0; }
+  10% { opacity: 0.8; }
+  100% { transform: translateY(110vh) rotate(360deg); opacity: 0; }
+}
+
+[data-template="royal-temple"] .kalash-petal {
+  animation-name: kalash-fall;
+  animation-timing-function: linear;
+  animation-iteration-count: infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  [data-template="royal-temple"] .kalash-petal,
+  [data-template="royal-temple"] .kalash-foil,
+  [data-template="royal-temple"] .kalash-flame,
+  [data-template="royal-temple"] .foil-sweep {
+    animation: none !important;
+  }
+  [data-template="royal-temple"] .kalash-foil,
+  [data-template="royal-temple"] .foil,
+  [data-template="royal-temple"] .foil-sweep {
+    background: none;
+    background-image: none;
+    color: inherit;
+    -webkit-text-fill-color: currentColor;
+    -webkit-background-clip: unset;
+    background-clip: unset;
+  }
+}

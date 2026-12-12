@@ -1,9 +1,8 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import type { GalleryItem } from "@/lib/schema";
 import type { ThemeTokens } from "@/lib/themes";
-import { cn } from "@/lib/utils";
 
 export function PhotoCarousel({
   items,
@@ -13,42 +12,70 @@ export function PhotoCarousel({
   theme: ThemeTokens;
 }) {
   const [active, setActive] = useState(0);
+  const [reduce, setReduce] = useState(false);
+
+  useEffect(() => {
+    const media = window.matchMedia("(prefers-reduced-motion: reduce)");
+    const apply = () => setReduce(media.matches);
+    apply();
+    media.addEventListener("change", apply);
+    return () => media.removeEventListener("change", apply);
+  }, []);
+
+  useEffect(() => {
+    if (reduce || items.length < 2) return;
+    const timer = window.setInterval(() => {
+      setActive((current) => (current + 1) % items.length);
+    }, 3800);
+    return () => window.clearInterval(timer);
+  }, [items.length, reduce]);
+
   if (!items.length) return null;
-  const prev = (active - 1 + items.length) % items.length;
-  const next = (active + 1) % items.length;
 
   return (
-    <div className="relative mx-auto flex max-w-4xl items-center justify-center px-4 py-8">
-      {[prev, active, next].map((idx, slot) => {
-        const item = items[idx];
-        const isCenter = slot === 1;
-        return (
-          <button
-            key={`${item.id}-${slot}`}
-            type="button"
-            onClick={() => setActive(idx)}
-            className={cn(
-              "absolute overflow-hidden border transition-all duration-500",
-              isCenter ? "z-20 h-56 w-56 sm:h-72 sm:w-72" : "z-10 h-40 w-40 opacity-70 sm:h-52 sm:w-52",
-              slot === 0 && "-translate-x-[58%] -rotate-[-12deg] scale-90",
-              slot === 2 && "translate-x-[58%] rotate-[12deg] scale-90",
-            )}
-            style={{
-              borderColor: theme.gold,
-              boxShadow: isCenter ? `0 20px 50px ${theme.brown}22` : undefined,
-            }}
-          >
-            {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img
-              src={item.url}
-              alt={item.caption || "Gallery photo"}
-              className="h-full w-full object-cover"
-              loading="lazy"
-            />
-          </button>
-        );
-      })}
-      <div className="h-64 sm:h-80" />
+    <div className="mx-auto mt-8 max-w-3xl px-4" style={{ perspective: "1200px" }}>
+      <div className="relative mx-auto h-64 w-full sm:h-80">
+        {items.map((item, index) => {
+          const offset = index - active;
+          const wrapped =
+            offset > items.length / 2
+              ? offset - items.length
+              : offset < -items.length / 2
+                ? offset + items.length
+                : offset;
+          const abs = Math.abs(wrapped);
+          if (abs > 2) return null;
+          return (
+            <button
+              key={item.id}
+              type="button"
+              onClick={() => setActive(index)}
+              className="absolute left-1/2 top-1/2 overflow-hidden border"
+              style={{
+                width: abs === 0 ? "min(68%, 280px)" : "min(46%, 190px)",
+                height: abs === 0 ? "88%" : "70%",
+                borderColor: theme.gold,
+                transform: `translate(-50%, -50%) translateX(${wrapped * 58}%) rotateY(${wrapped * -28}deg) scale(${abs === 0 ? 1 : 0.86})`,
+                zIndex: 10 - abs,
+                opacity: abs === 2 ? 0.45 : 1,
+                transition: reduce ? "none" : "transform 600ms ease",
+                boxShadow: abs === 0 ? `0 18px 40px ${theme.brown}33` : undefined,
+              }}
+            >
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img
+                src={item.url}
+                alt={item.caption || "Wedding photograph"}
+                className="h-full w-full object-cover"
+                loading="lazy"
+              />
+            </button>
+          );
+        })}
+      </div>
+      <p className="text-center text-xs tracking-[0.2em]" style={{ color: theme.gold }}>
+        {items[active]?.caption || "Gallery"}
+      </p>
     </div>
   );
 }

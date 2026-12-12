@@ -1,17 +1,28 @@
 import { NextRequest, NextResponse } from "next/server";
-import { clearSessionCookie } from "@/lib/auth";
-import { appUrl, jsonOk } from "@/lib/http";
+import { clearSessionCookie, detachSessionCookie } from "@/lib/auth";
+import { jsonOk, requestOrigin } from "@/lib/http";
 
 export async function POST(req: NextRequest) {
-  await clearSessionCookie();
+  try {
+    await clearSessionCookie();
+  } catch {
+    /* ignore outside request store */
+  }
   const accept = req.headers.get("accept") || "";
   if (accept.includes("text/html") || req.headers.get("content-type")?.includes("form")) {
-    return NextResponse.redirect(new URL("/", appUrl()), 303);
+    const res = NextResponse.redirect(new URL("/", requestOrigin(req)), 303);
+    return detachSessionCookie(res, req);
   }
-  return jsonOk({ ok: true });
+  const res = jsonOk({ ok: true });
+  return detachSessionCookie(res, req);
 }
 
-export async function GET() {
-  await clearSessionCookie();
-  return NextResponse.redirect(new URL("/", appUrl()), 303);
+export async function GET(req: NextRequest) {
+  try {
+    await clearSessionCookie();
+  } catch {
+    /* ignore outside request store */
+  }
+  const res = NextResponse.redirect(new URL("/", requestOrigin(req)), 303);
+  return detachSessionCookie(res, req);
 }

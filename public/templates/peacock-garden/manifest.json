@@ -1,0 +1,17 @@
+{
+  "id": "peacock-garden",
+  "premium": true,
+  "assets": {
+    "hero": "/templates/peacock-garden/scenes/hero-m-576w",
+    "pavilion": "/templates/peacock-garden/scenes/pavilion-1024w",
+    "medallion": "/templates/peacock-garden/ui/medallion-640w",
+    "art": "/templates/peacock-garden/art",
+    "galleryDemo": [
+      "/templates/peacock-garden/demo/gallery-1.webp",
+      "/templates/peacock-garden/demo/gallery-2.webp",
+      "/templates/peacock-garden/demo/gallery-3.webp",
+      "/templates/peacock-garden/demo/gallery-4.webp"
+    ]
+  },
+  "violations": []
+}

@@ -13,21 +13,26 @@ function getParts(target: string) {
 }
 
 export function Countdown({ date, theme }: { date: string; theme: ThemeTokens }) {
-  const [parts, setParts] = useState(() => getParts(date));
+  // Start empty so SSR and first client paint match (Date.now() would drift).
+  const [parts, setParts] = useState<{ days: number; hours: number; minutes: number; seconds: number } | null>(
+    null,
+  );
   useEffect(() => {
+    setParts(getParts(date));
     const id = setInterval(() => setParts(getParts(date)), 1000);
     return () => clearInterval(id);
   }, [date]);
 
+  const shown = parts ?? { days: 0, hours: 0, minutes: 0, seconds: 0 };
   const cells = [
-    ["DAYS", parts.days],
-    ["HOURS", parts.hours],
-    ["MINUTES", parts.minutes],
-    ["SECONDS", parts.seconds],
+    ["DAYS", shown.days],
+    ["HOURS", shown.hours],
+    ["MINUTES", shown.minutes],
+    ["SECONDS", shown.seconds],
   ] as const;
 
   return (
-    <div className="mx-auto grid max-w-2xl grid-cols-4 gap-3 sm:gap-5">
+    <div className="mx-auto grid max-w-2xl grid-cols-4 gap-3 sm:gap-5" aria-live="polite">
       {cells.map(([label, value]) => (
         <div
           key={label}
@@ -38,7 +43,7 @@ export function Countdown({ date, theme }: { date: string; theme: ThemeTokens })
             className="text-2xl font-semibold sm:text-4xl"
             style={{ fontFamily: theme.fontDisplay, color: theme.brown }}
           >
-            {String(value).padStart(2, "0")}
+            {parts ? String(value).padStart(2, "0") : "––"}
           </div>
           <div
             className="mt-2 text-[10px] tracking-[0.2em] sm:text-xs"

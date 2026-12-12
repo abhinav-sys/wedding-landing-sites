@@ -1,0 +1,259 @@
+{
+  "templateId": "royal-temple",
+  "generatedAt": "2026-12-09T09:54:48.131Z",
+  "images": [
+    {
+      "file": "ui/envelope-paper-420w.avif",
+      "width": 420,
+      "format": "avif",
+      "bytes": 3489
+    },
+    {
+      "file": "ui/envelope-paper-420w.webp",
+      "width": 420,
+      "format": "webp",
+      "bytes": 17146
+    },
+    {
+      "file": "ui/envelope-paper-640w.avif",
+      "width": 640,
+      "format": "avif",
+      "bytes": 17433
+    },
+    {
+      "file": "ui/envelope-paper-640w.webp",
+      "width": 640,
+      "format": "webp",
+      "bytes": 38846
+    },
+    {
+      "file": "ui/envelope-paper.avif",
+      "width": 640,
+      "format": "avif",
+      "bytes": 17433
+    },
+    {
+      "file": "ui/envelope-paper.webp",
+      "width": 640,
+      "format": "webp",
+      "bytes": 38846
+    },
+    {
+      "file": "events/event-haldi-420w.avif",
+      "width": 420,
+      "format": "avif",
+      "bytes": 15784
+    },
+    {
+      "file": "events/event-haldi-420w.webp",
+      "width": 420,
+      "format": "webp",
+      "bytes": 46920
+    },
+    {
+      "file": "events/event-haldi-640w.avif",
+      "width": 640,
+      "format": "avif",
+      "bytes": 33065
+    },
+    {
+      "file": "events/event-haldi-640w.webp",
+      "width": 640,
+      "format": "webp",
+      "bytes": 97378
+    },
+    {
+      "file": "events/event-haldi.avif",
+      "width": 560,
+      "format": "avif",
+      "bytes": 26612
+    },
+    {
+      "file": "events/event-haldi.webp",
+      "width": 560,
+      "format": "webp",
+      "bytes": 84654
+    },
+    {
+      "file": "events/event-mehendi-420w.avif",
+      "width": 420,
+      "format": "avif",
+      "bytes": 16795
+    },
+    {
+      "file": "events/event-mehendi-420w.webp",
+      "width": 420,
+      "format": "webp",
+      "bytes": 50470
+    },
+    {
+      "file": "events/event-mehendi-640w.avif",
+      "width": 640,
+      "format": "avif",
+      "bytes": 35117
+    },
+    {
+      "file": "events/event-mehendi-640w.webp",
+      "width": 640,
+      "format": "webp",
+      "bytes": 106806
+    },
+    {
+      "file": "events/event-mehendi.avif",
+      "width": 560,
+      "format": "avif",
+      "bytes": 28654
+    },
+    {
+      "file": "events/event-mehendi.webp",
+      "width": 560,
+      "format": "webp",
+      "bytes": 91532
+    },
+    {
+      "file": "events/event-pheras-420w.avif",
+      "width": 420,
+      "format": "avif",
+      "bytes": 15459
+    },
+    {
+      "file": "events/event-pheras-420w.webp",
+      "width": 420,
+      "format": "webp",
+      "bytes": 49230
+    },
+    {
+      "file": "events/event-pheras-640w.avif",
+      "width": 640,
+      "format": "avif",
+      "bytes": 33793
+    },
+    {
+      "file": "events/event-pheras-640w.webp",
+      "width": 640,
+      "format": "webp",
+      "bytes": 107424
+    },
+    {
+      "file": "events/event-pheras.avif",
+      "width": 560,
+      "format": "avif",
+      "bytes": 27689
+    },
+    {
+      "file": "events/event-pheras.webp",
+      "width": 560,
+      "format": "webp",
+      "bytes": 90748
+    },
+    {
+      "file": "events/event-reception-420w.avif",
+      "width": 420,
+      "format": "avif",
+      "bytes": 14626
+    },
+    {
+      "file": "events/event-reception-420w.webp",
+      "width": 420,
+      "format": "webp",
+      "bytes": 41868
+    },
+    {
+      "file": "events/event-reception-640w.avif",
+      "width": 640,
+      "format": "avif",
+      "bytes": 29539
+    },
+    {
+      "file": "events/event-reception-640w.webp",
+      "width": 640,
+      "format": "webp",
+      "bytes": 88588
+    },
+    {
+      "file": "events/event-reception.avif",
+      "width": 560,
+      "format": "avif",
+      "bytes": 24035
+    },
+    {
+      "file": "events/event-reception.webp",
+      "width": 560,
+      "format": "webp",
+      "bytes": 77064
+    },
+    {
+      "file": "events/event-sangeet-420w.avif",
+      "width": 420,
+      "format": "avif",
+      "bytes": 14824
+    },
+    {
+      "file": "events/event-sangeet-420w.webp",
+      "width": 420,
+      "format": "webp",
+      "bytes": 45572
+    },
+    {
+      "file": "events/event-sangeet-640w.avif",
+      "width": 640,
+      "format": "avif",
+      "bytes": 31090
+    },
+    {
+      "file": "events/event-sangeet-640w.webp",
+      "width": 640,
+      "format": "webp",
+      "bytes": 94836
+    },
+    {
+      "file": "events/event-sangeet.avif",
+      "width": 560,
+      "format": "avif",
+      "bytes": 24890
+    },
+    {
+      "file": "events/event-sangeet.webp",
+      "width": 560,
+      "format": "webp",
+      "bytes": 82102
+    }
+  ],
+  "audio": {
+    "seal-break.mp3": {
+      "bytes": 8523,
+      "kb": 8.3
+    },
+    "envelope-flap.mp3": {
+      "bytes": 7034,
+      "kb": 6.9
+    },
+    "letter-slide.mp3": {
+      "bytes": 9030,
+      "kb": 8.8
+    },
+    "blessing-shimmer.mp3": {
+      "bytes": 24502,
+      "kb": 23.9
+    },
+    "temple-bell.mp3": {
+      "bytes": 33689,
+      "kb": 32.9
+    },
+    "envelope-open.mp3": {
+      "bytes": 37310,
+      "kb": 36.4
+    },
+    "ambience-birds.mp3": {
+      "bytes": 67126,
+      "kb": 65.6
+    },
+    "shehnai-loop.mp3": {
+      "source": "art-src/royal-temple/audio/shehnai-source.ogg",
+      "bytes": 275688,
+      "kb": 269.2
+    }
+  },
+  "violations": [],
+  "openingTotalBytes": 114710
+}

@@ -1,0 +1,65 @@
+import { FONT_TEMPLE, makeDef, premiumArt } from "@/templates/defs/_factory";
+
+export const sindoorMaroonDef = makeDef({
+  meta: {
+    id: "sindoor-maroon",
+    name: "Sindoor Maroon",
+    hindiName: "सिंदूरी",
+    blurb: "Embossed maroon doors, a gold seal, and painted celebration scenes — a Hindi-first wedding.",
+    religion: "hindu-north",
+    priceTierInr: 299,
+    tier: "royal",
+    status: "preview",
+    listed: true,
+    supportsHindi: true,
+    previewCard: "/templates/sindoor-maroon/scenes/hero-m-576w.webp",
+    accent: "#6E1A24",
+    previewGradient: "from-[#FBF3EA] via-[#F3D6C8] to-[#6E1A24]",
+  },
+  skin: {
+    colors: {
+      bg: "#FBF3EA",
+      paper: "#F7E7DC",
+      ink: "#3A1418",
+      muted: "#7A4A4E",
+      accent: "#6E1A24",
+      accentSoft: "#9B3040",
+      gold: "#C99A3B",
+      goldLight: "#F2C45A",
+      onDark: "#FBF3EA",
+      onDarkMuted: "#F3D6C8",
+      rose: "#C9607A",
+      plum: "#4A1420",
+    },
+    fonts: FONT_TEMPLE,
+    eventAccents: {
+      haldi: "linear-gradient(160deg, #8a2430, #6e1a24)",
+      mehendi: "linear-gradient(160deg, #8a2430, #6e1a24)",
+      sangeet: "linear-gradient(160deg, #8a2430, #6e1a24)",
+      pheras: "linear-gradient(160deg, #8a2430, #6e1a24)",
+      reception: "linear-gradient(160deg, #8a2430, #6e1a24)",
+    },
+  },
+  opening: { kind: "image-doors" },
+  frame: "arch",
+  layout: { hero: "full-bleed", events: "cards" },
+  art: premiumArt("sindoor-maroon"),
+  shloka: {
+    en: "With the blessings of the divine, two families begin this celebration.",
+    hi: "वक्रतुंड महाकाय सूर्यकोटि समप्रभः। निर्विघ्नं कुरु मे देव सर्वकार्येषु सर्वदा॥",
+  },
+  messageOverrides: {
+    en: {
+      "kn.gate.cta": "Open the invitation",
+      "kn.gate.tap": "Tap to open",
+      "kn.gate.greet": "A sindoor celebration awaits your blessing",
+      "kn.story.title": "A promise written in sindoor",
+    },
+    hi: {
+      "kn.gate.cta": "निमंत्रण खोलें",
+      "kn.gate.tap": "खोलने के लिए छुएँ",
+      "kn.gate.greet": "एक सिंदूरी उत्सव आपका आशीर्वाद चाहता है",
+      "kn.story.title": "सिंदूर में लिखा वचन",
+    },
+  },
+});

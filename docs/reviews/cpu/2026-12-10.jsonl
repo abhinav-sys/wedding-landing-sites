@@ -1,0 +1,4139 @@
+{
+    "wallTime": 178,
+    "cpuTime": 152,
+    "truncated": false,
+    "executionModel": "stateless",
+    "outcome": "ok",
+    "scriptVersion": {
+        "id": "8ec0803e-0f0b-4ec8-a8e8-1ac0f254bb8c"
+    },
+    "scriptName": "kalash",
+    "diagnosticsChannelEvents": [],
+    "exceptions": [],
+    "logs": [
+        {
+            "message": [
+                "Optional production env missing or incomplete (names only): RAZORPAY_KEY_ID, RAZORPAY_KEY_SECRET, RAZORPAY_WEBHOOK_SECRET, RESEND_API_KEY, EMAIL_FROM"
+            ],
+            "level": "warn",
+            "timestamp": 1796930200413
+        }
+    ],
+    "eventTimestamp": 1796930200025,
+    "event": {
+        "request": {
+            "url": "https://kalash.kalash-weddings.workers.dev/",
+            "method": "GET",
+            "headers": {
+                "accept": "*/*",
+                "accept-encoding": "gzip, br",
+                "accept-language": "*",
+                "cache-control": "no-cache",
+                "cf-connecting-ip": "2401:4900:47f5:e90c:5072:be8f:4f3a:a5b5",
+                "cf-ipcountry": "IN",
+                "cf-ray": "a67e95d5f8963527",
+                "cf-visitor": "{\"scheme\":\"https\"}",
+                "connection": "Keep-Alive",
+                "host": "kalash.kalash-weddings.workers.dev",
+                "sec-fetch-mode": "cors",
+                "user-agent": "kalash-qa-live-errors/1.0",
+                "x-forwarded-proto": "https",
+                "x-real-ip": "2401:4900:47f5:e90c:5072:be8f:4f3a:a5b5"
+            },
+            "cf": {
+                "httpProtocol": "HTTP/1.1",
+                "clientAcceptEncoding": "gzip, deflate, br",
+                "requestPriority": "",
+                "edgeRequestKeepAliveStatus": 1,
+                "requestHeaderNames": [
+                    "host",
+                    "connection",
+                    "user-agent",
+                    "cache-control",
+                    "accept",
+                    "accept-language",
+                    "sec-fetch-mode",
+                    "accept-encoding"
+                ],
+                "clientTcpRtt": 223,
+                "clientQuicRtt": 0,
+                "colo": "CDG",
+                "asn": 45609,
+                "asOrganization": "Bharti Airtel Limited",
+                "country": "IN",
+                "isEUCountry": false,
+                "city": "Delhi",
+                "continent": "AS",
+                "region": "Delhi",
+                "regionCode": "DL",
+                "timezone": "Asia/Kolkata",
+                "longitude": "77.23149",
+                "latitude": "28.65195",
+                "postalCode": "110001",
+                "tlsVersion": "TLSv1.3",
+                "tlsCipher": "AEAD-AES256-GCM-SHA384",
+                "tlsClientRandom": "azri30xBLWk+LCTIM5/n7nynPfUb/6JFeHHTOkCG5zg=",
+                "tlsClientCiphersSha1": "kXrN3VEKDdzz2cPKTQaKzpxVTxQ=",
+                "tlsClientExtensionsSha1": "F6bXfye79OtPFsjnipufoBERSq4=",
+                "tlsClientExtensionsSha1Le": "PHN9SOFIC3IOu3LzddUG4fgXQhc=",
+                "tlsExportedAuthenticator": {
+                    "clientHandshake": "d13856e4408f765122e6eccd40e9c0986f0cb03a29289593c52a3edcfe1b7adc4362583e415b9d48d5d40b49e6724b36",
+                    "serverHandshake": "2a902bfd77134153277e509a640b412f14d26a36c8358a5868a9cffa457373fea55645870a4159c1da4fa9bb1ba01d55",
+                    "clientFinished": "6f0d9bc8edafb6b84a269709d80f665e82bc0f3139c15f3c4811e677be2a6d753d8dc147d186713f370be7ac9a060ce1",
+                    "serverFinished": "9fa00f21542532e5a5ed5cd14eb8121481401b280e597dab61a9f2522f8fe52cf6989272595be94c4ffa6adf81702302"
+                },
+                "tlsClientHelloLength": "1888",
+                "tlsClientAuth": {
+                    "certPresented": "0",
+                    "certVerified": "NONE",
+                    "certRevoked": "0",
+                    "certIssuerDN": "",
+                    "certSubjectDN": "",
+                    "certIssuerDNRFC2253": "",
+                    "certSubjectDNRFC2253": "",
+                    "certIssuerDNLegacy": "",
+                    "certSubjectDNLegacy": "",
+                    "certSerial": "",
+                    "certIssuerSerial": "",
+                    "certSKI": "",
+                    "certIssuerSKI": "",
+                    "certFingerprintSHA1": "",
+                    "certFingerprintSHA256": "",
+                    "certNotBefore": "",
+                    "certNotAfter": "",
+                    "certRFC9440": "",
+                    "certRFC9440TooLarge": false,
+                    "certChainRFC9440": "",
+                    "certChainRFC9440TooLarge": false
+                },
+                "verifiedBotCategory": "",
+                "edgeL4": {
+                    "deliveryRate": 6701
+                }
+            }
+        },
+        "response": {
+            "status": 200
+        }
+    }
+}
+{
+    "wallTime": 45,
+    "cpuTime": 27,
+    "truncated": false,
+    "executionModel": "stateless",
+    "outcome": "ok",
+    "scriptVersion": {
+        "id": "8ec0803e-0f0b-4ec8-a8e8-1ac0f254bb8c"
+    },
+    "scriptName": "kalash",
+    "diagnosticsChannelEvents": [],
+    "exceptions": [],
+    "logs": [],
+    "eventTimestamp": 1796930205303,
+    "event": {
+        "request": {
+            "url": "https://kalash.kalash-weddings.workers.dev/",
+            "method": "GET",
+            "headers": {
+                "accept": "*/*",
+                "accept-encoding": "gzip, br",
+                "accept-language": "*",
+                "cache-control": "no-cache",
+                "cf-connecting-ip": "2401:4900:47f5:e90c:5072:be8f:4f3a:a5b5",
+                "cf-ipcountry": "IN",
+                "cf-ray": "a67e95f6fe1a412c",
+                "cf-visitor": "{\"scheme\":\"https\"}",
+                "connection": "Keep-Alive",
+                "host": "kalash.kalash-weddings.workers.dev",
+                "sec-fetch-mode": "cors",
+                "user-agent": "kalash-qa-live-errors/1.0",
+                "x-forwarded-proto": "https",
+                "x-real-ip": "2401:4900:47f5:e90c:5072:be8f:4f3a:a5b5"
+            },
+            "cf": {
+                "httpProtocol": "HTTP/1.1",
+                "clientAcceptEncoding": "gzip, deflate, br",
+                "requestPriority": "",
+                "edgeRequestKeepAliveStatus": 1,
+                "requestHeaderNames": [
+                    "host",
+                    "connection",
+                    "user-agent",
+                    "cache-control",
+                    "accept",
+                    "accept-language",
+                    "sec-fetch-mode",
+                    "accept-encoding"
+                ],
+                "clientTcpRtt": 210,
+                "clientQuicRtt": 0,
+                "colo": "CDG",
+                "asn": 45609,
+                "asOrganization": "Bharti Airtel Limited",
+                "country": "IN",
+                "isEUCountry": false,
+                "city": "Delhi",
+                "continent": "AS",
+                "region": "Delhi",
+                "regionCode": "DL",
+                "timezone": "Asia/Kolkata",
+                "longitude": "77.23149",
+                "latitude": "28.65195",
+                "postalCode": "110001",
+                "tlsVersion": "TLSv1.3",
+                "tlsCipher": "AEAD-AES256-GCM-SHA384",
+                "tlsClientRandom": "Y4du4mlJwwu77iQoVJBaeGme9aMMzi9J8L+GdIng6ME=",
+                "tlsClientCiphersSha1": "kXrN3VEKDdzz2cPKTQaKzpxVTxQ=",
+                "tlsClientExtensionsSha1": "F6bXfye79OtPFsjnipufoBERSq4=",
+                "tlsClientExtensionsSha1Le": "PHN9SOFIC3IOu3LzddUG4fgXQhc=",
+                "tlsExportedAuthenticator": {
+                    "clientHandshake": "ebc4b89cb5083a80a51001ee0398c78c3a68ec4d25a8a8840830a62e0fde9e75c1d1517d24017c4c2fb0b0a80844fda2",
+                    "serverHandshake": "e4d97f7c5171a96ae7bbc1f2385b1a0289f49c9430f45b429d7a87f682070359dd169fc2ec2c4e2f0725a988b7aedf06",
+                    "clientFinished": "68f8ad724343c2eb0a7845636e479f5a3ac5d5853c2b70107c17897c9be999abca8f8e802391732b499f145c7a0835c8",
+                    "serverFinished": "b44d7a43f526e52f42e39ddafa4e1ce9630c6f6fe15010e4a569396de42ea5c4da707166286990d95fe7452c0000a508"
+                },
+                "tlsClientHelloLength": "1888",
+                "tlsClientAuth": {
+                    "certPresented": "0",
+                    "certVerified": "NONE",
+                    "certRevoked": "0",
+                    "certIssuerDN": "",
+                    "certSubjectDN": "",
+                    "certIssuerDNRFC2253": "",
+                    "certSubjectDNRFC2253": "",
+                    "certIssuerDNLegacy": "",
+                    "certSubjectDNLegacy": "",
+                    "certSerial": "",
+                    "certIssuerSerial": "",
+                    "certSKI": "",
+                    "certIssuerSKI": "",
+                    "certFingerprintSHA1": "",
+                    "certFingerprintSHA256": "",
+                    "certNotBefore": "",
+                    "certNotAfter": "",
+                    "certRFC9440": "",
+                    "certRFC9440TooLarge": false,
+                    "certChainRFC9440": "",
+                    "certChainRFC9440TooLarge": false
+                },
+                "verifiedBotCategory": "",
+                "edgeL4": {
+                    "deliveryRate": 5733
+                }
+            }
+        },
+        "response": {
+            "status": 200
+        }
+    }
+}
+{
+    "wallTime": 25,
+    "cpuTime": 15,
+    "truncated": false,
+    "executionModel": "stateless",
+    "outcome": "ok",
+    "scriptVersion": {
+        "id": "8ec0803e-0f0b-4ec8-a8e8-1ac0f254bb8c"
+    },
+    "scriptName": "kalash",
+    "diagnosticsChannelEvents": [],
+    "exceptions": [],
+    "logs": [],
+    "eventTimestamp": 1796930210358,
+    "event": {
+        "request": {
+            "url": "https://kalash.kalash-weddings.workers.dev/",
+            "method": "GET",
+            "headers": {
+                "accept": "*/*",
+                "accept-encoding": "gzip, br",
+                "accept-language": "*",
+                "cache-control": "no-cache",
+                "cf-connecting-ip": "2401:4900:47f5:e90c:5072:be8f:4f3a:a5b5",
+                "cf-ipcountry": "IN",
+                "cf-ray": "a67e96167e233cb9",
+                "cf-visitor": "{\"scheme\":\"https\"}",
+                "connection": "Keep-Alive",
+                "host": "kalash.kalash-weddings.workers.dev",
+                "sec-fetch-mode": "cors",
+                "user-agent": "kalash-qa-live-errors/1.0",
+                "x-forwarded-proto": "https",
+                "x-real-ip": "2401:4900:47f5:e90c:5072:be8f:4f3a:a5b5"
+            },
+            "cf": {
+                "httpProtocol": "HTTP/1.1",
+                "clientAcceptEncoding": "gzip, deflate, br",
+                "requestPriority": "",
+                "edgeRequestKeepAliveStatus": 1,
+                "requestHeaderNames": [
+                    "host",
+                    "connection",
+                    "user-agent",
+                    "cache-control",
+                    "accept",
+                    "accept-language",
+                    "sec-fetch-mode",
+                    "accept-encoding"
+                ],
+                "clientTcpRtt": 145,
+                "clientQuicRtt": 0,
+                "colo": "CDG",
+                "asn": 45609,
+                "asOrganization": "Bharti Airtel Limited",
+                "country": "IN",
+                "isEUCountry": false,
+                "city": "Delhi",
+                "continent": "AS",
+                "region": "Delhi",
+                "regionCode": "DL",
+                "timezone": "Asia/Kolkata",
+                "longitude": "77.23149",
+                "latitude": "28.65195",
+                "postalCode": "110001",
+                "tlsVersion": "TLSv1.3",
+                "tlsCipher": "AEAD-AES256-GCM-SHA384",
+                "tlsClientRandom": "y7ZCTXAPdgBaSdz81C+9prpULvwalmDNZH2PFnkU/tc=",
+                "tlsClientCiphersSha1": "kXrN3VEKDdzz2cPKTQaKzpxVTxQ=",
+                "tlsClientExtensionsSha1": "F6bXfye79OtPFsjnipufoBERSq4=",
+                "tlsClientExtensionsSha1Le": "PHN9SOFIC3IOu3LzddUG4fgXQhc=",
+                "tlsExportedAuthenticator": {
+                    "clientHandshake": "fb680b77b14a3ded6cdb93b58c7e03ae0e608d738bf9c2b2ba1b8d52e7467962ee41c805c6c2eba2017fc5d447e3801f",
+                    "serverHandshake": "fdb2da3c4a0553b7ca42af0cd2c19a1353b5fa37761ab6d7c2e0917f1cca93e4a009a08dd51eb9043d1154dc6daca080",
+                    "clientFinished": "15c496a04419f2067c4a8930e1fba8e4fdbee2daa9f915d5f7722e3aa06225ae9e1e812e9a11b36d324709fa6d08167d",
+                    "serverFinished": "13ac232c69aa14854fc91f9d65ba8e9be0ff64adbb9a08fce1740dbd0c603c9823249e616cf7ac4cb01f97907bac1077"
+                },
+                "tlsClientHelloLength": "1888",
+                "tlsClientAuth": {
+                    "certPresented": "0",
+                    "certVerified": "NONE",
+                    "certRevoked": "0",
+                    "certIssuerDN": "",
+                    "certSubjectDN": "",
+                    "certIssuerDNRFC2253": "",
+                    "certSubjectDNRFC2253": "",
+                    "certIssuerDNLegacy": "",
+                    "certSubjectDNLegacy": "",
+                    "certSerial": "",
+                    "certIssuerSerial": "",
+                    "certSKI": "",
+                    "certIssuerSKI": "",
+                    "certFingerprintSHA1": "",
+                    "certFingerprintSHA256": "",
+                    "certNotBefore": "",
+                    "certNotAfter": "",
+                    "certRFC9440": "",
+                    "certRFC9440TooLarge": false,
+                    "certChainRFC9440": "",
+                    "certChainRFC9440TooLarge": false
+                },
+                "verifiedBotCategory": "",
+                "edgeL4": {
+                    "deliveryRate": 7392
+                }
+            }
+        },
+        "response": {
+            "status": 200
+        }
+    }
+}
+{
+    "wallTime": 32,
+    "cpuTime": 21,
+    "truncated": false,
+    "executionModel": "stateless",
+    "outcome": "ok",
+    "scriptVersion": {
+        "id": "8ec0803e-0f0b-4ec8-a8e8-1ac0f254bb8c"
+    },
+    "scriptName": "kalash",
+    "diagnosticsChannelEvents": [],
+    "exceptions": [],
+    "logs": [],
+    "eventTimestamp": 1796930225437,
+    "event": {
+        "request": {
+            "url": "https://kalash.kalash-weddings.workers.dev/",
+            "method": "GET",
+            "headers": {
+                "accept": "*/*",
+                "accept-encoding": "gzip, br",
+                "accept-language": "*",
+                "cache-control": "no-cache",
+                "cf-connecting-ip": "2401:4900:47f5:e90c:5072:be8f:4f3a:a5b5",
+                "cf-ipcountry": "IN",
+                "cf-ray": "a67e9674b9bc6ab7",
+                "cf-visitor": "{\"scheme\":\"https\"}",
+                "connection": "Keep-Alive",
+                "host": "kalash.kalash-weddings.workers.dev",
+                "sec-fetch-mode": "cors",
+                "user-agent": "kalash-qa-live-errors/1.0",
+                "x-forwarded-proto": "https",
+                "x-real-ip": "2401:4900:47f5:e90c:5072:be8f:4f3a:a5b5"
+            },
+            "cf": {
+                "httpProtocol": "HTTP/1.1",
+                "clientAcceptEncoding": "gzip, deflate, br",
+                "requestPriority": "",
+                "edgeRequestKeepAliveStatus": 1,
+                "requestHeaderNames": [
+                    "host",
+                    "connection",
+                    "user-agent",
+                    "cache-control",
+                    "accept",
+                    "accept-language",
+                    "sec-fetch-mode",
+                    "accept-encoding"
+                ],
+                "clientTcpRtt": 221,
+                "clientQuicRtt": 0,
+                "colo": "CDG",
+                "asn": 45609,
+                "asOrganization": "Bharti Airtel Limited",
+                "country": "IN",
+                "isEUCountry": false,
+                "city": "Delhi",
+                "continent": "AS",
+                "region": "Delhi",
+                "regionCode": "DL",
+                "timezone": "Asia/Kolkata",
+                "longitude": "77.23149",
+                "latitude": "28.65195",
+                "postalCode": "110001",
+                "tlsVersion": "TLSv1.3",
+                "tlsCipher": "AEAD-AES256-GCM-SHA384",
+                "tlsClientRandom": "CcnVC+RypUA35om6SuikgeWb9Vi13Ib3ITJ8+6ZzjpY=",
+                "tlsClientCiphersSha1": "kXrN3VEKDdzz2cPKTQaKzpxVTxQ=",
+                "tlsClientExtensionsSha1": "F6bXfye79OtPFsjnipufoBERSq4=",
+                "tlsClientExtensionsSha1Le": "PHN9SOFIC3IOu3LzddUG4fgXQhc=",
+                "tlsExportedAuthenticator": {
+                    "clientHandshake": "bfbf7f7b899cf348db4cd88fa2a49ec4d570001b6df9b9c9cda3b630ef69059915bc9f3bd5389f2fd6419ecb3ad3cf45",
+                    "serverHandshake": "c7406e89bb333acc4af7b874bb3fe8e7d38192e4fa596393a0ce91e347ce97495dc13b7c4b081cf97305794eb87c1811",
+                    "clientFinished": "96ad8ab6d96ce24e4852415013f0ce0cea360c3534a00187e00178502e615bff542bfa85bdccce15faace032f4396e0f",
+                    "serverFinished": "7a7adc547eb6afa7c26cd37cbe66e25c009eded11bbb1dcc4f8c51a73d935c3d6a93cdfc8fbc12fc8b0bc9ceacfb2479"
+                },
+                "tlsClientHelloLength": "1888",
+                "tlsClientAuth": {
+                    "certPresented": "0",
+                    "certVerified": "NONE",
+                    "certRevoked": "0",
+                    "certIssuerDN": "",
+                    "certSubjectDN": "",
+                    "certIssuerDNRFC2253": "",
+                    "certSubjectDNRFC2253": "",
+                    "certIssuerDNLegacy": "",
+                    "certSubjectDNLegacy": "",
+                    "certSerial": "",
+                    "certIssuerSerial": "",
+                    "certSKI": "",
+                    "certIssuerSKI": "",
+                    "certFingerprintSHA1": "",
+                    "certFingerprintSHA256": "",
+                    "certNotBefore": "",
+                    "certNotAfter": "",
+                    "certRFC9440": "",
+                    "certRFC9440TooLarge": false,
+                    "certChainRFC9440": "",
+                    "certChainRFC9440TooLarge": false
+                },
+                "verifiedBotCategory": "",
+                "edgeL4": {
+                    "deliveryRate": 7145
+                }
+            }
+        },
+        "response": {
+            "status": 200
+        }
+    }
+}
+{
+    "wallTime": 186,
+    "cpuTime": 162,
+    "truncated": false,
+    "executionModel": "stateless",
+    "outcome": "ok",
+    "scriptVersion": {
+        "id": "8ec0803e-0f0b-4ec8-a8e8-1ac0f254bb8c"
+    },
+    "scriptName": "kalash",
+    "diagnosticsChannelEvents": [],
+    "exceptions": [],
+    "logs": [
+        {
+            "message": [
+                "Optional production env missing or incomplete (names only): RAZORPAY_KEY_ID, RAZORPAY_KEY_SECRET, RAZORPAY_WEBHOOK_SECRET, RESEND_API_KEY, EMAIL_FROM"
+            ],
+            "level": "warn",
+            "timestamp": 1796930228849
+        }
+    ],
+    "eventTimestamp": 1796930228382,
+    "event": {
+        "request": {
+            "url": "https://kalash.kalash-weddings.workers.dev/",
+            "method": "GET",
+            "headers": {
+                "accept": "*/*",
+                "accept-encoding": "gzip, br",
+                "accept-language": "*",
+                "cache-control": "no-cache",
+                "cf-connecting-ip": "2401:4900:47f5:e90c:5072:be8f:4f3a:a5b5",
+                "cf-ipcountry": "IN",
+                "cf-ray": "a67e9687381ca1a7",
+                "cf-visitor": "{\"scheme\":\"https\"}",
+                "connection": "Keep-Alive",
+                "host": "kalash.kalash-weddings.workers.dev",
+                "sec-fetch-mode": "cors",
+                "user-agent": "kalash-qa-live-errors/1.0",
+                "x-forwarded-proto": "https",
+                "x-real-ip": "2401:4900:47f5:e90c:5072:be8f:4f3a:a5b5"
+            },
+            "cf": {
+                "httpProtocol": "HTTP/1.1",
+                "clientAcceptEncoding": "gzip, deflate, br",
+                "requestPriority": "",
+                "edgeRequestKeepAliveStatus": 1,
+                "requestHeaderNames": [
+                    "host",
+                    "connection",
+                    "user-agent",
+                    "cache-control",
+                    "accept",
+                    "accept-language",
+                    "sec-fetch-mode",
+                    "accept-encoding"
+                ],
+                "clientTcpRtt": 205,
+                "clientQuicRtt": 0,
+                "colo": "CDG",
+                "asn": 45609,
+                "asOrganization": "Bharti Airtel Limited",
+                "country": "IN",
+                "isEUCountry": false,
+                "city": "Delhi",
+                "continent": "AS",
+                "region": "Delhi",
+                "regionCode": "DL",
+                "timezone": "Asia/Kolkata",
+                "longitude": "77.23149",
+                "latitude": "28.65195",
+                "postalCode": "110001",
+                "tlsVersion": "TLSv1.3",
+                "tlsCipher": "AEAD-AES256-GCM-SHA384",
+                "tlsClientRandom": "6vSq3N4nWRsfRN6tYmfGkOCugHmSSnafNlogn/tXs7M=",
+                "tlsClientCiphersSha1": "kXrN3VEKDdzz2cPKTQaKzpxVTxQ=",
+                "tlsClientExtensionsSha1": "F6bXfye79OtPFsjnipufoBERSq4=",
+                "tlsClientExtensionsSha1Le": "PHN9SOFIC3IOu3LzddUG4fgXQhc=",
+                "tlsExportedAuthenticator": {
+                    "clientHandshake": "601f941eda2c87c6e2e272d7714ac9639c9da2a2d9b5a5446b49c90e1912f9a64b6c4d6491e8a89ca04d92c8cfa5e63c",
+                    "serverHandshake": "4ffc76d674080f6876c00c763a291380be84f55fbf07ef4f3d517208d85e56beb13cc7c91d17be16bdf38b1bdb9767b2",
+                    "clientFinished": "cfe92607411f0ce32c4dfbaa55cc4e371deb310592fdad92765c99e641295b9dfd6062ea842e08b99a3d7583814702e8",
+                    "serverFinished": "9acd8720403856485af5706735b9a6652152797b9072ba7673b04f76df0f03264765369c8d2e3e47570f3ae6305a556f"
+                },
+                "tlsClientHelloLength": "1888",
+                "tlsClientAuth": {
+                    "certPresented": "0",
+                    "certVerified": "NONE",
+                    "certRevoked": "0",
+                    "certIssuerDN": "",
+                    "certSubjectDN": "",
+                    "certIssuerDNRFC2253": "",
+                    "certSubjectDNRFC2253": "",
+                    "certIssuerDNLegacy": "",
+                    "certSubjectDNLegacy": "",
+                    "certSerial": "",
+                    "certIssuerSerial": "",
+                    "certSKI": "",
+                    "certIssuerSKI": "",
+                    "certFingerprintSHA1": "",
+                    "certFingerprintSHA256": "",
+                    "certNotBefore": "",
+                    "certNotAfter": "",
+                    "certRFC9440": "",
+                    "certRFC9440TooLarge": false,
+                    "certChainRFC9440": "",
+                    "certChainRFC9440TooLarge": false
+                },
+                "verifiedBotCategory": "",
+                "edgeL4": {
+                    "deliveryRate": 7464
+                }
+            }
+        },
+        "response": {
+            "status": 200
+        }
+    }
+}
+{
+    "wallTime": 26,
+    "cpuTime": 12,
+    "truncated": false,
+    "executionModel": "stateless",
+    "outcome": "ok",
+    "scriptVersion": {
+        "id": "8ec0803e-0f0b-4ec8-a8e8-1ac0f254bb8c"
+    },
+    "scriptName": "kalash",
+    "diagnosticsChannelEvents": [],
+    "exceptions": [],
+    "logs": [],
+    "eventTimestamp": 1796930247205,
+    "event": {
+        "request": {
+            "url": "https://kalash.kalash-weddings.workers.dev/",
+            "method": "GET",
+            "headers": {
+                "accept": "*/*",
+                "accept-encoding": "gzip, br",
+                "accept-language": "*",
+                "cache-control": "no-cache",
+                "cf-connecting-ip": "2401:4900:47f5:e90c:5072:be8f:4f3a:a5b5",
+                "cf-ipcountry": "IN",
+                "cf-ray": "a67e96fcd9854aae",
+                "cf-visitor": "{\"scheme\":\"https\"}",
+                "connection": "Keep-Alive",
+                "host": "kalash.kalash-weddings.workers.dev",
+                "sec-fetch-mode": "cors",
+                "user-agent": "kalash-qa-live-errors/1.0",
+                "x-forwarded-proto": "https",
+                "x-real-ip": "2401:4900:47f5:e90c:5072:be8f:4f3a:a5b5"
+            },
+            "cf": {
+                "httpProtocol": "HTTP/1.1",
+                "clientAcceptEncoding": "gzip, deflate, br",
+                "requestPriority": "",
+                "edgeRequestKeepAliveStatus": 1,
+                "requestHeaderNames": [
+                    "host",
+                    "connection",
+                    "user-agent",
+                    "cache-control",
+                    "accept",
+                    "accept-language",
+                    "sec-fetch-mode",
+                    "accept-encoding"
+                ],
+                "clientTcpRtt": 160,
+                "clientQuicRtt": 0,
+                "colo": "CDG",
+                "asn": 45609,
+                "asOrganization": "Bharti Airtel Limited",
+                "country": "IN",
+                "isEUCountry": false,
+                "city": "Delhi",
+                "continent": "AS",
+                "region": "Delhi",
+                "regionCode": "DL",
+                "timezone": "Asia/Kolkata",
+                "longitude": "77.23149",
+                "latitude": "28.65195",
+                "postalCode": "110001",
+                "tlsVersion": "TLSv1.3",
+                "tlsCipher": "AEAD-AES256-GCM-SHA384",
+                "tlsClientRandom": "PR1ccmcMb5z4dBfCNFQsskVB+aU/PVqg2koCSkgERYk=",
+                "tlsClientCiphersSha1": "kXrN3VEKDdzz2cPKTQaKzpxVTxQ=",
+                "tlsClientExtensionsSha1": "F6bXfye79OtPFsjnipufoBERSq4=",
+                "tlsClientExtensionsSha1Le": "PHN9SOFIC3IOu3LzddUG4fgXQhc=",
+                "tlsExportedAuthenticator": {
+                    "clientHandshake": "5b0f766de98a5bc28f8ced1428d63d37a84ae79b703794b654621884f0e4f1127ec38d6894b5ca460beb91f7ab6b1f98",
+                    "serverHandshake": "3fbfe56c6592edcab698736b7ce81cefd8c59acbbb9abf0f9575f930dd584f2c63bb6970625dbe92fa96f076f5124d90",
+                    "clientFinished": "6a6ed0717a115c992379e8b270a6629dbb71632d6f284ce12ce93c94079c5e7af118eaf89039ad49e1de40f8d1a8b229",
+                    "serverFinished": "779a5eda12294302636a71deb741fc730fef35e53d85103337e2739d5a90e49a06880311c07325b24fec634a53ecaf9a"
+                },
+                "tlsClientHelloLength": "1888",
+                "tlsClientAuth": {
+                    "certPresented": "0",
+                    "certVerified": "NONE",
+                    "certRevoked": "0",
+                    "certIssuerDN": "",
+                    "certSubjectDN": "",
+                    "certIssuerDNRFC2253": "",
+                    "certSubjectDNRFC2253": "",
+                    "certIssuerDNLegacy": "",
+                    "certSubjectDNLegacy": "",
+                    "certSerial": "",
+                    "certIssuerSerial": "",
+                    "certSKI": "",
+                    "certIssuerSKI": "",
+                    "certFingerprintSHA1": "",
+                    "certFingerprintSHA256": "",
+                    "certNotBefore": "",
+                    "certNotAfter": "",
+                    "certRFC9440": "",
+                    "certRFC9440TooLarge": false,
+                    "certChainRFC9440": "",
+                    "certChainRFC9440TooLarge": false
+                },
+                "verifiedBotCategory": "",
+                "edgeL4": {
+                    "deliveryRate": 619
+                }
+            }
+        },
+        "response": {
+            "status": 200
+        }
+    }
+}
+{
+    "wallTime": 22,
+    "cpuTime": 12,
+    "truncated": false,
+    "executionModel": "stateless",
+    "outcome": "ok",
+    "scriptVersion": {
+        "id": "8ec0803e-0f0b-4ec8-a8e8-1ac0f254bb8c"
+    },
+    "scriptName": "kalash",
+    "diagnosticsChannelEvents": [],
+    "exceptions": [],
+    "logs": [],
+    "eventTimestamp": 1796930278172,
+    "event": {
+        "request": {
+            "url": "https://kalash.kalash-weddings.workers.dev/",
+            "method": "GET",
+            "headers": {
+                "accept": "*/*",
+                "accept-encoding": "gzip, br",
+                "accept-language": "*",
+                "cache-control": "no-cache",
+                "cf-connecting-ip": "2401:4900:47f5:e90c:5072:be8f:4f3a:a5b5",
+                "cf-ipcountry": "IN",
+                "cf-ray": "a67e97be599cd6ce",
+                "cf-visitor": "{\"scheme\":\"https\"}",
+                "connection": "Keep-Alive",
+                "host": "kalash.kalash-weddings.workers.dev",
+                "sec-fetch-mode": "cors",
+                "user-agent": "kalash-qa-live-errors/1.0",
+                "x-forwarded-proto": "https",
+                "x-real-ip": "2401:4900:47f5:e90c:5072:be8f:4f3a:a5b5"
+            },
+            "cf": {
+                "httpProtocol": "HTTP/1.1",
+                "clientAcceptEncoding": "gzip, deflate, br",
+                "requestPriority": "",
+                "edgeRequestKeepAliveStatus": 1,
+                "requestHeaderNames": [
+                    "host",
+                    "connection",
+                    "user-agent",
+                    "cache-control",
+                    "accept",
+                    "accept-language",
+                    "sec-fetch-mode",
+                    "accept-encoding"
+                ],
+                "clientTcpRtt": 200,
+                "clientQuicRtt": 0,
+                "colo": "CDG",
+                "asn": 45609,
+                "asOrganization": "Bharti Airtel Limited",
+                "country": "IN",
+                "isEUCountry": false,
+                "city": "Delhi",
+                "continent": "AS",
+                "region": "Delhi",
+                "regionCode": "DL",
+                "timezone": "Asia/Kolkata",
+                "longitude": "77.23149",
+                "latitude": "28.65195",
+                "postalCode": "110001",
+                "tlsVersion": "TLSv1.3",
+                "tlsCipher": "AEAD-AES256-GCM-SHA384",
+                "tlsClientRandom": "ClQdxtmwvUNod25kuuqgvIOtdyNhF4PiW2xG3Vlh+OA=",
+                "tlsClientCiphersSha1": "kXrN3VEKDdzz2cPKTQaKzpxVTxQ=",
+                "tlsClientExtensionsSha1": "F6bXfye79OtPFsjnipufoBERSq4=",
+                "tlsClientExtensionsSha1Le": "PHN9SOFIC3IOu3LzddUG4fgXQhc=",
+                "tlsExportedAuthenticator": {
+                    "clientHandshake": "7fc2069bdc52cd9c40d3aa855ee4e25aafa7d0a5f2c405fd8c5573a77bbd3aaf99a9bfa0ffe6936f96a4b47ffe3cd992",
+                    "serverHandshake": "6ffa740499525b0c5ab602440eb7441f4faa8aa53211143495542b71266f56f11d68e6f3a5241a35b6256fb3dd2a0a8c",
+                    "clientFinished": "3ad72c2e4970f139950ea23de107c94f777887823f727a658db89ccd7deb206cf7d5dae540950851e769f315377896ce",
+                    "serverFinished": "b4d2650968a226c1c5e3ff3670f1975dfb76e9cc1680377010a0c22233cfd4e0dc4b649dcf1cfafa351b2b9e1606a55c"
+                },
+                "tlsClientHelloLength": "1888",
+                "tlsClientAuth": {
+                    "certPresented": "0",
+                    "certVerified": "NONE",
+                    "certRevoked": "0",
+                    "certIssuerDN": "",
+                    "certSubjectDN": "",
+                    "certIssuerDNRFC2253": "",
+                    "certSubjectDNRFC2253": "",
+                    "certIssuerDNLegacy": "",
+                    "certSubjectDNLegacy": "",
+                    "certSerial": "",
+                    "certIssuerSerial": "",
+                    "certSKI": "",
+                    "certIssuerSKI": "",
+                    "certFingerprintSHA1": "",
+                    "certFingerprintSHA256": "",
+                    "certNotBefore": "",
+                    "certNotAfter": "",
+                    "certRFC9440": "",
+                    "certRFC9440TooLarge": false,
+                    "certChainRFC9440": "",
+                    "certChainRFC9440TooLarge": false
+                },
+                "verifiedBotCategory": "",
+                "edgeL4": {
+                    "deliveryRate": 246
+                }
+            }
+        },
+        "response": {
+            "status": 200
+        }
+    }
+}
+{
+    "wallTime": 21,
+    "cpuTime": 10,
+    "truncated": false,
+    "executionModel": "stateless",
+    "outcome": "ok",
+    "scriptVersion": {
+        "id": "8ec0803e-0f0b-4ec8-a8e8-1ac0f254bb8c"
+    },
+    "scriptName": "kalash",
+    "diagnosticsChannelEvents": [],
+    "exceptions": [],
+    "logs": [],
+    "eventTimestamp": 1796930290266,
+    "event": {
+        "request": {
+            "url": "https://kalash.kalash-weddings.workers.dev/",
+            "method": "GET",
+            "headers": {
+                "accept": "*/*",
+                "accept-encoding": "gzip, br",
+                "accept-language": "*",
+                "cache-control": "no-cache",
+                "cf-connecting-ip": "2401:4900:47f5:e90c:5072:be8f:4f3a:a5b5",
+                "cf-ipcountry": "IN",
+                "cf-ray": "a67e9809fee6930b",
+                "cf-visitor": "{\"scheme\":\"https\"}",
+                "connection": "Keep-Alive",
+                "host": "kalash.kalash-weddings.workers.dev",
+                "sec-fetch-mode": "cors",
+                "user-agent": "kalash-qa-live-errors/1.0",
+                "x-forwarded-proto": "https",
+                "x-real-ip": "2401:4900:47f5:e90c:5072:be8f:4f3a:a5b5"
+            },
+            "cf": {
+                "httpProtocol": "HTTP/1.1",
+                "clientAcceptEncoding": "gzip, deflate, br",
+                "requestPriority": "",
+                "edgeRequestKeepAliveStatus": 1,
+                "requestHeaderNames": [
+                    "host",
+                    "connection",
+                    "user-agent",
+                    "cache-control",
+                    "accept",
+                    "accept-language",
+                    "sec-fetch-mode",
+                    "accept-encoding"
+                ],
+                "clientTcpRtt": 155,
+                "clientQuicRtt": 0,
+                "colo": "CDG",
+                "asn": 45609,
+                "asOrganization": "Bharti Airtel Limited",
+                "country": "IN",
+                "isEUCountry": false,
+                "city": "Delhi",
+                "continent": "AS",
+                "region": "Delhi",
+                "regionCode": "DL",
+                "timezone": "Asia/Kolkata",
+                "longitude": "77.23149",
+                "latitude": "28.65195",
+                "postalCode": "110001",
+                "tlsVersion": "TLSv1.3",
+                "tlsCipher": "AEAD-AES256-GCM-SHA384",
+                "tlsClientRandom": "LI7xuk9dIvmk9Cb+p5tearvVsWkNu3lAzHGWnLIxJVo=",
+                "tlsClientCiphersSha1": "kXrN3VEKDdzz2cPKTQaKzpxVTxQ=",
+                "tlsClientExtensionsSha1": "F6bXfye79OtPFsjnipufoBERSq4=",
+                "tlsClientExtensionsSha1Le": "PHN9SOFIC3IOu3LzddUG4fgXQhc=",
+                "tlsExportedAuthenticator": {
+                    "clientHandshake": "4fb26176af9597943eb8e324341edff904b3acaf30e09adc1bfdca2334653a06b47fdb6c03951d25d1a2cef63247800d",
+                    "serverHandshake": "0a0907016b0880fc9f01d95746149ab92877a36f0fdf03dfb70e978c19a405dd3d8d7342205d23f9a37d84f08a32e0b9",
+                    "clientFinished": "edca99cac71cc28544b2e002d733ac90ec0cdace751205cdcb4406ead9a40c1d65e8fb5dd62e637ba434cba5a548afa6",
+                    "serverFinished": "15da8ea8d1c7d2c9c718d523cdb3bf51eda658491fe4b3f5b8ffb55525f9cd99673de1259681b2b2f7f832261d852494"
+                },
+                "tlsClientHelloLength": "1888",
+                "tlsClientAuth": {
+                    "certPresented": "0",
+                    "certVerified": "NONE",
+                    "certRevoked": "0",
+                    "certIssuerDN": "",
+                    "certSubjectDN": "",
+                    "certIssuerDNRFC2253": "",
+                    "certSubjectDNRFC2253": "",
+                    "certIssuerDNLegacy": "",
+                    "certSubjectDNLegacy": "",
+                    "certSerial": "",
+                    "certIssuerSerial": "",
+                    "certSKI": "",
+                    "certIssuerSKI": "",
+                    "certFingerprintSHA1": "",
+                    "certFingerprintSHA256": "",
+                    "certNotBefore": "",
+                    "certNotAfter": "",
+                    "certRFC9440": "",
+                    "certRFC9440TooLarge": false,
+                    "certChainRFC9440": "",
+                    "certChainRFC9440TooLarge": false
+                },
+                "verifiedBotCategory": "",
+                "edgeL4": {
+                    "deliveryRate": 2303
+                }
+            }
+        },
+        "response": {
+            "status": 200
+        }
+    }
+}
+{
+    "wallTime": 73,
+    "cpuTime": 44,
+    "truncated": false,
+    "executionModel": "stateless",
+    "outcome": "ok",
+    "scriptVersion": {
+        "id": "8ec0803e-0f0b-4ec8-a8e8-1ac0f254bb8c"
+    },
+    "scriptName": "kalash",
+    "diagnosticsChannelEvents": [],
+    "exceptions": [],
+    "logs": [],
+    "eventTimestamp": 1796930290861,
+    "event": {
+        "request": {
+            "url": "https://kalash.kalash-weddings.workers.dev/",
+            "method": "GET",
+            "headers": {
+                "accept": "*/*",
+                "accept-encoding": "gzip, br",
+                "accept-language": "*",
+                "cache-control": "no-cache",
+                "cf-connecting-ip": "2401:4900:47f5:e90c:5072:be8f:4f3a:a5b5",
+                "cf-ipcountry": "IN",
+                "cf-ray": "a67e980d993e048a",
+                "cf-visitor": "{\"scheme\":\"https\"}",
+                "connection": "Keep-Alive",
+                "host": "kalash.kalash-weddings.workers.dev",
+                "sec-fetch-mode": "cors",
+                "user-agent": "kalash-qa-live-errors/1.0",
+                "x-forwarded-proto": "https",
+                "x-real-ip": "2401:4900:47f5:e90c:5072:be8f:4f3a:a5b5"
+            },
+            "cf": {
+                "httpProtocol": "HTTP/1.1",
+                "clientAcceptEncoding": "gzip, deflate, br",
+                "requestPriority": "",
+                "edgeRequestKeepAliveStatus": 1,
+                "requestHeaderNames": [
+                    "host",
+                    "connection",
+                    "user-agent",
+                    "cache-control",
+                    "accept",
+                    "accept-language",
+                    "sec-fetch-mode",
+                    "accept-encoding"
+                ],
+                "clientTcpRtt": 150,
+                "clientQuicRtt": 0,
+                "colo": "CDG",
+                "asn": 45609,
+                "asOrganization": "Bharti Airtel Limited",
+                "country": "IN",
+                "isEUCountry": false,
+                "city": "Delhi",
+                "continent": "AS",
+                "region": "Delhi",
+                "regionCode": "DL",
+                "timezone": "Asia/Kolkata",
+                "longitude": "77.23149",
+                "latitude": "28.65195",
+                "postalCode": "110001",
+                "tlsVersion": "TLSv1.3",
+                "tlsCipher": "AEAD-AES256-GCM-SHA384",
+                "tlsClientRandom": "WSW2hP7DKZx8lH0hx6Iiejy+4yHz79fDPlvsQBX0E9A=",
+                "tlsClientCiphersSha1": "kXrN3VEKDdzz2cPKTQaKzpxVTxQ=",
+                "tlsClientExtensionsSha1": "F6bXfye79OtPFsjnipufoBERSq4=",
+                "tlsClientExtensionsSha1Le": "PHN9SOFIC3IOu3LzddUG4fgXQhc=",
+                "tlsExportedAuthenticator": {
+                    "clientHandshake": "aee65f5d8c918b874d00f65c43caad8c848aefc003af85c9448c3677173d39db4f171c084a2d24b4379062744a4d715f",
+                    "serverHandshake": "97d58c9596a5f4e72dc159108dfb1578fc2d48e0bd3a2115de2c98911b63bc3867cf3142e9da29ef9040a5bce36ae21f",
+                    "clientFinished": "1f375a2a6915883253b35d0e7bd1d54624f0d0af7af8c2a6fc27e5ebd6eef459a2b5407d12aba67bd69df0753f6e8d5e",
+                    "serverFinished": "bd18a276768b2c709aabaf0d508570e7bbfcb46681fd2eb40319e1cf96a982c1ab4c0e73421ef8ef5a826aa7ad0685c4"
+                },
+                "tlsClientHelloLength": "1888",
+                "tlsClientAuth": {
+                    "certPresented": "0",
+                    "certVerified": "NONE",
+                    "certRevoked": "0",
+                    "certIssuerDN": "",
+                    "certSubjectDN": "",
+                    "certIssuerDNRFC2253": "",
+                    "certSubjectDNRFC2253": "",
+                    "certIssuerDNLegacy": "",
+                    "certSubjectDNLegacy": "",
+                    "certSerial": "",
+                    "certIssuerSerial": "",
+                    "certSKI": "",
+                    "certIssuerSKI": "",
+                    "certFingerprintSHA1": "",
+                    "certFingerprintSHA256": "",
+                    "certNotBefore": "",
+                    "certNotAfter": "",
+                    "certRFC9440": "",
+                    "certRFC9440TooLarge": false,
+                    "certChainRFC9440": "",
+                    "certChainRFC9440TooLarge": false
+                },
+                "verifiedBotCategory": "",
+                "edgeL4": {
+                    "deliveryRate": 7217
+                }
+            }
+        },
+        "response": {
+            "status": 200
+        }
+    }
+}
+{
+    "wallTime": 36,
+    "cpuTime": 24,
+    "truncated": false,
+    "executionModel": "stateless",
+    "outcome": "ok",
+    "scriptVersion": {
+        "id": "8ec0803e-0f0b-4ec8-a8e8-1ac0f254bb8c"
+    },
+    "scriptName": "kalash",
+    "diagnosticsChannelEvents": [],
+    "exceptions": [],
+    "logs": [],
+    "eventTimestamp": 1796930293081,
+    "event": {
+        "request": {
+            "url": "https://kalash.kalash-weddings.workers.dev/",
+            "method": "GET",
+            "headers": {
+                "accept": "*/*",
+                "accept-encoding": "gzip, br",
+                "accept-language": "*",
+                "cache-control": "no-cache",
+                "cf-connecting-ip": "2401:4900:47f5:e90c:5072:be8f:4f3a:a5b5",
+                "cf-ipcountry": "IN",
+                "cf-ray": "a67e981b8a469bb0",
+                "cf-visitor": "{\"scheme\":\"https\"}",
+                "connection": "Keep-Alive",
+                "host": "kalash.kalash-weddings.workers.dev",
+                "sec-fetch-mode": "cors",
+                "user-agent": "kalash-qa-live-errors/1.0",
+                "x-forwarded-proto": "https",
+                "x-real-ip": "2401:4900:47f5:e90c:5072:be8f:4f3a:a5b5"
+            },
+            "cf": {
+                "httpProtocol": "HTTP/1.1",
+                "clientAcceptEncoding": "gzip, deflate, br",
+                "requestPriority": "",
+                "edgeRequestKeepAliveStatus": 1,
+                "requestHeaderNames": [
+                    "host",
+                    "connection",
+                    "user-agent",
+                    "cache-control",
+                    "accept",
+                    "accept-language",
+                    "sec-fetch-mode",
+                    "accept-encoding"
+                ],
+                "clientTcpRtt": 145,
+                "clientQuicRtt": 0,
+                "colo": "CDG",
+                "asn": 45609,
+                "asOrganization": "Bharti Airtel Limited",
+                "country": "IN",
+                "isEUCountry": false,
+                "city": "Delhi",
+                "continent": "AS",
+                "region": "Delhi",
+                "regionCode": "DL",
+                "timezone": "Asia/Kolkata",
+                "longitude": "77.23149",
+                "latitude": "28.65195",
+                "postalCode": "110001",
+                "tlsVersion": "TLSv1.3",
+                "tlsCipher": "AEAD-AES256-GCM-SHA384",
+                "tlsClientRandom": "PeQGEfLQkfnu2RXOjd/yzlAQfFSK8zKtltyiGCQQCU0=",
+                "tlsClientCiphersSha1": "kXrN3VEKDdzz2cPKTQaKzpxVTxQ=",
+                "tlsClientExtensionsSha1": "F6bXfye79OtPFsjnipufoBERSq4=",
+                "tlsClientExtensionsSha1Le": "PHN9SOFIC3IOu3LzddUG4fgXQhc=",
+                "tlsExportedAuthenticator": {
+                    "clientHandshake": "4b85cd782e48e0b9ca93f178aaed3ae8be88b9f44ba27a6f25067aaac59965f98f350b0a4313b4a1bdeaa537a8dc5c22",
+                    "serverHandshake": "a0ced59a0e2e660ad25cbce60f44128c68ca1ce8b5f62b441049fac9531f0681e096716ced0614581c1708b25fd70a94",
+                    "clientFinished": "29974ac8b842ac2e67fb8fc794c47e68c7618ba49f60edea776f0fe9984a44f105064468d9d052567ce2cbafd8d02c19",
+                    "serverFinished": "35a8e20cff13ec93fbe7e9bcabc60183c193b4c8471dc33caf495ae8993479bf81bac7479c4d71dd1d1282e08970927f"
+                },
+                "tlsClientHelloLength": "1888",
+                "tlsClientAuth": {
+                    "certPresented": "0",
+                    "certVerified": "NONE",
+                    "certRevoked": "0",
+                    "certIssuerDN": "",
+                    "certSubjectDN": "",
+                    "certIssuerDNRFC2253": "",
+                    "certSubjectDNRFC2253": "",
+                    "certIssuerDNLegacy": "",
+                    "certSubjectDNLegacy": "",
+                    "certSerial": "",
+                    "certIssuerSerial": "",
+                    "certSKI": "",
+                    "certIssuerSKI": "",
+                    "certFingerprintSHA1": "",
+                    "certFingerprintSHA256": "",
+                    "certNotBefore": "",
+                    "certNotAfter": "",
+                    "certRFC9440": "",
+                    "certRFC9440TooLarge": false,
+                    "certChainRFC9440": "",
+                    "certChainRFC9440TooLarge": false
+                },
+                "verifiedBotCategory": "",
+                "edgeL4": {
+                    "deliveryRate": 2993
+                }
+            }
+        },
+        "response": {
+            "status": 200
+        }
+    }
+}
+{
+    "wallTime": 24,
+    "cpuTime": 15,
+    "truncated": false,
+    "executionModel": "stateless",
+    "outcome": "ok",
+    "scriptVersion": {
+        "id": "8ec0803e-0f0b-4ec8-a8e8-1ac0f254bb8c"
+    },
+    "scriptName": "kalash",
+    "diagnosticsChannelEvents": [],
+    "exceptions": [],
+    "logs": [],
+    "eventTimestamp": 1796930340841,
+    "event": {
+        "request": {
+            "url": "https://kalash.kalash-weddings.workers.dev/",
+            "method": "GET",
+            "headers": {
+                "accept": "*/*",
+                "accept-encoding": "gzip, br",
+                "accept-language": "*",
+                "cache-control": "no-cache",
+                "cf-connecting-ip": "2401:4900:47f5:e90c:5072:be8f:4f3a:a5b5",
+                "cf-ipcountry": "IN",
+                "cf-ray": "a67e99460b71d093",
+                "cf-visitor": "{\"scheme\":\"https\"}",
+                "connection": "Keep-Alive",
+                "host": "kalash.kalash-weddings.workers.dev",
+                "sec-fetch-mode": "cors",
+                "user-agent": "kalash-qa-live-errors/1.0",
+                "x-forwarded-proto": "https",
+                "x-real-ip": "2401:4900:47f5:e90c:5072:be8f:4f3a:a5b5"
+            },
+            "cf": {
+                "httpProtocol": "HTTP/1.1",
+                "clientAcceptEncoding": "gzip, deflate, br",
+                "requestPriority": "",
+                "edgeRequestKeepAliveStatus": 1,
+                "requestHeaderNames": [
+                    "host",
+                    "connection",
+                    "user-agent",
+                    "cache-control",
+                    "accept",
+                    "accept-language",
+                    "sec-fetch-mode",
+                    "accept-encoding"
+                ],
+                "clientTcpRtt": 205,
+                "clientQuicRtt": 0,
+                "colo": "CDG",
+                "asn": 45609,
+                "asOrganization": "Bharti Airtel Limited",
+                "country": "IN",
+                "isEUCountry": false,
+                "city": "Delhi",
+                "continent": "AS",
+                "region": "Delhi",
+                "regionCode": "DL",
+                "timezone": "Asia/Kolkata",
+                "longitude": "77.23149",
+                "latitude": "28.65195",
+                "postalCode": "110001",
+                "tlsVersion": "TLSv1.3",
+                "tlsCipher": "AEAD-AES256-GCM-SHA384",
+                "tlsClientRandom": "JrB51Q3JdeIBl/UYcsidtzhxhTyDww7FzWABxBWE0So=",
+                "tlsClientCiphersSha1": "kXrN3VEKDdzz2cPKTQaKzpxVTxQ=",
+                "tlsClientExtensionsSha1": "F6bXfye79OtPFsjnipufoBERSq4=",
+                "tlsClientExtensionsSha1Le": "PHN9SOFIC3IOu3LzddUG4fgXQhc=",
+                "tlsExportedAuthenticator": {
+                    "clientHandshake": "70042b7fc3f3783c2cd8fc87c784fdb72df368c36270acfad33829dad3ebafbbfbb5db062dc160d206880b063000f174",
+                    "serverHandshake": "f2817c60c5721a9efc9246f5d82c2bb19050cda294cc2b3a7f9ed184ffe0b5474947ac94f625e73f940d2f3b8f74c335",
+                    "clientFinished": "e6fbdd107d6e5f649c446752680c618880afcbd3ec33ffcd8fde4f9741dc5a65328b918588935429abea1753e9853835",
+                    "serverFinished": "e8e5ff6f2becd9488465158f699c4e4b7deb92b7e87e96f9133b3d701bed02dd688b34ed29221501091e991c777b3d1e"
+                },
+                "tlsClientHelloLength": "1888",
+                "tlsClientAuth": {
+                    "certPresented": "0",
+                    "certVerified": "NONE",
+                    "certRevoked": "0",
+                    "certIssuerDN": "",
+                    "certSubjectDN": "",
+                    "certIssuerDNRFC2253": "",
+                    "certSubjectDNRFC2253": "",
+                    "certIssuerDNLegacy": "",
+                    "certSubjectDNLegacy": "",
+                    "certSerial": "",
+                    "certIssuerSerial": "",
+                    "certSKI": "",
+                    "certIssuerSKI": "",
+                    "certFingerprintSHA1": "",
+                    "certFingerprintSHA256": "",
+                    "certNotBefore": "",
+                    "certNotAfter": "",
+                    "certRFC9440": "",
+                    "certRFC9440TooLarge": false,
+                    "certChainRFC9440": "",
+                    "certChainRFC9440TooLarge": false
+                },
+                "verifiedBotCategory": "",
+                "edgeL4": {
+                    "deliveryRate": 7516
+                }
+            }
+        },
+        "response": {
+            "status": 200
+        }
+    }
+}
+{
+    "wallTime": 36,
+    "cpuTime": 25,
+    "truncated": false,
+    "executionModel": "stateless",
+    "outcome": "ok",
+    "scriptVersion": {
+        "id": "8ec0803e-0f0b-4ec8-a8e8-1ac0f254bb8c"
+    },
+    "scriptName": "kalash",
+    "diagnosticsChannelEvents": [],
+    "exceptions": [],
+    "logs": [],
+    "eventTimestamp": 1796930341297,
+    "event": {
+        "request": {
+            "url": "https://kalash.kalash-weddings.workers.dev/",
+            "method": "GET",
+            "headers": {
+                "accept": "*/*",
+                "accept-encoding": "gzip, br",
+                "accept-language": "*",
+                "cache-control": "no-cache",
+                "cf-connecting-ip": "2401:4900:47f5:e90c:5072:be8f:4f3a:a5b5",
+                "cf-ipcountry": "IN",
+                "cf-ray": "a67e9948dc65fe35",
+                "cf-visitor": "{\"scheme\":\"https\"}",
+                "connection": "Keep-Alive",
+                "host": "kalash.kalash-weddings.workers.dev",
+                "sec-fetch-mode": "cors",
+                "user-agent": "kalash-qa-live-errors/1.0",
+                "x-forwarded-proto": "https",
+                "x-real-ip": "2401:4900:47f5:e90c:5072:be8f:4f3a:a5b5"
+            },
+            "cf": {
+                "httpProtocol": "HTTP/1.1",
+                "clientAcceptEncoding": "gzip, deflate, br",
+                "requestPriority": "",
+                "edgeRequestKeepAliveStatus": 1,
+                "requestHeaderNames": [
+                    "host",
+                    "connection",
+                    "user-agent",
+                    "cache-control",
+                    "accept",
+                    "accept-language",
+                    "sec-fetch-mode",
+                    "accept-encoding"
+                ],
+                "clientTcpRtt": 168,
+                "clientQuicRtt": 0,
+                "colo": "CDG",
+                "asn": 45609,
+                "asOrganization": "Bharti Airtel Limited",
+                "country": "IN",
+                "isEUCountry": false,
+                "city": "Delhi",
+                "continent": "AS",
+                "region": "Delhi",
+                "regionCode": "DL",
+                "timezone": "Asia/Kolkata",
+                "longitude": "77.23149",
+                "latitude": "28.65195",
+                "postalCode": "110001",
+                "tlsVersion": "TLSv1.3",
+                "tlsCipher": "AEAD-AES256-GCM-SHA384",
+                "tlsClientRandom": "ieMHKrqLbTul8LxBMxvWSBsCX5L14eRZq2HSLXk/8ok=",
+                "tlsClientCiphersSha1": "kXrN3VEKDdzz2cPKTQaKzpxVTxQ=",
+                "tlsClientExtensionsSha1": "F6bXfye79OtPFsjnipufoBERSq4=",
+                "tlsClientExtensionsSha1Le": "PHN9SOFIC3IOu3LzddUG4fgXQhc=",
+                "tlsExportedAuthenticator": {
+                    "clientHandshake": "47b0a21d7e5f73d190214395cacce6e5ee85ba99624aacf7a528823b40d773010c92357dc62dfb5346e1c07a7f1aba55",
+                    "serverHandshake": "e30a51bddfdeaff6037a8f2d20d8a5083a8d3af4ff794cd082c7acd17950e9f42864f1271e9a4eaa76f8f53b042d6bda",
+                    "clientFinished": "c2514383bca04b51b67b804428e47729906b63538f069f1f82730e6afd0e344a0c8854a462fb03e756e003936569f91c",
+                    "serverFinished": "18e49a2fba444d3f6f5e790f1bc335970ec7cbd385fcc7fa849e4dfbe74cf1a2b2d7499d798dbd0596e580bd31af9676"
+                },
+                "tlsClientHelloLength": "1888",
+                "tlsClientAuth": {
+                    "certPresented": "0",
+                    "certVerified": "NONE",
+                    "certRevoked": "0",
+                    "certIssuerDN": "",
+                    "certSubjectDN": "",
+                    "certIssuerDNRFC2253": "",
+                    "certSubjectDNRFC2253": "",
+                    "certIssuerDNLegacy": "",
+                    "certSubjectDNLegacy": "",
+                    "certSerial": "",
+                    "certIssuerSerial": "",
+                    "certSKI": "",
+                    "certIssuerSKI": "",
+                    "certFingerprintSHA1": "",
+                    "certFingerprintSHA256": "",
+                    "certNotBefore": "",
+                    "certNotAfter": "",
+                    "certRFC9440": "",
+                    "certRFC9440TooLarge": false,
+                    "certChainRFC9440": "",
+                    "certChainRFC9440TooLarge": false
+                },
+                "verifiedBotCategory": "",
+                "edgeL4": {
+                    "deliveryRate": 9092
+                }
+            }
+        },
+        "response": {
+            "status": 200
+        }
+    }
+}
+{
+    "wallTime": 22,
+    "cpuTime": 13,
+    "truncated": false,
+    "executionModel": "stateless",
+    "outcome": "ok",
+    "scriptVersion": {
+        "id": "8ec0803e-0f0b-4ec8-a8e8-1ac0f254bb8c"
+    },
+    "scriptName": "kalash",
+    "diagnosticsChannelEvents": [],
+    "exceptions": [],
+    "logs": [],
+    "eventTimestamp": 1796930343988,
+    "event": {
+        "request": {
+            "url": "https://kalash.kalash-weddings.workers.dev/",
+            "method": "GET",
+            "headers": {
+                "accept": "*/*",
+                "accept-encoding": "gzip, br",
+                "accept-language": "*",
+                "cache-control": "no-cache",
+                "cf-connecting-ip": "2401:4900:47f5:e90c:5072:be8f:4f3a:a5b5",
+                "cf-ipcountry": "IN",
+                "cf-ray": "a67e9959cdb23740",
+                "cf-visitor": "{\"scheme\":\"https\"}",
+                "connection": "Keep-Alive",
+                "host": "kalash.kalash-weddings.workers.dev",
+                "sec-fetch-mode": "cors",
+                "user-agent": "kalash-qa-live-errors/1.0",
+                "x-forwarded-proto": "https",
+                "x-real-ip": "2401:4900:47f5:e90c:5072:be8f:4f3a:a5b5"
+            },
+            "cf": {
+                "httpProtocol": "HTTP/1.1",
+                "clientAcceptEncoding": "gzip, deflate, br",
+                "requestPriority": "",
+                "edgeRequestKeepAliveStatus": 1,
+                "requestHeaderNames": [
+                    "host",
+                    "connection",
+                    "user-agent",
+                    "cache-control",
+                    "accept",
+                    "accept-language",
+                    "sec-fetch-mode",
+                    "accept-encoding"
+                ],
+                "clientTcpRtt": 207,
+                "clientQuicRtt": 0,
+                "colo": "CDG",
+                "asn": 45609,
+                "asOrganization": "Bharti Airtel Limited",
+                "country": "IN",
+                "isEUCountry": false,
+                "city": "Delhi",
+                "continent": "AS",
+                "region": "Delhi",
+                "regionCode": "DL",
+                "timezone": "Asia/Kolkata",
+                "longitude": "77.23149",
+                "latitude": "28.65195",
+                "postalCode": "110001",
+                "tlsVersion": "TLSv1.3",
+                "tlsCipher": "AEAD-AES256-GCM-SHA384",
+                "tlsClientRandom": "DBI9yjZbJVsowKaZhxOQJPOS7J56UN2wmo9vY58/IPo=",
+                "tlsClientCiphersSha1": "kXrN3VEKDdzz2cPKTQaKzpxVTxQ=",
+                "tlsClientExtensionsSha1": "F6bXfye79OtPFsjnipufoBERSq4=",
+                "tlsClientExtensionsSha1Le": "PHN9SOFIC3IOu3LzddUG4fgXQhc=",
+                "tlsExportedAuthenticator": {
+                    "clientHandshake": "0130f658ea5fb307c267b3385efad8c904ef646eb15d9147dfb776a09c148806d297ff8c5e4dc882bed4bdcb417c6af4",
+                    "serverHandshake": "eb02c878b8c6601937c0598ee01fa8d7dd6eee07d378d81d0cfd59bcccbb2867e3357092a22532fd18e0ef25b4650d26",
+                    "clientFinished": "92cebb35a1ff2b651d27ff81625382ab8d30c88f0c306e4b3b4722dbb09f73e7b372193e3a5f89f27a2302c86855dadb",
+                    "serverFinished": "92d98910af23aefd1451f7345d187cda92edf8f27d74ded9fb971ea3f485cf6a5e82e01ea5da61c69119c5bc6c977524"
+                },
+                "tlsClientHelloLength": "1888",
+                "tlsClientAuth": {
+                    "certPresented": "0",
+                    "certVerified": "NONE",
+                    "certRevoked": "0",
+                    "certIssuerDN": "",
+                    "certSubjectDN": "",
+                    "certIssuerDNRFC2253": "",
+                    "certSubjectDNRFC2253": "",
+                    "certIssuerDNLegacy": "",
+                    "certSubjectDNLegacy": "",
+                    "certSerial": "",
+                    "certIssuerSerial": "",
+                    "certSKI": "",
+                    "certIssuerSKI": "",
+                    "certFingerprintSHA1": "",
+                    "certFingerprintSHA256": "",
+                    "certNotBefore": "",
+                    "certNotAfter": "",
+                    "certRFC9440": "",
+                    "certRFC9440TooLarge": false,
+                    "certChainRFC9440": "",
+                    "certChainRFC9440TooLarge": false
+                },
+                "verifiedBotCategory": "",
+                "edgeL4": {
+                    "deliveryRate": 7680
+                }
+            }
+        },
+        "response": {
+            "status": 200
+        }
+    }
+}
+{
+    "wallTime": 16,
+    "cpuTime": 8,
+    "truncated": false,
+    "executionModel": "stateless",
+    "outcome": "ok",
+    "scriptVersion": {
+        "id": "8ec0803e-0f0b-4ec8-a8e8-1ac0f254bb8c"
+    },
+    "scriptName": "kalash",
+    "diagnosticsChannelEvents": [],
+    "exceptions": [],
+    "logs": [],
+    "eventTimestamp": 1796930344921,
+    "event": {
+        "request": {
+            "url": "https://kalash.kalash-weddings.workers.dev/",
+            "method": "GET",
+            "headers": {
+                "accept": "*/*",
+                "accept-encoding": "gzip, br",
+                "accept-language": "*",
+                "cache-control": "no-cache",
+                "cf-connecting-ip": "2401:4900:47f5:e90c:5072:be8f:4f3a:a5b5",
+                "cf-ipcountry": "IN",
+                "cf-ray": "a67e995f9e7ad2b9",
+                "cf-visitor": "{\"scheme\":\"https\"}",
+                "connection": "Keep-Alive",
+                "host": "kalash.kalash-weddings.workers.dev",
+                "sec-fetch-mode": "cors",
+                "user-agent": "kalash-qa-live-errors/1.0",
+                "x-forwarded-proto": "https",
+                "x-real-ip": "2401:4900:47f5:e90c:5072:be8f:4f3a:a5b5"
+            },
+            "cf": {
+                "httpProtocol": "HTTP/1.1",
+                "clientAcceptEncoding": "gzip, deflate, br",
+                "requestPriority": "",
+                "edgeRequestKeepAliveStatus": 1,
+                "requestHeaderNames": [
+                    "host",
+                    "connection",
+                    "user-agent",
+                    "cache-control",
+                    "accept",
+                    "accept-language",
+                    "sec-fetch-mode",
+                    "accept-encoding"
+                ],
+                "clientTcpRtt": 174,
+                "clientQuicRtt": 0,
+                "colo": "CDG",
+                "asn": 45609,
+                "asOrganization": "Bharti Airtel Limited",
+                "country": "IN",
+                "isEUCountry": false,
+                "city": "Delhi",
+                "continent": "AS",
+                "region": "Delhi",
+                "regionCode": "DL",
+                "timezone": "Asia/Kolkata",
+                "longitude": "77.23149",
+                "latitude": "28.65195",
+                "postalCode": "110001",
+                "tlsVersion": "TLSv1.3",
+                "tlsCipher": "AEAD-AES256-GCM-SHA384",
+                "tlsClientRandom": "+mBlOR4PHO9s2MnIzEIpKlsiT8ocH+tVEyjUddoxNxQ=",
+                "tlsClientCiphersSha1": "kXrN3VEKDdzz2cPKTQaKzpxVTxQ=",
+                "tlsClientExtensionsSha1": "F6bXfye79OtPFsjnipufoBERSq4=",
+                "tlsClientExtensionsSha1Le": "PHN9SOFIC3IOu3LzddUG4fgXQhc=",
+                "tlsExportedAuthenticator": {
+                    "clientHandshake": "978fc9fdd57702adc1bef4d6c47ae7786a9973edd70ba8e8d5573a4df3b6b47a26e4fc390a068cbc137ace92f80d2207",
+                    "serverHandshake": "dd2363ef6aef481daa25de1c8749f16ef2e3ef327d968b5676538087e065acd43ab349dcfd3fd151d8298e64bfc226fc",
+                    "clientFinished": "d0c4123eb16b3e1bc54cee5f3f49419a6280742de429bbc48d4e7d3b8fdc483ae0b94a2a710bd40e484ee6e0181d2875",
+                    "serverFinished": "f6426819753716ec740bfc7b63fd20b54683eeab3435ea78f4eaf66644371d33bdc08eb9aece1ebdd0e76d4bcdb255c8"
+                },
+                "tlsClientHelloLength": "1888",
+                "tlsClientAuth": {
+                    "certPresented": "0",
+                    "certVerified": "NONE",
+                    "certRevoked": "0",
+                    "certIssuerDN": "",
+                    "certSubjectDN": "",
+                    "certIssuerDNRFC2253": "",
+                    "certSubjectDNRFC2253": "",
+                    "certIssuerDNLegacy": "",
+                    "certSubjectDNLegacy": "",
+                    "certSerial": "",
+                    "certIssuerSerial": "",
+                    "certSKI": "",
+                    "certIssuerSKI": "",
+                    "certFingerprintSHA1": "",
+                    "certFingerprintSHA256": "",
+                    "certNotBefore": "",
+                    "certNotAfter": "",
+                    "certRFC9440": "",
+                    "certRFC9440TooLarge": false,
+                    "certChainRFC9440": "",
+                    "certChainRFC9440TooLarge": false
+                },
+                "verifiedBotCategory": "",
+                "edgeL4": {
+                    "deliveryRate": 8320
+                }
+            }
+        },
+        "response": {
+            "status": 200
+        }
+    }
+}
+{
+    "wallTime": 26,
+    "cpuTime": 18,
+    "truncated": false,
+    "executionModel": "stateless",
+    "outcome": "ok",
+    "scriptVersion": {
+        "id": "8ec0803e-0f0b-4ec8-a8e8-1ac0f254bb8c"
+    },
+    "scriptName": "kalash",
+    "diagnosticsChannelEvents": [],
+    "exceptions": [],
+    "logs": [],
+    "eventTimestamp": 1796930346883,
+    "event": {
+        "request": {
+            "url": "https://kalash.kalash-weddings.workers.dev/",
+            "method": "GET",
+            "headers": {
+                "accept": "*/*",
+                "accept-encoding": "gzip, br",
+                "accept-language": "*",
+                "cache-control": "no-cache",
+                "cf-connecting-ip": "2401:4900:47f5:e90c:5072:be8f:4f3a:a5b5",
+                "cf-ipcountry": "IN",
+                "cf-ray": "a67e996bcae36f15",
+                "cf-visitor": "{\"scheme\":\"https\"}",
+                "connection": "Keep-Alive",
+                "host": "kalash.kalash-weddings.workers.dev",
+                "sec-fetch-mode": "cors",
+                "user-agent": "kalash-qa-live-errors/1.0",
+                "x-forwarded-proto": "https",
+                "x-real-ip": "2401:4900:47f5:e90c:5072:be8f:4f3a:a5b5"
+            },
+            "cf": {
+                "httpProtocol": "HTTP/1.1",
+                "clientAcceptEncoding": "gzip, deflate, br",
+                "requestPriority": "",
+                "edgeRequestKeepAliveStatus": 1,
+                "requestHeaderNames": [
+                    "host",
+                    "connection",
+                    "user-agent",
+                    "cache-control",
+                    "accept",
+                    "accept-language",
+                    "sec-fetch-mode",
+                    "accept-encoding"
+                ],
+                "clientTcpRtt": 183,
+                "clientQuicRtt": 0,
+                "colo": "CDG",
+                "asn": 45609,
+                "asOrganization": "Bharti Airtel Limited",
+                "country": "IN",
+                "isEUCountry": false,
+                "city": "Delhi",
+                "continent": "AS",
+                "region": "Delhi",
+                "regionCode": "DL",
+                "timezone": "Asia/Kolkata",
+                "longitude": "77.23149",
+                "latitude": "28.65195",
+                "postalCode": "110001",
+                "tlsVersion": "TLSv1.3",
+                "tlsCipher": "AEAD-AES256-GCM-SHA384",
+                "tlsClientRandom": "rbjsF4xDbXGwxkv/608D8E3PS34r8kNSxph48G8CBKU=",
+                "tlsClientCiphersSha1": "kXrN3VEKDdzz2cPKTQaKzpxVTxQ=",
+                "tlsClientExtensionsSha1": "F6bXfye79OtPFsjnipufoBERSq4=",
+                "tlsClientExtensionsSha1Le": "PHN9SOFIC3IOu3LzddUG4fgXQhc=",
+                "tlsExportedAuthenticator": {
+                    "clientHandshake": "0503f3640571f54ff105bebd630c35ad02e6b751622f87e30cc8aa8d8648d8fb22a9c774fbebcfcb567226461c736388",
+                    "serverHandshake": "7388b0353c1891ea203a91e3e1c7af5e0983fcb820bc27a92d86d27fea59b35f1fe80b4f0e6274edd229f593542b32c9",
+                    "clientFinished": "9a4d9b9fbedba667b091369e68982e56feea7b1429d97732722b2a34ab7e5103b58e48a87af8cefd8cb7a80043f88ca2",
+                    "serverFinished": "ed9f72202b4041d63b9a0258c5de7e9e8f54fc6eb1e677652ba38c63d03fa88a79ac2b50b6d2f0a60cdfd09a04af97ab"
+                },
+                "tlsClientHelloLength": "1888",
+                "tlsClientAuth": {
+                    "certPresented": "0",
+                    "certVerified": "NONE",
+                    "certRevoked": "0",
+                    "certIssuerDN": "",
+                    "certSubjectDN": "",
+                    "certIssuerDNRFC2253": "",
+                    "certSubjectDNRFC2253": "",
+                    "certIssuerDNLegacy": "",
+                    "certSubjectDNLegacy": "",
+                    "certSerial": "",
+                    "certIssuerSerial": "",
+                    "certSKI": "",
+                    "certIssuerSKI": "",
+                    "certFingerprintSHA1": "",
+                    "certFingerprintSHA256": "",
+                    "certNotBefore": "",
+                    "certNotAfter": "",
+                    "certRFC9440": "",
+                    "certRFC9440TooLarge": false,
+                    "certChainRFC9440": "",
+                    "certChainRFC9440TooLarge": false
+                },
+                "verifiedBotCategory": "",
+                "edgeL4": {
+                    "deliveryRate": 1925
+                }
+            }
+        },
+        "response": {
+            "status": 200
+        }
+    }
+}
+{
+    "wallTime": 204,
+    "cpuTime": 170,
+    "truncated": false,
+    "executionModel": "stateless",
+    "outcome": "ok",
+    "scriptVersion": {
+        "id": "8ec0803e-0f0b-4ec8-a8e8-1ac0f254bb8c"
+    },
+    "scriptName": "kalash",
+    "diagnosticsChannelEvents": [],
+    "exceptions": [],
+    "logs": [
+        {
+            "message": [
+                "Optional production env missing or incomplete (names only): RAZORPAY_KEY_ID, RAZORPAY_KEY_SECRET, RAZORPAY_WEBHOOK_SECRET, RESEND_API_KEY, EMAIL_FROM"
+            ],
+            "level": "warn",
+            "timestamp": 1796930351844
+        }
+    ],
+    "eventTimestamp": 1796930351387,
+    "event": {
+        "request": {
+            "url": "https://kalash.kalash-weddings.workers.dev/",
+            "method": "GET",
+            "headers": {
+                "accept": "*/*",
+                "accept-encoding": "gzip, br",
+                "accept-language": "*",
+                "cache-control": "no-cache",
+                "cf-connecting-ip": "2401:4900:47f5:e90c:5072:be8f:4f3a:a5b5",
+                "cf-ipcountry": "IN",
+                "cf-ray": "a67e9987f9ea37e5",
+                "cf-visitor": "{\"scheme\":\"https\"}",
+                "connection": "Keep-Alive",
+                "host": "kalash.kalash-weddings.workers.dev",
+                "sec-fetch-mode": "cors",
+                "user-agent": "kalash-qa-live-errors/1.0",
+                "x-forwarded-proto": "https",
+                "x-real-ip": "2401:4900:47f5:e90c:5072:be8f:4f3a:a5b5"
+            },
+            "cf": {
+                "httpProtocol": "HTTP/1.1",
+                "clientAcceptEncoding": "gzip, deflate, br",
+                "requestPriority": "",
+                "edgeRequestKeepAliveStatus": 1,
+                "requestHeaderNames": [
+                    "host",
+                    "connection",
+                    "user-agent",
+                    "cache-control",
+                    "accept",
+                    "accept-language",
+                    "sec-fetch-mode",
+                    "accept-encoding"
+                ],
+                "clientTcpRtt": 189,
+                "clientQuicRtt": 0,
+                "colo": "CDG",
+                "asn": 45609,
+                "asOrganization": "Bharti Airtel Limited",
+                "country": "IN",
+                "isEUCountry": false,
+                "city": "Delhi",
+                "continent": "AS",
+                "region": "Delhi",
+                "regionCode": "DL",
+                "timezone": "Asia/Kolkata",
+                "longitude": "77.23149",
+                "latitude": "28.65195",
+                "postalCode": "110001",
+                "tlsVersion": "TLSv1.3",
+                "tlsCipher": "AEAD-AES256-GCM-SHA384",
+                "tlsClientRandom": "ueuil7GJF1eEHPsxLtG+BpMeLsrKNt3ATYrMYjM43vU=",
+                "tlsClientCiphersSha1": "kXrN3VEKDdzz2cPKTQaKzpxVTxQ=",
+                "tlsClientExtensionsSha1": "F6bXfye79OtPFsjnipufoBERSq4=",
+                "tlsClientExtensionsSha1Le": "PHN9SOFIC3IOu3LzddUG4fgXQhc=",
+                "tlsExportedAuthenticator": {
+                    "clientHandshake": "fa3e166b425d0a1a0fb74977cf3fde79ad863f716acd1e37dfc8c8ca2241f706ecedc0e1245e0d02aebff41fb744e5da",
+                    "serverHandshake": "5d4dcf3b6bd2163c66b13f3b36df71ae06f70804b9806146e1803cd74771894f688d11f76d2a708c49d13635d424f808",
+                    "clientFinished": "fdf1df712c218af025d318a571baffacd779fc712ec61fa501b5862796e96c571c5e539748bffe0d506f834bb2ac657f",
+                    "serverFinished": "6c53cc35232cc7b2eb0f1499352a8feaf19812b2129755155ec852a3e248e816436a95d874232e09fa4b709727923685"
+                },
+                "tlsClientHelloLength": "1888",
+                "tlsClientAuth": {
+                    "certPresented": "0",
+                    "certVerified": "NONE",
+                    "certRevoked": "0",
+                    "certIssuerDN": "",
+                    "certSubjectDN": "",
+                    "certIssuerDNRFC2253": "",
+                    "certSubjectDNRFC2253": "",
+                    "certIssuerDNLegacy": "",
+                    "certSubjectDNLegacy": "",
+                    "certSerial": "",
+                    "certIssuerSerial": "",
+                    "certSKI": "",
+                    "certIssuerSKI": "",
+                    "certFingerprintSHA1": "",
+                    "certFingerprintSHA256": "",
+                    "certNotBefore": "",
+                    "certNotAfter": "",
+                    "certRFC9440": "",
+                    "certRFC9440TooLarge": false,
+                    "certChainRFC9440": "",
+                    "certChainRFC9440TooLarge": false
+                },
+                "verifiedBotCategory": "",
+                "edgeL4": {
+                    "deliveryRate": 6686
+                }
+            }
+        },
+        "response": {
+            "status": 200
+        }
+    }
+}
+{
+    "wallTime": 28,
+    "cpuTime": 15,
+    "truncated": false,
+    "executionModel": "stateless",
+    "outcome": "ok",
+    "scriptVersion": {
+        "id": "8ec0803e-0f0b-4ec8-a8e8-1ac0f254bb8c"
+    },
+    "scriptName": "kalash",
+    "diagnosticsChannelEvents": [],
+    "exceptions": [],
+    "logs": [],
+    "eventTimestamp": 1796930396869,
+    "event": {
+        "request": {
+            "url": "https://kalash.kalash-weddings.workers.dev/",
+            "method": "GET",
+            "headers": {
+                "accept": "*/*",
+                "accept-encoding": "gzip, br",
+                "accept-language": "*",
+                "cache-control": "no-cache",
+                "cf-connecting-ip": "2401:4900:47f5:e90c:5072:be8f:4f3a:a5b5",
+                "cf-ipcountry": "IN",
+                "cf-ray": "a67e9aa43c273918",
+                "cf-visitor": "{\"scheme\":\"https\"}",
+                "connection": "Keep-Alive",
+                "host": "kalash.kalash-weddings.workers.dev",
+                "sec-fetch-mode": "cors",
+                "user-agent": "kalash-qa-live-errors/1.0",
+                "x-forwarded-proto": "https",
+                "x-real-ip": "2401:4900:47f5:e90c:5072:be8f:4f3a:a5b5"
+            },
+            "cf": {
+                "httpProtocol": "HTTP/1.1",
+                "clientAcceptEncoding": "gzip, deflate, br",
+                "requestPriority": "",
+                "edgeRequestKeepAliveStatus": 1,
+                "requestHeaderNames": [
+                    "host",
+                    "connection",
+                    "user-agent",
+                    "cache-control",
+                    "accept",
+                    "accept-language",
+                    "sec-fetch-mode",
+                    "accept-encoding"
+                ],
+                "clientTcpRtt": 210,
+                "clientQuicRtt": 0,
+                "colo": "CDG",
+                "asn": 45609,
+                "asOrganization": "Bharti Airtel Limited",
+                "country": "IN",
+                "isEUCountry": false,
+                "city": "Delhi",
+                "continent": "AS",
+                "region": "Delhi",
+                "regionCode": "DL",
+                "timezone": "Asia/Kolkata",
+                "longitude": "77.23149",
+                "latitude": "28.65195",
+                "postalCode": "110001",
+                "tlsVersion": "TLSv1.3",
+                "tlsCipher": "AEAD-AES256-GCM-SHA384",
+                "tlsClientRandom": "7+OoXsFGuZBpmZ7zAdFZmy9uW/hiwd60C9rLmL2FQXs=",
+                "tlsClientCiphersSha1": "kXrN3VEKDdzz2cPKTQaKzpxVTxQ=",
+                "tlsClientExtensionsSha1": "F6bXfye79OtPFsjnipufoBERSq4=",
+                "tlsClientExtensionsSha1Le": "PHN9SOFIC3IOu3LzddUG4fgXQhc=",
+                "tlsExportedAuthenticator": {
+                    "clientHandshake": "ecb093aab186ae1a3dabb662f449b3b9a5965cee529419703d19755472224bedb6b36e4f6c34130330a144449713ef35",
+                    "serverHandshake": "e44f0b071e711ec07f65df1be40cb673dffeded2dd654118b252ae95c0fd55adc9561761f3a6685c5a67cd79c55819a8",
+                    "clientFinished": "5f136d530104f9e4c7d57617650dabf9dd488f43833e3d193e95c1942a6f6322ed23ef4232e901def24a1c9ae53ac8bc",
+                    "serverFinished": "d8449ede5deff1bad1497f821ba84a48599684ec07c8677cb6b58cdb23a2212e503bfd760b11e312da787e28f8364e48"
+                },
+                "tlsClientHelloLength": "1888",
+                "tlsClientAuth": {
+                    "certPresented": "0",
+                    "certVerified": "NONE",
+                    "certRevoked": "0",
+                    "certIssuerDN": "",
+                    "certSubjectDN": "",
+                    "certIssuerDNRFC2253": "",
+                    "certSubjectDNRFC2253": "",
+                    "certIssuerDNLegacy": "",
+                    "certSubjectDNLegacy": "",
+                    "certSerial": "",
+                    "certIssuerSerial": "",
+                    "certSKI": "",
+                    "certIssuerSKI": "",
+                    "certFingerprintSHA1": "",
+                    "certFingerprintSHA256": "",
+                    "certNotBefore": "",
+                    "certNotAfter": "",
+                    "certRFC9440": "",
+                    "certRFC9440TooLarge": false,
+                    "certChainRFC9440": "",
+                    "certChainRFC9440TooLarge": false
+                },
+                "verifiedBotCategory": "",
+                "edgeL4": {
+                    "deliveryRate": 7267
+                }
+            }
+        },
+        "response": {
+            "status": 200
+        }
+    }
+}
+{
+    "wallTime": 24,
+    "cpuTime": 11,
+    "truncated": false,
+    "executionModel": "stateless",
+    "outcome": "ok",
+    "scriptVersion": {
+        "id": "8ec0803e-0f0b-4ec8-a8e8-1ac0f254bb8c"
+    },
+    "scriptName": "kalash",
+    "diagnosticsChannelEvents": [],
+    "exceptions": [],
+    "logs": [],
+    "eventTimestamp": 1796930411970,
+    "event": {
+        "request": {
+            "url": "https://kalash.kalash-weddings.workers.dev/",
+            "method": "GET",
+            "headers": {
+                "accept": "*/*",
+                "accept-encoding": "gzip, br",
+                "accept-language": "*",
+                "cache-control": "no-cache",
+                "cf-connecting-ip": "2401:4900:47f5:e90c:5072:be8f:4f3a:a5b5",
+                "cf-ipcountry": "IN",
+                "cf-ray": "a67e9b0299eebf17",
+                "cf-visitor": "{\"scheme\":\"https\"}",
+                "connection": "Keep-Alive",
+                "host": "kalash.kalash-weddings.workers.dev",
+                "sec-fetch-mode": "cors",
+                "user-agent": "kalash-qa-live-errors/1.0",
+                "x-forwarded-proto": "https",
+                "x-real-ip": "2401:4900:47f5:e90c:5072:be8f:4f3a:a5b5"
+            },
+            "cf": {
+                "httpProtocol": "HTTP/1.1",
+                "clientAcceptEncoding": "gzip, deflate, br",
+                "requestPriority": "",
+                "edgeRequestKeepAliveStatus": 1,
+                "requestHeaderNames": [
+                    "host",
+                    "connection",
+                    "user-agent",
+                    "cache-control",
+                    "accept",
+                    "accept-language",
+                    "sec-fetch-mode",
+                    "accept-encoding"
+                ],
+                "clientTcpRtt": 229,
+                "clientQuicRtt": 0,
+                "colo": "CDG",
+                "asn": 45609,
+                "asOrganization": "Bharti Airtel Limited",
+                "country": "IN",
+                "isEUCountry": false,
+                "city": "Delhi",
+                "continent": "AS",
+                "region": "Delhi",
+                "regionCode": "DL",
+                "timezone": "Asia/Kolkata",
+                "longitude": "77.23149",
+                "latitude": "28.65195",
+                "postalCode": "110001",
+                "tlsVersion": "TLSv1.3",
+                "tlsCipher": "AEAD-AES256-GCM-SHA384",
+                "tlsClientRandom": "yy0z/k1uTt9PdXBHRCpWmwGKi1NWwQ/FHRvL7s4lgfc=",
+                "tlsClientCiphersSha1": "kXrN3VEKDdzz2cPKTQaKzpxVTxQ=",
+                "tlsClientExtensionsSha1": "F6bXfye79OtPFsjnipufoBERSq4=",
+                "tlsClientExtensionsSha1Le": "PHN9SOFIC3IOu3LzddUG4fgXQhc=",
+                "tlsExportedAuthenticator": {
+                    "clientHandshake": "2c65d78e3f644747b985529aa7da1ad8db0876bcee05c65c85401ca5f10fcccacb968d047ac00ed771194a59c2f2723a",
+                    "serverHandshake": "b7f06cff7b131f1d1f3fb5b7bf049d0a46355c9bc6d73ed669309b09a3d038fe9ca7fdaac31f114a92579fddebe2e793",
+                    "clientFinished": "a1049f7ee316323948325969f88b79f300502495c7bf2fd30abc47aafd31e783030b5bcc2cf60f0d1b28f4283afe389a",
+                    "serverFinished": "3e4bf993f8ca14ef98b3cb84792f53594463b0f9ca52e84c4ff88d3de345d5d94d5b77074b1b41a245070c50f890eb5d"
+                },
+                "tlsClientHelloLength": "1888",
+                "tlsClientAuth": {
+                    "certPresented": "0",
+                    "certVerified": "NONE",
+                    "certRevoked": "0",
+                    "certIssuerDN": "",
+                    "certSubjectDN": "",
+                    "certIssuerDNRFC2253": "",
+                    "certSubjectDNRFC2253": "",
+                    "certIssuerDNLegacy": "",
+                    "certSubjectDNLegacy": "",
+                    "certSerial": "",
+                    "certIssuerSerial": "",
+                    "certSKI": "",
+                    "certIssuerSKI": "",
+                    "certFingerprintSHA1": "",
+                    "certFingerprintSHA256": "",
+                    "certNotBefore": "",
+                    "certNotAfter": "",
+                    "certRFC9440": "",
+                    "certRFC9440TooLarge": false,
+                    "certChainRFC9440": "",
+                    "certChainRFC9440TooLarge": false
+                },
+                "verifiedBotCategory": "",
+                "edgeL4": {
+                    "deliveryRate": 6579
+                }
+            }
+        },
+        "response": {
+            "status": 200
+        }
+    }
+}
+{
+    "wallTime": 34,
+    "cpuTime": 22,
+    "truncated": false,
+    "executionModel": "stateless",
+    "outcome": "ok",
+    "scriptVersion": {
+        "id": "8ec0803e-0f0b-4ec8-a8e8-1ac0f254bb8c"
+    },
+    "scriptName": "kalash",
+    "diagnosticsChannelEvents": [],
+    "exceptions": [],
+    "logs": [],
+    "eventTimestamp": 1796930419839,
+    "event": {
+        "request": {
+            "url": "https://kalash.kalash-weddings.workers.dev/",
+            "method": "GET",
+            "headers": {
+                "accept": "*/*",
+                "accept-encoding": "gzip, br",
+                "accept-language": "*",
+                "cache-control": "no-cache",
+                "cf-connecting-ip": "2401:4900:47f5:e90c:5072:be8f:4f3a:a5b5",
+                "cf-ipcountry": "IN",
+                "cf-ray": "a67e9b33dd21126f",
+                "cf-visitor": "{\"scheme\":\"https\"}",
+                "connection": "Keep-Alive",
+                "host": "kalash.kalash-weddings.workers.dev",
+                "sec-fetch-mode": "cors",
+                "user-agent": "kalash-qa-live-errors/1.0",
+                "x-forwarded-proto": "https",
+                "x-real-ip": "2401:4900:47f5:e90c:5072:be8f:4f3a:a5b5"
+            },
+            "cf": {
+                "httpProtocol": "HTTP/1.1",
+                "clientAcceptEncoding": "gzip, deflate, br",
+                "requestPriority": "",
+                "edgeRequestKeepAliveStatus": 1,
+                "requestHeaderNames": [
+                    "host",
+                    "connection",
+                    "user-agent",
+                    "cache-control",
+                    "accept",
+                    "accept-language",
+                    "sec-fetch-mode",
+                    "accept-encoding"
+                ],
+                "clientTcpRtt": 143,
+                "clientQuicRtt": 0,
+                "colo": "CDG",
+                "asn": 45609,
+                "asOrganization": "Bharti Airtel Limited",
+                "country": "IN",
+                "isEUCountry": false,
+                "city": "Delhi",
+                "continent": "AS",
+                "region": "Delhi",
+                "regionCode": "DL",
+                "timezone": "Asia/Kolkata",
+                "longitude": "77.23149",
+                "latitude": "28.65195",
+                "postalCode": "110001",
+                "tlsVersion": "TLSv1.3",
+                "tlsCipher": "AEAD-AES256-GCM-SHA384",
+                "tlsClientRandom": "Z/Ul3KKzRVcnxfxIDf6M3w4zlC+j9e7LcDJQ3BcCj9k=",
+                "tlsClientCiphersSha1": "kXrN3VEKDdzz2cPKTQaKzpxVTxQ=",
+                "tlsClientExtensionsSha1": "F6bXfye79OtPFsjnipufoBERSq4=",
+                "tlsClientExtensionsSha1Le": "PHN9SOFIC3IOu3LzddUG4fgXQhc=",
+                "tlsExportedAuthenticator": {
+                    "clientHandshake": "33a223fd80c32efb0839c4b6886240d3038a58526185927e853add2c1032c296f659beff365c72b29700459539db1e38",
+                    "serverHandshake": "e0e455e34e5041afbe91acce78d47abf76eb9a2164a5e7cc7a1486cdcaff59c540c78deb4fee92c753e88b943cd826cf",
+                    "clientFinished": "bcc6bdb227983ba2f280126920098fad9cea569902ae8e32896d231c87dab3464c0ce2d84f0188cb8d42508a957ed9a7",
+                    "serverFinished": "dae1b440214833a34e2e0b6cdff4c94e0bf30509bd87c90fbb85c239fde411824ba2e9f8c6c0f48ca627b0efb1af4421"
+                },
+                "tlsClientHelloLength": "1888",
+                "tlsClientAuth": {
+                    "certPresented": "0",
+                    "certVerified": "NONE",
+                    "certRevoked": "0",
+                    "certIssuerDN": "",
+                    "certSubjectDN": "",
+                    "certIssuerDNRFC2253": "",
+                    "certSubjectDNRFC2253": "",
+                    "certIssuerDNLegacy": "",
+                    "certSubjectDNLegacy": "",
+                    "certSerial": "",
+                    "certIssuerSerial": "",
+                    "certSKI": "",
+                    "certIssuerSKI": "",
+                    "certFingerprintSHA1": "",
+                    "certFingerprintSHA256": "",
+                    "certNotBefore": "",
+                    "certNotAfter": "",
+                    "certRFC9440": "",
+                    "certRFC9440TooLarge": false,
+                    "certChainRFC9440": "",
+                    "certChainRFC9440TooLarge": false
+                },
+                "verifiedBotCategory": "",
+                "edgeL4": {
+                    "deliveryRate": 7322
+                }
+            }
+        },
+        "response": {
+            "status": 200
+        }
+    }
+}
+{
+    "wallTime": 21,
+    "cpuTime": 9,
+    "truncated": false,
+    "executionModel": "stateless",
+    "outcome": "ok",
+    "scriptVersion": {
+        "id": "8ec0803e-0f0b-4ec8-a8e8-1ac0f254bb8c"
+    },
+    "scriptName": "kalash",
+    "diagnosticsChannelEvents": [],
+    "exceptions": [],
+    "logs": [],
+    "eventTimestamp": 1796930434802,
+    "event": {
+        "request": {
+            "url": "https://kalash.kalash-weddings.workers.dev/",
+            "method": "GET",
+            "headers": {
+                "accept": "*/*",
+                "accept-encoding": "gzip, br",
+                "accept-language": "*",
+                "cache-control": "no-cache",
+                "cf-connecting-ip": "2401:4900:47f5:e90c:5072:be8f:4f3a:a5b5",
+                "cf-ipcountry": "IN",
+                "cf-ray": "a67e9b9149e33527",
+                "cf-visitor": "{\"scheme\":\"https\"}",
+                "connection": "Keep-Alive",
+                "host": "kalash.kalash-weddings.workers.dev",
+                "sec-fetch-mode": "cors",
+                "user-agent": "kalash-qa-live-errors/1.0",
+                "x-forwarded-proto": "https",
+                "x-real-ip": "2401:4900:47f5:e90c:5072:be8f:4f3a:a5b5"
+            },
+            "cf": {
+                "httpProtocol": "HTTP/1.1",
+                "clientAcceptEncoding": "gzip, deflate, br",
+                "requestPriority": "",
+                "edgeRequestKeepAliveStatus": 1,
+                "requestHeaderNames": [
+                    "host",
+                    "connection",
+                    "user-agent",
+                    "cache-control",
+                    "accept",
+                    "accept-language",
+                    "sec-fetch-mode",
+                    "accept-encoding"
+                ],
+                "clientTcpRtt": 145,
+                "clientQuicRtt": 0,
+                "colo": "CDG",
+                "asn": 45609,
+                "asOrganization": "Bharti Airtel Limited",
+                "country": "IN",
+                "isEUCountry": false,
+                "city": "Delhi",
+                "continent": "AS",
+                "region": "Delhi",
+                "regionCode": "DL",
+                "timezone": "Asia/Kolkata",
+                "longitude": "77.23149",
+                "latitude": "28.65195",
+                "postalCode": "110001",
+                "tlsVersion": "TLSv1.3",
+                "tlsCipher": "AEAD-AES256-GCM-SHA384",
+                "tlsClientRandom": "M19agxdQCMVCrNFEd5OkkQonO85bUb/pX+n+yQZWXgc=",
+                "tlsClientCiphersSha1": "kXrN3VEKDdzz2cPKTQaKzpxVTxQ=",
+                "tlsClientExtensionsSha1": "F6bXfye79OtPFsjnipufoBERSq4=",
+                "tlsClientExtensionsSha1Le": "PHN9SOFIC3IOu3LzddUG4fgXQhc=",
+                "tlsExportedAuthenticator": {
+                    "clientHandshake": "e5fa26861bd585db285df61c51b5cd9df7d16568e4eccb46ff953be404519c3652e9c93e40685f184f756c18f857abb4",
+                    "serverHandshake": "5625cbfd1634c34118a1d528fdf6c92d14beea2a71b78cc94272557804cb82d09ad535582ccc67a195ba1c5a99aeb284",
+                    "clientFinished": "590d7588a3b3f3c3d5af73340f049d2f685a7fbf701e518fb2a350dd571015ffef3c0939b5b0d8c1e95b254715b85076",
+                    "serverFinished": "f058177009b478e0f8082cd975a05d6ce34b787dd001769922bb1b57786734e49942cfabfdb79e47a2fecddd606d1d2e"
+                },
+                "tlsClientHelloLength": "1888",
+                "tlsClientAuth": {
+                    "certPresented": "0",
+                    "certVerified": "NONE",
+                    "certRevoked": "0",
+                    "certIssuerDN": "",
+                    "certSubjectDN": "",
+                    "certIssuerDNRFC2253": "",
+                    "certSubjectDNRFC2253": "",
+                    "certIssuerDNLegacy": "",
+                    "certSubjectDNLegacy": "",
+                    "certSerial": "",
+                    "certIssuerSerial": "",
+                    "certSKI": "",
+                    "certIssuerSKI": "",
+                    "certFingerprintSHA1": "",
+                    "certFingerprintSHA256": "",
+                    "certNotBefore": "",
+                    "certNotAfter": "",
+                    "certRFC9440": "",
+                    "certRFC9440TooLarge": false,
+                    "certChainRFC9440": "",
+                    "certChainRFC9440TooLarge": false
+                },
+                "verifiedBotCategory": "",
+                "edgeL4": {
+                    "deliveryRate": 8524
+                }
+            }
+        },
+        "response": {
+            "status": 200
+        }
+    }
+}
+{
+    "wallTime": 24,
+    "cpuTime": 13,
+    "truncated": false,
+    "executionModel": "stateless",
+    "outcome": "ok",
+    "scriptVersion": {
+        "id": "8ec0803e-0f0b-4ec8-a8e8-1ac0f254bb8c"
+    },
+    "scriptName": "kalash",
+    "diagnosticsChannelEvents": [],
+    "exceptions": [],
+    "logs": [],
+    "eventTimestamp": 1796930449827,
+    "event": {
+        "request": {
+            "url": "https://kalash.kalash-weddings.workers.dev/",
+            "method": "GET",
+            "headers": {
+                "accept": "*/*",
+                "accept-encoding": "gzip, br",
+                "accept-language": "*",
+                "cache-control": "no-cache",
+                "cf-connecting-ip": "2401:4900:47f5:e90c:5072:be8f:4f3a:a5b5",
+                "cf-ipcountry": "IN",
+                "cf-ray": "a67e9bef3cc442ba",
+                "cf-visitor": "{\"scheme\":\"https\"}",
+                "connection": "Keep-Alive",
+                "host": "kalash.kalash-weddings.workers.dev",
+                "sec-fetch-mode": "cors",
+                "user-agent": "kalash-qa-live-errors/1.0",
+                "x-forwarded-proto": "https",
+                "x-real-ip": "2401:4900:47f5:e90c:5072:be8f:4f3a:a5b5"
+            },
+            "cf": {
+                "httpProtocol": "HTTP/1.1",
+                "clientAcceptEncoding": "gzip, deflate, br",
+                "requestPriority": "",
+                "edgeRequestKeepAliveStatus": 1,
+                "requestHeaderNames": [
+                    "host",
+                    "connection",
+                    "user-agent",
+                    "cache-control",
+                    "accept",
+                    "accept-language",
+                    "sec-fetch-mode",
+                    "accept-encoding"
+                ],
+                "clientTcpRtt": 175,
+                "clientQuicRtt": 0,
+                "colo": "CDG",
+                "asn": 45609,
+                "asOrganization": "Bharti Airtel Limited",
+                "country": "IN",
+                "isEUCountry": false,
+                "city": "Delhi",
+                "continent": "AS",
+                "region": "Delhi",
+                "regionCode": "DL",
+                "timezone": "Asia/Kolkata",
+                "longitude": "77.23149",
+                "latitude": "28.65195",
+                "postalCode": "110001",
+                "tlsVersion": "TLSv1.3",
+                "tlsCipher": "AEAD-AES256-GCM-SHA384",
+                "tlsClientRandom": "g1ZYWZT38GUvAewcbZlgREkzqJ7rVeI/9OolpIHTILI=",
+                "tlsClientCiphersSha1": "kXrN3VEKDdzz2cPKTQaKzpxVTxQ=",
+                "tlsClientExtensionsSha1": "F6bXfye79OtPFsjnipufoBERSq4=",
+                "tlsClientExtensionsSha1Le": "PHN9SOFIC3IOu3LzddUG4fgXQhc=",
+                "tlsExportedAuthenticator": {
+                    "clientHandshake": "210298bb896dce5e370c2f0de09888a19ff20ef80f64ca9c8c39bd15330794600cd10911ec1deddcca80c6347323fc82",
+                    "serverHandshake": "a3b45ca5b5359ca07ca63452d3569019887c8ed0ef148fa8a6821b809c4eb59546d88b9ce978662c88ff2ba5f5550fb6",
+                    "clientFinished": "ca1207671279377dfbc2ad96bb7d57ae27614ff74948bcd222600d16906f98531fe91fbbbfb84984be84ec29471e06bc",
+                    "serverFinished": "99ea67b397053a758aa345689b6e1a3cdb669b1c82e7ba9238793961f137d23ef52fcc3542b27750712b9094b718bc07"
+                },
+                "tlsClientHelloLength": "1888",
+                "tlsClientAuth": {
+                    "certPresented": "0",
+                    "certVerified": "NONE",
+                    "certRevoked": "0",
+                    "certIssuerDN": "",
+                    "certSubjectDN": "",
+                    "certIssuerDNRFC2253": "",
+                    "certSubjectDNRFC2253": "",
+                    "certIssuerDNLegacy": "",
+                    "certSubjectDNLegacy": "",
+                    "certSerial": "",
+                    "certIssuerSerial": "",
+                    "certSKI": "",
+                    "certIssuerSKI": "",
+                    "certFingerprintSHA1": "",
+                    "certFingerprintSHA256": "",
+                    "certNotBefore": "",
+                    "certNotAfter": "",
+                    "certRFC9440": "",
+                    "certRFC9440TooLarge": false,
+                    "certChainRFC9440": "",
+                    "certChainRFC9440TooLarge": false
+                },
+                "verifiedBotCategory": "",
+                "edgeL4": {
+                    "deliveryRate": 8316
+                }
+            }
+        },
+        "response": {
+            "status": 200
+        }
+    }
+}
+{
+    "wallTime": 37,
+    "cpuTime": 20,
+    "truncated": false,
+    "executionModel": "stateless",
+    "outcome": "ok",
+    "scriptVersion": {
+        "id": "8ec0803e-0f0b-4ec8-a8e8-1ac0f254bb8c"
+    },
+    "scriptName": "kalash",
+    "diagnosticsChannelEvents": [],
+    "exceptions": [],
+    "logs": [],
+    "eventTimestamp": 1796930453731,
+    "event": {
+        "request": {
+            "url": "https://kalash.kalash-weddings.workers.dev/",
+            "method": "GET",
+            "headers": {
+                "accept": "*/*",
+                "accept-encoding": "gzip, br",
+                "accept-language": "*",
+                "cache-control": "no-cache",
+                "cf-connecting-ip": "2401:4900:47f5:e90c:5072:be8f:4f3a:a5b5",
+                "cf-ipcountry": "IN",
+                "cf-ray": "a67e9c07ac8cd108",
+                "cf-visitor": "{\"scheme\":\"https\"}",
+                "connection": "Keep-Alive",
+                "host": "kalash.kalash-weddings.workers.dev",
+                "sec-fetch-mode": "cors",
+                "user-agent": "kalash-qa-live-errors/1.0",
+                "x-forwarded-proto": "https",
+                "x-real-ip": "2401:4900:47f5:e90c:5072:be8f:4f3a:a5b5"
+            },
+            "cf": {
+                "httpProtocol": "HTTP/1.1",
+                "clientAcceptEncoding": "gzip, deflate, br",
+                "requestPriority": "",
+                "edgeRequestKeepAliveStatus": 1,
+                "requestHeaderNames": [
+                    "host",
+                    "connection",
+                    "user-agent",
+                    "cache-control",
+                    "accept",
+                    "accept-language",
+                    "sec-fetch-mode",
+                    "accept-encoding"
+                ],
+                "clientTcpRtt": 180,
+                "clientQuicRtt": 0,
+                "colo": "CDG",
+                "asn": 45609,
+                "asOrganization": "Bharti Airtel Limited",
+                "country": "IN",
+                "isEUCountry": false,
+                "city": "Delhi",
+                "continent": "AS",
+                "region": "Delhi",
+                "regionCode": "DL",
+                "timezone": "Asia/Kolkata",
+                "longitude": "77.23149",
+                "latitude": "28.65195",
+                "postalCode": "110001",
+                "tlsVersion": "TLSv1.3",
+                "tlsCipher": "AEAD-AES256-GCM-SHA384",
+                "tlsClientRandom": "ay7c9wxfRyn6N2bmbkFBZLLIyj5t070TYVXfU5ZcsVI=",
+                "tlsClientCiphersSha1": "kXrN3VEKDdzz2cPKTQaKzpxVTxQ=",
+                "tlsClientExtensionsSha1": "F6bXfye79OtPFsjnipufoBERSq4=",
+                "tlsClientExtensionsSha1Le": "PHN9SOFIC3IOu3LzddUG4fgXQhc=",
+                "tlsExportedAuthenticator": {
+                    "clientHandshake": "6b2a780194abc26df463be56f687688123a03cc563a6f2156acabde2cf73e1ec532885034ebdd9bdce67cda60e995e93",
+                    "serverHandshake": "7e5ec50d54a070c90ac69d8da01136ce0ca87a7964baa687c02fa8b6cb4f9e3ae11eaddbd8dcda71c8c791fc31b03bfc",
+                    "clientFinished": "28bc6632f54402c28e32617e98186e9239bdd8484a9e331d59afa77307bcfcd634dd63aa69cf5753e29b7fb8add2f099",
+                    "serverFinished": "4ba49210c262f875e6acc72578a3d0e95dd2c49f631c0ec40c98236849d480c74f4a44dd2e525b8c9cbff890ede7f658"
+                },
+                "tlsClientHelloLength": "1888",
+                "tlsClientAuth": {
+                    "certPresented": "0",
+                    "certVerified": "NONE",
+                    "certRevoked": "0",
+                    "certIssuerDN": "",
+                    "certSubjectDN": "",
+                    "certIssuerDNRFC2253": "",
+                    "certSubjectDNRFC2253": "",
+                    "certIssuerDNLegacy": "",
+                    "certSubjectDNLegacy": "",
+                    "certSerial": "",
+                    "certIssuerSerial": "",
+                    "certSKI": "",
+                    "certIssuerSKI": "",
+                    "certFingerprintSHA1": "",
+                    "certFingerprintSHA256": "",
+                    "certNotBefore": "",
+                    "certNotAfter": "",
+                    "certRFC9440": "",
+                    "certRFC9440TooLarge": false,
+                    "certChainRFC9440": "",
+                    "certChainRFC9440TooLarge": false
+                },
+                "verifiedBotCategory": "",
+                "edgeL4": {
+                    "deliveryRate": 8052
+                }
+            }
+        },
+        "response": {
+            "status": 200
+        }
+    }
+}
+{
+    "wallTime": 29,
+    "cpuTime": 16,
+    "truncated": false,
+    "executionModel": "stateless",
+    "outcome": "ok",
+    "scriptVersion": {
+        "id": "8ec0803e-0f0b-4ec8-a8e8-1ac0f254bb8c"
+    },
+    "scriptName": "kalash",
+    "diagnosticsChannelEvents": [],
+    "exceptions": [],
+    "logs": [],
+    "eventTimestamp": 1796930454708,
+    "event": {
+        "request": {
+            "url": "https://kalash.kalash-weddings.workers.dev/",
+            "method": "GET",
+            "headers": {
+                "accept": "*/*",
+                "accept-encoding": "gzip, br",
+                "accept-language": "*",
+                "cache-control": "no-cache",
+                "cf-connecting-ip": "2401:4900:47f5:e90c:5072:be8f:4f3a:a5b5",
+                "cf-ipcountry": "IN",
+                "cf-ray": "a67e9c0dbf9437e5",
+                "cf-visitor": "{\"scheme\":\"https\"}",
+                "connection": "Keep-Alive",
+                "host": "kalash.kalash-weddings.workers.dev",
+                "sec-fetch-mode": "cors",
+                "user-agent": "kalash-qa-live-errors/1.0",
+                "x-forwarded-proto": "https",
+                "x-real-ip": "2401:4900:47f5:e90c:5072:be8f:4f3a:a5b5"
+            },
+            "cf": {
+                "httpProtocol": "HTTP/1.1",
+                "clientAcceptEncoding": "gzip, deflate, br",
+                "requestPriority": "",
+                "edgeRequestKeepAliveStatus": 1,
+                "requestHeaderNames": [
+                    "host",
+                    "connection",
+                    "user-agent",
+                    "cache-control",
+                    "accept",
+                    "accept-language",
+                    "sec-fetch-mode",
+                    "accept-encoding"
+                ],
+                "clientTcpRtt": 207,
+                "clientQuicRtt": 0,
+                "colo": "CDG",
+                "asn": 45609,
+                "asOrganization": "Bharti Airtel Limited",
+                "country": "IN",
+                "isEUCountry": false,
+                "city": "Delhi",
+                "continent": "AS",
+                "region": "Delhi",
+                "regionCode": "DL",
+                "timezone": "Asia/Kolkata",
+                "longitude": "77.23149",
+                "latitude": "28.65195",
+                "postalCode": "110001",
+                "tlsVersion": "TLSv1.3",
+                "tlsCipher": "AEAD-AES256-GCM-SHA384",
+                "tlsClientRandom": "tSfxwqzdSWcQXzomhUpRaI6dZKFYG7LbQpx/kw9mXf0=",
+                "tlsClientCiphersSha1": "kXrN3VEKDdzz2cPKTQaKzpxVTxQ=",
+                "tlsClientExtensionsSha1": "F6bXfye79OtPFsjnipufoBERSq4=",
+                "tlsClientExtensionsSha1Le": "PHN9SOFIC3IOu3LzddUG4fgXQhc=",
+                "tlsExportedAuthenticator": {
+                    "clientHandshake": "9177e20e69f72dc492a710cd88d68b6786c8fccd2f0f98776d1599b6d0298cc1aeeb17b7ac6ecb330eeffe2b1ce5d5c8",
+                    "serverHandshake": "5db704efc0b797efd74aa8f4b06f9bd07a5487609bd910a25e8b4603dbb25e50d8f2cb0c5e3b172726cef264ed1b2fea",
+                    "clientFinished": "4debd0caf2c497345209f38ac21024a43c730557a26a460db7620ac454ca7179498d99183dbcba842cc77cb91a33404c",
+                    "serverFinished": "21600bbc130a5f944598728a6afd241b3440589cdc7386fe28b5623058c117e1702919dd28a2eee27e7368d08f3d517d"
+                },
+                "tlsClientHelloLength": "1888",
+                "tlsClientAuth": {
+                    "certPresented": "0",
+                    "certVerified": "NONE",
+                    "certRevoked": "0",
+                    "certIssuerDN": "",
+                    "certSubjectDN": "",
+                    "certIssuerDNRFC2253": "",
+                    "certSubjectDNRFC2253": "",
+                    "certIssuerDNLegacy": "",
+                    "certSubjectDNLegacy": "",
+                    "certSerial": "",
+                    "certIssuerSerial": "",
+                    "certSKI": "",
+                    "certIssuerSKI": "",
+                    "certFingerprintSHA1": "",
+                    "certFingerprintSHA256": "",
+                    "certNotBefore": "",
+                    "certNotAfter": "",
+                    "certRFC9440": "",
+                    "certRFC9440TooLarge": false,
+                    "certChainRFC9440": "",
+                    "certChainRFC9440TooLarge": false
+                },
+                "verifiedBotCategory": "",
+                "edgeL4": {
+                    "deliveryRate": 7029
+                }
+            }
+        },
+        "response": {
+            "status": 200
+        }
+    }
+}
+{
+    "wallTime": 22,
+    "cpuTime": 12,
+    "truncated": false,
+    "executionModel": "stateless",
+    "outcome": "ok",
+    "scriptVersion": {
+        "id": "8ec0803e-0f0b-4ec8-a8e8-1ac0f254bb8c"
+    },
+    "scriptName": "kalash",
+    "diagnosticsChannelEvents": [],
+    "exceptions": [],
+    "logs": [],
+    "eventTimestamp": 1796930458364,
+    "event": {
+        "request": {
+            "url": "https://kalash.kalash-weddings.workers.dev/",
+            "method": "GET",
+            "headers": {
+                "accept": "*/*",
+                "accept-encoding": "gzip, br",
+                "accept-language": "*",
+                "cache-control": "no-cache",
+                "cf-connecting-ip": "2401:4900:47f5:e90c:5072:be8f:4f3a:a5b5",
+                "cf-ipcountry": "IN",
+                "cf-ray": "a67e9c248d04d0ba",
+                "cf-visitor": "{\"scheme\":\"https\"}",
+                "connection": "Keep-Alive",
+                "host": "kalash.kalash-weddings.workers.dev",
+                "sec-fetch-mode": "cors",
+                "user-agent": "kalash-qa-live-errors/1.0",
+                "x-forwarded-proto": "https",
+                "x-real-ip": "2401:4900:47f5:e90c:5072:be8f:4f3a:a5b5"
+            },
+            "cf": {
+                "httpProtocol": "HTTP/1.1",
+                "clientAcceptEncoding": "gzip, deflate, br",
+                "requestPriority": "",
+                "edgeRequestKeepAliveStatus": 1,
+                "requestHeaderNames": [
+                    "host",
+                    "connection",
+                    "user-agent",
+                    "cache-control",
+                    "accept",
+                    "accept-language",
+                    "sec-fetch-mode",
+                    "accept-encoding"
+                ],
+                "clientTcpRtt": 198,
+                "clientQuicRtt": 0,
+                "colo": "CDG",
+                "asn": 45609,
+                "asOrganization": "Bharti Airtel Limited",
+                "country": "IN",
+                "isEUCountry": false,
+                "city": "Delhi",
+                "continent": "AS",
+                "region": "Delhi",
+                "regionCode": "DL",
+                "timezone": "Asia/Kolkata",
+                "longitude": "77.23149",
+                "latitude": "28.65195",
+                "postalCode": "110001",
+                "tlsVersion": "TLSv1.3",
+                "tlsCipher": "AEAD-AES256-GCM-SHA384",
+                "tlsClientRandom": "34UJevDLcjmSVcibEzJHnGKZlGAuMPX5D/Q9U6w/oPA=",
+                "tlsClientCiphersSha1": "kXrN3VEKDdzz2cPKTQaKzpxVTxQ=",
+                "tlsClientExtensionsSha1": "F6bXfye79OtPFsjnipufoBERSq4=",
+                "tlsClientExtensionsSha1Le": "PHN9SOFIC3IOu3LzddUG4fgXQhc=",
+                "tlsExportedAuthenticator": {
+                    "clientHandshake": "e9d12cfae19b229f9499126672882b47abf813b8719afa4b70bc292bc1f62b473261ae5b2421f6d69afde37c6c13d249",
+                    "serverHandshake": "583de8fab73f8297be174bc19b3c18d9bd21f992b5a8e4ad5be6b410fcd7f80e5030288e1a4a71fc63cae2d7ead04f2b",
+                    "clientFinished": "6c265b7a8b51ab9f2e7b9049bd81ba5d1a6e7fa6620c345bdf0c0b6b214e952dc0624fb6f7913a1eab197c7a93aa36db",
+                    "serverFinished": "f5ea3b6ac19137ddfb43a1eb4ace21ded0de1dbe22f52f89e2e1a77ea75421ab9523eeec684ad69ac2e399d4bfab964c"
+                },
+                "tlsClientHelloLength": "1888",
+                "tlsClientAuth": {
+                    "certPresented": "0",
+                    "certVerified": "NONE",
+                    "certRevoked": "0",
+                    "certIssuerDN": "",
+                    "certSubjectDN": "",
+                    "certIssuerDNRFC2253": "",
+                    "certSubjectDNRFC2253": "",
+                    "certIssuerDNLegacy": "",
+                    "certSubjectDNLegacy": "",
+                    "certSerial": "",
+                    "certIssuerSerial": "",
+                    "certSKI": "",
+                    "certIssuerSKI": "",
+                    "certFingerprintSHA1": "",
+                    "certFingerprintSHA256": "",
+                    "certNotBefore": "",
+                    "certNotAfter": "",
+                    "certRFC9440": "",
+                    "certRFC9440TooLarge": false,
+                    "certChainRFC9440": "",
+                    "certChainRFC9440TooLarge": false
+                },
+                "verifiedBotCategory": "",
+                "edgeL4": {
+                    "deliveryRate": 813
+                }
+            }
+        },
+        "response": {
+            "status": 200
+        }
+    }
+}
+{
+    "wallTime": 42,
+    "cpuTime": 26,
+    "truncated": false,
+    "executionModel": "stateless",
+    "outcome": "ok",
+    "scriptVersion": {
+        "id": "8ec0803e-0f0b-4ec8-a8e8-1ac0f254bb8c"
+    },
+    "scriptName": "kalash",
+    "diagnosticsChannelEvents": [],
+    "exceptions": [],
+    "logs": [],
+    "eventTimestamp": 1796930490759,
+    "event": {
+        "request": {
+            "url": "https://kalash.kalash-weddings.workers.dev/",
+            "method": "GET",
+            "headers": {
+                "accept": "*/*",
+                "accept-encoding": "gzip, br",
+                "accept-language": "*",
+                "cache-control": "no-cache",
+                "cf-connecting-ip": "2401:4900:47f5:e90c:5072:be8f:4f3a:a5b5",
+                "cf-ipcountry": "IN",
+                "cf-ray": "a67e9ceefd8118ba",
+                "cf-visitor": "{\"scheme\":\"https\"}",
+                "connection": "Keep-Alive",
+                "host": "kalash.kalash-weddings.workers.dev",
+                "sec-fetch-mode": "cors",
+                "user-agent": "kalash-qa-live-errors/1.0",
+                "x-forwarded-proto": "https",
+                "x-real-ip": "2401:4900:47f5:e90c:5072:be8f:4f3a:a5b5"
+            },
+            "cf": {
+                "httpProtocol": "HTTP/1.1",
+                "clientAcceptEncoding": "gzip, deflate, br",
+                "requestPriority": "",
+                "edgeRequestKeepAliveStatus": 1,
+                "requestHeaderNames": [
+                    "host",
+                    "connection",
+                    "user-agent",
+                    "cache-control",
+                    "accept",
+                    "accept-language",
+                    "sec-fetch-mode",
+                    "accept-encoding"
+                ],
+                "clientTcpRtt": 153,
+                "clientQuicRtt": 0,
+                "colo": "CDG",
+                "asn": 45609,
+                "asOrganization": "Bharti Airtel Limited",
+                "country": "IN",
+                "isEUCountry": false,
+                "city": "Delhi",
+                "continent": "AS",
+                "region": "Delhi",
+                "regionCode": "DL",
+                "timezone": "Asia/Kolkata",
+                "longitude": "77.23149",
+                "latitude": "28.65195",
+                "postalCode": "110001",
+                "tlsVersion": "TLSv1.3",
+                "tlsCipher": "AEAD-AES256-GCM-SHA384",
+                "tlsClientRandom": "PFU48cbm4sFmS5CUECMlAjF6fRmsUdTV+hxBPqJ18is=",
+                "tlsClientCiphersSha1": "kXrN3VEKDdzz2cPKTQaKzpxVTxQ=",
+                "tlsClientExtensionsSha1": "F6bXfye79OtPFsjnipufoBERSq4=",
+                "tlsClientExtensionsSha1Le": "PHN9SOFIC3IOu3LzddUG4fgXQhc=",
+                "tlsExportedAuthenticator": {
+                    "clientHandshake": "dc7365fdfc14bc97b1010d9ece4c0745b473b1624d665b813b552f6eea2b0b3f6f47d5c71936dd0eeaf899198e2d4d1b",
+                    "serverHandshake": "01811a585a94ef9a66fd8a074e1e22596184e658c88cfd7e9debdc6ab1ec203b92df4cd505ec22e019c9070e4a555562",
+                    "clientFinished": "dbd07fb7552643dac94171fb8ee51dda33ec38578a8506c5f7620d82a998069eaa3cc87536d648e3e5ca2e67ad3ea19d",
+                    "serverFinished": "8bc6d13d7f723f6b8eb8b518047a7db9f412c342ab7cad19021ab3ad0ca749bc5292dbadec70ac261838b12ae35cd77f"
+                },
+                "tlsClientHelloLength": "1888",
+                "tlsClientAuth": {
+                    "certPresented": "0",
+                    "certVerified": "NONE",
+                    "certRevoked": "0",
+                    "certIssuerDN": "",
+                    "certSubjectDN": "",
+                    "certIssuerDNRFC2253": "",
+                    "certSubjectDNRFC2253": "",
+                    "certIssuerDNLegacy": "",
+                    "certSubjectDNLegacy": "",
+                    "certSerial": "",
+                    "certIssuerSerial": "",
+                    "certSKI": "",
+                    "certIssuerSKI": "",
+                    "certFingerprintSHA1": "",
+                    "certFingerprintSHA256": "",
+                    "certNotBefore": "",
+                    "certNotAfter": "",
+                    "certRFC9440": "",
+                    "certRFC9440TooLarge": false,
+                    "certChainRFC9440": "",
+                    "certChainRFC9440TooLarge": false
+                },
+                "verifiedBotCategory": "",
+                "edgeL4": {
+                    "deliveryRate": 646
+                }
+            }
+        },
+        "response": {
+            "status": 200
+        }
+    }
+}
+{
+    "wallTime": 21,
+    "cpuTime": 10,
+    "truncated": false,
+    "executionModel": "stateless",
+    "outcome": "ok",
+    "scriptVersion": {
+        "id": "8ec0803e-0f0b-4ec8-a8e8-1ac0f254bb8c"
+    },
+    "scriptName": "kalash",
+    "diagnosticsChannelEvents": [],
+    "exceptions": [],
+    "logs": [],
+    "eventTimestamp": 1796930493366,
+    "event": {
+        "request": {
+            "url": "https://kalash.kalash-weddings.workers.dev/",
+            "method": "GET",
+            "headers": {
+                "accept": "*/*",
+                "accept-encoding": "gzip, br",
+                "accept-language": "*",
+                "cache-control": "no-cache",
+                "cf-connecting-ip": "2401:4900:47f5:e90c:5072:be8f:4f3a:a5b5",
+                "cf-ipcountry": "IN",
+                "cf-ray": "a67e9cff5d49b7d0",
+                "cf-visitor": "{\"scheme\":\"https\"}",
+                "connection": "Keep-Alive",
+                "host": "kalash.kalash-weddings.workers.dev",
+                "sec-fetch-mode": "cors",
+                "user-agent": "kalash-qa-live-errors/1.0",
+                "x-forwarded-proto": "https",
+                "x-real-ip": "2401:4900:47f5:e90c:5072:be8f:4f3a:a5b5"
+            },
+            "cf": {
+                "httpProtocol": "HTTP/1.1",
+                "clientAcceptEncoding": "gzip, deflate, br",
+                "requestPriority": "",
+                "edgeRequestKeepAliveStatus": 1,
+                "requestHeaderNames": [
+                    "host",
+                    "connection",
+                    "user-agent",
+                    "cache-control",
+                    "accept",
+                    "accept-language",
+                    "sec-fetch-mode",
+                    "accept-encoding"
+                ],
+                "clientTcpRtt": 194,
+                "clientQuicRtt": 0,
+                "colo": "CDG",
+                "asn": 45609,
+                "asOrganization": "Bharti Airtel Limited",
+                "country": "IN",
+                "isEUCountry": false,
+                "city": "Delhi",
+                "continent": "AS",
+                "region": "Delhi",
+                "regionCode": "DL",
+                "timezone": "Asia/Kolkata",
+                "longitude": "77.23149",
+                "latitude": "28.65195",
+                "postalCode": "110001",
+                "tlsVersion": "TLSv1.3",
+                "tlsCipher": "AEAD-AES256-GCM-SHA384",
+                "tlsClientRandom": "Ehx2TbRMagzYne8MWP0YrGLkxf/qFbFethm47P8FxTU=",
+                "tlsClientCiphersSha1": "kXrN3VEKDdzz2cPKTQaKzpxVTxQ=",
+                "tlsClientExtensionsSha1": "F6bXfye79OtPFsjnipufoBERSq4=",
+                "tlsClientExtensionsSha1Le": "PHN9SOFIC3IOu3LzddUG4fgXQhc=",
+                "tlsExportedAuthenticator": {
+                    "clientHandshake": "befc874aa36f10bc1a2e1e5cc2ef033ea1eea14a86c3260507e03c8cc7cf3550ac2ec3a3c28ba1ed6ec395c1314df1cb",
+                    "serverHandshake": "05cb3e138fe9603b50fc51a0bb931d506ccd00c17f6ec784a2d18337f7e9ae2e4d8ce52d66cb9e71b6817200db34ce40",
+                    "clientFinished": "b5384f75f458e5c3dcbb00a0143ed6e7e01014ec1d17e8adf5ed8330da932cc38575ff39604ee063fff5d07975a0da4b",
+                    "serverFinished": "065381b5756541f94bdea547d686dddcbaf2b776114259ee4670ae40c3b7e2aa013de07d0078d7b2fa2fa9a06ba885c1"
+                },
+                "tlsClientHelloLength": "1888",
+                "tlsClientAuth": {
+                    "certPresented": "0",
+                    "certVerified": "NONE",
+                    "certRevoked": "0",
+                    "certIssuerDN": "",
+                    "certSubjectDN": "",
+                    "certIssuerDNRFC2253": "",
+                    "certSubjectDNRFC2253": "",
+                    "certIssuerDNLegacy": "",
+                    "certSubjectDNLegacy": "",
+                    "certSerial": "",
+                    "certIssuerSerial": "",
+                    "certSKI": "",
+                    "certIssuerSKI": "",
+                    "certFingerprintSHA1": "",
+                    "certFingerprintSHA256": "",
+                    "certNotBefore": "",
+                    "certNotAfter": "",
+                    "certRFC9440": "",
+                    "certRFC9440TooLarge": false,
+                    "certChainRFC9440": "",
+                    "certChainRFC9440TooLarge": false
+                },
+                "verifiedBotCategory": "",
+                "edgeL4": {
+                    "deliveryRate": 2781
+                }
+            }
+        },
+        "response": {
+            "status": 200
+        }
+    }
+}
+{
+    "wallTime": 36,
+    "cpuTime": 25,
+    "truncated": false,
+    "executionModel": "stateless",
+    "outcome": "ok",
+    "scriptVersion": {
+        "id": "8ec0803e-0f0b-4ec8-a8e8-1ac0f254bb8c"
+    },
+    "scriptName": "kalash",
+    "diagnosticsChannelEvents": [],
+    "exceptions": [],
+    "logs": [],
+    "eventTimestamp": 1796930580276,
+    "event": {
+        "request": {
+            "url": "https://kalash.kalash-weddings.workers.dev/",
+            "method": "GET",
+            "headers": {
+                "accept": "*/*",
+                "accept-encoding": "gzip, br",
+                "accept-language": "*",
+                "cache-control": "no-cache",
+                "cf-connecting-ip": "2401:4900:47f5:e90c:5072:be8f:4f3a:a5b5",
+                "cf-ipcountry": "IN",
+                "cf-ray": "a67e9f1e7c1a3c86",
+                "cf-visitor": "{\"scheme\":\"https\"}",
+                "connection": "Keep-Alive",
+                "host": "kalash.kalash-weddings.workers.dev",
+                "sec-fetch-mode": "cors",
+                "user-agent": "kalash-qa-live-errors/1.0",
+                "x-forwarded-proto": "https",
+                "x-real-ip": "2401:4900:47f5:e90c:5072:be8f:4f3a:a5b5"
+            },
+            "cf": {
+                "httpProtocol": "HTTP/1.1",
+                "clientAcceptEncoding": "gzip, deflate, br",
+                "requestPriority": "",
+                "edgeRequestKeepAliveStatus": 1,
+                "requestHeaderNames": [
+                    "host",
+                    "connection",
+                    "user-agent",
+                    "cache-control",
+                    "accept",
+                    "accept-language",
+                    "sec-fetch-mode",
+                    "accept-encoding"
+                ],
+                "clientTcpRtt": 194,
+                "clientQuicRtt": 0,
+                "colo": "CDG",
+                "asn": 45609,
+                "asOrganization": "Bharti Airtel Limited",
+                "country": "IN",
+                "isEUCountry": false,
+                "city": "Delhi",
+                "continent": "AS",
+                "region": "Delhi",
+                "regionCode": "DL",
+                "timezone": "Asia/Kolkata",
+                "longitude": "77.23149",
+                "latitude": "28.65195",
+                "postalCode": "110001",
+                "tlsVersion": "TLSv1.3",
+                "tlsCipher": "AEAD-AES256-GCM-SHA384",
+                "tlsClientRandom": "pcuX71X+vSsFjEatMx9yY8lwbB6BQ7ncz00mCK9w/5w=",
+                "tlsClientCiphersSha1": "kXrN3VEKDdzz2cPKTQaKzpxVTxQ=",
+                "tlsClientExtensionsSha1": "F6bXfye79OtPFsjnipufoBERSq4=",
+                "tlsClientExtensionsSha1Le": "PHN9SOFIC3IOu3LzddUG4fgXQhc=",
+                "tlsExportedAuthenticator": {
+                    "clientHandshake": "451008c6c7a35d664e4a8ef383ddb8fae234343319bb098cb4f6e2817633783dec9b8a38007a34e057a140eccbb5d21c",
+                    "serverHandshake": "8f9006784107f433c08fa83664ed7d19817d30faedd27dfc20a0658859d8a46ab6f42460d57af2264f6822015888e826",
+                    "clientFinished": "f0c35910cceb63c07cb0952cd9665307a4d78d36ad688a6f1c25352aef83e5c1fe7ac4f829f569acbf82a16ae8298cb4",
+                    "serverFinished": "2d274d3daf8448e837b16306987cfa1addbb71fd6af34593467e01f08522f0af5c2c80df735064925427acf32d520887"
+                },
+                "tlsClientHelloLength": "1888",
+                "tlsClientAuth": {
+                    "certPresented": "0",
+                    "certVerified": "NONE",
+                    "certRevoked": "0",
+                    "certIssuerDN": "",
+                    "certSubjectDN": "",
+                    "certIssuerDNRFC2253": "",
+                    "certSubjectDNRFC2253": "",
+                    "certIssuerDNLegacy": "",
+                    "certSubjectDNLegacy": "",
+                    "certSerial": "",
+                    "certIssuerSerial": "",
+                    "certSKI": "",
+                    "certIssuerSKI": "",
+                    "certFingerprintSHA1": "",
+                    "certFingerprintSHA256": "",
+                    "certNotBefore": "",
+                    "certNotAfter": "",
+                    "certRFC9440": "",
+                    "certRFC9440TooLarge": false,
+                    "certChainRFC9440": "",
+                    "certChainRFC9440TooLarge": false
+                },
+                "verifiedBotCategory": "",
+                "edgeL4": {
+                    "deliveryRate": 6552
+                }
+            }
+        },
+        "response": {
+            "status": 200
+        }
+    }
+}
+{
+    "wallTime": 16,
+    "cpuTime": 8,
+    "truncated": false,
+    "executionModel": "stateless",
+    "outcome": "ok",
+    "scriptVersion": {
+        "id": "8ec0803e-0f0b-4ec8-a8e8-1ac0f254bb8c"
+    },
+    "scriptName": "kalash",
+    "diagnosticsChannelEvents": [],
+    "exceptions": [],
+    "logs": [],
+    "eventTimestamp": 1796930589961,
+    "event": {
+        "request": {
+            "url": "https://kalash.kalash-weddings.workers.dev/",
+            "method": "GET",
+            "headers": {
+                "accept": "*/*",
+                "accept-encoding": "gzip, br",
+                "accept-language": "*",
+                "cache-control": "no-cache",
+                "cf-connecting-ip": "2401:4900:47f5:e90c:5072:be8f:4f3a:a5b5",
+                "cf-ipcountry": "IN",
+                "cf-ray": "a67e9f5aff6cd096",
+                "cf-visitor": "{\"scheme\":\"https\"}",
+                "connection": "Keep-Alive",
+                "host": "kalash.kalash-weddings.workers.dev",
+                "sec-fetch-mode": "cors",
+                "user-agent": "kalash-qa-live-errors/1.0",
+                "x-forwarded-proto": "https",
+                "x-real-ip": "2401:4900:47f5:e90c:5072:be8f:4f3a:a5b5"
+            },
+            "cf": {
+                "httpProtocol": "HTTP/1.1",
+                "clientAcceptEncoding": "gzip, deflate, br",
+                "requestPriority": "",
+                "edgeRequestKeepAliveStatus": 1,
+                "requestHeaderNames": [
+                    "host",
+                    "connection",
+                    "user-agent",
+                    "cache-control",
+                    "accept",
+                    "accept-language",
+                    "sec-fetch-mode",
+                    "accept-encoding"
+                ],
+                "clientTcpRtt": 149,
+                "clientQuicRtt": 0,
+                "colo": "CDG",
+                "asn": 45609,
+                "asOrganization": "Bharti Airtel Limited",
+                "country": "IN",
+                "isEUCountry": false,
+                "city": "Delhi",
+                "continent": "AS",
+                "region": "Delhi",
+                "regionCode": "DL",
+                "timezone": "Asia/Kolkata",
+                "longitude": "77.23149",
+                "latitude": "28.65195",
+                "postalCode": "110001",
+                "tlsVersion": "TLSv1.3",
+                "tlsCipher": "AEAD-AES256-GCM-SHA384",
+                "tlsClientRandom": "EjL5HbBI3GWpcEtrhuiU+6cfjNq8St6KJU1j07RWc84=",
+                "tlsClientCiphersSha1": "kXrN3VEKDdzz2cPKTQaKzpxVTxQ=",
+                "tlsClientExtensionsSha1": "F6bXfye79OtPFsjnipufoBERSq4=",
+                "tlsClientExtensionsSha1Le": "PHN9SOFIC3IOu3LzddUG4fgXQhc=",
+                "tlsExportedAuthenticator": {
+                    "clientHandshake": "bab3bc4348148848f7353d65d6cc736b8de34ebca727eb947740cf13a0e882f877ab6c3cc42b93840c4139a67bee0cd6",
+                    "serverHandshake": "e359f2c5387bd82ef779beb4fed5b9ced2446f41e0873b545fb834d99a29e5d913a964f4214c79768b09624ec19d7078",
+                    "clientFinished": "b3e33a2c173cd788035456bc4aed205256548e1b0c0f301b833f83f5d894fb8e748debb9121d5e890984ae0d96517f1b",
+                    "serverFinished": "28e48e26d481a190a90a8c9e176b570c130f9a63bbf5ec05158ff81960765932748ee9bb8618ac95c0ac6daa10c10bdc"
+                },
+                "tlsClientHelloLength": "1888",
+                "tlsClientAuth": {
+                    "certPresented": "0",
+                    "certVerified": "NONE",
+                    "certRevoked": "0",
+                    "certIssuerDN": "",
+                    "certSubjectDN": "",
+                    "certIssuerDNRFC2253": "",
+                    "certSubjectDNRFC2253": "",
+                    "certIssuerDNLegacy": "",
+                    "certSubjectDNLegacy": "",
+                    "certSerial": "",
+                    "certIssuerSerial": "",
+                    "certSKI": "",
+                    "certIssuerSKI": "",
+                    "certFingerprintSHA1": "",
+                    "certFingerprintSHA256": "",
+                    "certNotBefore": "",
+                    "certNotAfter": "",
+                    "certRFC9440": "",
+                    "certRFC9440TooLarge": false,
+                    "certChainRFC9440": "",
+                    "certChainRFC9440TooLarge": false
+                },
+                "verifiedBotCategory": "",
+                "edgeL4": {
+                    "deliveryRate": 3710
+                }
+            }
+        },
+        "response": {
+            "status": 200
+        }
+    }
+}
+{
+    "wallTime": 28,
+    "cpuTime": 16,
+    "truncated": false,
+    "executionModel": "stateless",
+    "outcome": "ok",
+    "scriptVersion": {
+        "id": "8ec0803e-0f0b-4ec8-a8e8-1ac0f254bb8c"
+    },
+    "scriptName": "kalash",
+    "diagnosticsChannelEvents": [],
+    "exceptions": [],
+    "logs": [],
+    "eventTimestamp": 1796930603010,
+    "event": {
+        "request": {
+            "url": "https://kalash.kalash-weddings.workers.dev/",
+            "method": "GET",
+            "headers": {
+                "accept": "*/*",
+                "accept-encoding": "gzip, br",
+                "accept-language": "*",
+                "cache-control": "no-cache",
+                "cf-connecting-ip": "2401:4900:47f5:e90c:5072:be8f:4f3a:a5b5",
+                "cf-ipcountry": "IN",
+                "cf-ray": "a67e9fac9c629edc",
+                "cf-visitor": "{\"scheme\":\"https\"}",
+                "connection": "Keep-Alive",
+                "host": "kalash.kalash-weddings.workers.dev",
+                "sec-fetch-mode": "cors",
+                "user-agent": "kalash-qa-live-errors/1.0",
+                "x-forwarded-proto": "https",
+                "x-real-ip": "2401:4900:47f5:e90c:5072:be8f:4f3a:a5b5"
+            },
+            "cf": {
+                "httpProtocol": "HTTP/1.1",
+                "clientAcceptEncoding": "gzip, deflate, br",
+                "requestPriority": "",
+                "edgeRequestKeepAliveStatus": 1,
+                "requestHeaderNames": [
+                    "host",
+                    "connection",
+                    "user-agent",
+                    "cache-control",
+                    "accept",
+                    "accept-language",
+                    "sec-fetch-mode",
+                    "accept-encoding"
+                ],
+                "clientTcpRtt": 153,
+                "clientQuicRtt": 0,
+                "colo": "CDG",
+                "asn": 45609,
+                "asOrganization": "Bharti Airtel Limited",
+                "country": "IN",
+                "isEUCountry": false,
+                "city": "Delhi",
+                "continent": "AS",
+                "region": "Delhi",
+                "regionCode": "DL",
+                "timezone": "Asia/Kolkata",
+                "longitude": "77.23149",
+                "latitude": "28.65195",
+                "postalCode": "110001",
+                "tlsVersion": "TLSv1.3",
+                "tlsCipher": "AEAD-AES256-GCM-SHA384",
+                "tlsClientRandom": "D7rPH1e2fa4oDil7czAjvK9tHtrqSYTYU95ORdQJjkM=",
+                "tlsClientCiphersSha1": "kXrN3VEKDdzz2cPKTQaKzpxVTxQ=",
+                "tlsClientExtensionsSha1": "F6bXfye79OtPFsjnipufoBERSq4=",
+                "tlsClientExtensionsSha1Le": "PHN9SOFIC3IOu3LzddUG4fgXQhc=",
+                "tlsExportedAuthenticator": {
+                    "clientHandshake": "70d59ac90aea086df6613561e25039e03ffce9d164411faeb1d2f553267309f9db2c0b752a1e92e23b23662f2e49264c",
+                    "serverHandshake": "1999282363e5b77080fd8d95cde016359de74ebe5fddcf33d957570c47d602518a2d0c480bf5eb4c1a76190a8bdca38e",
+                    "clientFinished": "9517f242e11021fa9519fd71c22be9b1817f6720311be62dfdd654944d280833fdcc016c9aed4dd1e485947d5516cbe4",
+                    "serverFinished": "ed4be20aa5bc5f1a81fb58e2854351c12f433c95e188c5b3ca6e78460338750ab726654eb70a0fcb424914b4e346d04c"
+                },
+                "tlsClientHelloLength": "1888",
+                "tlsClientAuth": {
+                    "certPresented": "0",
+                    "certVerified": "NONE",
+                    "certRevoked": "0",
+                    "certIssuerDN": "",
+                    "certSubjectDN": "",
+                    "certIssuerDNRFC2253": "",
+                    "certSubjectDNRFC2253": "",
+                    "certIssuerDNLegacy": "",
+                    "certSubjectDNLegacy": "",
+                    "certSerial": "",
+                    "certIssuerSerial": "",
+                    "certSKI": "",
+                    "certIssuerSKI": "",
+                    "certFingerprintSHA1": "",
+                    "certFingerprintSHA256": "",
+                    "certNotBefore": "",
+                    "certNotAfter": "",
+                    "certRFC9440": "",
+                    "certRFC9440TooLarge": false,
+                    "certChainRFC9440": "",
+                    "certChainRFC9440TooLarge": false
+                },
+                "verifiedBotCategory": "",
+                "edgeL4": {
+                    "deliveryRate": 6982
+                }
+            }
+        },
+        "response": {
+            "status": 200
+        }
+    }
+}
+{
+    "wallTime": 14,
+    "cpuTime": 6,
+    "truncated": false,
+    "executionModel": "stateless",
+    "outcome": "ok",
+    "scriptVersion": {
+        "id": "8ec0803e-0f0b-4ec8-a8e8-1ac0f254bb8c"
+    },
+    "scriptName": "kalash",
+    "diagnosticsChannelEvents": [],
+    "exceptions": [],
+    "logs": [],
+    "eventTimestamp": 1796930618091,
+    "event": {
+        "request": {
+            "url": "https://kalash.kalash-weddings.workers.dev/",
+            "method": "GET",
+            "headers": {
+                "accept": "*/*",
+                "accept-encoding": "gzip, br",
+                "accept-language": "*",
+                "cache-control": "no-cache",
+                "cf-connecting-ip": "2401:4900:47f5:e90c:5072:be8f:4f3a:a5b5",
+                "cf-ipcountry": "IN",
+                "cf-ray": "a67ea00adf967853",
+                "cf-visitor": "{\"scheme\":\"https\"}",
+                "connection": "Keep-Alive",
+                "host": "kalash.kalash-weddings.workers.dev",
+                "sec-fetch-mode": "cors",
+                "user-agent": "kalash-qa-live-errors/1.0",
+                "x-forwarded-proto": "https",
+                "x-real-ip": "2401:4900:47f5:e90c:5072:be8f:4f3a:a5b5"
+            },
+            "cf": {
+                "httpProtocol": "HTTP/1.1",
+                "clientAcceptEncoding": "gzip, deflate, br",
+                "requestPriority": "",
+                "edgeRequestKeepAliveStatus": 1,
+                "requestHeaderNames": [
+                    "host",
+                    "connection",
+                    "user-agent",
+                    "cache-control",
+                    "accept",
+                    "accept-language",
+                    "sec-fetch-mode",
+                    "accept-encoding"
+                ],
+                "clientTcpRtt": 222,
+                "clientQuicRtt": 0,
+                "colo": "CDG",
+                "asn": 45609,
+                "asOrganization": "Bharti Airtel Limited",
+                "country": "IN",
+                "isEUCountry": false,
+                "city": "Delhi",
+                "continent": "AS",
+                "region": "Delhi",
+                "regionCode": "DL",
+                "timezone": "Asia/Kolkata",
+                "longitude": "77.23149",
+                "latitude": "28.65195",
+                "postalCode": "110001",
+                "tlsVersion": "TLSv1.3",
+                "tlsCipher": "AEAD-AES256-GCM-SHA384",
+                "tlsClientRandom": "OKivpl1Uo4lixHvX3j1ql/tlpImC/3LSHhZmHK4H0sM=",
+                "tlsClientCiphersSha1": "kXrN3VEKDdzz2cPKTQaKzpxVTxQ=",
+                "tlsClientExtensionsSha1": "F6bXfye79OtPFsjnipufoBERSq4=",
+                "tlsClientExtensionsSha1Le": "PHN9SOFIC3IOu3LzddUG4fgXQhc=",
+                "tlsExportedAuthenticator": {
+                    "clientHandshake": "ec12b9abf51cbcfa4cb2b1a05bd37eedaba64b934057246433992496efae64a3b4dab703149126d2cce3d14f297e2028",
+                    "serverHandshake": "7a789527b0df7e832aeabf44c87fb4db7b513e615d22a939036e703bd253b66b4e143a44c3e92edf5a264f318a625055",
+                    "clientFinished": "6fa7f60bcf6f35dca61c28b23286bbec8833fede7f40c12e3f6288315404f68b605f6c1961b8fa1e488f2704162241d8",
+                    "serverFinished": "6cffa62ad92faae90634f852764e32b2aad7d745b539f75eb42c2f25977bcd83b21954da10f8c3ef6fc04a99a7f06c75"
+                },
+                "tlsClientHelloLength": "1888",
+                "tlsClientAuth": {
+                    "certPresented": "0",
+                    "certVerified": "NONE",
+                    "certRevoked": "0",
+                    "certIssuerDN": "",
+                    "certSubjectDN": "",
+                    "certIssuerDNRFC2253": "",
+                    "certSubjectDNRFC2253": "",
+                    "certIssuerDNLegacy": "",
+                    "certSubjectDNLegacy": "",
+                    "certSerial": "",
+                    "certIssuerSerial": "",
+                    "certSKI": "",
+                    "certIssuerSKI": "",
+                    "certFingerprintSHA1": "",
+                    "certFingerprintSHA256": "",
+                    "certNotBefore": "",
+                    "certNotAfter": "",
+                    "certRFC9440": "",
+                    "certRFC9440TooLarge": false,
+                    "certChainRFC9440": "",
+                    "certChainRFC9440TooLarge": false
+                },
+                "verifiedBotCategory": "",
+                "edgeL4": {
+                    "deliveryRate": 6870
+                }
+            }
+        },
+        "response": {
+            "status": 200
+        }
+    }
+}
+{
+    "wallTime": 192,
+    "cpuTime": 166,
+    "truncated": false,
+    "executionModel": "stateless",
+    "outcome": "ok",
+    "scriptVersion": {
+        "id": "8ec0803e-0f0b-4ec8-a8e8-1ac0f254bb8c"
+    },
+    "scriptName": "kalash",
+    "diagnosticsChannelEvents": [],
+    "exceptions": [],
+    "logs": [
+        {
+            "message": [
+                "Optional production env missing or incomplete (names only): RAZORPAY_KEY_ID, RAZORPAY_KEY_SECRET, RAZORPAY_WEBHOOK_SECRET, RESEND_API_KEY, EMAIL_FROM"
+            ],
+            "level": "warn",
+            "timestamp": 1796930621644
+        }
+    ],
+    "eventTimestamp": 1796930621188,
+    "event": {
+        "request": {
+            "url": "https://kalash.kalash-weddings.workers.dev/",
+            "method": "GET",
+            "headers": {
+                "accept": "*/*",
+                "accept-encoding": "gzip, br",
+                "accept-language": "*",
+                "cache-control": "no-cache",
+                "cf-connecting-ip": "2401:4900:47f5:e90c:5072:be8f:4f3a:a5b5",
+                "cf-ipcountry": "IN",
+                "cf-ray": "a67ea01e3fd17879",
+                "cf-visitor": "{\"scheme\":\"https\"}",
+                "connection": "Keep-Alive",
+                "host": "kalash.kalash-weddings.workers.dev",
+                "sec-fetch-mode": "cors",
+                "user-agent": "kalash-qa-live-errors/1.0",
+                "x-forwarded-proto": "https",
+                "x-real-ip": "2401:4900:47f5:e90c:5072:be8f:4f3a:a5b5"
+            },
+            "cf": {
+                "httpProtocol": "HTTP/1.1",
+                "clientAcceptEncoding": "gzip, deflate, br",
+                "requestPriority": "",
+                "edgeRequestKeepAliveStatus": 1,
+                "requestHeaderNames": [
+                    "host",
+                    "connection",
+                    "user-agent",
+                    "cache-control",
+                    "accept",
+                    "accept-language",
+                    "sec-fetch-mode",
+                    "accept-encoding"
+                ],
+                "clientTcpRtt": 181,
+                "clientQuicRtt": 0,
+                "colo": "CDG",
+                "asn": 45609,
+                "asOrganization": "Bharti Airtel Limited",
+                "country": "IN",
+                "isEUCountry": false,
+                "city": "Delhi",
+                "continent": "AS",
+                "region": "Delhi",
+                "regionCode": "DL",
+                "timezone": "Asia/Kolkata",
+                "longitude": "77.23149",
+                "latitude": "28.65195",
+                "postalCode": "110001",
+                "tlsVersion": "TLSv1.3",
+                "tlsCipher": "AEAD-AES256-GCM-SHA384",
+                "tlsClientRandom": "EwTij80tPWg2UItosLDaBZXXMHCKXE9a4oKTbN0UgTc=",
+                "tlsClientCiphersSha1": "kXrN3VEKDdzz2cPKTQaKzpxVTxQ=",
+                "tlsClientExtensionsSha1": "F6bXfye79OtPFsjnipufoBERSq4=",
+                "tlsClientExtensionsSha1Le": "PHN9SOFIC3IOu3LzddUG4fgXQhc=",
+                "tlsExportedAuthenticator": {
+                    "clientHandshake": "768be729766668b6eaf061a210a233393a213e630061d1db8094a584aed0334c01df9895f356f76bd41fa080c971e9c4",
+                    "serverHandshake": "82e93456cf40f6f053d2b0352e7278290493e73ff4dddcbf1d0fa3b7d82c4c4d43cae73a93ce5f0c542516dea939edbc",
+                    "clientFinished": "1d1eb51951ea21c0477ac4bd4d1d7d3ca59a602e1c598be1bcde42a47cb8304bff054fd49cfb56bc370cbe8c1642cd84",
+                    "serverFinished": "685e9e0b59767e23a93f5ff4c06839ac0f2ab42fb1871e4c1e7b6a9a525e4b0d1c8d25148c5157cf2837502e2eaccd26"
+                },
+                "tlsClientHelloLength": "1888",
+                "tlsClientAuth": {
+                    "certPresented": "0",
+                    "certVerified": "NONE",
+                    "certRevoked": "0",
+                    "certIssuerDN": "",
+                    "certSubjectDN": "",
+                    "certIssuerDNRFC2253": "",
+                    "certSubjectDNRFC2253": "",
+                    "certIssuerDNLegacy": "",
+                    "certSubjectDNLegacy": "",
+                    "certSerial": "",
+                    "certIssuerSerial": "",
+                    "certSKI": "",
+                    "certIssuerSKI": "",
+                    "certFingerprintSHA1": "",
+                    "certFingerprintSHA256": "",
+                    "certNotBefore": "",
+                    "certNotAfter": "",
+                    "certRFC9440": "",
+                    "certRFC9440TooLarge": false,
+                    "certChainRFC9440": "",
+                    "certChainRFC9440TooLarge": false
+                },
+                "verifiedBotCategory": "",
+                "edgeL4": {
+                    "deliveryRate": 8747
+                }
+            }
+        },
+        "response": {
+            "status": 200
+        }
+    }
+}
+{
+    "wallTime": 26,
+    "cpuTime": 17,
+    "truncated": false,
+    "executionModel": "stateless",
+    "outcome": "ok",
+    "scriptVersion": {
+        "id": "8ec0803e-0f0b-4ec8-a8e8-1ac0f254bb8c"
+    },
+    "scriptName": "kalash",
+    "diagnosticsChannelEvents": [],
+    "exceptions": [],
+    "logs": [],
+    "eventTimestamp": 1796930653110,
+    "event": {
+        "request": {
+            "url": "https://kalash.kalash-weddings.workers.dev/demo/royal-temple",
+            "method": "GET",
+            "headers": {
+                "accept": "*/*",
+                "accept-encoding": "gzip, br",
+                "accept-language": "*",
+                "cache-control": "no-cache",
+                "cf-connecting-ip": "2401:4900:47f5:e90c:5072:be8f:4f3a:a5b5",
+                "cf-ipcountry": "IN",
+                "cf-ray": "a67ea0e5bdd1ff4f",
+                "cf-visitor": "{\"scheme\":\"https\"}",
+                "connection": "Keep-Alive",
+                "host": "kalash.kalash-weddings.workers.dev",
+                "sec-fetch-mode": "cors",
+                "user-agent": "kalash-qa-live-errors/1.0",
+                "x-forwarded-proto": "https",
+                "x-real-ip": "2401:4900:47f5:e90c:5072:be8f:4f3a:a5b5"
+            },
+            "cf": {
+                "httpProtocol": "HTTP/1.1",
+                "clientAcceptEncoding": "gzip, deflate, br",
+                "requestPriority": "",
+                "edgeRequestKeepAliveStatus": 1,
+                "requestHeaderNames": [
+                    "host",
+                    "connection",
+                    "user-agent",
+                    "cache-control",
+                    "accept",
+                    "accept-language",
+                    "sec-fetch-mode",
+                    "accept-encoding"
+                ],
+                "clientTcpRtt": 155,
+                "clientQuicRtt": 0,
+                "colo": "CDG",
+                "asn": 45609,
+                "asOrganization": "Bharti Airtel Limited",
+                "country": "IN",
+                "isEUCountry": false,
+                "city": "Delhi",
+                "continent": "AS",
+                "region": "Delhi",
+                "regionCode": "DL",
+                "timezone": "Asia/Kolkata",
+                "longitude": "77.23149",
+                "latitude": "28.65195",
+                "postalCode": "110001",
+                "tlsVersion": "TLSv1.3",
+                "tlsCipher": "AEAD-AES256-GCM-SHA384",
+                "tlsClientRandom": "DerdAtMkfsLTmoYVzRzPFiXQxzGI1sqRwtRzP3F248U=",
+                "tlsClientCiphersSha1": "kXrN3VEKDdzz2cPKTQaKzpxVTxQ=",
+                "tlsClientExtensionsSha1": "F6bXfye79OtPFsjnipufoBERSq4=",
+                "tlsClientExtensionsSha1Le": "PHN9SOFIC3IOu3LzddUG4fgXQhc=",
+                "tlsExportedAuthenticator": {
+                    "clientHandshake": "9af1bfc60263c2a069c740e812ba01a0fd42b1a39b37ae1e56b4af576648ca943b9b40129d8db7f8e22b1d3a90593df0",
+                    "serverHandshake": "97e5665d37fc29c73f0c357219d4af049fdd29df2ed6be1a37ac76cefbf8124b059508e1c404ebd4482f8e442e33b16c",
+                    "clientFinished": "7d016ecddbddf52c54d897a0e470e50c684e0c081e857ec508656d1a853d263935929abe109ae131ee6d65681d3023ed",
+                    "serverFinished": "dc286d97a60de847f8be283ee5034b01f3b033a1852cb187ace8576fb70b9507296671c2dce3bf1841a0aaee7465faa4"
+                },
+                "tlsClientHelloLength": "1888",
+                "tlsClientAuth": {
+                    "certPresented": "0",
+                    "certVerified": "NONE",
+                    "certRevoked": "0",
+                    "certIssuerDN": "",
+                    "certSubjectDN": "",
+                    "certIssuerDNRFC2253": "",
+                    "certSubjectDNRFC2253": "",
+                    "certIssuerDNLegacy": "",
+                    "certSubjectDNLegacy": "",
+                    "certSerial": "",
+                    "certIssuerSerial": "",
+                    "certSKI": "",
+                    "certIssuerSKI": "",
+                    "certFingerprintSHA1": "",
+                    "certFingerprintSHA256": "",
+                    "certNotBefore": "",
+                    "certNotAfter": "",
+                    "certRFC9440": "",
+                    "certRFC9440TooLarge": false,
+                    "certChainRFC9440": "",
+                    "certChainRFC9440TooLarge": false
+                },
+                "verifiedBotCategory": "",
+                "edgeL4": {
+                    "deliveryRate": 5153
+                }
+            }
+        },
+        "response": {
+            "status": 200
+        }
+    }
+}
+{
+    "wallTime": 29,
+    "cpuTime": 19,
+    "truncated": false,
+    "executionModel": "stateless",
+    "outcome": "ok",
+    "scriptVersion": {
+        "id": "8ec0803e-0f0b-4ec8-a8e8-1ac0f254bb8c"
+    },
+    "scriptName": "kalash",
+    "diagnosticsChannelEvents": [],
+    "exceptions": [],
+    "logs": [],
+    "eventTimestamp": 1796930708166,
+    "event": {
+        "request": {
+            "url": "https://kalash.kalash-weddings.workers.dev/demo/royal-temple",
+            "method": "GET",
+            "headers": {
+                "accept": "*/*",
+                "accept-encoding": "gzip, br",
+                "accept-language": "*",
+                "cache-control": "no-cache",
+                "cf-connecting-ip": "2401:4900:47f5:e90c:5072:be8f:4f3a:a5b5",
+                "cf-ipcountry": "IN",
+                "cf-ray": "a67ea23dcb0b2a61",
+                "cf-visitor": "{\"scheme\":\"https\"}",
+                "connection": "Keep-Alive",
+                "host": "kalash.kalash-weddings.workers.dev",
+                "sec-fetch-mode": "cors",
+                "user-agent": "kalash-qa-live-errors/1.0",
+                "x-forwarded-proto": "https",
+                "x-real-ip": "2401:4900:47f5:e90c:5072:be8f:4f3a:a5b5"
+            },
+            "cf": {
+                "httpProtocol": "HTTP/1.1",
+                "clientAcceptEncoding": "gzip, deflate, br",
+                "requestPriority": "",
+                "edgeRequestKeepAliveStatus": 1,
+                "requestHeaderNames": [
+                    "host",
+                    "connection",
+                    "user-agent",
+                    "cache-control",
+                    "accept",
+                    "accept-language",
+                    "sec-fetch-mode",
+                    "accept-encoding"
+                ],
+                "clientTcpRtt": 198,
+                "clientQuicRtt": 0,
+                "colo": "CDG",
+                "asn": 45609,
+                "asOrganization": "Bharti Airtel Limited",
+                "country": "IN",
+                "isEUCountry": false,
+                "city": "Delhi",
+                "continent": "AS",
+                "region": "Delhi",
+                "regionCode": "DL",
+                "timezone": "Asia/Kolkata",
+                "longitude": "77.23149",
+                "latitude": "28.65195",
+                "postalCode": "110001",
+                "tlsVersion": "TLSv1.3",
+                "tlsCipher": "AEAD-AES256-GCM-SHA384",
+                "tlsClientRandom": "C3k030gxPDvq3DUivP3/fkFwjXl8IAzAec1MtdukCUE=",
+                "tlsClientCiphersSha1": "kXrN3VEKDdzz2cPKTQaKzpxVTxQ=",
+                "tlsClientExtensionsSha1": "F6bXfye79OtPFsjnipufoBERSq4=",
+                "tlsClientExtensionsSha1Le": "PHN9SOFIC3IOu3LzddUG4fgXQhc=",
+                "tlsExportedAuthenticator": {
+                    "clientHandshake": "c68dc918b03d158c543ac122b7656e6b3cdd40086ff6adb883fd16693dcf8ba44ddecb07d56f02ad07c9097b58b260cb",
+                    "serverHandshake": "45441e2f2e332e19fcc98ad2b1e2dc2d4c4b7460d086cf3f6a7ef65ac6b10b8e054cfa723a23d5bb23a2584e999d9e02",
+                    "clientFinished": "5fe50109a8d226e7db88685291942196f02d5a4afecbcd1d97de866b20ac4b0e6e195d06088db02faa59e44f2fa053e7",
+                    "serverFinished": "345668c2ca558f9f2fb3aa2faf6ca3ae751ab0c4e7f63b27c82dd3d3679b08ef2c4185d5f37319384391f94ca81b9485"
+                },
+                "tlsClientHelloLength": "1888",
+                "tlsClientAuth": {
+                    "certPresented": "0",
+                    "certVerified": "NONE",
+                    "certRevoked": "0",
+                    "certIssuerDN": "",
+                    "certSubjectDN": "",
+                    "certIssuerDNRFC2253": "",
+                    "certSubjectDNRFC2253": "",
+                    "certIssuerDNLegacy": "",
+                    "certSubjectDNLegacy": "",
+                    "certSerial": "",
+                    "certIssuerSerial": "",
+                    "certSKI": "",
+                    "certIssuerSKI": "",
+                    "certFingerprintSHA1": "",
+                    "certFingerprintSHA256": "",
+                    "certNotBefore": "",
+                    "certNotAfter": "",
+                    "certRFC9440": "",
+                    "certRFC9440TooLarge": false,
+                    "certChainRFC9440": "",
+                    "certChainRFC9440TooLarge": false
+                },
+                "verifiedBotCategory": "",
+                "edgeL4": {
+                    "deliveryRate": 461
+                }
+            }
+        },
+        "response": {
+            "status": 200
+        }
+    }
+}
+{
+    "wallTime": 53,
+    "cpuTime": 42,
+    "truncated": false,
+    "executionModel": "stateless",
+    "outcome": "ok",
+    "scriptVersion": {
+        "id": "8ec0803e-0f0b-4ec8-a8e8-1ac0f254bb8c"
+    },
+    "scriptName": "kalash",
+    "diagnosticsChannelEvents": [],
+    "exceptions": [],
+    "logs": [],
+    "eventTimestamp": 1796930717147,
+    "event": {
+        "request": {
+            "url": "https://kalash.kalash-weddings.workers.dev/demo/royal-temple",
+            "method": "GET",
+            "headers": {
+                "accept": "*/*",
+                "accept-encoding": "gzip, br",
+                "accept-language": "*",
+                "cache-control": "no-cache",
+                "cf-connecting-ip": "2401:4900:47f5:e90c:5072:be8f:4f3a:a5b5",
+                "cf-ipcountry": "IN",
+                "cf-ray": "a67ea275fc726f06",
+                "cf-visitor": "{\"scheme\":\"https\"}",
+                "connection": "Keep-Alive",
+                "host": "kalash.kalash-weddings.workers.dev",
+                "sec-fetch-mode": "cors",
+                "user-agent": "kalash-qa-live-errors/1.0",
+                "x-forwarded-proto": "https",
+                "x-real-ip": "2401:4900:47f5:e90c:5072:be8f:4f3a:a5b5"
+            },
+            "cf": {
+                "httpProtocol": "HTTP/1.1",
+                "clientAcceptEncoding": "gzip, deflate, br",
+                "requestPriority": "",
+                "edgeRequestKeepAliveStatus": 1,
+                "requestHeaderNames": [
+                    "host",
+                    "connection",
+                    "user-agent",
+                    "cache-control",
+                    "accept",
+                    "accept-language",
+                    "sec-fetch-mode",
+                    "accept-encoding"
+                ],
+                "clientTcpRtt": 145,
+                "clientQuicRtt": 0,
+                "colo": "CDG",
+                "asn": 45609,
+                "asOrganization": "Bharti Airtel Limited",
+                "country": "IN",
+                "isEUCountry": false,
+                "city": "Delhi",
+                "continent": "AS",
+                "region": "Delhi",
+                "regionCode": "DL",
+                "timezone": "Asia/Kolkata",
+                "longitude": "77.23149",
+                "latitude": "28.65195",
+                "postalCode": "110001",
+                "tlsVersion": "TLSv1.3",
+                "tlsCipher": "AEAD-AES256-GCM-SHA384",
+                "tlsClientRandom": "3tRn9IBZHGIjhpgVXo+xP3VNPyKqBX6QhRRvSO7gkXI=",
+                "tlsClientCiphersSha1": "kXrN3VEKDdzz2cPKTQaKzpxVTxQ=",
+                "tlsClientExtensionsSha1": "F6bXfye79OtPFsjnipufoBERSq4=",
+                "tlsClientExtensionsSha1Le": "PHN9SOFIC3IOu3LzddUG4fgXQhc=",
+                "tlsExportedAuthenticator": {
+                    "clientHandshake": "c67aa3108b6925407412996c63f2acf2467cba963eae072466579bc7eb51e44b63b7f989c70de3ab1f935008845a9043",
+                    "serverHandshake": "e5fe5d4cf6482693c940bfceb0a1d416d5780532f14476e60894c395db815753384682bfdbecb7bc4aafaaab0b52082b",
+                    "clientFinished": "e123cbadf439c1509ab62c7a83c55d29c524c6eda08578f05aa44633eb106e3f6537322c3b8f9960dd09e945deaf5294",
+                    "serverFinished": "f90c5e4eed78db80562e8f49f0daf88b071fe35f555fd6c2b29949c20797c2b70ee77c236db0d0d90c6a1d31f400cd76"
+                },
+                "tlsClientHelloLength": "1888",
+                "tlsClientAuth": {
+                    "certPresented": "0",
+                    "certVerified": "NONE",
+                    "certRevoked": "0",
+                    "certIssuerDN": "",
+                    "certSubjectDN": "",
+                    "certIssuerDNRFC2253": "",
+                    "certSubjectDNRFC2253": "",
+                    "certIssuerDNLegacy": "",
+                    "certSubjectDNLegacy": "",
+                    "certSerial": "",
+                    "certIssuerSerial": "",
+                    "certSKI": "",
+                    "certIssuerSKI": "",
+                    "certFingerprintSHA1": "",
+                    "certFingerprintSHA256": "",
+                    "certNotBefore": "",
+                    "certNotAfter": "",
+                    "certRFC9440": "",
+                    "certRFC9440TooLarge": false,
+                    "certChainRFC9440": "",
+                    "certChainRFC9440TooLarge": false
+                },
+                "verifiedBotCategory": "",
+                "edgeL4": {
+                    "deliveryRate": 7887
+                }
+            }
+        },
+        "response": {
+            "status": 200
+        }
+    }
+}
+{
+    "wallTime": 22,
+    "cpuTime": 14,
+    "truncated": false,
+    "executionModel": "stateless",
+    "outcome": "ok",
+    "scriptVersion": {
+        "id": "8ec0803e-0f0b-4ec8-a8e8-1ac0f254bb8c"
+    },
+    "scriptName": "kalash",
+    "diagnosticsChannelEvents": [],
+    "exceptions": [],
+    "logs": [],
+    "eventTimestamp": 1796930735059,
+    "event": {
+        "request": {
+            "url": "https://kalash.kalash-weddings.workers.dev/demo/royal-temple",
+            "method": "GET",
+            "headers": {
+                "accept": "*/*",
+                "accept-encoding": "gzip, br",
+                "accept-language": "*",
+                "cache-control": "no-cache",
+                "cf-connecting-ip": "2401:4900:47f5:e90c:5072:be8f:4f3a:a5b5",
+                "cf-ipcountry": "IN",
+                "cf-ray": "a67ea2e5ef0c034c",
+                "cf-visitor": "{\"scheme\":\"https\"}",
+                "connection": "Keep-Alive",
+                "host": "kalash.kalash-weddings.workers.dev",
+                "sec-fetch-mode": "cors",
+                "user-agent": "kalash-qa-live-errors/1.0",
+                "x-forwarded-proto": "https",
+                "x-real-ip": "2401:4900:47f5:e90c:5072:be8f:4f3a:a5b5"
+            },
+            "cf": {
+                "httpProtocol": "HTTP/1.1",
+                "clientAcceptEncoding": "gzip, deflate, br",
+                "requestPriority": "",
+                "edgeRequestKeepAliveStatus": 1,
+                "requestHeaderNames": [
+                    "host",
+                    "connection",
+                    "user-agent",
+                    "cache-control",
+                    "accept",
+                    "accept-language",
+                    "sec-fetch-mode",
+                    "accept-encoding"
+                ],
+                "clientTcpRtt": 204,
+                "clientQuicRtt": 0,
+                "colo": "CDG",
+                "asn": 45609,
+                "asOrganization": "Bharti Airtel Limited",
+                "country": "IN",
+                "isEUCountry": false,
+                "city": "Delhi",
+                "continent": "AS",
+                "region": "Delhi",
+                "regionCode": "DL",
+                "timezone": "Asia/Kolkata",
+                "longitude": "77.23149",
+                "latitude": "28.65195",
+                "postalCode": "110001",
+                "tlsVersion": "TLSv1.3",
+                "tlsCipher": "AEAD-AES256-GCM-SHA384",
+                "tlsClientRandom": "hhZX3L+z4NwPwVQytV0OmxagL7EKELJBFkt5J+TF7ik=",
+                "tlsClientCiphersSha1": "kXrN3VEKDdzz2cPKTQaKzpxVTxQ=",
+                "tlsClientExtensionsSha1": "F6bXfye79OtPFsjnipufoBERSq4=",
+                "tlsClientExtensionsSha1Le": "PHN9SOFIC3IOu3LzddUG4fgXQhc=",
+                "tlsExportedAuthenticator": {
+                    "clientHandshake": "e3fd50537db9bd63d8c7ff8a910c0abc6e6c9a6c701246ad93b3b908d41f514669fafb920d9446e490899578ec4a7b10",
+                    "serverHandshake": "225ad7001b337433161953eea0fb95a5275cb25998cb532a1ddc141c486bffaa9a6f40dfbeaecf2de4279ed140de9eb6",
+                    "clientFinished": "caa900a301b93e4a583359f3dfe70d05ffedf92ae9dce3c049f053bedc77862e564b2afddda88c8e09a93d94f96c9aac",
+                    "serverFinished": "26910cdc17de83c9288f7b835e91200e7fa71cf268238731a9b42de14e5cf77666987e64a6e010f9f4a4a8e5e8359bcf"
+                },
+                "tlsClientHelloLength": "1888",
+                "tlsClientAuth": {
+                    "certPresented": "0",
+                    "certVerified": "NONE",
+                    "certRevoked": "0",
+                    "certIssuerDN": "",
+                    "certSubjectDN": "",
+                    "certIssuerDNRFC2253": "",
+                    "certSubjectDNRFC2253": "",
+                    "certIssuerDNLegacy": "",
+                    "certSubjectDNLegacy": "",
+                    "certSerial": "",
+                    "certIssuerSerial": "",
+                    "certSKI": "",
+                    "certIssuerSKI": "",
+                    "certFingerprintSHA1": "",
+                    "certFingerprintSHA256": "",
+                    "certNotBefore": "",
+                    "certNotAfter": "",
+                    "certRFC9440": "",
+                    "certRFC9440TooLarge": false,
+                    "certChainRFC9440": "",
+                    "certChainRFC9440TooLarge": false
+                },
+                "verifiedBotCategory": "",
+                "edgeL4": {
+                    "deliveryRate": 767
+                }
+            }
+        },
+        "response": {
+            "status": 200
+        }
+    }
+}
+{
+    "wallTime": 24,
+    "cpuTime": 14,
+    "truncated": false,
+    "executionModel": "stateless",
+    "outcome": "ok",
+    "scriptVersion": {
+        "id": "8ec0803e-0f0b-4ec8-a8e8-1ac0f254bb8c"
+    },
+    "scriptName": "kalash",
+    "diagnosticsChannelEvents": [],
+    "exceptions": [],
+    "logs": [],
+    "eventTimestamp": 1796930735572,
+    "event": {
+        "request": {
+            "url": "https://kalash.kalash-weddings.workers.dev/demo/royal-temple",
+            "method": "GET",
+            "headers": {
+                "accept": "*/*",
+                "accept-encoding": "gzip, br",
+                "accept-language": "*",
+                "cache-control": "no-cache",
+                "cf-connecting-ip": "2401:4900:47f5:e90c:5072:be8f:4f3a:a5b5",
+                "cf-ipcountry": "IN",
+                "cf-ray": "a67ea2e91b73c3be",
+                "cf-visitor": "{\"scheme\":\"https\"}",
+                "connection": "Keep-Alive",
+                "host": "kalash.kalash-weddings.workers.dev",
+                "sec-fetch-mode": "cors",
+                "user-agent": "kalash-qa-live-errors/1.0",
+                "x-forwarded-proto": "https",
+                "x-real-ip": "2401:4900:47f5:e90c:5072:be8f:4f3a:a5b5"
+            },
+            "cf": {
+                "httpProtocol": "HTTP/1.1",
+                "clientAcceptEncoding": "gzip, deflate, br",
+                "requestPriority": "",
+                "edgeRequestKeepAliveStatus": 1,
+                "requestHeaderNames": [
+                    "host",
+                    "connection",
+                    "user-agent",
+                    "cache-control",
+                    "accept",
+                    "accept-language",
+                    "sec-fetch-mode",
+                    "accept-encoding"
+                ],
+                "clientTcpRtt": 160,
+                "clientQuicRtt": 0,
+                "colo": "CDG",
+                "asn": 45609,
+                "asOrganization": "Bharti Airtel Limited",
+                "country": "IN",
+                "isEUCountry": false,
+                "city": "Delhi",
+                "continent": "AS",
+                "region": "Delhi",
+                "regionCode": "DL",
+                "timezone": "Asia/Kolkata",
+                "longitude": "77.23149",
+                "latitude": "28.65195",
+                "postalCode": "110001",
+                "tlsVersion": "TLSv1.3",
+                "tlsCipher": "AEAD-AES256-GCM-SHA384",
+                "tlsClientRandom": "WBkn55OdLBX+LZgRa99yX0KDnsZtge0Pb+fjvqMfcno=",
+                "tlsClientCiphersSha1": "kXrN3VEKDdzz2cPKTQaKzpxVTxQ=",
+                "tlsClientExtensionsSha1": "F6bXfye79OtPFsjnipufoBERSq4=",
+                "tlsClientExtensionsSha1Le": "PHN9SOFIC3IOu3LzddUG4fgXQhc=",
+                "tlsExportedAuthenticator": {
+                    "clientHandshake": "e47bf89dd102ea3e466c547e39333edbe0bf5ce6c0d85487d3e22ac20bcc4bcc502f537c41bf4bd28d595bb9208692ab",
+                    "serverHandshake": "4ccdbc800ed8d16878217cbf9ea59d926b96e8657b43da11900d9bf77520025205e5e940d02fd78982c99c2493b1a801",
+                    "clientFinished": "47350483a0058349a8ff2d767127d6d5932dc0d3bf73d423ec49a8fbf1347585a1958c56c5a17a06529508ecdab299fa",
+                    "serverFinished": "8e21341226d06433a93f3b3e82f76f0a831851eb8c80bbbda53ce8fa3bbd4a6bd580361aabe60a88d24b13b83f89b679"
+                },
+                "tlsClientHelloLength": "1888",
+                "tlsClientAuth": {
+                    "certPresented": "0",
+                    "certVerified": "NONE",
+                    "certRevoked": "0",
+                    "certIssuerDN": "",
+                    "certSubjectDN": "",
+                    "certIssuerDNRFC2253": "",
+                    "certSubjectDNRFC2253": "",
+                    "certIssuerDNLegacy": "",
+                    "certSubjectDNLegacy": "",
+                    "certSerial": "",
+                    "certIssuerSerial": "",
+                    "certSKI": "",
+                    "certIssuerSKI": "",
+                    "certFingerprintSHA1": "",
+                    "certFingerprintSHA256": "",
+                    "certNotBefore": "",
+                    "certNotAfter": "",
+                    "certRFC9440": "",
+                    "certRFC9440TooLarge": false,
+                    "certChainRFC9440": "",
+                    "certChainRFC9440TooLarge": false
+                },
+                "verifiedBotCategory": "",
+                "edgeL4": {
+                    "deliveryRate": 7542
+                }
+            }
+        },
+        "response": {
+            "status": 200
+        }
+    }
+}
+{
+    "wallTime": 21,
+    "cpuTime": 13,
+    "truncated": false,
+    "executionModel": "stateless",
+    "outcome": "ok",
+    "scriptVersion": {
+        "id": "8ec0803e-0f0b-4ec8-a8e8-1ac0f254bb8c"
+    },
+    "scriptName": "kalash",
+    "diagnosticsChannelEvents": [],
+    "exceptions": [],
+    "logs": [],
+    "eventTimestamp": 1796930742486,
+    "event": {
+        "request": {
+            "url": "https://kalash.kalash-weddings.workers.dev/demo/royal-temple",
+            "method": "GET",
+            "headers": {
+                "accept": "*/*",
+                "accept-encoding": "gzip, br",
+                "accept-language": "*",
+                "cache-control": "no-cache",
+                "cf-connecting-ip": "2401:4900:47f5:e90c:5072:be8f:4f3a:a5b5",
+                "cf-ipcountry": "IN",
+                "cf-ray": "a67ea3145ae2d0a3",
+                "cf-visitor": "{\"scheme\":\"https\"}",
+                "connection": "Keep-Alive",
+                "host": "kalash.kalash-weddings.workers.dev",
+                "sec-fetch-mode": "cors",
+                "user-agent": "kalash-qa-live-errors/1.0",
+                "x-forwarded-proto": "https",
+                "x-real-ip": "2401:4900:47f5:e90c:5072:be8f:4f3a:a5b5"
+            },
+            "cf": {
+                "httpProtocol": "HTTP/1.1",
+                "clientAcceptEncoding": "gzip, deflate, br",
+                "requestPriority": "",
+                "edgeRequestKeepAliveStatus": 1,
+                "requestHeaderNames": [
+                    "host",
+                    "connection",
+                    "user-agent",
+                    "cache-control",
+                    "accept",
+                    "accept-language",
+                    "sec-fetch-mode",
+                    "accept-encoding"
+                ],
+                "clientTcpRtt": 149,
+                "clientQuicRtt": 0,
+                "colo": "CDG",
+                "asn": 45609,
+                "asOrganization": "Bharti Airtel Limited",
+                "country": "IN",
+                "isEUCountry": false,
+                "city": "Delhi",
+                "continent": "AS",
+                "region": "Delhi",
+                "regionCode": "DL",
+                "timezone": "Asia/Kolkata",
+                "longitude": "77.23149",
+                "latitude": "28.65195",
+                "postalCode": "110001",
+                "tlsVersion": "TLSv1.3",
+                "tlsCipher": "AEAD-AES256-GCM-SHA384",
+                "tlsClientRandom": "ZrbpMVBdxyLPmogkFWoIVhm0IEeYp3eBIEQx+Jb55UA=",
+                "tlsClientCiphersSha1": "kXrN3VEKDdzz2cPKTQaKzpxVTxQ=",
+                "tlsClientExtensionsSha1": "F6bXfye79OtPFsjnipufoBERSq4=",
+                "tlsClientExtensionsSha1Le": "PHN9SOFIC3IOu3LzddUG4fgXQhc=",
+                "tlsExportedAuthenticator": {
+                    "clientHandshake": "e0c18f0e4c39c71690d693a395f301fb405c86cf92c3a8ec1d6ec09ee726da547864f7f1fcf52bcd7ef0791317308ef6",
+                    "serverHandshake": "4ae586088f80dba502f502e23349c01ea346f39ff7eea1ab721785d6814dfcb00b0220ced453a7f43dc586275cc3b6f3",
+                    "clientFinished": "a81e363760e4f8778354bc685ddda18c52cef27a012ec563610780d89760416aa4908ebdb232a66b4f9f38f824861d53",
+                    "serverFinished": "03b1f13621bd11aaa6699c0f2f38dafdd9dfc402f890768dca9f72418b4112ffa7a87da9252b4f40136400493d6bfa61"
+                },
+                "tlsClientHelloLength": "1888",
+                "tlsClientAuth": {
+                    "certPresented": "0",
+                    "certVerified": "NONE",
+                    "certRevoked": "0",
+                    "certIssuerDN": "",
+                    "certSubjectDN": "",
+                    "certIssuerDNRFC2253": "",
+                    "certSubjectDNRFC2253": "",
+                    "certIssuerDNLegacy": "",
+                    "certSubjectDNLegacy": "",
+                    "certSerial": "",
+                    "certIssuerSerial": "",
+                    "certSKI": "",
+                    "certIssuerSKI": "",
+                    "certFingerprintSHA1": "",
+                    "certFingerprintSHA256": "",
+                    "certNotBefore": "",
+                    "certNotAfter": "",
+                    "certRFC9440": "",
+                    "certRFC9440TooLarge": false,
+                    "certChainRFC9440": "",
+                    "certChainRFC9440TooLarge": false
+                },
+                "verifiedBotCategory": "",
+                "edgeL4": {
+                    "deliveryRate": 5588
+                }
+            }
+        },
+        "response": {
+            "status": 200
+        }
+    }
+}

@@ -1,0 +1,65 @@
+import { FONT_CLASSIC, makeDef, premiumArt } from "@/templates/defs/_factory";
+
+export const mughalMarbleDef = makeDef({
+  meta: {
+    id: "mughal-marble",
+    name: "Mughal Marble",
+    hindiName: "संगमरमर",
+    blurb: "Ivory marble, emerald and ruby inlay, arabesque jaali — a pietra dura evening.",
+    religion: "muslim",
+    priceTierInr: 299,
+    tier: "royal",
+    status: "preview",
+    listed: true,
+    supportsHindi: true,
+    previewCard: "/templates/mughal-marble/scenes/hero-m-576w.webp",
+    accent: "#1F6B5A",
+    previewGradient: "from-[#F7F4EF] via-[#E4EFE9] to-[#1F6B5A]",
+  },
+  skin: {
+    colors: {
+      bg: "#F7F4EF",
+      paper: "#EFE6DA",
+      ink: "#1A2A28",
+      muted: "#5A6E68",
+      accent: "#1F6B5A",
+      accentSoft: "#3E8B78",
+      gold: "#B8974E",
+      goldLight: "#E8D5A3",
+      onDark: "#F7F4EF",
+      onDarkMuted: "#E4EFE9",
+      rose: "#9B3D55",
+      plum: "#3B2A5C",
+    },
+    fonts: FONT_CLASSIC,
+    eventAccents: {
+      haldi: "linear-gradient(160deg, #e8d5a3, #b8974e)",
+      mehendi: "linear-gradient(160deg, #3e8b78, #1f6b5a)",
+      sangeet: "linear-gradient(160deg, #9b3d55, #5c2438)",
+      pheras: "linear-gradient(160deg, #1f6b5a, #0f3d34)",
+      reception: "linear-gradient(160deg, #efe6da, #b8974e)",
+    },
+  },
+  opening: { kind: "image-doors" },
+  frame: "arch",
+  layout: { hero: "full-bleed", events: "cards" },
+  art: premiumArt("mughal-marble"),
+  shloka: {
+    en: "In the name of God, the most gracious.",
+    hi: "अल्लाह के नाम से, जो बड़ा मेहरबान है।",
+  },
+  messageOverrides: {
+    en: {
+      "kn.hero.shloka": "بِسْمِ ٱللَّٰهِ",
+      "kn.gate.cta": "Open the marble gate",
+      "kn.gate.greet": "A charbagh garden awaits you",
+      "kn.story.title": "Inlaid in marble and light",
+    },
+    hi: {
+      "kn.hero.shloka": "بِسْمِ ٱللَّٰهِ",
+      "kn.gate.cta": "संगमरमर का द्वार खोलें",
+      "kn.gate.greet": "एक चारबाग आपका इंतज़ार कर रहा है",
+      "kn.story.title": "संगमरमर और प्रकाश में जड़ा",
+    },
+  },
+});

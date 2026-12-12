@@ -1,55 +1,63 @@
 import Link from "next/link";
-import { getSession } from "@/lib/auth";
+import { HeaderAuthActions } from "@/components/marketing/HeaderAuthActions";
 
-export async function SiteHeader({ solid = false }: { solid?: boolean }) {
-  const session = await getSession();
+export function SiteHeader({
+  solid = false,
+  variant = "marketing",
+}: {
+  solid?: boolean;
+  variant?: "marketing" | "console";
+}) {
+  void variant;
 
   return (
     <header
-      className={`mx-auto flex w-full max-w-6xl items-center justify-between px-5 py-5 sm:px-8 ${
-        solid ? "border-b border-gold/15" : ""
+      className={`sticky top-0 z-40 border-b backdrop-blur-md transition ${
+        solid
+          ? "border-[var(--p-border)] bg-[var(--p-surface)]/95"
+          : "border-[var(--p-border)] bg-[var(--p-bg)]/85"
       }`}
     >
-      <Link href="/" className="group flex flex-col">
-        <span className="brand-mark text-sm transition group-hover:text-gold-bright">
-          Kalash
-        </span>
-        <span className="brand-script text-2xl leading-none">कलश</span>
-      </Link>
-      <nav className="flex items-center gap-3 text-sm text-gold-soft/90 sm:gap-5">
-        <Link href="/templates" className="hidden hover:text-gold sm:inline">
-          Templates
+      <div className="product-container flex h-16 items-center justify-between gap-4">
+        <Link href="/" className="flex min-h-[44px] items-center gap-2.5">
+          <span
+            className="inline-flex h-8 w-8 items-center justify-center rounded-[10px] bg-[var(--p-accent)] text-sm font-semibold text-white"
+            aria-hidden
+          >
+            K
+          </span>
+          <span className="font-serif text-xl font-semibold tracking-tight text-[var(--p-ink)]">
+            Kalash
+          </span>
+          <span
+            className="hidden h-1.5 w-1.5 rounded-full bg-[var(--p-gold)] sm:inline-block"
+            aria-hidden
+          />
         </Link>
-        <Link href="/#pricing" className="hidden hover:text-gold sm:inline">
-          Pricing
-        </Link>
-        {session ? (
-          <>
-            <Link href="/dashboard" className="btn-ghost !px-4 !py-2 text-xs sm:text-sm">
-              Dashboard
-            </Link>
-            {session.role === "admin" && (
-              <Link href="/admin" className="hidden text-gold-soft hover:text-gold sm:inline">
-                Admin
-              </Link>
-            )}
-            <form action="/api/auth/logout" method="post">
-              <button type="submit" className="btn-gold !px-4 !py-2 text-xs sm:text-sm">
-                Sign out
-              </button>
-            </form>
-          </>
-        ) : (
-          <>
-            <Link href="/login" className="btn-ghost !px-4 !py-2 text-xs sm:text-sm">
-              Sign in
-            </Link>
-            <Link href="/login" className="btn-gold !px-4 !py-2 text-xs sm:text-sm">
-              Create yours
-            </Link>
-          </>
-        )}
-      </nav>
+
+        <nav className="flex items-center gap-2 sm:gap-5" aria-label="Main navigation">
+          <Link
+            href="/templates"
+            className="hidden min-h-[44px] items-center px-1.5 text-sm font-medium text-[var(--p-muted)] transition hover:text-[var(--p-ink)] sm:inline-flex"
+          >
+            Templates
+          </Link>
+          <Link
+            href="/#how-it-works"
+            className="hidden min-h-[44px] items-center px-1.5 text-sm font-medium text-[var(--p-muted)] transition hover:text-[var(--p-ink)] md:inline-flex"
+          >
+            How it works
+          </Link>
+          <Link
+            href="/#pricing"
+            className="hidden min-h-[44px] items-center px-1.5 text-sm font-medium text-[var(--p-muted)] transition hover:text-[var(--p-ink)] sm:inline-flex"
+          >
+            Pricing
+          </Link>
+
+          <HeaderAuthActions />
+        </nav>
+      </div>
     </header>
   );
 }

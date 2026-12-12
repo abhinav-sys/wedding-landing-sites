@@ -1,0 +1,68 @@
+[33m▲ [43;33m[[43;30mWARNING[43;33m][0m [1mTail connection lost: the Worker did not respond to a keep-alive ping within 10000ms.[0m
+
+
+[33m▲ [43;33m[[43;30mWARNING[43;33m][0m [1mTail connection lost. Reconnecting (attempt 1 of 5) in 1s...[0m
+
+
+[33m▲ [43;33m[[43;30mWARNING[43;33m][0m [1mTail connection lost: the Worker did not respond to a keep-alive ping within 10000ms.[0m
+
+
+[33m▲ [43;33m[[43;30mWARNING[43;33m][0m [1mTail connection lost. Reconnecting (attempt 1 of 5) in 1s...[0m
+
+
+[33m▲ [43;33m[[43;30mWARNING[43;33m][0m [1mTail connection lost: the Worker did not respond to a keep-alive ping within 10000ms.[0m
+
+
+[33m▲ [43;33m[[43;30mWARNING[43;33m][0m [1mTail connection lost. Reconnecting (attempt 1 of 5) in 1s...[0m
+
+
+[33m▲ [43;33m[[43;30mWARNING[43;33m][0m [1mTail connection lost: the Worker did not respond to a keep-alive ping within 10000ms.[0m
+
+
+[33m▲ [43;33m[[43;30mWARNING[43;33m][0m [1mTail connection lost. Reconnecting (attempt 1 of 5) in 1s...[0m
+
+
+[33m▲ [43;33m[[43;30mWARNING[43;33m][0m [1mTail connection lost: the Worker did not respond to a keep-alive ping within 10000ms.[0m
+
+
+[33m▲ [43;33m[[43;30mWARNING[43;33m][0m [1mTail connection lost. Reconnecting (attempt 1 of 5) in 1s...[0m
+
+
+[33m▲ [43;33m[[43;30mWARNING[43;33m][0m [1mTail connection lost: the Worker did not respond to a keep-alive ping within 10000ms.[0m
+
+
+[33m▲ [43;33m[[43;30mWARNING[43;33m][0m [1mTail connection lost. Reconnecting (attempt 1 of 5) in 1s...[0m
+
+
+[33m▲ [43;33m[[43;30mWARNING[43;33m][0m [1mTail connection lost: the Worker did not respond to a keep-alive ping within 10000ms.[0m
+
+
+[33m▲ [43;33m[[43;30mWARNING[43;33m][0m [1mTail connection lost. Reconnecting (attempt 1 of 5) in 1s...[0m
+
+
+[33m▲ [43;33m[[43;30mWARNING[43;33m][0m [1mTail connection lost: the Worker did not respond to a keep-alive ping within 10000ms.[0m
+
+
+[33m▲ [43;33m[[43;30mWARNING[43;33m][0m [1mTail connection lost. Reconnecting (attempt 1 of 5) in 1s...[0m
+
+
+[33m▲ [43;33m[[43;30mWARNING[43;33m][0m [1mTail connection lost: the Worker did not respond to a keep-alive ping within 10000ms.[0m
+
+
+[33m▲ [43;33m[[43;30mWARNING[43;33m][0m [1mTail connection lost. Reconnecting (attempt 1 of 5) in 1s...[0m
+
+
+[33m▲ [43;33m[[43;30mWARNING[43;33m][0m [1mTail connection lost: the Worker did not respond to a keep-alive ping within 10000ms.[0m
+
+
+[33m▲ [43;33m[[43;30mWARNING[43;33m][0m [1mTail connection lost. Reconnecting (attempt 1 of 5) in 1s...[0m
+
+
+Error: socket hang up
+    at TLSSocket.socketOnEnd (node:_http_client:599:25)
+    at TLSSocket.emit (node:events:531:35)
+    at TLSSocket.emit (node:domain:489:12)
+    at endReadableNT (node:internal/streams/readable:1698:12)
+    at process.processTicksAndRejections (node:internal/process/task_queues:89:21) {
+  code: 'ECONNRESET'
+}

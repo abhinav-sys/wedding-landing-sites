@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 800" width="800" height="800" fill="none">
+  <rect width="800" height="800" fill="none"/>
+  <circle cx="400" cy="360" r="120" stroke="#6E1F2A" stroke-width="6"/>
+  <path d="M340 420 Q400 520 460 420" stroke="#6E1F2A" stroke-width="6" fill="none"/>
+  <path d="M400 480 Q360 560 300 600" stroke="#6E1F2A" stroke-width="6" fill="none"/>
+  <text x="400" y="720" text-anchor="middle" font-family="monospace" font-size="28" fill="#6E1F2A">s3-ganesh-lineart PLACEHOLDER</text>
+</svg>

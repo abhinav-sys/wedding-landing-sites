@@ -71,6 +71,22 @@ export function TemplatePreviewArt({
             <path d="M200 68 L208 92 L234 92 L214 108 L222 134 L200 118 L178 134 L186 108 L166 92 L192 92 Z" fill={theme.gold} />
           </g>
         )}
+        {theme.motifs.hero === "lotus" && (
+          <g>
+            <ellipse cx="200" cy="150" rx="120" ry="22" fill="#7eb8c9" opacity="0.45" />
+            <ellipse cx="150" cy="148" rx="16" ry="8" fill={theme.pink} />
+            <ellipse cx="250" cy="152" rx="18" ry="9" fill={theme.pink} />
+            <path d="M200 150 C190 110 170 90 200 70 C230 90 210 110 200 150 Z" fill="#d7dde0" />
+            <path d="M188 100 Q160 120 188 140" fill="none" stroke="#c5ccd0" strokeWidth="4" />
+          </g>
+        )}
+        {theme.motifs.hero === "mughal" && (
+          <g fill="none" stroke={theme.green} strokeWidth="2">
+            <path d="M120 170 V70 Q200 20 280 70 V170" />
+            <path d="M150 170 V90 Q200 60 250 90 V170" opacity="0.7" />
+            <circle cx="200" cy="78" r="6" fill={theme.gold} stroke="none" />
+          </g>
+        )}
         <text x="200" y="200" textAnchor="middle" fill={theme.brown} fontSize="11" opacity="0.55">
           {templateId.replace(/-/g, " ")}
         </text>

@@ -1,55 +1,109 @@
 import type { Metadata } from "next";
-import { notFound } from "next/navigation";
+import { notFound, redirect } from "next/navigation";
 import WeddingSite from "@/components/wedding/WeddingSite";
-import { getWeddingBySlug } from "@/lib/store";
-import { formatWeddingDate } from "@/lib/utils";
+import { preloadRoyalTempleHero } from "@/templates/royal-temple/preload-hero";
+import type { Guest } from "@/lib/invite";
+import { sanitizeGuestName } from "@/lib/invite/guest";
+import { buildInviteMetadata } from "@/lib/seo/invite-metadata";
+import {
+  getGuestByToken,
+  getWeddingByPreviousSlug,
+  getWeddingBySlug,
+  markGuestOpened,
+} from "@/lib/store";
 
-type Props = { params: Promise<{ slug: string }> };
+type Props = {
+  params: Promise<{ slug: string }>;
+  searchParams: Promise<{ to?: string; g?: string; lang?: string; preview?: string }>;
+};
 
-export async function generateMetadata({ params }: Props): Promise<Metadata> {
+export const dynamic = "force-dynamic";
+
+export async function generateMetadata({ params, searchParams }: Props): Promise<Metadata> {
   const { slug } = await params;
-  const wedding = await getWeddingBySlug(slug);
+  const sp = await searchParams;
+  let wedding = await getWeddingBySlug(slug);
+  if (!wedding) {
+    const previous = await getWeddingByPreviousSlug(slug);
+    if (previous) wedding = previous;
+  }
   if (!wedding) return { title: "Invitation not found" };
 
-  const title = `${wedding.data.groomName} & ${wedding.data.brideName} Wedding`;
-  const description = `${formatWeddingDate(wedding.data.weddingDate)}${
-    wedding.data.venueName ? ` · ${wedding.data.venueName}` : ""
-  }`;
-
-  return {
-    title,
-    description,
-    openGraph: {
-      title,
-      description,
-      images: wedding.data.heroPhotoUrl
-        ? [{ url: wedding.data.heroPhotoUrl }]
-        : undefined,
-    },
-  };
+  let guest = null;
+  if (sp.g) {
+    guest = await getGuestByToken(wedding.id, sp.g);
+  }
+  return buildInviteMetadata(wedding, guest);
 }
 
-export default async function PublishedWeddingPage({ params }: Props) {
+export default async function PublishedWeddingPage({ params, searchParams }: Props) {
   const { slug } = await params;
-  const wedding = await getWeddingBySlug(slug);
-  if (!wedding) notFound();
+  const sp = await searchParams;
 
-  // Allow draft preview via direct slug for owners in unpaid state with watermark.
-  // Unpublished + unpaid still renders with watermark for share-before-pay flows.
-  const showWatermark = wedding.paymentStatus !== "paid";
+  const current = await getWeddingBySlug(slug);
+  if (!current) {
+    const previous = await getWeddingByPreviousSlug(slug);
+    if (previous) {
+      const qs = new URLSearchParams();
+      if (sp.to) qs.set("to", sp.to);
+      if (sp.g) qs.set("g", sp.g);
+      if (sp.lang) qs.set("lang", sp.lang);
+      const suffix = qs.toString() ? `?${qs.toString()}` : "";
+      redirect(`/w/${previous.slug}${suffix}`);
+    }
+    notFound();
+  }
+  const wedding = current;
+
+  let guest: Guest = null;
+  if (sp.g) {
+    const record = await getGuestByToken(wedding.id, sp.g);
+    if (record) {
+      await markGuestOpened(record.id);
+      guest = {
+        id: record.id,
+        token: record.token,
+        name: record.name,
+        maxGuests: record.maxGuests,
+        language: record.language,
+        phone: record.phone,
+      };
+    }
+  } else {
+    const display = sanitizeGuestName(sp.to);
+    if (display) {
+      guest = { name: display, maxGuests: wedding.data.maxGuestsDefault || 10 };
+    }
+  }
+
+  const initialLang =
+    sp.lang === "hi" || sp.lang === "en"
+      ? sp.lang
+      : guest?.language || wedding.data.defaultLanguage || "en";
+
+  const showWatermark = wedding.paymentStatus !== "paid" || wedding.refunded;
+  const preview = sp.preview === "1";
+
+  if (wedding.templateId === "royal-temple") {
+    preloadRoyalTempleHero();
+  }
 
   return (
-    <WeddingSite
-      wedding={{
-        id: wedding.id,
-        templateId: wedding.templateId,
-        data: wedding.data,
-        slug: wedding.slug,
-        paymentStatus: wedding.paymentStatus,
-        published: wedding.published,
-      }}
-      showWatermark={showWatermark}
-    />
+    <>
+      <WeddingSite
+        wedding={{
+          id: wedding.id,
+          templateId: wedding.templateId,
+          data: wedding.data,
+          slug: wedding.slug,
+          paymentStatus: wedding.paymentStatus,
+          published: wedding.published,
+        }}
+        showWatermark={showWatermark}
+        guest={guest}
+        initialLang={initialLang}
+        preview={preview}
+      />
+    </>
   );
-
 }

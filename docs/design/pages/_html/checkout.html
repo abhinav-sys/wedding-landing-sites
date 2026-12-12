@@ -1,0 +1,30 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Kalash · checkout</title><link rel="stylesheet" href="assets/kalash.css"></head>
+<body>
+<style>
+.co{display:grid;gap:20px;padding:24px 0 60px}@media(min-width:1024px){.co{grid-template-columns:1fr 440px;gap:48px;padding:48px 0 96px}}
+.qrbig{width:200px;height:200px;margin:0 auto;border-radius:18px;border:10px solid #fff;box-shadow:0 0 0 1px rgba(184,128,26,.5),var(--sh-card);background:conic-gradient(#2B1418 25%,#fff 0 50%,#2B1418 0 75%,#fff 0) 0 0/20px 20px;position:relative}
+.qrbig:after{content:"";position:absolute;inset:38%;background:#fff url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 10 10'><circle cx='5' cy='5' r='4' fill='%237A1F2B'/></svg>") center/60% no-repeat;border-radius:8px}
+.apps{display:flex;gap:8px;justify-content:center;margin-top:14px;flex-wrap:wrap}.apps span{height:30px;padding:0 12px;border-radius:999px;background:#fff;border:var(--hair);display:flex;align-items:center;font-size:12px;font-weight:600;color:var(--ink)}
+.upi{display:flex;gap:8px;align-items:center;justify-content:center;margin-top:16px}.upi code{font:15px var(--body);background:#FFFDF6;border:1px dashed rgba(184,128,26,.6);padding:10px 14px;border-radius:12px}
+.stepl{display:grid;gap:14px;margin-top:20px}.stepl div{display:flex;gap:12px}.stepl span{width:28px;height:28px;flex:none;border-radius:50%;background:var(--maroon-deep);color:#F2C45A;display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:600}
+.sum .ln{display:flex;justify-content:space-between;padding:10px 0;border-bottom:1px solid rgba(184,128,26,.18);font-size:14.5px}
+.drop{margin-top:12px;height:96px;border-radius:16px;border:1.5px dashed rgba(184,128,26,.6);display:flex;flex-direction:column;align-items:center;justify-content:center;color:var(--muted);font-size:13.5px;gap:4px;background:#FFFDF6}
+</style>
+<div class="topm" style="display:flex;background:var(--cream)"><a class="brand"><span data-m="kalash,26"></span><b style="font-size:22px">Kalash</b></a><span class="small muted row" style="gap:6px"><i data-i="lock"></i>Secure checkout</span></div>
+<div class="wrap" style="max-width:1100px"><div class="co">
+ <div>
+  <div class="eyebrow">Publish your invite</div><h1 class="h2" style="margin-top:8px;font-size:clamp(34px,4vw,52px)">Pay ₹999 with any UPI app</h1>
+  <p class="muted" style="margin-top:8px">Scan the code or pay to our UPI ID, then share the transaction reference. Your invite goes live as soon as we confirm — usually within 30 minutes.</p>
+  <div class="card pad center" style="margin-top:22px"><div class="qrbig"></div><div class="apps"><span>GPay</span><span>PhonePe</span><span>Paytm</span><span>BHIM</span></div><div class="upi"><code>kalash@upi</code><a class="btn btn-ghost btn-sm"><i data-i="copy"></i>Copy</a></div><a class="btn btn-gold hide-d" style="width:100%;margin-top:14px">Open UPI app · ₹999</a></div>
+  <div class="card pad" style="margin-top:16px"><h3 class="h3" style="font-size:24px">After paying</h3>
+   <label class="label" style="margin-top:14px">UPI transaction ID (12 digits)</label><div class="input" style="display:flex;align-items:center;color:var(--muted)">e.g. 402918374651</div>
+   <div class="drop"><i data-i="upload"></i>Add payment screenshot (optional)</div>
+   <a class="btn btn-primary" style="width:100%;margin-top:14px;height:52px">I’ve paid — confirm my invite</a>
+   <div class="stepl"><div><span>1</span><p class="small">We match your reference with our UPI statement.</p></div><div><span>2</span><p class="small">You get an email and your invite flips to <b>Live</b>.</p></div><div><span>3</span><p class="small">Questions? WhatsApp us — we reply within the hour, 9 AM–9 PM IST.</p></div></div>
+  </div>
+ </div>
+ <div><div class="card pad sum" style="position:sticky;top:90px"><div class="row" style="gap:14px"><div style="width:70px;border-radius:14px;overflow:hidden" data-poster="royal-temple" data-size="xs"></div><div><div style="font-family:var(--display);font-size:22px;font-weight:600;color:var(--maroon-deep)">Ananya &amp; Vihaan</div><div class="small muted">Royal Temple · kalash.site/w/ananya-vihaan</div></div></div>
+  <div style="margin-top:16px"><div class="ln"><span>Wedding website · one-time</span><b>₹999</b></div><div class="ln"><span>Unlimited guests &amp; RSVPs</span><span class="muted">Included</span></div><div class="ln"><span>Template switching</span><span class="muted">Included</span></div><div class="ln" style="border:0;font-size:18px"><b>Total</b><b style="font-family:var(--display);font-size:30px;color:var(--maroon-deep)">₹999</b></div></div>
+  <div class="small muted" style="padding:12px;border-radius:12px;background:var(--parchment);margin-top:6px">7-day refund if your invite isn’t working as promised. See <u>Refund policy</u>.</div></div></div>
+</div></div>
+<script src="assets/templates.js"></script><script src="assets/shell.js"></script><script src="assets/motifs.js"></script></body></html>

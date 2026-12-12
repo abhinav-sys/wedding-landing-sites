@@ -1,10 +1,13 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useInvite, useMusic } from "@/lib/invite";
 import type { ThemeTokens } from "@/lib/themes";
 
+/**
+ * Generic-template music control (bottom-right). Uses invite consent + audio engine.
+ */
 export function MusicToggle({
-  src,
+  src: srcProp,
   title,
   theme,
 }: {
@@ -12,51 +15,32 @@ export function MusicToggle({
   title?: string;
   theme: ThemeTokens;
 }) {
-  const audioRef = useRef<HTMLAudioElement | null>(null);
-  const [on, setOn] = useState(false);
+  const { t } = useInvite();
+  const music = useMusic();
+  const src = srcProp || music.src;
+  const on = music.state === "on";
 
-  useEffect(() => {
-    if (!src) return;
-    const audio = new Audio(src);
-    audio.loop = true;
-    audio.volume = 0.35;
-    audioRef.current = audio;
-    return () => {
-      audio.pause();
-      audioRef.current = null;
-    };
-  }, [src]);
-
-  if (!src) return null;
+  if (!src && !music.src) {
+    return null;
+  }
 
   return (
     <button
       type="button"
-      aria-label={on ? "Mute music" : "Play music"}
-      title={title || "Music"}
-      onClick={async () => {
-        const audio = audioRef.current;
-        if (!audio) return;
-        if (on) {
-          audio.pause();
-          setOn(false);
-        } else {
-          try {
-            await audio.play();
-            setOn(true);
-          } catch {
-            setOn(false);
-          }
-        }
-      }}
-      className="fixed right-4 top-4 z-40 rounded-full border px-3 py-2 text-xs tracking-wide shadow-sm backdrop-blur"
+      aria-label={on ? t("invite.music.pause") : t("invite.music.play")}
+      aria-pressed={on}
+      title={title || music.src ? "Music" : "Original Kalash drone"}
+      onClick={() => void music.toggle()}
+      className="fixed z-40 flex h-11 min-w-11 items-center justify-center rounded-full border px-3 text-xs tracking-wide shadow-sm backdrop-blur"
       style={{
         borderColor: `${theme.gold}99`,
         background: `${theme.ivory}ee`,
         color: theme.brown,
+        right: 14,
+        bottom: "var(--kt-chrome-bottom, calc(16px + env(safe-area-inset-bottom)))",
       }}
     >
-      {on ? "♪ Music on" : "♪ Music"}
+      {on ? t("invite.music.on") : "♪"}
     </button>
   );
 }

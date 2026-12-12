@@ -1,93 +1,138 @@
 # Kalash · कलश
 
-Premium animated Indian wedding invitation websites — **₹999** per site.
+Volume-line templates: `src/templates/defs/*` + `KernelRender`. Royal Temple stays bespoke. `npm run kit:new` / `template:check`.
 
-Built for Abhinav (India). Runs on free tiers: local JSON store out of the box, optional Supabase + Razorpay + Vercel.
 
-## Quick start (local, zero cloud cost)
+Premium Indian wedding invitation websites. **₹299 — GST included.** Site stays live for 1 year. Build and edit is free; pay only to publish. No monthly fee if you stay on the free tiers below.
+
+**Live demo:** https://kalash.kalash-weddings.workers.dev  
+**Stack:** Next.js 16 · Supabase · Cloudflare Workers (`@opennextjs/cloudflare`)  
+**Repo:** [abhinav-sys/wedding-landing-sites](https://github.com/abhinav-sys/wedding-landing-sites) · branch `cursor/production-saas-6248`
+
+Until cloud keys exist, the app still runs on a local JSON store (`.data/db.json`) so you can click through the whole product.
+
+## What ships today
+
+- **One live template:** `royal-temple` (envelope opening, parallax scenes, countdown, events, RSVP, gallery, venue, WhatsApp share, music). Other template ids exist as **draft** and return **404** on live hosts.
+- Live editor with side-by-side preview, guest personalisation, EN / हि toggle.
+- **Manual UPI** QR + UTR for admin approval (primary path). Razorpay code paths exist but are optional / not required to run.
+- Referral ledger (paid couples unlock referral payouts) — see [docs/REFERRALS.md](docs/REFERRALS.md).
+
+## What a referrer gets
+
+- Phase 1: **₹299** per paid referral · Phase 2: **₹499** after the first 10 (admin can override).
+- Pending for 7 days (refund window), then approved → payout to UPI.
+- No self-referral. One commission per paid wedding. Refunds reverse commission.
+
+## Scripts
 
 ```bash
-npm install
+npm ci
+npm run dev          # http://localhost:3000 (Turbopack)
+npm run typecheck
+npm run lint
+npm test
+npm run build        # next build --webpack (same family as deploy)
+npm run deploy:cf    # OpenNext + Cloudflare Workers (Node 22)
+```
+
+### QA / quality gates
+
+```bash
+npm run qa:prod              # build + serve (KALASH_PORT for parallel worktrees)
+npm run qa:weight
+npm run qa:shots
+npm run qa:visual            # DOM layout / invite defects
+npm run qa:visual-regress    # Playwright snapshots (m390 + d1440)
+npm run qa:a11y              # axe (serious/critical fail)
+npm run qa:empty && npm run qa:align && npm run qa:transitions && npm run qa:type
+npm run qa:size              # client JS budgets + no zod in client
+npm run qa:live-errors       # smoke live worker routes
+npm run qa:lhci              # Lighthouse CI vs live
+```
+
+GitHub Actions: [`.github/workflows/quality.yml`](.github/workflows/quality.yml) on push/PR to `main` and `cursor/production-saas-6248`. Nightly encrypted DB backup: [`.github/workflows/db-backup.yml`](.github/workflows/db-backup.yml) (needs owner-set secrets).
+
+Free stack limits: [docs/FREE_STACK.md](docs/FREE_STACK.md). Restore drill: [docs/RESTORE.md](docs/RESTORE.md).
+
+## Try it locally (no accounts)
+
+```bash
 cp .env.example .env.local
 npm run dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000).
+1. Open `/templates` and `/demo/royal-temple`. Open the envelope.
+2. `/login` → **Continue with demo** (hidden on production unless `KALASH_FORCE_LOCAL=1`).
+3. Dashboard → edit a site; preview updates as you type.
+4. Template & Pay → manual UPI (or optional Razorpay when keys exist).
+5. Open `/w/<slug>`, send an RSVP, then Dashboard → RSVPs.
+6. Referrals: demo code `DEMO01` after first boot; `/?ref=DEMO01` for attribution.
 
-### Demo flow
+Local DB: `.data/db.json` (single-process only). Use Supabase before real customers.
 
-1. Landing → **Templates** → **View live demo** (`/demo/royal-temple`, etc.)
-2. **Login** → **Continue with demo**
-3. Dashboard → create wedding → edit with live preview
-4. Template & Pay → **Pay with Razorpay (test)** (auto-marks paid when keys are empty)
-5. Open `/w/your-slug` — watermark gone when paid
-6. Submit RSVP on the live site → Dashboard → RSVPs → CSV export
-7. Admin: login magic-link as `ADMIN_EMAIL` (default `abhinav.soni@inchbrick.com`) → `/admin`
+Optional AI copy assist in the editor: set `LLM_BASE_URL` / `LLM_API_KEY` / `LLM_MODEL` (OpenAI-compatible / FreeLLMAPI). See `.env.example`.
 
-Seeded demos: `/w/demo-royal-temple`, `/w/demo-peacock-garden`, `/w/demo-rajasthani-palace`, `/w/demo-kerala-temple`, `/w/demo-minimal-floral`, `/w/demo-anand-karaj`.
+## Free deployment (one founder)
 
-## Scripts
+Stay inside each product’s free quota. Details and limits: [docs/FREE_STACK.md](docs/FREE_STACK.md).
 
-- `npm run dev` — development server
-- `npm run build` / `npm start` — production
-- `npm run lint` / `npm run typecheck`
+### 1. Supabase
 
-## Stack
+1. Create a free project → run `supabase/migrations/001_*.sql` … `005_*.sql` in order.
+2. Enable Email magic link + Google OAuth; add `https://YOUR_DOMAIN/api/auth/supabase/callback` to redirect URLs.
+3. Set `NEXT_PUBLIC_SUPABASE_URL`, `NEXT_PUBLIC_SUPABASE_ANON_KEY`, `SUPABASE_SERVICE_ROLE_KEY` (never commit the service role).
 
-- Next.js App Router + Tailwind + Framer Motion
-- Local `.data/db.json` store (no monthly fee)
-- Optional Supabase (schema in `supabase/migrations/001_init.sql`)
-- Razorpay test mode + manual UPI/UTR admin approval
+When all three are set, the app leaves `.data/db.json`. Partial trio refuses to boot.
 
-## Free deployment (solo founder)
+### 2. Payments
 
-### 1. Supabase (optional)
+- **Manual UPI (default):** `NEXT_PUBLIC_UPI_ID` → QR + admin approve on `/admin`.
+- **Razorpay (optional):** keys + webhook `payment.captured` / `refund.processed`. Without keys, production does not auto-mark paid.
 
-1. Create a free project at [supabase.com](https://supabase.com)
-2. SQL Editor → paste `supabase/migrations/001_init.sql`
-3. Auth → enable Email magic link (and Google if desired)
-4. Storage → create public bucket `wedding-photos`
-5. Copy URL + anon key + service role into Vercel env vars
+### 3. Resend (optional)
 
-Until Supabase is wired, the app uses the local JSON store (fine for Vercel only if you attach a durable store — prefer Supabase for production).
+Receipts via `RESEND_API_KEY` + `EMAIL_FROM`. Supabase sends its own auth mail.
 
-### 2. Razorpay
+### 4. Cloudflare Workers (current production)
 
-1. Create account → **Test mode** keys
-2. Set `RAZORPAY_KEY_ID`, `RAZORPAY_KEY_SECRET`, `NEXT_PUBLIC_RAZORPAY_KEY_ID`
-3. Webhook URL: `https://YOUR_DOMAIN/api/payments/razorpay/webhook` with `RAZORPAY_WEBHOOK_SECRET`
-4. Without keys, Pay button auto-publishes in test stub mode (local demos)
+```bash
+# Node 22
+npm run deploy:cf
+```
 
-### 3. UPI manual path
+Set `NEXT_PUBLIC_APP_URL` and `AUTH_SECRET` on the Worker. After the first URL exists, update Supabase redirects (and Razorpay webhook if used).
 
-Set `NEXT_PUBLIC_UPI_ID` (and optional QR image later). Customers submit UTR → you approve in `/admin`.
-
-### 4. Vercel
-
-1. Push this repo to GitHub
-2. Import on [vercel.com](https://vercel.com) (Hobby free)
-3. Add env vars from `.env.example`
-4. Deploy
-
-Netlify: same Next.js app via `@netlify/plugin-nextjs` or OpenNext.
+Vercel / Netlify remain viable alternatives; see earlier deploy notes in git history if you switch hosts. Prefer Node 22 (`.nvmrc`).
 
 ### 5. Admin
 
-Set `ADMIN_EMAIL` to your email. Sign in via magic link (local mode prints the link on the login page).
+`ADMIN_EMAIL` becomes `admin` on first sign-in → `/admin` for UPI approve, refunds, referral phase, payouts.
 
-## Templates (6)
+## Environment
 
-| ID | Name |
-| ---- | ---- |
-| `royal-temple` | Royal Temple |
-| `peacock-garden` | Peacock Garden |
-| `rajasthani-palace` | Rajasthani Palace |
-| `kerala-temple` | Kerala Temple |
-| `minimal-floral` | Minimal Floral |
-| `anand-karaj` | Anand Karaj (Punjabi/Sikh-friendly) |
+Every variable is listed in [`.env.example`](.env.example).
 
-All share one `WeddingData` schema — switch templates anytime.
+| Variable | Needed for |
+| --- | --- |
+| `AUTH_SECRET` | Session cookie (required in production) |
+| `ADMIN_EMAIL` | Who can open `/admin` |
+| `NEXT_PUBLIC_APP_URL` | Absolute links, sitemap, OAuth returns |
+| `NEXT_PUBLIC_UPI_ID` | Manual UPI QR |
+| Supabase trio | Real database, auth, storage |
+| Razorpay trio + public key | Optional checkout + webhooks |
+| `RESEND_API_KEY`, `EMAIL_FROM` | Receipts |
+| `LLM_BASE_URL`, `LLM_API_KEY`, `LLM_MODEL` | Optional AI copy assist |
 
-## License notes
+## Agent / first-class design
 
-See `ASSETS_LICENSES.md`.
+- **Paste this:** [docs/ANTIGRAVITY_NEXT_PROMPT.md](docs/ANTIGRAVITY_NEXT_PROMPT.md) (fonts, colours, type, pipeline, D1–D7).
+- Skills: `.agent/skills/kalash-design`, `.agent/skills/kalash-template-pipeline` (+ mirrors under `.cursor/skills/`).
+
+## Notes
+
+- Market research: [docs/RESEARCH.md](docs/RESEARCH.md)
+- Referrals: [docs/REFERRALS.md](docs/REFERRALS.md)
+- Music / SFX licenses: [docs/MUSIC.md](docs/MUSIC.md)
+- Art / asset licenses: [docs/ASSET_LICENSES.md](docs/ASSET_LICENSES.md)
+- Do not commit `.env.local`, `.dev.vars`, or `.data/`
