@@ -19,10 +19,8 @@ export function HeroChrome() {
         style={{ top: headerTop }}
       >
         <div
-          className="rt-container flex h-12 items-center justify-between"
+          className="rt-container flex h-12 items-center justify-between bg-[rgba(255,246,229,0.96)] md:bg-[rgba(255,246,229,0.86)] md:backdrop-blur-md"
           style={{
-            background: "rgba(255,246,229,.86)",
-            backdropFilter: "blur(12px) saturate(1.15)",
             borderBottom: "1px solid rgba(184,128,26,.3)",
           }}
         >

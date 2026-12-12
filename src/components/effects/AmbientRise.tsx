@@ -49,13 +49,14 @@ export function AmbientRise({
       gsap.registerPlugin(ScrollTrigger);
 
       const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-      if (reduce) {
+      const isMobile = window.innerWidth < 768;
+      void mobileCap;
+      if (reduce || isMobile) {
         root.style.display = "none";
         return;
       }
 
-      const isMobile = window.innerWidth < 768;
-      const cap = isMobile ? mobileCap : desktopCap;
+      const cap = desktopCap;
       const nodes = Array.from(root.querySelectorAll<HTMLElement>("[data-ambient]")).slice(
         0,
         cap,

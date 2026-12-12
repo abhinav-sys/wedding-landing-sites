@@ -137,7 +137,7 @@ export function InvitationScene({
         end: () =>
           "+=" +
           Math.round(
-            (window.innerHeight * Math.max(130, scene.durationVh) * (window.innerWidth < 768 ? 0.78 : 1)) /
+            (window.innerHeight * Math.max(130, scene.durationVh) * (window.innerWidth < 768 ? 0.55 : 1)) /
               100,
           ),
         scrub: isMobile ? true : 0.4,

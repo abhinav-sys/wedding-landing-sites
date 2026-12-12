@@ -209,7 +209,7 @@ export function Envelope({
       const muted = Boolean(reduceMotion || opts?.isSkip);
       triggerAudioOnGesture(muted);
 
-      const fastScale = opts?.isSkip ? 0.14 : window.innerWidth < 768 ? 0.72 : 1;
+      const fastScale = opts?.isSkip ? 0.14 : window.innerWidth < 768 ? 0.55 : 1;
 
       if (reduceMotion || opts?.isSkip) {
         const ms = reduceMotion ? 360 : 280;

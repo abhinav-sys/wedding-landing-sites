@@ -89,7 +89,7 @@ export function CelebrationsScene({
         start: "top top",
         end: () =>
           "+=" +
-          Math.round((window.innerHeight * scene.durationVh * (window.innerWidth < 768 ? 0.78 : 1)) / 100),
+          Math.round((window.innerHeight * scene.durationVh * (window.innerWidth < 768 ? 0.55 : 1)) / 100),
         scrub: isMobile ? true : 0.6,
         pin: true,
         pinSpacing: true,

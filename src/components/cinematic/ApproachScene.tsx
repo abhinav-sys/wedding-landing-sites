@@ -103,7 +103,7 @@ export function ApproachScene({
           end: () =>
             "+=" +
             Math.round(
-              (window.innerHeight * Math.max(190, scene.durationVh) * (window.innerWidth < 768 ? 0.78 : 1)) /
+              (window.innerHeight * Math.max(190, scene.durationVh) * (window.innerWidth < 768 ? 0.55 : 1)) /
                 100,
             ),
           scrub: isMobile ? true : 0.5,
