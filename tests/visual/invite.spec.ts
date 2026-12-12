@@ -32,6 +32,14 @@ async function openEnvelope(page: Page) {
   try {
     await skip.waitFor({ state: "visible", timeout: 4_000 });
     await skip.click();
+    // Retry once if the first click landed before React hydration attached handlers.
+    const overlay = page.locator('[data-envelope-overlay="1"]');
+    if (await overlay.isVisible().catch(() => false)) {
+      await page.waitForTimeout(400);
+      if (await skip.isVisible().catch(() => false)) {
+        await skip.click();
+      }
+    }
   } catch {
     if (await tap.isVisible().catch(() => false)) {
       await tap.click();
@@ -42,8 +50,16 @@ async function openEnvelope(page: Page) {
     }
   }
 
+  await page.waitForSelector('[data-envelope-overlay="1"]', {
+    state: "detached",
+    timeout: 20_000,
+  }).catch(() => {});
   await page.waitForSelector('[data-cinematic-scene="approach"]', {
     timeout: 30_000,
+  });
+  await page.waitForSelector('[data-cinematic-scene="invitation"]', {
+    state: "attached",
+    timeout: 20_000,
   });
   await page.locator('[data-cinematic-scene="approach"] img').first().waitFor({
     state: "visible",

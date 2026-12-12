@@ -5,15 +5,22 @@ import type { TemplateId } from "@/lib/schema";
 import { isTemplateListed, TEMPLATE_META_SYNC } from "@/templates/registry";
 
 const SESSION_COOKIE = "kalash_session";
-const SECRET = new TextEncoder().encode(
-  process.env.AUTH_SECRET || "kalash-dev-secret-change-me-in-production",
-);
+
+function getAuthSecret(): Uint8Array | null {
+  const raw = process.env.AUTH_SECRET?.trim();
+  if (!raw || raw.length < 16 || raw.includes("change-me")) {
+    return null;
+  }
+  return new TextEncoder().encode(raw);
+}
 
 async function isAdminCookie(request: NextRequest): Promise<boolean> {
+  const secret = getAuthSecret();
+  if (!secret) return false;
   const token = request.cookies.get(SESSION_COOKIE)?.value;
   if (!token) return false;
   try {
-    const { payload } = await jwtVerify(token, SECRET);
+    const { payload } = await jwtVerify(token, secret);
     return payload.role === "admin";
   } catch {
     return false;
