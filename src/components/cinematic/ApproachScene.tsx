@@ -150,7 +150,7 @@ export function ApproachScene({
         tl.fromTo(
           openingRef.current,
           { opacity: 1 },
-          { opacity: 0, duration: 0.22, ease: "none" },
+          { opacity: 0, duration: 0.24, ease: "none" },
           "names",
         );
       }
@@ -180,19 +180,19 @@ export function ApproachScene({
           "cross+=0.04",
         );
       }
+      if (titleRef.current) {
+        tl.fromTo(
+          titleRef.current,
+          { opacity: 0 },
+          { opacity: 1, duration: 0.18, ease: "none" },
+          0.1,
+        );
+      }
 
       tl.addLabel("title", 0.58);
       if (s1Ref.current) {
         // Switch s1 off smoothly AFTER s2 (z-10) is already at opacity 1
         tl.to(s1Ref.current, { opacity: 0, duration: 0.30, ease: "none" }, "title");
-      }
-      if (titleRef.current) {
-        tl.fromTo(
-          titleRef.current,
-          { opacity: 0 },
-          { opacity: 1, duration: 0.22, ease: "none" },
-          "title",
-        );
       }
 
       tl.addLabel("walk", 0.62);
@@ -284,13 +284,17 @@ export function ApproachScene({
         setHeroSettled(true);
         startLoop();
       };
+      window.addEventListener("kalash:envelope-opening", onUnlock, { once: true });
       window.addEventListener("kalash:envelope-done", onUnlock, { once: true });
     } else {
       setHeroSettled(true);
       startLoop();
     }
     return () => {
-      if (onUnlock) window.removeEventListener("kalash:envelope-done", onUnlock);
+      if (onUnlock) {
+        window.removeEventListener("kalash:envelope-opening", onUnlock);
+        window.removeEventListener("kalash:envelope-done", onUnlock);
+      }
       if (bobRaf.current) cancelAnimationFrame(bobRaf.current);
       bobRaf.current = null;
     };

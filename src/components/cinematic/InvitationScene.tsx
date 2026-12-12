@@ -61,8 +61,8 @@ export function InvitationScene({
   const cardMoveRef = useRef<HTMLDivElement | null>(null);
   const riseRef = useRef<HTMLDivElement | null>(null);
   const triggerRef = useRef<{ kill: () => void } | null>(null);
-  const [cardReveal, setCardReveal] = useState(false);
-  const [drawGanesh, setDrawGanesh] = useState(false);
+  const [cardReveal, setCardReveal] = useState(true);
+  const [drawGanesh, setDrawGanesh] = useState(true);
 
   const useMobile = viewport.w <= 1200 || tier === "low";
   const isNarrow = viewport.w < 768;
@@ -108,30 +108,28 @@ export function InvitationScene({
 
       const applyProgress = (p: number) => {
         root.style.opacity = "1";
-        // Stage 1 (0.00 -> 0.35): Jharokha frame settles from 1.45 -> 1.0 BEFORE card starts rising
-        const frameT = clamp01(p / 0.35);
-        const frameScale = lerp(1.45, 1, frameT);
+        // Stage 1 (0.00 -> 0.45): Jharokha frame settles from 1.25 -> 1.0 while blessing card is already legible inside aperture
+        const frameT = clamp01(p / 0.45);
+        const frameScale = lerp(1.25, 1, frameT);
         if (frameRef.current) {
           frameRef.current.style.opacity = "1";
           frameRef.current.style.transform = `translate3d(-50%, -50%, 0) scale(${frameScale})`;
         }
 
-        // Stage 2 (0.35 -> 0.72): Rising card slides up smoothly INSIDE the arch-clipped aperture
-        const cardT = clamp01((p - 0.35) / 0.37);
+        // Keep invitation card & blessing text visible from p = 0 and gently settle into place (no empty arch screen!)
+        const cardT = clamp01(p / 0.45);
         if (cardMoveRef.current) {
-          const yPct = lerp(100, 0, cardT);
+          const yPct = lerp(10, 0, cardT);
           cardMoveRef.current.style.transform = `translate3d(0, ${yPct}%, 0)`;
-          cardMoveRef.current.style.opacity = String(clamp01(cardT * 1.4));
+          cardMoveRef.current.style.opacity = "1";
         }
         if (riseRef.current) {
-          const ry = lerp(28, 0, cardT);
+          const ry = lerp(24, 0, cardT);
           riseRef.current.style.transform = `translate3d(0, ${ry}%, 0)`;
-          riseRef.current.style.opacity = String(cardT);
+          riseRef.current.style.opacity = String(clamp01(0.35 + cardT * 0.65));
         }
-        if (p >= 0.35) {
-          setCardReveal(true);
-          setDrawGanesh(true);
-        }
+        setCardReveal(true);
+        setDrawGanesh(true);
       };
 
       applyProgress(0);

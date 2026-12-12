@@ -380,11 +380,12 @@ export function Envelope({
     const p = dragProgress.current;
     dragStartY.current = null;
     dragProgress.current = 0;
-    if (p > 0.25) {
+    // Open cleanly both on upward swipe (p > 0.20) AND small touch-jitter taps on mobile
+    if (p > 0.2 || p <= 0.04) {
       void runOpenSequence();
       return;
     }
-    if (p > 0.04 && flapRef.current && slitRef.current && sealRef.current) {
+    if (flapRef.current && slitRef.current && sealRef.current) {
       flapRef.current.style.transform = "rotateX(0deg)";
       slitRef.current.style.opacity = "0";
       sealRef.current.style.transform = "";

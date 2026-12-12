@@ -176,6 +176,9 @@ export function SceneStage({
 
           if (document.body.dataset.inviteLocked === "1") {
             lenis.stop();
+          } else {
+            lenis.start();
+            ScrollTrigger.refresh();
           }
 
           document.addEventListener("visibilitychange", onVis);
