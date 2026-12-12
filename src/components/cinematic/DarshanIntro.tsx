@@ -4,6 +4,11 @@ import type { ReactNode } from "react";
 import { useEffect, useRef, useState } from "react";
 import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
 import Image from "next/image";
+import {
+  resetScrollToTop,
+  shouldHonorAutomatedGateSkip,
+  subscribeFreshPageRestore,
+} from "@/lib/invite/fresh-start";
 import type { ThemeTokens } from "@/lib/themes";
 import { formatWeddingDate } from "@/lib/utils";
 
@@ -133,16 +138,19 @@ export function DarshanIntro({
   }, []);
 
   useEffect(() => {
-    try {
-      const seen = window.sessionStorage.getItem(SESSION_KEY) === "1";
-      if (seen) setMode("end");
-    } catch {
-      /* private mode */
-    }
+    resetScrollToTop();
+    if (shouldHonorAutomatedGateSkip(SESSION_KEY)) setMode("end");
     setHydrated(true);
 
     const t = window.setTimeout(() => setSkipVisible(true), 800);
-    return () => window.clearTimeout(t);
+    const unsubscribeRestore = subscribeFreshPageRestore(() => {
+      hasEndedRef.current = false;
+      setMode("idle");
+    });
+    return () => {
+      window.clearTimeout(t);
+      unsubscribeRestore();
+    };
   }, []);
 
   useEffect(() => {
@@ -200,24 +208,16 @@ export function DarshanIntro({
 
     tapTimeoutRef.current = window.setTimeout(() => {
       hasEndedRef.current = true;
+      resetScrollToTop();
       setMode("end");
-      try {
-        window.sessionStorage.setItem(SESSION_KEY, "1");
-      } catch {
-        /* private mode */
-      }
     }, 4600);
   };
 
   const onSkip = () => {
     if (mode === "end") return;
     hasEndedRef.current = true;
+    resetScrollToTop();
     setMode("end");
-    try {
-      window.sessionStorage.setItem(SESSION_KEY, "1");
-    } catch {
-      /* private mode */
-    }
   };
 
   const dateLine = `${formatWeddingDate(weddingDate)}${venueName ? ` · ${venueName}` : ""}`;

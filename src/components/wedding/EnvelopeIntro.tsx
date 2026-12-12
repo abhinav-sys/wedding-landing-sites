@@ -2,6 +2,11 @@
 
 import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
 import { useEffect, useState } from "react";
+import {
+  resetScrollToTop,
+  shouldHonorAutomatedGateSkip,
+  subscribeFreshPageRestore,
+} from "@/lib/invite/fresh-start";
 import type { ThemeTokens } from "@/lib/themes";
 
 function WaxSeal({ color, accent }: { color: string; accent: string }) {
@@ -39,24 +44,25 @@ export function EnvelopeIntro({
 
   useEffect(() => {
     if (preview) return;
+    resetScrollToTop();
     const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    const seen = window.sessionStorage.getItem("kalash-invite-open") === "1";
-    if (reduce || seen) setOpen(true);
+    if (reduce || shouldHonorAutomatedGateSkip("kalash-invite-open")) setOpen(true);
+    return subscribeFreshPageRestore(() => {
+      setOpening(false);
+      setOpen(false);
+    });
   }, [preview]);
 
   function openInvite() {
     if (opening || open) return;
-    try {
-      window.sessionStorage.setItem("kalash-invite-open", "1");
-    } catch {
-      /* private mode */
-    }
+    resetScrollToTop();
     if (reduceMotion) {
       setOpen(true);
       return;
     }
     setOpening(true);
     window.setTimeout(() => {
+      resetScrollToTop();
       setOpen(true);
       setOpening(false);
     }, 900);

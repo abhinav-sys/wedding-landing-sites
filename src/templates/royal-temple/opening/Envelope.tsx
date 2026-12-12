@@ -14,6 +14,7 @@ import {
   type ReactNode,
 } from "react";
 import { useInvite, useMusic } from "@/lib/invite";
+import { resetScrollToTop, subscribeFreshPageRestore } from "@/lib/invite/fresh-start";
 import { sanitizeGuestName } from "@/lib/invite/guest";
 import {
   scheduleEnvelopeCuePreload,
@@ -22,7 +23,6 @@ import {
 } from "@/lib/invite/sound";
 import type { TemplateConfig } from "@/templates/engine/schema";
 
-const SESSION_KEY = "kalash-royal-temple-envelope-opened";
 const UI_BASE = "/templates/royal-temple/ui";
 const DEFAULT_OPEN_CUE = "/templates/royal-temple/audio/envelope-open.mp3";
 const DEFAULT_GANESH = "/templates/royal-temple/layers/s3-ganesh-lineart.svg";
@@ -88,7 +88,6 @@ export function Envelope({
   );
   const [guestName, setGuestName] = useState("");
   const [reduceMotion, setReduceMotion] = useState(false);
-  const [repeatVisit, setRepeatVisit] = useState(false);
 
   const stageRef = useRef<HTMLDivElement | null>(null);
   const cardRef = useRef<HTMLDivElement | null>(null);
@@ -126,14 +125,12 @@ export function Envelope({
 
     const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     setReduceMotion(reduced);
+    resetScrollToTop();
 
     try {
       const params = new URLSearchParams(window.location.search);
       const rawGuest = sanitizeGuestName(params.get("to") || guest?.name);
       if (rawGuest) setGuestName(rawGuest);
-      if (params.get("replay") !== "1" && window.sessionStorage.getItem(SESSION_KEY) === "1") {
-        setRepeatVisit(true);
-      }
     } catch {
       /* ignore private storage */
     }
@@ -142,15 +139,25 @@ export function Envelope({
     const idleWarm = window.setTimeout(() => {
       void import("gsap").catch(() => undefined);
     }, 900);
+    const unsubscribeRestore = subscribeFreshPageRestore(() => {
+      startedRef.current = false;
+      dragProgress.current = 0;
+      setMode("sealed");
+    });
 
     return () => {
       window.clearTimeout(idleWarm);
+      unsubscribeRestore();
     };
   }, [guest?.name, openCue, preview]);
 
   // Lock body scroll while envelope overlay is mounted
   useEffect(() => {
-    if (preview || mode === "done") return;
+    if (preview) return;
+    if (mode === "done") {
+      resetScrollToTop();
+      return;
+    }
     const prevOverflow = document.documentElement.style.overflow;
     document.documentElement.style.overflow = "hidden";
     document.body.dataset.inviteLocked = "1";
@@ -165,11 +172,7 @@ export function Envelope({
       window.clearTimeout(doneTimerRef.current);
       doneTimerRef.current = null;
     }
-    try {
-      window.sessionStorage.setItem(SESSION_KEY, "1");
-    } catch {
-      /* ignore */
-    }
+    resetScrollToTop();
     setMode("done");
     window.dispatchEvent(new Event("kalash:envelope-done"));
   }, []);
@@ -195,18 +198,17 @@ export function Envelope({
   );
 
   const runOpenSequence = useCallback(
-    async (opts?: { isSkip?: boolean; autoSilent?: boolean }) => {
+    async (opts?: { isSkip?: boolean }) => {
       if (startedRef.current || mode === "done") return;
       startedRef.current = true;
+      resetScrollToTop();
       setMode("opening");
       window.dispatchEvent(new Event("kalash:envelope-opening"));
 
-      const muted = Boolean(reduceMotion || opts?.isSkip || opts?.autoSilent);
-      if (!opts?.autoSilent) {
-        triggerAudioOnGesture(muted);
-      }
+      const muted = Boolean(reduceMotion || opts?.isSkip);
+      triggerAudioOnGesture(muted);
 
-      const fastScale = opts?.isSkip ? 0.14 : repeatVisit ? 1.2 / 2.85 : 1;
+      const fastScale = opts?.isSkip ? 0.14 : 1;
 
       if (reduceMotion || opts?.isSkip) {
         const ms = reduceMotion ? 360 : 280;
@@ -328,17 +330,8 @@ export function Envelope({
         );
       }
     },
-    [finishOpening, mode, reduceMotion, repeatVisit, triggerAudioOnGesture],
+    [finishOpening, mode, reduceMotion, triggerAudioOnGesture],
   );
-
-  // Repeat session visits automatically glide through the 1.2s fast opening (never stuck)
-  useEffect(() => {
-    if (!repeatVisit || preview || mode !== "sealed") return;
-    const id = window.setTimeout(() => {
-      void runOpenSequence({ autoSilent: true });
-    }, 120);
-    return () => window.clearTimeout(id);
-  }, [mode, preview, repeatVisit, runOpenSequence]);
 
   useEffect(() => {
     if (mode === "done" || preview) return;
@@ -488,7 +481,6 @@ export function Envelope({
               <button
                 type="button"
                 onClick={handleCardTap}
-                aria-labelledby={titleId}
                 className="kl-env-hit"
                 data-testid="envelope-open-btn"
               >
@@ -533,7 +525,7 @@ export function Envelope({
                 </div>
 
                 {/* Layer 3: Filled embossed deckled letter card inside */}
-                <div ref={letterRef} className="kl-env-letter">
+                <div ref={letterRef} className="kl-env-letter" aria-hidden={mode === "sealed"}>
                   <picture className="pointer-events-none absolute inset-0 block h-full w-full">
                     <source type="image/avif" srcSet={`${UI_BASE}/env-emboss-640w.avif 640w, ${UI_BASE}/env-emboss-1080w.avif 1080w`} sizes="80vw" />
                     <source type="image/webp" srcSet={`${UI_BASE}/env-emboss-640w.webp 640w, ${UI_BASE}/env-emboss-1080w.webp 1080w`} sizes="80vw" />

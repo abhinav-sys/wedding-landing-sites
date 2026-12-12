@@ -45,6 +45,14 @@ test.describe("accessibility (axe)", () => {
     try {
       await skip.waitFor({ state: "visible", timeout: 4_000 });
       await skip.click();
+      const overlay = page.locator('[data-envelope-overlay="1"]');
+      if (await overlay.isVisible().catch(() => false)) {
+        await page.waitForTimeout(400);
+        if (await skip.isVisible().catch(() => false)) {
+          await skip.click();
+        }
+      }
+      await overlay.waitFor({ state: "detached", timeout: 10_000 }).catch(() => undefined);
     } catch {
       if (await tap.isVisible().catch(() => false)) {
         await tap.click();

@@ -14,6 +14,11 @@ import { LanguageToggle } from "@/components/invite/LanguageToggle";
 import { ShareBar } from "@/components/invite/ShareBar";
 import { MusicToggle } from "@/components/wedding/MusicToggle";
 import { useCalendar, useCountdown, useInvite } from "@/lib/invite";
+import {
+  resetScrollToTop,
+  shouldHonorAutomatedGateSkip,
+  subscribeFreshPageRestore,
+} from "@/lib/invite/fresh-start";
 import type { WeddingEvent } from "@/lib/schema";
 import { THEMES } from "@/lib/themes";
 import { formatWeddingDate } from "@/lib/utils";
@@ -640,32 +645,28 @@ export function KernelRender({
 
   useEffect(() => {
     if (preview) return;
+    resetScrollToTop();
     const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    let seen = false;
-    try {
-      seen = window.sessionStorage.getItem(storageKey) === "1";
-    } catch {
-      /* private mode */
-    }
-    if (reduce || seen) setPhase("open");
+    if (reduce || shouldHonorAutomatedGateSkip(storageKey)) setPhase("open");
+    return subscribeFreshPageRestore(() => setPhase("closed"));
   }, [preview, storageKey]);
 
   useEffect(() => {
-    if (phase === "open") return;
+    if (preview) return;
+    if (phase === "open") {
+      resetScrollToTop();
+      return;
+    }
     const prev = document.documentElement.style.overflow;
     document.documentElement.style.overflow = "hidden";
     return () => {
       document.documentElement.style.overflow = prev;
     };
-  }, [phase]);
+  }, [phase, preview]);
 
   function openGate() {
     if (phase !== "closed") return;
-    try {
-      window.sessionStorage.setItem(storageKey, "1");
-    } catch {
-      /* private mode */
-    }
+    resetScrollToTop();
     setPhase("opening");
     window.setTimeout(() => setPhase("open"), 1150);
   }
