@@ -3,8 +3,8 @@
 **Date:** 2026-12-12  
 **Branch:** `cursor/production-saas-6248`  
 **Deploy Status:** **STOPPED — NOT deployed** (`npm run deploy:cf` not run; awaiting owner review & approval)  
-**Verified Code Commit SHA:** `09566cd` (preceded by `e6e70c7`, `314b8ee`, `352ec75`, `c9a0fbe`, `48e6f84`)  
-**Green GitHub Actions `quality` Run URL:** https://github.com/abhinav-sys/wedding-landing-sites/actions/runs/48978790233
+**Verified Code Commit SHA:** `d3c39ad` (Linux baselines: `b2d7959`; preceded by `e6e70c7`, `314b8ee`, `352ec75`, `c9a0fbe`, `48e6f84`, `09566cd`, `cbe35c1`)  
+**Previous Green `quality` Run URL (`09566cd`):** https://github.com/abhinav-sys/wedding-landing-sites/actions/runs/48978790233
 
 ---
 
@@ -51,6 +51,7 @@ Full evidence & measurements recorded in [`docs/reviews/TOOLING-REPORT.md`](./TO
 | **Approved (price pill + OS/GSAP settle)** | `scene-approach-{m390,d1440}`, `scene-{invitation,celebrations,mandap,lotus-pond}-d1440`, `scene-{mandap,lotus-pond}-m390`, `section-{events,countdown,rsvp}-m390` | Visual inspection showed ONLY the intended `DemoChrome` text update (`₹999` → `₹299`, `Live demo · ₹299 — GST included`), countdown seconds digits, ClearType vs FreeType font hinting, and ScrollTrigger scrub settle frames (`d1440-05-blessing-invitation` / `d1440-07-mandap` show full symmetric frames). Canonical Linux baselines refreshed via `update-visual-snapshots.yml` (`48e6f84`). |
 | **Unchanged (< 1% diff)** | `scene-{invitation,celebrations}-m390`, `section-{gallery,footer}-m390`, `section-{events,countdown,gallery,rsvp,footer}-d1440` | Static section layouts matched previous baselines within `< 0.2%` (`0.0011–0.0018`, Countdown digits masked). Zero layout regressions on `royal-temple`. |
 | **Test & a11y fixes** | `tests/visual/invite.spec.ts`, `src/templates/kernel/kernel.css` | Fixed a pre-hydration `Skip` button race in `invite.spec.ts` (`m390`), and updated `[data-kernel] .kn-eyebrow` to `--kn-gold-text: #6e520e` (`>= 6.1:1` WCAG AA) after `qa:a11y` flagged `2.03–2.61:1` contrast across kernel templates. |
+| **Mobile & Page 1/2 fixes (`d3c39ad`)** | `ApproachScene.tsx`, `InvitationScene.tsx`, `Envelope.tsx`, `envelope.css`, `SceneStage.tsx` | Revealed Page 1 hero text on `kalash:envelope-opening` & overlapped `"Two families, one journey"` (`0.10–0.28`) so no empty sky gap occurs; made Page 2 blessing/invitation card visible immediately (`p = 0`); allowed tap-jitter envelope open & removed multi-pass `preserve-3d` `drop-shadow` filter; guarded `Lenis.start()` vs `inviteLocked` race. Linux baselines refreshed (`b2d7959`). |
 
 ---
 
