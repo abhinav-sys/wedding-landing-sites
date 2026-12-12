@@ -7,7 +7,7 @@ export const sindoorMaroonDef = makeDef({
     hindiName: "सिंदूरी",
     blurb: "Embossed maroon doors, a gold seal, and painted celebration scenes — a Hindi-first wedding.",
     religion: "hindu-north",
-    priceTierInr: 299,
+    priceTierInr: 1499,
     tier: "royal",
     status: "preview",
     listed: true,

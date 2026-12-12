@@ -92,7 +92,7 @@ const PRICING_INCLUDED = [
   "Event-wise RSVP dashboard & CSV export",
   "Bilingual Hindi & English support",
   "Custom URL slug + print-ready QR code",
-  "Site stays live for 1 year · ₹299 — GST included",
+  "Site stays live for 1 year · ₹1,499 — GST included",
 ];
 
 const FAQS = [

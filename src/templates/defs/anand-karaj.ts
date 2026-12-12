@@ -7,7 +7,7 @@ export const anandKarajDef = makeDef({
     hindiName: "ਆਨੰਦ ਕਾਰਜ",
     blurb: "Calm saffron and navy, gurdwara-dome geometry, phulkari warmth — respectful and serene.",
     religion: "sikh",
-    priceTierInr: 299,
+    priceTierInr: 1499,
     tier: "royal",
     status: "preview",
     listed: true,

@@ -77,11 +77,11 @@ describe("razorpay signatures", () => {
 });
 
 describe("site pricing", () => {
-  it("sets site price to ₹299 (29900 paise) across constants and defaults", () => {
-    expect(PRICE_INR).toBe(299);
-    expect(DEFAULT_REFERRAL_SETTINGS.sitePricePaise).toBe(29900);
-    expect(mergeSettings(null).sitePricePaise).toBe(29900);
-    expect(checkoutAmountPaise(DEFAULT_REFERRAL_SETTINGS, false)).toBe(29900);
+  it("sets site price to ₹1,499 (149900 paise) across constants and defaults", () => {
+    expect(PRICE_INR).toBe(1499);
+    expect(DEFAULT_REFERRAL_SETTINGS.sitePricePaise).toBe(149900);
+    expect(mergeSettings(null).sitePricePaise).toBe(149900);
+    expect(checkoutAmountPaise(DEFAULT_REFERRAL_SETTINGS, false)).toBe(149900);
   });
 });
 
@@ -139,10 +139,10 @@ describe("referral phase rules", () => {
   });
 
   it("keeps the referred-customer discount off unless an admin enables it", () => {
-    expect(checkoutAmountPaise(settings, true)).toBe(29900);
+    expect(checkoutAmountPaise(settings, true)).toBe(149900);
     const on = mergeSettings({ discountEnabled: true, discountPaise: 10000 });
-    expect(checkoutAmountPaise(on, false)).toBe(29900);
-    expect(checkoutAmountPaise(on, true)).toBe(19900);
+    expect(checkoutAmountPaise(on, false)).toBe(149900);
+    expect(checkoutAmountPaise(on, true)).toBe(139900);
   });
 
   it("prefers the checkout code, then the saved referrer, then the cookie", () => {
@@ -203,10 +203,10 @@ describe("referral phase rules", () => {
 });
 
 describe("site pricing", () => {
-  it("sets site price to ₹299 (29900 paise) across constants and defaults", () => {
-    expect(PRICE_INR).toBe(299);
-    expect(DEFAULT_REFERRAL_SETTINGS.sitePricePaise).toBe(29900);
-    expect(mergeSettings(null).sitePricePaise).toBe(29900);
-    expect(checkoutAmountPaise(DEFAULT_REFERRAL_SETTINGS, false)).toBe(29900);
+  it("sets site price to ₹1,499 (149900 paise) across constants and defaults", () => {
+    expect(PRICE_INR).toBe(1499);
+    expect(DEFAULT_REFERRAL_SETTINGS.sitePricePaise).toBe(149900);
+    expect(mergeSettings(null).sitePricePaise).toBe(149900);
+    expect(checkoutAmountPaise(DEFAULT_REFERRAL_SETTINGS, false)).toBe(149900);
   });
 });

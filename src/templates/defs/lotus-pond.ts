@@ -7,7 +7,7 @@ export const lotusPondDef = makeDef({
     hindiName: "कमल सरोवर",
     blurb: "Pink water lilies, a quiet pavilion, soft mist over the pond at dusk.",
     religion: "hindu-north",
-    priceTierInr: 299,
+    priceTierInr: 1499,
     tier: "royal",
     status: "preview",
     listed: true,

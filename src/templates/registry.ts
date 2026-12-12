@@ -41,7 +41,7 @@ export const TEMPLATE_META_SYNC: Record<TemplateId, TemplateMeta> = {
     hindiName: "राजसी मंदिर",
     blurb: "Mandir silhouette, hanging bells, misty hills — ceremonial grandeur.",
     religion: "hindu-north",
-    priceTierInr: 299,
+    priceTierInr: 1499,
     previewCard: "/templates/royal-temple/scenes/s1-sky-m-1080w.webp",
     supportsHindi: true,
     status: "live",

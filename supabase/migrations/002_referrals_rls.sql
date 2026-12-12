@@ -100,7 +100,7 @@ values (
     'attributionDays', 30,
     'discountEnabled', false,
     'discountPaise', 0,
-    'sitePricePaise', 29900
+    'sitePricePaise', 149900
   )
 )
 on conflict (key) do nothing;
