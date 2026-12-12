@@ -119,8 +119,7 @@
   bottom: -18px;
   height: 36px;
   border-radius: 999px;
-  background: radial-gradient(ellipse at center, rgba(6, 1, 2, 0.78) 0%, rgba(6, 1, 2, 0.35) 55%, transparent 78%);
-  filter: blur(12px);
+  background: radial-gradient(ellipse at center, rgba(6, 1, 2, 0.72) 0%, rgba(6, 1, 2, 0.28) 52%, transparent 78%);
   pointer-events: none;
   z-index: 0;
 }

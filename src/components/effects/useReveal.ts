@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef } from "react";
+import { loadScrollTrigger } from "@/components/cinematic/sceneUtils";
 
 /** GSAP reveal helper — opacity/transform only (never visibility:hidden). */
 export function useReveal<T extends HTMLElement>(opts?: {
@@ -68,22 +69,16 @@ export function useReveal<T extends HTMLElement>(opts?: {
 
     const armGsap = async () => {
       if (cancelled) return;
-      let gsapMod: typeof import("gsap");
-      let stMod: typeof import("gsap/ScrollTrigger");
+      let loaded: Awaited<ReturnType<typeof loadScrollTrigger>>;
       try {
-        [gsapMod, stMod] = await Promise.all([
-          import("gsap"),
-          import("gsap/ScrollTrigger"),
-        ]);
+        loaded = await loadScrollTrigger();
       } catch {
         showFull(targets());
         return;
       }
       if (cancelled) return;
 
-      const gsap = gsapMod.default;
-      const { ScrollTrigger } = stMod;
-      gsap.registerPlugin(ScrollTrigger);
+      const { gsap, ScrollTrigger } = loaded;
 
       const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
       const els = targets();

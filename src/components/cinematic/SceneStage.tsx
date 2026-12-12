@@ -9,6 +9,7 @@ import { usePerfTier } from "@/lib/perf";
 import { THEMES, type ThemeTokens } from "@/lib/themes";
 import { ApproachScene } from "./ApproachScene";
 import { LazySceneGate } from "./LazySceneGate";
+import { loadScrollTrigger } from "./sceneUtils";
 
 type InvitationProps = {
   scene: SceneConfig;
@@ -123,13 +124,9 @@ export function SceneStage({
 
     const cancelPaint = whenUnlockedOrPaint(() => {
       void (async () => {
-        const [{ default: gsap }, { ScrollTrigger }] = await Promise.all([
-          import("gsap"),
-          import("gsap/ScrollTrigger"),
-        ]);
+        const { gsap, ScrollTrigger } = await loadScrollTrigger();
 
         if (cancelled) return;
-        gsap.registerPlugin(ScrollTrigger);
 
         const isWebdriver =
           typeof navigator !== "undefined" &&
@@ -137,8 +134,12 @@ export function SceneStage({
         const reduceMotion =
           typeof window !== "undefined" &&
           window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+        const isTouchDevice =
+          typeof window !== "undefined" &&
+          (window.matchMedia("(pointer: coarse)").matches ||
+            (navigator.maxTouchPoints > 0 && window.innerWidth < 1024));
 
-        if (!isWebdriver && !reduceMotion) {
+        if (!isWebdriver && !reduceMotion && !isTouchDevice) {
           const { default: Lenis } = await import("lenis");
           if (cancelled) return;
 
@@ -192,8 +193,13 @@ export function SceneStage({
           };
         } else {
           const onScroll = () => ScrollTrigger.update();
+          const onEnvelopeDone = () => ScrollTrigger.refresh();
           window.addEventListener("scroll", onScroll, { passive: true });
-          cleanup = () => window.removeEventListener("scroll", onScroll);
+          window.addEventListener("kalash:envelope-done", onEnvelopeDone);
+          cleanup = () => {
+            window.removeEventListener("scroll", onScroll);
+            window.removeEventListener("kalash:envelope-done", onEnvelopeDone);
+          };
         }
 
         const refreshId = window.setTimeout(() => {

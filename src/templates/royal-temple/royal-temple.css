@@ -386,3 +386,14 @@
     background-clip: unset;
   }
 }
+
+/* Mobile / iOS touch GPUs stall when compositing a full-screen fixed blend overlay over pinned scenes. */
+@media (max-width: 768px), (pointer: coarse) {
+  [data-template="royal-temple"] .rt-paper-grain {
+    display: none;
+  }
+  [data-template="royal-temple"] [data-section] {
+    content-visibility: visible;
+    contain-intrinsic-size: auto;
+  }
+}

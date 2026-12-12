@@ -18,6 +18,7 @@ import { ROYAL_TEMPLE_HERO_LQIP } from "@/templates/royal-temple/hero-lqip";
 import { ResponsiveArt } from "./ResponsiveArt";
 import {
   anchorPosition,
+  loadScrollTrigger,
   resolveLayer,
   useViewport,
 } from "./sceneUtils";
@@ -54,24 +55,8 @@ export function ApproachScene({
   const isNarrow = viewport.w < 768;
 
   const layers = useMemo(() => {
-    const list = scene.layers.map((l) => resolveLayer(l, viewport.w, useMobile));
-    // Include >=5 decorative s1 layers (mist, temple, urns, torans) on mobile while keeping <=700KB budget.
-    const slim =
-      tier === "low"
-        ? list.filter((x) => {
-            const g = x.layer.group;
-            if (g === "s1") {
-              return (
-                x.layer.src.includes("s1-sky") ||
-                x.layer.src.includes("s1-temple") ||
-                x.layer.src.includes("s1-mist")
-              );
-            }
-            return g === "s2";
-          })
-        : list;
-    return slim;
-  }, [scene.layers, tier, useMobile, viewport.w]);
+    return scene.layers.map((l) => resolveLayer(l, viewport.w, useMobile));
+  }, [scene.layers, useMobile, viewport.w]);
 
   const s1Layers = layers.filter((l) => l.layer.group === "s1");
   const s2Plate = layers.find(
@@ -102,12 +87,8 @@ export function ApproachScene({
       });
       if (cancelled) return;
 
-      const [{ default: gsap }, { ScrollTrigger }] = await Promise.all([
-        import("gsap"),
-        import("gsap/ScrollTrigger"),
-      ]);
+      const { gsap } = await loadScrollTrigger();
       if (cancelled) return;
-      gsap.registerPlugin(ScrollTrigger);
 
       const root = rootRef.current;
       if (!root) return;
@@ -120,7 +101,7 @@ export function ApproachScene({
           start: "top top",
           end: () =>
             "+=" + Math.round((window.innerHeight * Math.max(190, scene.durationVh)) / 100),
-          scrub: 0.5,
+          scrub: window.innerWidth < 768 ? 0.15 : 0.5,
           pin: true,
           pinSpacing: true,
           anticipatePin: 1,
@@ -257,14 +238,28 @@ export function ApproachScene({
     };
   }, [scene.durationVh, layers]);
 
-  // Couple bob loop (±1.5px, 1.1s) — starts only once envelope opens (saves initial main-thread idle).
+  // Reveal hero text as soon as the envelope opens — NEVER gated on perf tier or reduced-motion.
+  useEffect(() => {
+    const onUnlock = () => setHeroSettled(true);
+    const hasEnvelope = Boolean(document.querySelector('[data-envelope-overlay="1"]'));
+    setHeroSettled(!hasEnvelope);
+    window.addEventListener("kalash:envelope-opening", onUnlock);
+    window.addEventListener("kalash:envelope-done", onUnlock);
+    return () => {
+      window.removeEventListener("kalash:envelope-opening", onUnlock);
+      window.removeEventListener("kalash:envelope-done", onUnlock);
+    };
+  }, []);
+
+  // Couple bob loop (±1.5px, 1.1s) — starts once unlocked and pauses when scrolled past hero.
   useEffect(() => {
     if (tier === "low" || reduce) return;
     const startLoop = () => {
+      if (bobRaf.current !== null) return;
       const start = performance.now();
       const tick = (now: number) => {
         const el = coupleRef.current;
-        if (el) {
+        if (el && !document.hidden && window.scrollY <= window.innerHeight * 2.2) {
           const walkY = Number(el.dataset.walkY ?? "6");
           const walkScale = Number(el.dataset.walkScale ?? "1");
           const t = ((now - start) % 1100) / 1100;
@@ -279,15 +274,10 @@ export function ApproachScene({
     const hasEnvelope = Boolean(document.querySelector('[data-envelope-overlay="1"]'));
     let onUnlock: (() => void) | null = null;
     if (hasEnvelope) {
-      setHeroSettled(false);
-      onUnlock = () => {
-        setHeroSettled(true);
-        startLoop();
-      };
+      onUnlock = () => startLoop();
       window.addEventListener("kalash:envelope-opening", onUnlock, { once: true });
       window.addEventListener("kalash:envelope-done", onUnlock, { once: true });
     } else {
-      setHeroSettled(true);
       startLoop();
     }
     return () => {
@@ -313,7 +303,7 @@ export function ApproachScene({
       data-cinematic-scene="approach"
       data-scene="approach"
       data-protected-rects={scene.protectedRects ? JSON.stringify(scene.protectedRects) : undefined}
-      className="theme-royal-temple relative h-[100vh] w-full overflow-hidden"
+      className="theme-royal-temple relative h-[100svh] w-full overflow-hidden"
       style={{
         opacity: 1,
         backgroundColor: "#E9D5EA",
@@ -628,10 +618,9 @@ export function ApproachScene({
           maxWidth: "calc(100vw - 2 * var(--rt-gutter))",
           padding: isNarrow ? "8px 18px" : "10px 28px",
           borderRadius: 9999,
-          background: "rgba(255, 246, 229, 0.94)",
+          background: "rgba(255, 246, 229, 0.96)",
           border: "1px solid rgba(184, 128, 26, 0.35)",
           boxShadow: "0 8px 24px rgba(74, 14, 30, 0.14)",
-          backdropFilter: "blur(8px)",
         }}
       >
         {t("rt.approach.subtitle")}

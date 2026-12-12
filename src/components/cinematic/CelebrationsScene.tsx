@@ -10,6 +10,7 @@ import type { ThemeTokens } from "@/lib/themes";
 import {
   clamp01,
   lerp,
+  loadScrollTrigger,
   resolveLayer,
   smoothstep01,
   useViewport,
@@ -67,12 +68,8 @@ export function CelebrationsScene({
     let cancelled = false;
 
     (async () => {
-      const [{ default: gsap }, { ScrollTrigger }] = await Promise.all([
-        import("gsap"),
-        import("gsap/ScrollTrigger"),
-      ]);
+      const { gsap, ScrollTrigger } = await loadScrollTrigger();
       if (cancelled) return;
-      gsap.registerPlugin(ScrollTrigger);
 
       const root = pinRef.current;
       if (!root) return;
@@ -90,7 +87,7 @@ export function CelebrationsScene({
         start: "top top",
         end: () =>
           "+=" + Math.round(window.innerHeight * scene.durationVh / 100),
-        scrub: window.innerWidth < 768 ? 0.4 : 0.6,
+        scrub: window.innerWidth < 768 ? 0.15 : 0.6,
         pin: true,
         pinSpacing: true,
         anticipatePin: 1,

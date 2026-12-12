@@ -14,6 +14,7 @@ import { GaneshStroke } from "./GaneshStroke";
 import {
   clamp01,
   lerp,
+  loadScrollTrigger,
   resolveLayer,
   useViewport,
 } from "./sceneUtils";
@@ -95,12 +96,8 @@ export function InvitationScene({
     let cancelled = false;
 
     (async () => {
-      const [{ default: gsap }, { ScrollTrigger }] = await Promise.all([
-        import("gsap"),
-        import("gsap/ScrollTrigger"),
-      ]);
+      const { ScrollTrigger } = await loadScrollTrigger();
       if (cancelled) return;
-      gsap.registerPlugin(ScrollTrigger);
 
       const root = rootRef.current;
       if (!root) return;
@@ -138,7 +135,7 @@ export function InvitationScene({
         start: "top top",
         end: () =>
           "+=" + Math.round((window.innerHeight * Math.max(130, scene.durationVh)) / 100),
-        scrub: 0.4,
+        scrub: window.innerWidth < 768 ? 0.15 : 0.4,
         pin: true,
         pinSpacing: true,
         anticipatePin: 1,

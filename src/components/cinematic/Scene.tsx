@@ -1,12 +1,13 @@
 "use client";
 
-import { useEffect, useMemo, useRef, useState } from "react";
+import { useEffect, useMemo, useRef } from "react";
 import { useInvite } from "@/lib/invite";
 import type { PerfTier } from "@/lib/perf";
 import type { WeddingData } from "@/lib/schema";
 import type { SceneConfig, SceneLayer } from "@/lib/scenes";
 import { formatWeddingDate } from "@/lib/utils";
 import { ResponsiveArt } from "./ResponsiveArt";
+import { loadScrollTrigger, useViewport } from "./sceneUtils";
 
 const BASE_DESKTOP_W = 2560;
 const BASE_MOBILE_W = 1080;
@@ -36,19 +37,6 @@ function anchorPosition(anchor: SceneLayer["anchor"]) {
   }
 }
 
-function useViewport() {
-  const [viewport, setViewport] = useState({ w: 390, h: 844 });
-
-  useEffect(() => {
-    const onResize = () => setViewport({ w: window.innerWidth, h: window.innerHeight });
-    onResize();
-    window.addEventListener("resize", onResize);
-    return () => window.removeEventListener("resize", onResize);
-  }, []);
-
-  return viewport;
-}
-
 export function Scene({
   scene,
   index,
@@ -70,10 +58,7 @@ export function Scene({
     return [...scene.layers].sort((a, b) => a.z - b.z);
   }, [scene.layers]);
 
-  const layersToRender = useMemo(() => {
-    if (tier === "low") return orderedLayers.slice(0, 3);
-    return orderedLayers;
-  }, [orderedLayers, tier]);
+  const layersToRender = orderedLayers;
 
   const shouldUseMobileVariant = useMemo(() => {
     return viewport.w <= 1200 || tier === "low";
@@ -101,13 +86,8 @@ export function Scene({
     let cancelled = false;
 
     (async () => {
-      const [{ default: gsap }, { ScrollTrigger }] = await Promise.all([
-        import("gsap"),
-        import("gsap/ScrollTrigger"),
-      ]);
-
+      const { ScrollTrigger } = await loadScrollTrigger();
       if (cancelled) return;
-      gsap.registerPlugin(ScrollTrigger);
 
       const root = sceneRef.current;
       if (!root) return;
@@ -142,7 +122,7 @@ export function Scene({
         start: "top top",
         end: () =>
           "+=" + Math.round(window.innerHeight * scene.durationVh / 100),
-        scrub: isMobile ? 0.4 : 0.6,
+        scrub: isMobile ? 0.15 : 0.6,
         pin: true,
         pinSpacing: true,
         anticipatePin: 1,

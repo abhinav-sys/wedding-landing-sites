@@ -138,7 +138,8 @@ export function Envelope({
     scheduleEnvelopeCuePreload(openCue);
     const idleWarm = window.setTimeout(() => {
       void import("gsap").catch(() => undefined);
-    }, 900);
+      void import("gsap/ScrollTrigger").catch(() => undefined);
+    }, 600);
     const unsubscribeRestore = subscribeFreshPageRestore(() => {
       startedRef.current = false;
       dragProgress.current = 0;

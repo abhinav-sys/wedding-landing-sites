@@ -49,13 +49,40 @@ export function useViewport() {
   const [viewport, setViewport] = useState({ w: 390, h: 844 });
 
   useEffect(() => {
-    const onResize = () => setViewport({ w: window.innerWidth, h: window.innerHeight });
-    onResize();
-    window.addEventListener("resize", onResize);
-    return () => window.removeEventListener("resize", onResize);
+    const sync = () => {
+      const nextW = window.innerWidth;
+      const nextH = window.innerHeight;
+      setViewport((prev) => {
+        // Ignore small vertical resizes on mobile (iOS/Android URL bar collapse/expand)
+        // so scrolling doesn't re-render pinned scenes or recreate ScrollTriggers mid-flick.
+        if (nextW === prev.w && nextW < 1024 && Math.abs(nextH - prev.h) < 180) {
+          return prev;
+        }
+        return prev.w === nextW && prev.h === nextH ? prev : { w: nextW, h: nextH };
+      });
+    };
+    setViewport({ w: window.innerWidth, h: window.innerHeight });
+    window.addEventListener("resize", sync);
+    return () => window.removeEventListener("resize", sync);
   }, []);
 
   return viewport;
+}
+
+let scrollTriggerConfigured = false;
+
+/** Lazy-load GSAP + ScrollTrigger with iOS mobile-resize stabilization. */
+export async function loadScrollTrigger() {
+  const [{ default: gsap }, { ScrollTrigger }] = await Promise.all([
+    import("gsap"),
+    import("gsap/ScrollTrigger"),
+  ]);
+  gsap.registerPlugin(ScrollTrigger);
+  if (!scrollTriggerConfigured) {
+    scrollTriggerConfigured = true;
+    ScrollTrigger.config({ ignoreMobileResize: true });
+  }
+  return { gsap, ScrollTrigger };
 }
 
 export function resolveLayer(
