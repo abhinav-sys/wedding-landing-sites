@@ -82,19 +82,22 @@ export function CelebrationsScene({
         gsap.set(rightRef.current, { xPercent: 18, opacity: 0 });
       }
 
+      const isMobile = window.innerWidth < 768;
+      const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
       triggerRef.current = ScrollTrigger.create({
         trigger: root,
         start: "top top",
         end: () =>
-          "+=" + Math.round(window.innerHeight * scene.durationVh / 100),
-        scrub: window.innerWidth < 768 ? 0.15 : 0.6,
+          "+=" +
+          Math.round((window.innerHeight * scene.durationVh * (window.innerWidth < 768 ? 0.78 : 1)) / 100),
+        scrub: isMobile ? true : 0.6,
         pin: true,
         pinSpacing: true,
         anticipatePin: 1,
         invalidateOnRefresh: true,
         fastScrollEnd: true,
         onEnter: () => {
-          if (tier === "low") {
+          if (reduceMotion) {
             if (leftRef.current) gsap.set(leftRef.current, { xPercent: 0, opacity: 1 });
             if (rightRef.current) gsap.set(rightRef.current, { xPercent: 0, opacity: 1 });
             return;

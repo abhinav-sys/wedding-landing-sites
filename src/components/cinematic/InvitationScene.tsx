@@ -129,13 +129,18 @@ export function InvitationScene({
         setDrawGanesh(true);
       };
 
+      const isMobile = window.innerWidth < 768;
       applyProgress(0);
       const st = ScrollTrigger.create({
         trigger: root,
         start: "top top",
         end: () =>
-          "+=" + Math.round((window.innerHeight * Math.max(130, scene.durationVh)) / 100),
-        scrub: window.innerWidth < 768 ? 0.15 : 0.4,
+          "+=" +
+          Math.round(
+            (window.innerHeight * Math.max(130, scene.durationVh) * (window.innerWidth < 768 ? 0.78 : 1)) /
+              100,
+          ),
+        scrub: isMobile ? true : 0.4,
         pin: true,
         pinSpacing: true,
         anticipatePin: 1,

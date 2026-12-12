@@ -95,33 +95,23 @@ export function ApproachScene({
       triggerRef.current?.kill?.();
 
       const walkState = { yPct: 6, scale: 1 };
+      const isMobile = window.innerWidth < 768;
       const tl = gsap.timeline({
         scrollTrigger: {
           trigger: root,
           start: "top top",
           end: () =>
-            "+=" + Math.round((window.innerHeight * Math.max(190, scene.durationVh)) / 100),
-          scrub: window.innerWidth < 768 ? 0.15 : 0.5,
+            "+=" +
+            Math.round(
+              (window.innerHeight * Math.max(190, scene.durationVh) * (window.innerWidth < 768 ? 0.78 : 1)) /
+                100,
+            ),
+          scrub: isMobile ? true : 0.5,
           pin: true,
           pinSpacing: true,
           anticipatePin: 1,
           invalidateOnRefresh: true,
           fastScrollEnd: true,
-          onEnter: () => {
-            if (s1Ref.current) s1Ref.current.style.willChange = "transform, opacity";
-            if (s2Ref.current) s2Ref.current.style.willChange = "transform, opacity";
-            if (coupleRef.current) coupleRef.current.style.willChange = "transform, opacity";
-          },
-          onLeave: () => {
-            if (s1Ref.current) s1Ref.current.style.willChange = "";
-            if (s2Ref.current) s2Ref.current.style.willChange = "";
-            if (coupleRef.current) coupleRef.current.style.willChange = "";
-          },
-          onLeaveBack: () => {
-            if (s1Ref.current) s1Ref.current.style.willChange = "";
-            if (s2Ref.current) s2Ref.current.style.willChange = "";
-            if (coupleRef.current) coupleRef.current.style.willChange = "";
-          },
         },
       });
 
@@ -251,13 +241,20 @@ export function ApproachScene({
     };
   }, []);
 
-  // Couple bob loop (±1.5px, 1.1s) — starts once unlocked and pauses when scrolled past hero.
+  // Couple bob loop (±1.5px, 1.1s) — runs on mobile too unless reduced-motion, throttled on phone.
   useEffect(() => {
-    if (tier === "low" || reduce) return;
+    if (reduce) return;
     const startLoop = () => {
       if (bobRaf.current !== null) return;
       const start = performance.now();
+      let lastMobileDraw = 0;
       const tick = (now: number) => {
+        const isMobile = window.innerWidth < 768;
+        if (isMobile && now - lastMobileDraw < 32) {
+          bobRaf.current = requestAnimationFrame(tick);
+          return;
+        }
+        lastMobileDraw = now;
         const el = coupleRef.current;
         if (el && !document.hidden && window.scrollY <= window.innerHeight * 2.2) {
           const walkY = Number(el.dataset.walkY ?? "6");
@@ -288,7 +285,7 @@ export function ApproachScene({
       if (bobRaf.current) cancelAnimationFrame(bobRaf.current);
       bobRaf.current = null;
     };
-  }, [reduce, tier]);
+  }, [reduce]);
 
   // Couple height: 0.40H desk / 0.30H mob
   const coupleH = viewport.h * (isNarrow ? 0.3 : 0.4);
@@ -549,7 +546,7 @@ export function ApproachScene({
               alt={s2Plate.layer.alt}
               unoptimized
               priority
-              decoding="sync"
+              decoding="async"
               sizes="100vw"
               fill
               style={{ objectFit: "cover" }}

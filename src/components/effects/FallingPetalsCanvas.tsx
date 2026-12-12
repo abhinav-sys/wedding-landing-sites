@@ -40,11 +40,14 @@ export function FallingPetalsCanvas() {
     let rafId: number | null = null;
     let inView = true;
 
+    const isMobile = window.innerWidth < 768;
+    const petalCount = isMobile ? 10 : PETAL_COUNT;
+
     const resize = () => {
       const parent = canvas.parentElement;
       const w = parent ? parent.clientWidth : window.innerWidth;
       const h = parent ? parent.clientHeight : window.innerHeight;
-      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+      const dpr = window.innerWidth < 768 ? 1 : Math.min(window.devicePixelRatio || 1, 2);
       width = Math.max(1, w);
       height = Math.max(1, h);
       canvas.width = Math.round(width * dpr);
@@ -53,7 +56,7 @@ export function FallingPetalsCanvas() {
     };
     resize();
 
-    const petals: Petal[] = Array.from({ length: PETAL_COUNT }, (_, i) => ({
+    const petals: Petal[] = Array.from({ length: petalCount }, (_, i) => ({
       x: (Math.random() * width) | 0,
       y: Math.random() * height,
       vx: -0.25 + Math.random() * 0.5,
@@ -68,9 +71,15 @@ export function FallingPetalsCanvas() {
     }));
 
     let tick = 0;
-    const draw = () => {
+    let lastDraw = 0;
+    const draw = (now: number) => {
       rafId = null;
       if (!inView || document.visibilityState === "hidden") return;
+      if (isMobile && now - lastDraw < 32) {
+        rafId = window.requestAnimationFrame(draw);
+        return;
+      }
+      lastDraw = now;
       tick += 0.02;
       ctx.clearRect(0, 0, width, height);
       for (const p of petals) {

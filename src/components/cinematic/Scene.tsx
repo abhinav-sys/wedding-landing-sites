@@ -96,6 +96,7 @@ export function Scene({
 
       triggerRef.current?.kill?.();
 
+      const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
       const applyProgress = (progress: number) => {
         // Keep pinned section visible; let ScrollTrigger own root's transform for pin positioning.
         root.style.opacity = "1";
@@ -105,7 +106,7 @@ export function Scene({
           const el = layerInners[i];
           if (!el) return;
 
-          if (tier === "low") {
+          if (reduceMotion) {
             el.style.transform = `translate3d(0,0,0) scale(1)`;
             return;
           }
@@ -121,8 +122,9 @@ export function Scene({
         trigger: root,
         start: "top top",
         end: () =>
-          "+=" + Math.round(window.innerHeight * scene.durationVh / 100),
-        scrub: isMobile ? 0.15 : 0.6,
+          "+=" +
+          Math.round((window.innerHeight * scene.durationVh * (window.innerWidth < 768 ? 0.78 : 1)) / 100),
+        scrub: isMobile ? true : 0.6,
         pin: true,
         pinSpacing: true,
         anticipatePin: 1,
@@ -130,20 +132,6 @@ export function Scene({
         fastScrollEnd: true,
         onUpdate: (self) => applyProgress(self.progress),
         onRefresh: (self) => applyProgress(self.progress),
-        onEnter: () => {
-          sceneLayers.forEach((_, i) => {
-            const el = layerInners[i];
-            if (!el) return;
-            el.style.willChange = "transform";
-          });
-        },
-        onLeave: () => {
-          sceneLayers.forEach((_, i) => {
-            const el = layerInners[i];
-            if (!el) return;
-            el.style.willChange = "";
-          });
-        },
       });
     })();
 

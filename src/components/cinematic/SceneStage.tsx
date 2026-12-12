@@ -98,10 +98,10 @@ export function SceneStage({
   >(null);
   const [late, setLate] = useState<LateMods | null>(null);
 
-  // Dynamic-import GSAP-heavy scenes only once envelope opens (or after paint if preview/unlocked).
+  // Dynamic-import GSAP-heavy scenes only once envelope finishes (no chunk/decode contention during opening).
   useEffect(() => {
     if (disabled || scenes.length === 0) return;
-    return whenUnlockedOrPaint(() => {
+    const loadLate = () => {
       void Promise.all([
         import("./InvitationScene"),
         import("./CelebrationsScene"),
@@ -113,7 +113,15 @@ export function SceneStage({
           Scene: sc.Scene,
         });
       });
-    });
+    };
+    const locked = Boolean(document.querySelector('[data-envelope-overlay="1"]'));
+    if (!locked) {
+      return whenUnlockedOrPaint(loadLate);
+    }
+    window.addEventListener("kalash:envelope-done", loadLate, { once: true });
+    return () => {
+      window.removeEventListener("kalash:envelope-done", loadLate);
+    };
   }, [disabled, scenes.length]);
 
   useEffect(() => {

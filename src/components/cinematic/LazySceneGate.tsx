@@ -30,7 +30,7 @@ export function LazySceneGate({
           io.disconnect();
         }
       },
-      { rootMargin: "200% 0px" },
+      { rootMargin: "100% 0px" },
     );
     io.observe(el);
     return () => io.disconnect();
