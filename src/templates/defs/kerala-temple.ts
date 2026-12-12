@@ -1,4 +1,4 @@
-import { FONT_TEMPLE, makeDef } from "@/templates/defs/_factory";
+import { FONT_TEMPLE, makeDef, premiumArt } from "@/templates/defs/_factory";
 
 export const keralaTempleDef = makeDef({
   meta: {
@@ -7,7 +7,7 @@ export const keralaTempleDef = makeDef({
     hindiName: "केरल मंदिर",
     blurb: "Deep green and kasavu gold, brass nilavilakku glow, Kerala mural calm.",
     religion: "hindu-south",
-    priceTierInr: 999,
+    priceTierInr: 299,
     tier: "royal",
     status: "preview",
     listed: true,
@@ -38,9 +38,14 @@ export const keralaTempleDef = makeDef({
       reception: "linear-gradient(160deg, #e6d7b8, #8b4513)",
     },
   },
-  opening: { kind: "scroll" },
+  opening: { kind: "image-doors" },
   frame: "scallop",
   layout: { hero: "full-bleed", events: "cards" },
+  art: premiumArt("kerala-temple"),
+  shloka: {
+    en: "May the lamp of this home stay lit.",
+    hi: "इस घर का दीप सदा जलता रहे।",
+  },
   messageOverrides: {
     en: {
       "kn.gate.cta": "Light the lamp",

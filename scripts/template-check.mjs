@@ -89,11 +89,13 @@ async function checkKernelDef() {
     ],
   ]);
 
+  const { parseTemplateDef } = await import(pathToFileURL(schemaOut).href);
   const mod = await import(pathToFileURL(defOut).href);
-  const def = Object.values(mod).find(
+  const rawDef = Object.values(mod).find(
     (v) => v && typeof v === "object" && "meta" in v && "kit" in v && "skin" in v,
   );
-  if (!def) throw new Error(`No TemplateDef export in ${defTs}`);
+  if (!rawDef) throw new Error(`No TemplateDef export in ${defTs}`);
+  const def = parseTemplateDef(rawDef);
 
   const failures = [];
   const enKeys = Object.keys(def.messages.en);
@@ -111,6 +113,18 @@ async function checkKernelDef() {
   checkAsset(def.kit.medallion, 80 * 1024, "kit.medallion", failures);
   for (const g of def.kit.galleryDemo || []) {
     checkAsset(g, 120 * 1024, "kit.galleryDemo", failures);
+  }
+  if (def.art) {
+    checkAsset(def.art.gateDoors, 220 * 1024, "art.gateDoors", failures);
+    checkAsset(def.art.seal, 90 * 1024, "art.seal", failures);
+    checkAsset(def.art.deity, 180 * 1024, "art.deity", failures);
+    checkAsset(def.art.garland, 140 * 1024, "art.garland", failures);
+    if (def.art.hero) checkAsset(def.art.hero, 200 * 1024, "art.hero", failures);
+    if (def.art.closing) checkAsset(def.art.closing, 200 * 1024, "art.closing", failures);
+    for (const [key, src] of Object.entries(def.art.scenes || {})) {
+      if (src) checkAsset(src, 180 * 1024, `art.scenes.${key}`, failures);
+    }
+    if (!def.shloka?.en || !def.shloka?.hi) failures.push("Premium art requires shloka.en and shloka.hi");
   }
 
   const manifestPath = path.join(ROOT, "public", "templates", templateId, "manifest.json");

@@ -1,4 +1,4 @@
-import { FONT_CLASSIC, makeDef } from "@/templates/defs/_factory";
+import { FONT_CLASSIC, makeDef, premiumArt } from "@/templates/defs/_factory";
 
 export const lotusPondDef = makeDef({
   meta: {
@@ -7,7 +7,7 @@ export const lotusPondDef = makeDef({
     hindiName: "कमल सरोवर",
     blurb: "Pink water lilies, a quiet pavilion, soft mist over the pond at dusk.",
     religion: "hindu-north",
-    priceTierInr: 999,
+    priceTierInr: 299,
     tier: "royal",
     status: "preview",
     listed: true,
@@ -39,9 +39,14 @@ export const lotusPondDef = makeDef({
       reception: "linear-gradient(160deg, #e5f2ee, #d48c9a)",
     },
   },
-  opening: { kind: "curtains" },
+  opening: { kind: "image-doors" },
   frame: "lotus",
-  layout: { hero: "split", events: "cards" },
+  layout: { hero: "full-bleed", events: "cards" },
+  art: premiumArt("lotus-pond"),
+  shloka: {
+    en: "May this union bloom like a lotus.",
+    hi: "यह मिलन कमल की तरह खिले।",
+  },
   messageOverrides: {
     en: {
       "kn.gate.cta": "Part the lotus curtains",

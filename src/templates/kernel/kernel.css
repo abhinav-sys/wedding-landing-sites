@@ -9,7 +9,7 @@
   --kn-blue: #12506b;
   --kn-gold: #b8912e;
   --kn-gold-light: #f0d98c;
-  --kn-gold-text: #7a5e12;
+  --kn-gold-text: #6e520e;
   --kn-ivory: #f6f1e4;
   --kn-mist: #e6eee3;
   --kn-rose: #c9607a;
@@ -146,7 +146,7 @@
   font-size: var(--kn-fs-label);
   letter-spacing: 0.18em;
   text-transform: uppercase;
-  color: var(--kn-gold);
+  color: var(--kn-gold-text, #6e520e);
 }
 [data-kernel] .kn-hindi {
   font-family: var(--kn-font-hindi), serif;
@@ -189,7 +189,7 @@
   align-items: center;
   gap: 12px;
   width: 160px;
-  color: var(--kn-gold);
+  color: var(--kn-gold-text, #6e520e);
 }
 [data-kernel] .kn-rule::before,
 [data-kernel] .kn-rule::after {
@@ -589,7 +589,7 @@ body:has([data-demo-bar="1"]) [data-kernel] .kn-header {
   font-family: var(--kn-font-script), cursive;
   font-style: normal;
   font-weight: 400;
-  color: var(--kn-gold);
+  color: var(--kn-gold-text, #6e520e);
   padding-inline: 0.15em;
 }
 [data-kernel] .kn-muted {
@@ -643,7 +643,7 @@ body:has([data-demo-bar="1"]) [data-kernel] .kn-header {
 [data-kernel] .kn-timeline b {
   font-family: var(--kn-font-display), serif;
   font-size: var(--kn-fs-h3);
-  color: var(--kn-gold);
+  color: var(--kn-gold-text, #6e520e);
   line-height: 1;
   font-variant-numeric: lining-nums;
 }
@@ -948,4 +948,214 @@ body:has([data-demo-bar="1"]) [data-kernel] .kn-header {
 }
 [data-kernel] .kn-hero[data-hero="centered"] .kn-hero__cta { justify-content: center; }
 [data-kernel] .kn-hero[data-hero="full-bleed"] .kn-hero__frame { display: none; }
-[data-kernel] .kn-hero[data-hero="full-bleed"] .kn-hero__bg { opacity: 1; }
+[data-kernel] .kn-hero[data-hero="full-bleed"] .kn-hero__bg { display: block; opacity: 1; }
+[data-kernel] .kn-hero[data-hero="full-bleed"]::before { display: none; }
+[data-kernel] .kn-hero[data-hero="full-bleed"]::after {
+  background:
+    linear-gradient(90deg, rgba(16, 10, 12, 0.78) 0%, rgba(16, 10, 12, 0.48) 52%, rgba(16, 10, 12, 0.28) 100%),
+    linear-gradient(180deg, rgba(16, 10, 12, 0.56) 0%, transparent 32%, rgba(16, 10, 12, 0.58) 100%);
+}
+[data-kernel] .kn-hero[data-hero="full-bleed"] .kn-hero__copy {
+  max-width: min(640px, 100%);
+}
+
+/* ---------- premium art ---------- */
+[data-kernel] .kn-gold-text {
+  background: linear-gradient(180deg, var(--kn-gold-light), var(--kn-gold) 55%, #8a6414);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+[data-kernel] .kn-gate--image {
+  background: radial-gradient(circle at 50% 42%, color-mix(in srgb, var(--kn-accent) 88%, #2a1216), #0d0708 82%);
+  perspective: 1200px;
+  overflow: hidden;
+}
+[data-kernel] .kn-idoor-stage {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  perspective: 1200px;
+}
+@media (min-width: 768px) {
+  [data-kernel] .kn-idoor-stage {
+    inset: auto;
+    height: min(88dvh, 860px);
+    aspect-ratio: 9 / 16;
+    border-radius: 20px;
+    border: 1px solid color-mix(in srgb, var(--kn-gold-light) 55%, transparent);
+    box-shadow: 0 40px 90px -24px rgba(0, 0, 0, 0.75);
+  }
+}
+[data-kernel] .kn-idoor {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 50%;
+  overflow: hidden;
+  transition: transform 1.15s var(--kn-ease);
+  box-shadow: 0 0 40px rgba(0, 0, 0, 0.35);
+}
+[data-kernel] .kn-idoor--l { left: 0; transform-origin: left center; }
+[data-kernel] .kn-idoor--r { right: 0; transform-origin: right center; }
+[data-kernel] .kn-idoor__img,
+[data-kernel] .kn-idoor picture,
+[data-kernel] .kn-idoor img {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 200%;
+  height: 100%;
+  max-width: none;
+  object-fit: cover;
+}
+[data-kernel] .kn-idoor__img--r,
+[data-kernel] .kn-idoor--r img {
+  left: -100%;
+}
+[data-kernel] .kn-gate--image[data-opening="true"] .kn-idoor--l {
+  transform: translateX(-102%) rotateY(18deg);
+}
+[data-kernel] .kn-gate--image[data-opening="true"] .kn-idoor--r {
+  transform: translateX(102%) rotateY(-18deg);
+}
+[data-kernel] .kn-gate__seal--wax {
+  width: 132px;
+  height: 132px;
+  object-fit: cover;
+  border-radius: 50%;
+  border: 0;
+  box-shadow: 0 14px 30px rgba(0, 0, 0, 0.45), 0 0 0 6px rgba(240, 217, 140, 0.25);
+}
+[data-kernel] .kn-gate__cta--pill {
+  background: color-mix(in srgb, var(--kn-accent) 72%, transparent);
+  backdrop-filter: blur(6px);
+}
+[data-kernel] .kn-petals {
+  pointer-events: none;
+  position: fixed;
+  inset: 0;
+  z-index: 55;
+  overflow: hidden;
+}
+[data-kernel] .kn-petals i {
+  position: absolute;
+  top: -24px;
+  border-radius: 80% 0 80% 0;
+  background: color-mix(in srgb, var(--kn-rose, #c9607a) 80%, white);
+  opacity: 0.85;
+  animation-name: kn-petal-fall;
+  animation-timing-function: linear;
+  animation-iteration-count: infinite;
+}
+@keyframes kn-petal-fall {
+  0% { transform: translateY(-10vh) rotate(0deg); opacity: 0; }
+  12% { opacity: 0.9; }
+  100% { transform: translateY(110vh) rotate(280deg); opacity: 0.2; }
+}
+@media (prefers-reduced-motion: reduce) {
+  [data-kernel] .kn-petals { display: none; }
+  [data-kernel] .kn-idoor { transition-duration: 0.01ms; }
+}
+[data-kernel] .kn-blessing__frame {
+  position: relative;
+  max-width: 520px;
+  margin-inline: auto;
+  padding: 28px 20px 36px;
+  text-align: center;
+  background: var(--kn-paper);
+  border: 1px solid color-mix(in srgb, var(--kn-gold) 70%, transparent);
+  box-shadow: inset 0 0 0 6px var(--kn-paper), inset 0 0 0 7px color-mix(in srgb, var(--kn-gold) 45%, transparent);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+  overflow: hidden;
+}
+[data-kernel] .kn-blessing__garland,
+[data-kernel] .kn-blessing__frame > picture:first-child img {
+  width: 100%;
+  height: 110px;
+  object-fit: cover;
+  object-position: center;
+  mix-blend-mode: multiply;
+  -webkit-mask-image: radial-gradient(ellipse 92% 84% at 50% 50%, #000 58%, transparent 100%);
+  mask-image: radial-gradient(ellipse 92% 84% at 50% 50%, #000 58%, transparent 100%);
+}
+[data-kernel] .kn-blessing__deity {
+  width: min(72%, 280px);
+  border-radius: var(--kn-r-arch);
+  overflow: hidden;
+  border: 2px solid color-mix(in srgb, var(--kn-gold) 65%, transparent);
+  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.14);
+}
+[data-kernel] .kn-blessing__deity img {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+[data-kernel] .kn-blessing__shloka {
+  font-family: var(--kn-font-hindi), serif;
+  font-size: var(--kn-fs-lead);
+  line-height: 1.45;
+  max-width: 28ch;
+  margin: 0;
+}
+[data-kernel] .kn-event__time {
+  font-weight: 600;
+  color: var(--kn-accent);
+}
+[data-kernel] .kn-event--scene {
+  overflow: hidden;
+  background: var(--kn-accent);
+  color: var(--kn-on-dark);
+}
+[data-kernel] .kn-event--scene .kn-event__top {
+  background: rgba(0, 0, 0, 0.22);
+  color: var(--kn-on-dark);
+  border-bottom: 1px solid color-mix(in srgb, var(--kn-gold) 35%, transparent);
+}
+[data-kernel] .kn-event__scene {
+  position: relative;
+  height: 280px;
+}
+[data-kernel] .kn-event__scene::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, transparent 42%, rgba(12, 8, 8, 0.72) 100%);
+  pointer-events: none;
+}
+[data-kernel] .kn-event__scene img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+[data-kernel] .kn-event__scene-title {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 12px;
+  margin: 0;
+  text-align: center;
+  font-family: var(--kn-font-hindi), var(--kn-font-display), serif;
+  font-size: var(--kn-fs-h2);
+  color: #fff8ee;
+  z-index: 1;
+  padding-inline: 16px;
+  text-shadow: 0 2px 16px rgba(0, 0, 0, 0.7);
+}
+[data-kernel] .kn-event--scene .kn-event__body {
+  background: var(--kn-accent);
+  color: var(--kn-on-dark);
+}
+[data-kernel] .kn-event--scene .kn-event__time {
+  color: var(--kn-gold-light);
+}
+[data-kernel] .kn-event--scene .kn-muted,
+[data-kernel] .kn-event--scene .kn-body {
+  color: var(--kn-on-dark-muted);
+}
+[data-kernel] button[aria-pressed] {
+  border-color: color-mix(in srgb, var(--kn-gold) 70%, transparent) !important;
+}

@@ -1,4 +1,4 @@
-import { FONT_CLASSIC, makeDef } from "@/templates/defs/_factory";
+import { FONT_CLASSIC, makeDef, premiumArt } from "@/templates/defs/_factory";
 
 export const anandKarajDef = makeDef({
   meta: {
@@ -7,7 +7,7 @@ export const anandKarajDef = makeDef({
     hindiName: "ਆਨੰਦ ਕਾਰਜ",
     blurb: "Calm saffron and navy, gurdwara-dome geometry, phulkari warmth — respectful and serene.",
     religion: "sikh",
-    priceTierInr: 999,
+    priceTierInr: 299,
     tier: "royal",
     status: "preview",
     listed: true,
@@ -38,9 +38,14 @@ export const anandKarajDef = makeDef({
       reception: "linear-gradient(160deg, #f5d9b8, #c45c26)",
     },
   },
-  opening: { kind: "seal" },
+  opening: { kind: "image-doors" },
   frame: "geometric",
-  layout: { hero: "centered", events: "cards" },
+  layout: { hero: "full-bleed", events: "cards" },
+  art: premiumArt("anand-karaj"),
+  shloka: {
+    en: "Ik Onkar. There is one creator.",
+    hi: "ੴ ਸਤਿ ਨਾਮੁ",
+  },
   messageOverrides: {
     en: {
       "kn.hero.shloka": "ੴ ਸਤਿ ਨਾਮੁ",

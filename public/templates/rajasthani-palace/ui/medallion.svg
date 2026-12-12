@@ -1,14 +1,1 @@
-<?xml version="1.0" encoding="UTF-8"?>
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" width="640" height="640">
-  <defs>
-    <radialGradient id="g" cx="50%" cy="40%" r="60%">
-      <stop offset="0%" stop-color="#fff8e8"/>
-      <stop offset="55%" stop-color="#e8a070"/>
-      <stop offset="100%" stop-color="#8b3a1a"/>
-    </radialGradient>
-  </defs>
-  <circle cx="50" cy="50" r="48" fill="url(#g)" stroke="#c99a3b" stroke-width="2.5"/>
-  <path d="M50 6 C72 6 88 22 88 44 L88 90 L12 90 L12 44 C12 22 28 6 50 6 Z" fill="none" stroke="#c99a3b" stroke-width="1.6" opacity="0.9" transform="translate(0,2) scale(1)"/>
-  <circle cx="50" cy="50" r="14" fill="none" stroke="#c99a3b" stroke-width="1.2"/>
-  <circle cx="50" cy="50" r="4" fill="#c99a3b"/>
-</svg>
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="640" viewBox="0 0 100 100"><defs><radialGradient id="g" cx="50%" cy="40%" r="60%"><stop offset="0%" stop-color="#fff8e8"/><stop offset="55%" stop-color="#e8a070"/><stop offset="100%" stop-color="#8b3a1a"/></radialGradient></defs><circle cx="50" cy="50" r="48" fill="url(#g)" stroke="#c99a3b" stroke-width="2.5"/><path fill="none" stroke="#c99a3b" stroke-width="1.6" d="M50 8c22 0 38 16 38 38v46H12V46C12 24 28 8 50 8Z" opacity=".9"/><circle cx="50" cy="50" r="14" fill="none" stroke="#c99a3b" stroke-width="1.2"/><circle cx="50" cy="50" r="4" fill="#c99a3b"/></svg>

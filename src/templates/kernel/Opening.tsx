@@ -30,15 +30,36 @@ function Art({
   );
 }
 
+export function Petals({ count = 14 }: { count?: number }) {
+  return (
+    <span className="kn-petals" aria-hidden>
+      {Array.from({ length: count }, (_, i) => (
+        <i
+          key={i}
+          style={{
+            left: `${(i * 17 + 6) % 100}%`,
+            animationDelay: `${(i % 7) * 0.7}s`,
+            animationDuration: `${9 + (i % 5)}s`,
+            width: 8 + (i % 4) * 3,
+            height: 12 + (i % 3) * 3,
+          }}
+        />
+      ))}
+    </span>
+  );
+}
+
 type Props = {
   kind: OpeningKind;
   phase: "closed" | "opening";
   onOpen: () => void;
   medallion: string;
   guestName?: string;
+  gateDoors?: string;
+  seal?: string;
 };
 
-export function Opening({ kind, phase, onOpen, medallion, guestName }: Props) {
+export function Opening({ kind, phase, onOpen, medallion, guestName, gateDoors, seal }: Props) {
   const { t } = useInvite();
   const greet = guestName
     ? t("kn.gate.greetGuest", { guest: guestName })
@@ -52,6 +73,33 @@ export function Opening({ kind, phase, onOpen, medallion, guestName }: Props) {
       <span className="kn-gate__cta">{t("kn.gate.cta")}</span>
     </span>
   );
+
+  if (kind === "image-doors" && gateDoors) {
+    return (
+      <button
+        type="button"
+        className="kn-gate kn-gate--image"
+        data-opening={opening ? "true" : "false"}
+        data-opening-kind="image-doors"
+        onClick={onOpen}
+        aria-label={t("kn.gate.cta")}
+      >
+        <span className="kn-idoor-stage" aria-hidden>
+          <span className="kn-idoor kn-idoor--l">
+            <Art base={gateDoors} className="kn-idoor__img" priority />
+          </span>
+          <span className="kn-idoor kn-idoor--r">
+            <Art base={gateDoors} className="kn-idoor__img kn-idoor__img--r" priority />
+          </span>
+        </span>
+        <Petals />
+        <span className="kn-gate__core">
+          <Art base={seal || medallion} className="kn-gate__seal kn-gate__seal--wax" priority />
+          <span className="kn-gate__cta kn-gate__cta--pill">{t("kn.gate.tap")}</span>
+        </span>
+      </button>
+    );
+  }
 
   if (kind === "doors" || kind === "jharokha") {
     return (

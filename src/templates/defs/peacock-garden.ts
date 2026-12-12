@@ -1,4 +1,4 @@
-import { FONT_CLASSIC, makeDef } from "@/templates/defs/_factory";
+import { FONT_CLASSIC, makeDef, premiumArt } from "@/templates/defs/_factory";
 
 export const peacockGardenDef = makeDef({
   meta: {
@@ -7,7 +7,7 @@ export const peacockGardenDef = makeDef({
     hindiName: "मोर बाग",
     blurb: "Twilight peacocks, a jaali garden gate, and jewel-teal gold — a Mughal-miniature evening.",
     religion: "hindu-north",
-    priceTierInr: 999,
+    priceTierInr: 299,
     tier: "royal",
     status: "preview",
     listed: true,
@@ -40,9 +40,14 @@ export const peacockGardenDef = makeDef({
       reception: "linear-gradient(160deg, #6a54a0, #3b2a5c)",
     },
   },
-  opening: { kind: "doors", storageKey: "pg-gate-open" },
+  opening: { kind: "image-doors", storageKey: "pg-gate-open" },
   frame: "arch",
-  layout: { hero: "split", events: "cards" },
+  layout: { hero: "full-bleed", events: "cards" },
+  art: premiumArt("peacock-garden"),
+  shloka: {
+    en: "With the blessings of both families, a garden opens.",
+    hi: "दोनों परिवारों के आशीर्वाद से एक बाग खुलता है।",
+  },
   messageOverrides: {
     en: {
       "kn.gate.greet": "A garden of two families awaits you",

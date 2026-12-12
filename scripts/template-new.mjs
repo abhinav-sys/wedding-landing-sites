@@ -65,7 +65,7 @@ export const ${defExport} = makeDef({
     hindiName: "${displayName}",
     blurb: "Draft kernel template — replace blurb and art kit before preview.",
     religion: "${relArg}",
-    priceTierInr: 999,
+    priceTierInr: 299,
     tier: "royal",
     status: "draft",
     listed: false,

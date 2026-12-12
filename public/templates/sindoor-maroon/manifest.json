@@ -1,0 +1,17 @@
+{
+  "id": "sindoor-maroon",
+  "premium": true,
+  "assets": {
+    "hero": "/templates/sindoor-maroon/scenes/hero-m-576w",
+    "pavilion": "/templates/sindoor-maroon/scenes/pavilion-1024w",
+    "medallion": "/templates/sindoor-maroon/ui/medallion-640w",
+    "art": "/templates/sindoor-maroon/art",
+    "galleryDemo": [
+      "/templates/sindoor-maroon/demo/gallery-1.webp",
+      "/templates/sindoor-maroon/demo/gallery-2.webp",
+      "/templates/sindoor-maroon/demo/gallery-3.webp",
+      "/templates/sindoor-maroon/demo/gallery-4.webp"
+    ]
+  },
+  "violations": []
+}

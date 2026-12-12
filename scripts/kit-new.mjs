@@ -140,6 +140,15 @@ Wide scenic panel matching the hero world, architecture and garden, no people fa
 ## Medallion / seal
 Circular ornamental seal, gold filigree, ${motif} motif, flat emblem suitable for UI overlay, transparent-friendly centre.
 
+## Premium set (npm run kit:premium ${id})
+Locked style per template. Assets land in art/ as .avif + .webp bases:
+- gate-doors (720x1280) full-bleed embossed doors
+- seal (512x512) gold wax seal
+- deity (720x900) blessing figure or culture-appropriate emblem
+- garland (1200x520) top florals
+- hero (900x1400) and closing (900x1100)
+- scene-haldi, scene-mehendi, scene-sangeet, scene-pheras, scene-reception (900x1100)
+
 Seed files were tinted from peacock-garden for a temporary kit; replace with bespoke art before promoting to live.
 `;
   fs.writeFileSync(path.join(outDir, "PROMPTS.md"), prompts);

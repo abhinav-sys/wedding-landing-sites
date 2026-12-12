@@ -8,6 +8,7 @@ export const openingKindSchema = z.enum([
   "curtains",
   "scroll",
   "jharokha",
+  "image-doors",
 ]);
 
 export const frameMotifSchema = z.enum([
@@ -59,6 +60,31 @@ export const artKitSchema = z.object({
   galleryDemo: z.array(z.string()).max(8).default([]),
 });
 
+/** Optional premium art. Paths are bases without extension (.avif / .webp siblings). */
+export const premiumArtSchema = z.object({
+  gateDoors: z.string(),
+  seal: z.string(),
+  deity: z.string(),
+  garland: z.string(),
+  scenes: z
+    .object({
+      haldi: z.string().optional(),
+      mehendi: z.string().optional(),
+      mehndi: z.string().optional(),
+      sangeet: z.string().optional(),
+      pheras: z.string().optional(),
+      reception: z.string().optional(),
+    })
+    .default({}),
+  closing: z.string().optional(),
+  hero: z.string().optional(),
+});
+
+export const shlokaSchema = z.object({
+  en: z.string(),
+  hi: z.string(),
+});
+
 export const templateDefSchema = z.object({
   meta: templateMetaConfigSchema,
   skin: z.object({
@@ -79,6 +105,8 @@ export const templateDefSchema = z.object({
   }),
   frame: frameMotifSchema,
   kit: artKitSchema,
+  art: premiumArtSchema.optional(),
+  shloka: shlokaSchema.optional(),
   layout: z
     .object({
       hero: heroLayoutSchema.default("split"),
@@ -88,6 +116,7 @@ export const templateDefSchema = z.object({
   sections: z
     .array(
       z.enum([
+        "blessing",
         "invitation",
         "story",
         "events",

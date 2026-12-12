@@ -1,4 +1,4 @@
-import { FONT_CLASSIC, makeDef } from "@/templates/defs/_factory";
+import { FONT_CLASSIC, makeDef, premiumArt } from "@/templates/defs/_factory";
 
 export const minimalFloralDef = makeDef({
   meta: {
@@ -7,25 +7,25 @@ export const minimalFloralDef = makeDef({
     hindiName: "कोमल पुष्प",
     blurb: "Airy pastels, soft serif type, scalloped photo frames — quiet modern romance.",
     religion: "modern",
-    priceTierInr: 999,
+    priceTierInr: 299,
     tier: "atelier",
     status: "preview",
     listed: true,
     supportsHindi: true,
     previewCard: "/templates/minimal-floral/scenes/hero-m-576w.webp",
-    accent: "#D48C9A",
-    previewGradient: "from-[#FFF9FB] via-[#F5E4E8] to-[#D48C9A]",
+    accent: "#7D3F4D",
+    previewGradient: "from-[#FFF9FB] via-[#F5E4E8] to-[#7D3F4D]",
   },
   skin: {
     colors: {
       bg: "#FFF9FB",
       paper: "#F5E4E8",
       ink: "#3A2A2E",
-      muted: "#7A646A",
-      accent: "#D48C9A",
-      accentSoft: "#E8B0BA",
-      gold: "#C9A88A",
-      goldLight: "#E8D5C0",
+      muted: "#6E585E",
+      accent: "#7D3F4D",
+      accentSoft: "#A86474",
+      gold: "#9E7855",
+      goldLight: "#F2DEC6",
       onDark: "#FFF9FB",
       onDarkMuted: "#F5E4E8",
       rose: "#D48C9A",
@@ -39,9 +39,14 @@ export const minimalFloralDef = makeDef({
       reception: "linear-gradient(160deg, #f5e4e8, #d48c9a)",
     },
   },
-  opening: { kind: "scroll" },
+  opening: { kind: "image-doors" },
   frame: "scallop",
-  layout: { hero: "centered", events: "cards" },
+  layout: { hero: "full-bleed", events: "cards" },
+  art: premiumArt("minimal-floral"),
+  shloka: {
+    en: "Two lives, one quiet promise.",
+    hi: "दो जीवन, एक शांत वचन।",
+  },
   messageOverrides: {
     en: {
       "kn.gate.cta": "Unfurl the invitation",

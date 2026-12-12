@@ -1,10 +1,21 @@
 import { mergeKernelMessages } from "@/templates/kernel/messages";
-import { parseTemplateDef, type TemplateDef } from "@/templates/kernel/def";
+import type { TemplateDef } from "@/templates/kernel/def";
 
 type MetaInput = TemplateDef["meta"];
 type SkinInput = Omit<TemplateDef["skin"], "radii"> & {
   radii?: TemplateDef["skin"]["radii"];
 };
+
+const DEFAULT_SECTIONS: TemplateDef["sections"] = [
+  "invitation",
+  "story",
+  "events",
+  "countdown",
+  "gallery",
+  "rsvp",
+  "venue",
+  "footer",
+];
 
 export function makeDef(opts: {
   meta: MetaInput;
@@ -13,10 +24,15 @@ export function makeDef(opts: {
   frame: TemplateDef["frame"];
   layout?: TemplateDef["layout"];
   messageOverrides?: { en?: Record<string, string>; hi?: Record<string, string> };
+  art?: Omit<NonNullable<TemplateDef["art"]>, "scenes"> & {
+    scenes?: NonNullable<TemplateDef["art"]>["scenes"];
+  };
+  shloka?: TemplateDef["shloka"];
+  sections?: TemplateDef["sections"];
 }): TemplateDef {
   const id = opts.meta.id;
   const kitBase = `/templates/${id}`;
-  return parseTemplateDef({
+  return {
     meta: opts.meta,
     skin: {
       ...opts.skin,
@@ -35,8 +51,31 @@ export function makeDef(opts: {
       galleryDemo: [1, 2, 3, 4].map((n) => `${kitBase}/demo/gallery-${n}.webp`),
     },
     layout: opts.layout ?? { hero: "split", events: "cards" },
+    art: opts.art ? { ...opts.art, scenes: opts.art.scenes ?? {} } : undefined,
+    shloka: opts.shloka,
+    sections: opts.sections ?? DEFAULT_SECTIONS,
     messages: mergeKernelMessages(opts.messageOverrides),
-  });
+  };
+}
+
+/** Premium kit paths under /templates/<id>/art/. */
+export function premiumArt(id: string): NonNullable<TemplateDef["art"]> {
+  const b = `/templates/${id}/art`;
+  return {
+    gateDoors: `${b}/gate-doors`,
+    seal: `${b}/seal`,
+    deity: `${b}/deity`,
+    garland: `${b}/garland`,
+    scenes: {
+      haldi: `${b}/scene-haldi`,
+      mehendi: `${b}/scene-mehendi`,
+      sangeet: `${b}/scene-sangeet`,
+      pheras: `${b}/scene-pheras`,
+      reception: `${b}/scene-reception`,
+    },
+    closing: `${b}/closing`,
+    hero: `${b}/hero`,
+  };
 }
 
 export const FONT_CLASSIC = {

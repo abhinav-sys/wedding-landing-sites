@@ -1,15 +1,11 @@
 {
   "id": "kerala-temple",
-  "motif": "scallop",
-  "tint": {
-    "hue": 140,
-    "sat": 1.1,
-    "bright": 1
-  },
+  "premium": true,
   "assets": {
     "hero": "/templates/kerala-temple/scenes/hero-m-576w",
     "pavilion": "/templates/kerala-temple/scenes/pavilion-1024w",
     "medallion": "/templates/kerala-temple/ui/medallion-640w",
+    "art": "/templates/kerala-temple/art",
     "galleryDemo": [
       "/templates/kerala-temple/demo/gallery-1.webp",
       "/templates/kerala-temple/demo/gallery-2.webp",

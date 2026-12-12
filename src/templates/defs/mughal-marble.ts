@@ -1,4 +1,4 @@
-import { FONT_CLASSIC, makeDef } from "@/templates/defs/_factory";
+import { FONT_CLASSIC, makeDef, premiumArt } from "@/templates/defs/_factory";
 
 export const mughalMarbleDef = makeDef({
   meta: {
@@ -7,7 +7,7 @@ export const mughalMarbleDef = makeDef({
     hindiName: "संगमरमर",
     blurb: "Ivory marble, emerald and ruby inlay, arabesque jaali — a pietra dura evening.",
     religion: "muslim",
-    priceTierInr: 999,
+    priceTierInr: 299,
     tier: "royal",
     status: "preview",
     listed: true,
@@ -40,9 +40,14 @@ export const mughalMarbleDef = makeDef({
       reception: "linear-gradient(160deg, #efe6da, #b8974e)",
     },
   },
-  opening: { kind: "envelope" },
+  opening: { kind: "image-doors" },
   frame: "arch",
-  layout: { hero: "split", events: "cards" },
+  layout: { hero: "full-bleed", events: "cards" },
+  art: premiumArt("mughal-marble"),
+  shloka: {
+    en: "In the name of God, the most gracious.",
+    hi: "अल्लाह के नाम से, जो बड़ा मेहरबान है।",
+  },
   messageOverrides: {
     en: {
       "kn.hero.shloka": "بِسْمِ ٱللَّٰهِ",

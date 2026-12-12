@@ -19,8 +19,9 @@ import { THEMES } from "@/lib/themes";
 import { formatWeddingDate } from "@/lib/utils";
 import type { TemplateRenderProps } from "@/templates/generic/GenericTemplate";
 import { Frame } from "@/templates/kernel/frames";
-import { Opening } from "@/templates/kernel/Opening";
-import { skinToCssVars, type TemplateDef } from "@/templates/kernel/def";
+import { Opening, Petals } from "@/templates/kernel/Opening";
+import type { TemplateDef } from "@/templates/kernel/def";
+import { skinToCssVars } from "@/templates/kernel/skin";
 
 function Art({
   base,
@@ -163,7 +164,7 @@ function Hero({ def }: { def: TemplateDef }) {
   return (
     <section className="kn-hero" data-section="hero" data-hero={layout}>
       <div className="kn-hero__bg" aria-hidden>
-        <Art base={def.kit.hero} priority />
+        <Art base={def.art?.hero || def.kit.hero} priority />
       </div>
       <div className="kn-hero__copy">
         <p className="kn-hero__shloka" lang="hi">
@@ -198,10 +199,33 @@ function Hero({ def }: { def: TemplateDef }) {
       {layout === "split" && (
         <div className="kn-hero__frame" aria-hidden>
           <Frame motif={def.frame}>
-            <Art base={def.kit.hero} />
+            <Art base={def.art?.hero || def.kit.hero} />
           </Frame>
         </div>
       )}
+    </section>
+  );
+}
+
+function Blessing({ def }: { def: TemplateDef }) {
+  const { lang, t } = useInvite();
+  if (!def.art) return null;
+  const shloka = def.shloka ? (lang === "hi" ? def.shloka.hi : def.shloka.en) : t("kn.hero.shloka");
+  return (
+    <section className="kn-sec kn-blessing" data-section="blessing">
+      <div className="kn-container">
+        <div className="kn-blessing__frame">
+          <Art base={def.art.garland} className="kn-blessing__garland" />
+          <p className="kn-eyebrow">{t("kn.blessing.eyebrow")}</p>
+          <div className="kn-blessing__deity">
+            <Art base={def.art.deity} alt="" />
+          </div>
+          <p className="kn-blessing__shloka kn-gold-text" lang={lang === "hi" ? "hi" : "en"}>
+            {shloka}
+          </p>
+          <Rule />
+        </div>
+      </div>
     </section>
   );
 }
@@ -327,7 +351,14 @@ function dayParts(iso: string, lang: "en" | "hi") {
   };
 }
 
-function Events() {
+function sceneFor(def: TemplateDef, key: string): string | undefined {
+  const scenes = def.art?.scenes;
+  if (!scenes) return undefined;
+  const map = scenes as Record<string, string | undefined>;
+  return map[key] || map[key === "mehndi" ? "mehendi" : key];
+}
+
+function Events({ def }: { def: TemplateDef }) {
   const { wedding, lang, t } = useInvite();
   const calendar = useCalendar();
   const [openCal, setOpenCal] = useState<string | null>(null);
@@ -344,11 +375,24 @@ function Events() {
               const parts = dayParts(event.date, lang);
               const links = calendar.eventLinks(event.id);
               const map = event.mapLink || wedding.data.mapLink;
+              const hasScene = Boolean(sceneFor(def, key));
               return (
-                <article key={event.id} className="kn-event" aria-labelledby={`kn-ev-${event.id}`}>
+                <article
+                  key={event.id}
+                  className={`kn-event ${hasScene ? "kn-event--scene" : ""}`}
+                  aria-labelledby={`kn-ev-${event.id}`}
+                >
+                  {hasScene && (
+                    <div className="kn-event__scene">
+                      <Art base={sceneFor(def, key)!} alt="" />
+                      <h3 className="kn-event__scene-title" lang={lang === "hi" ? "hi" : undefined}>
+                        {lang === "hi" && event.hindiName ? event.hindiName : event.name}
+                      </h3>
+                    </div>
+                  )}
                   <div
                     className={`kn-event__top kn-event__top--${key}`}
-                    style={{ background: ACCENT_VAR[key] }}
+                    style={hasScene ? undefined : { background: ACCENT_VAR[key] }}
                   >
                     <time className="kn-event__date" dateTime={event.date}>
                       <b>{parts.day}</b>
@@ -365,10 +409,7 @@ function Events() {
                   </div>
                   <div className="kn-event__body">
                     {event.time && (
-                      <p
-                        className="kn-body"
-                        style={{ fontWeight: 600, color: "var(--kn-accent)" }}
-                      >
+                      <p className="kn-body kn-event__time">
                         <span className="nowrap">{event.time}</span>
                       </p>
                     )}
@@ -381,7 +422,7 @@ function Events() {
                     <div className="kn-event__actions">
                       {map && (
                         <a
-                          className="kn-btn kn-btn--ghost kn-btn--block"
+                          className={`kn-btn kn-btn--block ${hasScene ? "kn-btn--ghost-light" : "kn-btn--ghost"}`}
                           href={map}
                           target="_blank"
                           rel="noreferrer"
@@ -391,7 +432,7 @@ function Events() {
                       )}
                       <button
                         type="button"
-                        className="kn-btn kn-btn--teal kn-btn--block"
+                        className={`kn-btn kn-btn--block ${hasScene ? "kn-btn--gold" : "kn-btn--teal"}`}
                         aria-expanded={openCal === event.id}
                         onClick={() => setOpenCal((v) => (v === event.id ? null : event.id))}
                       >
@@ -557,7 +598,7 @@ function Footer({ def }: { def: TemplateDef }) {
   return (
     <footer className="kn-footer kn-jaali" data-section="footer" style={{ paddingTop: 0 }}>
       <div className="kn-footer__scene" aria-hidden>
-        <Art base={def.kit.pavilion} />
+        <Art base={def.art?.closing || def.kit.pavilion} />
       </div>
       <div className="kn-footer__inner">
         <p className="kn-script" style={{ fontSize: "var(--kn-fs-script)" }}>
@@ -648,15 +689,19 @@ export function KernelRender({
           onOpen={openGate}
           medallion={def.kit.medallion}
           guestName={guestName}
+          gateDoors={def.art?.gateDoors}
+          seal={def.art?.seal}
         />
       )}
+      {def.art && phase === "open" && <Petals count={10} />}
       <div inert={phase !== "open"} aria-hidden={phase !== "open"}>
         <Header mark={mark} />
         <main>
           <Hero def={def} />
+          {def.art && <Blessing def={def} />}
           {enabled.has("invitation") && <InvitationCard def={def} />}
           {enabled.has("story") && <Story def={def} />}
-          {enabled.has("events") && <Events />}
+          {enabled.has("events") && <Events def={def} />}
           {enabled.has("countdown") && <Countdown />}
           {enabled.has("gallery") && <Gallery def={def} />}
           {enabled.has("rsvp") && <Rsvp themeId={def.meta.id} />}
@@ -670,7 +715,7 @@ export function KernelRender({
               className="rotate-[-28deg] select-none text-center text-3xl font-semibold uppercase tracking-[0.25em] opacity-[0.14] sm:text-5xl"
               style={{ color: "var(--kn-accent)" }}
             >
-              Preview — pay ₹999 to publish
+              Preview — pay to publish
             </p>
           </div>
         )}

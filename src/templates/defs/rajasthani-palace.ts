@@ -1,4 +1,4 @@
-import { FONT_TEMPLE, makeDef } from "@/templates/defs/_factory";
+import { FONT_TEMPLE, makeDef, premiumArt } from "@/templates/defs/_factory";
 
 export const rajasthaniPalaceDef = makeDef({
   meta: {
@@ -7,7 +7,7 @@ export const rajasthaniPalaceDef = makeDef({
     hindiName: "राजस्थानी महल",
     blurb: "Jharokha windows, pink-stone haveli arches, and desert-sunset romance.",
     religion: "hindu-north",
-    priceTierInr: 999,
+    priceTierInr: 299,
     tier: "royal",
     status: "preview",
     listed: true,
@@ -40,9 +40,14 @@ export const rajasthaniPalaceDef = makeDef({
       reception: "linear-gradient(160deg, #c99a3b, #8b3a1a)",
     },
   },
-  opening: { kind: "jharokha" },
+  opening: { kind: "image-doors" },
   frame: "jharokha",
-  layout: { hero: "split", events: "cards" },
+  layout: { hero: "full-bleed", events: "cards" },
+  art: premiumArt("rajasthani-palace"),
+  shloka: {
+    en: "May every path of this union be blessed.",
+    hi: "इस मिलन का हर मार्ग आशीर्वाद से भरा हो।",
+  },
   messageOverrides: {
     en: {
       "kn.gate.cta": "Open the jharokha",

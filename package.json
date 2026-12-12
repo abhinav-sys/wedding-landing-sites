@@ -14,6 +14,7 @@
     "assets:build": "node scripts/assets-build.mjs",
     "template:new": "node scripts/template-new.mjs",
     "kit:new": "node scripts/kit-new.mjs",
+    "kit:premium": "node scripts/kit-premium.mjs",
     "template:check": "node scripts/template-check.mjs",
     "qa:serve": "node scripts/serve-prod.mjs",
     "qa:prod": "npm run build && node scripts/serve-prod.mjs",
