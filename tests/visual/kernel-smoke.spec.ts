@@ -8,6 +8,7 @@ const KERNEL_IDS = [
   "mughal-marble",
   "lotus-pond",
   "minimal-floral",
+  "sindoor-maroon",
 ] as const;
 
 /**
