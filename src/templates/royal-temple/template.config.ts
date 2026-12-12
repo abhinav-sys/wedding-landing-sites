@@ -228,7 +228,7 @@ export const royalTempleConfig: TemplateConfig = {
     hindiName: "राजसी मंदिर",
     blurb: "Mandir silhouette, hanging bells, misty hills — ceremonial grandeur.",
     religion: "hindu-north",
-    priceTierInr: 999,
+    priceTierInr: 299,
     tier: "royal",
     status: "live",
     listed: true,

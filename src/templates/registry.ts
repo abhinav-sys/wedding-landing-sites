@@ -11,6 +11,7 @@ export const TEMPLATES: Record<TemplateId, () => Promise<TemplateModule>> = {
   "anand-karaj": () => import("@/templates/anand-karaj"),
   "lotus-pond": () => import("@/templates/lotus-pond"),
   "mughal-marble": () => import("@/templates/mughal-marble"),
+  "sindoor-maroon": () => import("@/templates/sindoor-maroon"),
 };
 
 function fromDef(id: TemplateId): TemplateMeta | null {
@@ -40,7 +41,7 @@ export const TEMPLATE_META_SYNC: Record<TemplateId, TemplateMeta> = {
     hindiName: "राजसी मंदिर",
     blurb: "Mandir silhouette, hanging bells, misty hills — ceremonial grandeur.",
     religion: "hindu-north",
-    priceTierInr: 999,
+    priceTierInr: 299,
     previewCard: "/templates/royal-temple/scenes/s1-sky-m-1080w.webp",
     supportsHindi: true,
     status: "live",
@@ -55,6 +56,7 @@ export const TEMPLATE_META_SYNC: Record<TemplateId, TemplateMeta> = {
   "anand-karaj": fromDef("anand-karaj")!,
   "lotus-pond": fromDef("lotus-pond")!,
   "mughal-marble": fromDef("mughal-marble")!,
+  "sindoor-maroon": fromDef("sindoor-maroon")!,
 };
 
 export function isTemplateListed(meta: TemplateMeta): boolean {

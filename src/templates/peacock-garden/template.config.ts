@@ -89,7 +89,7 @@ export const peacockGardenConfig: TemplateConfig = {
     hindiName: "मयूर उद्यान",
     blurb: "Twilight peacocks, a jaali garden gate, and jewel-teal gold — a Mughal-miniature evening.",
     religion: "modern",
-    priceTierInr: 999,
+    priceTierInr: 299,
     tier: "royal",
     status: "draft",
     listed: false,

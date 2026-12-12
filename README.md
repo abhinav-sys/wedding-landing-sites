@@ -3,7 +3,7 @@
 Volume-line templates: `src/templates/defs/*` + `KernelRender`. Royal Temple stays bespoke. `npm run kit:new` / `template:check`.
 
 
-Premium Indian wedding invitation websites. **₹999 once per site.** No monthly fee if you stay on the free tiers below.
+Premium Indian wedding invitation websites. **₹299 — GST included.** Site stays live for 1 year. Build and edit is free; pay only to publish. No monthly fee if you stay on the free tiers below.
 
 **Live demo:** https://kalash.kalash-weddings.workers.dev  
 **Stack:** Next.js 16 · Supabase · Cloudflare Workers (`@opennextjs/cloudflare`)  

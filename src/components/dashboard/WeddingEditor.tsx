@@ -839,10 +839,10 @@ export function WeddingEditor({
                   <div>
                     <p className="product-eyebrow">Publish your site</p>
                     <h2 className="mt-1 text-lg font-semibold text-[var(--p-ink)]">
-                      One-time fee: ₹{PRICE_INR}
+                      ₹{PRICE_INR} — GST included
                     </h2>
                     <p className="text-xs text-[var(--p-muted)]">
-                      Current plan: {plan} · Unlocks live URL &amp; removes watermark.
+                      Current plan: {plan} · Site stays live for 1 year · Removes watermark.
                     </p>
                   </div>
                 </div>
@@ -873,7 +873,7 @@ export function WeddingEditor({
                     />
                   )}
                   <p className="mt-2 text-xs text-[var(--p-muted)]">
-                    Pay ₹{PRICE_INR} and paste your UTR reference below.
+                    Pay ₹{PRICE_INR} (GST included) and paste your UTR reference below.
                   </p>
                   <div className="mt-3 flex flex-wrap gap-2">
                     <div className="flex-1 min-w-[180px]">

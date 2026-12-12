@@ -31,7 +31,7 @@ export function whatsappLink(phone: string, text: string) {
   return `https://wa.me/${normalized}?text=${encoded}`;
 }
 
-export const PRICE_INR = 999;
+export const PRICE_INR = 299;
 export const PREMIUM_PRICE_INR = 2499;
 
 export function getSiteHost() {

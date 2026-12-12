@@ -21,7 +21,7 @@ export default function OpenGraphImage() {
       >
         <div style={{ fontSize: 28, letterSpacing: 8, color: "#C5A059" }}>KALASH · कलश</div>
         <div style={{ fontSize: 72, marginTop: 24 }}>Wedding websites</div>
-        <div style={{ fontSize: 36, marginTop: 12, color: "#E7D3A1" }}>₹999 once · RSVP · WhatsApp</div>
+        <div style={{ fontSize: 36, marginTop: 12, color: "#E7D3A1" }}>₹299 — GST included · RSVP · WhatsApp</div>
       </div>
     ),
     size,

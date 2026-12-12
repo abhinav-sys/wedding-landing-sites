@@ -23,7 +23,7 @@ export const metadata: Metadata = {
     template: "%s · Kalash",
   },
   description:
-    "Kalash — elegant digital wedding invitations for Indian celebrations. Live preview, bilingual Hindi & English, RSVP tracking, and WhatsApp sharing for ₹999.",
+    "Kalash — elegant digital wedding invitations for Indian celebrations. Build & edit free; pay ₹299 (GST included) only to publish. Site stays live for 1 year.",
   keywords: [
     "Indian wedding invitation",
     "digital wedding card",
@@ -34,7 +34,7 @@ export const metadata: Metadata = {
   openGraph: {
     title: "Kalash",
     description:
-      "Premium Indian wedding invitation websites — live in minutes for ₹999.",
+      "Premium Indian wedding invitation websites — build free, publish for ₹299 (GST included).",
     locale: "en_IN",
     type: "website",
   },

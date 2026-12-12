@@ -29,7 +29,7 @@ export function SiteFooter({ variant = "marketing" }: { variant?: "marketing" | 
             </p>
             <p className="mt-4 inline-flex items-center gap-2 text-xs font-medium text-[var(--p-muted)]">
               <span className="h-1.5 w-1.5 rounded-full bg-[var(--p-gold)]" aria-hidden />
-              Crafted in India · ₹999 one-time
+              Crafted in India · ₹299 — GST included · 1 year live
             </p>
           </div>
 

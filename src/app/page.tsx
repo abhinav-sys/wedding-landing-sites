@@ -38,7 +38,7 @@ const STEPS = [
   {
     step: "03",
     title: "Publish & share on WhatsApp",
-    body: `Pay ₹${PRICE_INR} once to unlock your custom link, send personalised guest invites, and track every RSVP.`,
+    body: `Build and edit for free. Pay ₹${PRICE_INR} (GST included) once to publish your link and track every RSVP.`,
   },
 ];
 
@@ -92,13 +92,13 @@ const PRICING_INCLUDED = [
   "Event-wise RSVP dashboard & CSV export",
   "Bilingual Hindi & English support",
   "Custom URL slug + print-ready QR code",
-  "12 months hosting · Zero hidden fees",
+  "Site stays live for 1 year · ₹299 — GST included",
 ];
 
 const FAQS = [
   {
     q: "Can I design and preview my invite before paying?",
-    a: `Yes. You can sign in, customise every section, and preview your invitation for free. You only pay ₹${PRICE_INR} once when you are ready to publish and remove the preview watermark.`,
+    a: `Yes. Build and edit your invitation and preview it with family for free. You only pay ₹${PRICE_INR} (GST included) when you publish — and your site stays live for 1 year.`,
   },
   {
     q: "Do guests need to download an app to RSVP?",
@@ -156,10 +156,10 @@ export default function HomePage() {
       <section className="relative overflow-hidden border-b border-[var(--p-border)] bg-[var(--p-bg)] py-10 sm:py-14 lg:py-16">
         <div className="product-container grid items-center gap-10 lg:grid-cols-[1.08fr_0.92fr] lg:gap-12">
           <div className="max-w-xl">
-            <Badge tone="gold" className="mb-4">
-              <Sparkles className="h-3.5 w-3.5" aria-hidden />
-              Royal Temple Edition · ₹{PRICE_INR} one-time
-            </Badge>
+              <Badge tone="gold" className="mb-4">
+                <Sparkles className="h-3.5 w-3.5" aria-hidden />
+                Royal Temple Edition · ₹{PRICE_INR} — GST included
+              </Badge>
 
             <h1 className="product-display-hero">
               An Indian wedding invite your guests actually remember.
@@ -366,12 +366,11 @@ export default function HomePage() {
               One celebration, one price.
             </h2>
             <p className="mt-4 max-w-md text-base leading-relaxed text-[var(--p-muted)]">
-              Build your entire wedding website and share drafts with family for free. Pay once
-              when you are ready to go live.
+              Build and edit your entire wedding website for free. Pay only to publish — site stays live for 1 year.
             </p>
             <div className="mt-6 flex items-center gap-3 text-sm text-[var(--p-muted)]">
               <ShieldCheck className="h-5 w-5 text-[var(--p-accent)]" aria-hidden />
-              <span>Pay ₹999 by UPI · live within a few hours</span>
+              <span>Pay ₹{PRICE_INR} by UPI · GST included · live within a few hours</span>
             </div>
           </div>
 
@@ -387,7 +386,7 @@ export default function HomePage() {
                 <p className="font-serif text-4xl font-semibold text-[var(--p-ink)]">
                   ₹{PRICE_INR}
                 </p>
-                <p className="text-xs text-[var(--p-muted)]">one-time</p>
+                <p className="text-xs text-[var(--p-muted)]">GST included · 1 year live</p>
               </div>
             </div>
 
@@ -439,7 +438,7 @@ export default function HomePage() {
                 Have questions before your wedding week?
               </p>
               <p className="mt-1 text-sm text-[var(--p-muted)]">
-                Made in India · Pay ₹999 by UPI · Real human support on WhatsApp.
+                Made in India · Pay ₹{PRICE_INR} by UPI (GST included) · Real human support on WhatsApp.
               </p>
             </div>
             <Button href={waHref} external variant="secondary" size="md">

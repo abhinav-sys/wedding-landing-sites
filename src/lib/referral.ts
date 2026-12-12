@@ -34,7 +34,7 @@ export const DEFAULT_REFERRAL_SETTINGS: ReferralSettings = {
   attributionDays: 30,
   discountEnabled: false,
   discountPaise: 0,
-  sitePricePaise: 99900,
+  sitePricePaise: 29900,
 };
 
 export const REFERRAL_COOKIE = "kalash_ref";

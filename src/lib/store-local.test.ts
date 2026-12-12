@@ -42,7 +42,7 @@ describe("local payment and referral ledger", () => {
         payerUserId: buyer.id,
         explicitCode: referrer.referralCode,
       });
-      expect(assigned?.amountPaise).toBe(99900);
+      expect(assigned?.amountPaise).toBe(29900);
       expect(assigned?.discountPaise).toBe(0);
       const paymentId = `pay_case_${i}`;
       const paid = await store.markPaid(wedding.id, {

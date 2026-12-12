@@ -67,8 +67,8 @@ export default function AboutPage() {
               Draft free, pay once
             </h2>
             <p className="mt-2 text-sm leading-relaxed text-[var(--p-muted)]">
-              Our standard plan is a one-time fee of ₹{priceInr}. Build and preview everything with
-              your family for free, and pay only when you are ready to publish.
+              Our standard plan is ₹{priceInr} — GST included. Build and edit everything with
+              your family for free, and pay only when you are ready to publish. Site stays live for 1 year.
             </p>
           </Card>
 

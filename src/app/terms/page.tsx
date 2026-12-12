@@ -26,10 +26,10 @@ export default function TermsPage() {
       </p>
       <h2>Fees</h2>
       <p>
-        The standard fee is a one-time charge of ₹{priceInr} per wedding website, unless a
-        different price is shown at checkout. Checkout is currently manual UPI;
-        there is no monthly subscription for the standard plan. Taxes, if
-        applicable, will be shown at payment.
+        The standard fee is ₹{priceInr} (GST included) per wedding website — keeping your site
+        live for 1 year — unless a different price is shown at checkout. Build and edit are free;
+        you pay only to publish. Checkout is currently manual UPI; there is no monthly subscription
+        for the standard plan.
       </p>
       <h2>Your account</h2>
       <p>

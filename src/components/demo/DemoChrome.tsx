@@ -48,7 +48,7 @@ export function DemoChrome({ templateId }: { templateId: string }) {
             {lang === "hi" ? "← सभी टेम्पलेट" : "← All templates"}
           </Link>
           <span className="hidden text-[13px] text-[rgba(255,242,214,0.8)] sm:inline md:text-[14px]">
-            {lang === "hi" ? `डेमो पूर्वावलोकन · ₹${PRICE_INR}` : `Live demo · ₹${PRICE_INR} one-time`}
+            {lang === "hi" ? `डेमो पूर्वावलोकन · ₹${PRICE_INR} (GST सहित)` : `Live demo · ₹${PRICE_INR} — GST included`}
           </span>
         </div>
       </div>

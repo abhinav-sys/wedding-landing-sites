@@ -10,6 +10,7 @@ import {
   verifyWebhookSignature,
 } from "@/lib/payments";
 import {
+  DEFAULT_REFERRAL_SETTINGS,
   checkoutAmountPaise,
   evaluateCommission,
   mergeSettings,
@@ -17,6 +18,7 @@ import {
   pickReferralCode,
   shouldApproveCommission,
 } from "@/lib/referral";
+import { PRICE_INR } from "@/lib/utils";
 
 const settings = mergeSettings(null);
 
@@ -58,19 +60,28 @@ describe("razorpay signatures", () => {
           entity: {
             id: "pay_1",
             order_id: "order_1",
-            amount: 99900,
+            amount: 29900,
             notes: { weddingId: "wedding_1" },
           },
         },
       },
     });
     expect(parsed?.weddingId).toBe("wedding_1");
-    expect(parsed?.amountPaise).toBe(99900);
+    expect(parsed?.amountPaise).toBe(29900);
     expect(isCaptureEvent("payment.captured")).toBe(true);
     expect(isRefundEvent("refund.processed")).toBe(true);
     expect(isDuplicateCapture(["pay_1"], "pay_1")).toBe(true);
-    expect(amountsMatch(99900, 99900)).toBe(true);
-    expect(amountsMatch(99900, 100)).toBe(false);
+    expect(amountsMatch(29900, 29900)).toBe(true);
+    expect(amountsMatch(29900, 100)).toBe(false);
+  });
+});
+
+describe("site pricing", () => {
+  it("sets site price to ₹299 (29900 paise) across constants and defaults", () => {
+    expect(PRICE_INR).toBe(299);
+    expect(DEFAULT_REFERRAL_SETTINGS.sitePricePaise).toBe(29900);
+    expect(mergeSettings(null).sitePricePaise).toBe(29900);
+    expect(checkoutAmountPaise(DEFAULT_REFERRAL_SETTINGS, false)).toBe(29900);
   });
 });
 
@@ -128,10 +139,10 @@ describe("referral phase rules", () => {
   });
 
   it("keeps the referred-customer discount off unless an admin enables it", () => {
-    expect(checkoutAmountPaise(settings, true)).toBe(99900);
+    expect(checkoutAmountPaise(settings, true)).toBe(29900);
     const on = mergeSettings({ discountEnabled: true, discountPaise: 10000 });
-    expect(checkoutAmountPaise(on, false)).toBe(99900);
-    expect(checkoutAmountPaise(on, true)).toBe(89900);
+    expect(checkoutAmountPaise(on, false)).toBe(29900);
+    expect(checkoutAmountPaise(on, true)).toBe(19900);
   });
 
   it("prefers the checkout code, then the saved referrer, then the cookie", () => {
@@ -188,5 +199,14 @@ describe("referral phase rules", () => {
         refunded: true,
       }),
     ).toBe(false);
+  });
+});
+
+describe("site pricing", () => {
+  it("sets site price to ₹299 (29900 paise) across constants and defaults", () => {
+    expect(PRICE_INR).toBe(299);
+    expect(DEFAULT_REFERRAL_SETTINGS.sitePricePaise).toBe(29900);
+    expect(mergeSettings(null).sitePricePaise).toBe(29900);
+    expect(checkoutAmountPaise(DEFAULT_REFERRAL_SETTINGS, false)).toBe(29900);
   });
 });

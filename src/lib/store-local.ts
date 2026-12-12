@@ -267,7 +267,7 @@ function createSeed(): DbShape {
       createdAt: now(),
       updatedAt: now(),
       paidAt: now(),
-      amountPaise: 99900,
+      amountPaise: 29900,
     }),
   );
   return {

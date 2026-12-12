@@ -4,6 +4,7 @@ import { FormEvent, useState } from "react";
 import { Check, Copy, IndianRupee, MousePointerClick, Share2, UserPlus, Users } from "lucide-react";
 import { Badge, Button, Card, Input, Stat, Toast } from "@/components/ui";
 import type { ReferralDashboard } from "@/lib/store";
+import { PRICE_INR } from "@/lib/utils";
 
 function rupees(paise: number) {
   return `₹${Math.round(paise / 100).toLocaleString("en-IN")}`;
@@ -14,7 +15,7 @@ export function ReferralDesk({ stats, link }: { stats: ReferralDashboard; link: 
   const [message, setMessage] = useState("");
   const [copied, setCopied] = useState(false);
   const [busy, setBusy] = useState(false);
-  const shareText = `I'm using Kalash for a wedding website — ₹999, with RSVP and WhatsApp sharing. Use my link: ${link}`;
+  const shareText = `I'm using Kalash for a wedding website — ₹${PRICE_INR} (GST included), with RSVP and WhatsApp sharing. Use my link: ${link}`;
 
   async function requestPayout(e: FormEvent) {
     e.preventDefault();

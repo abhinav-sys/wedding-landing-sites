@@ -1,10 +1,10 @@
 # Referral rules
 
-Price of a site: **₹999** (`sitePricePaise` = 99900), unless an admin changes it.
+Price of a site: **₹299** (`sitePricePaise` = 29900, GST included, site stays live for 1 year), unless an admin changes it.
 
 ## Who earns
 
-A new customer pays ₹999. If that wedding has a referral code, the owner of the code earns one commission.
+A new customer pays ₹299. If that wedding has a referral code, the owner of the code earns one commission.
 
 The code is chosen in this order:
 
@@ -25,7 +25,7 @@ Only commissions that are **not reversed** count toward the 10.
 
 **Forced phase.** In Admin → Commission phases, set “Forced global phase” to Phase 1 or Phase 2. Every new commission uses that amount until you clear it. The per-person count is ignored while a force is on.
 
-Amounts, the “first 10” limit, the 7-day window, and the ₹999 price are all editable there. They are stored with the database, not hard-coded at payout time. A commission keeps the amount it was given on the day of the sale.
+Amounts, the “first 10” limit, the 7-day window, and the ₹299 price are all editable there. They are stored with the database, not hard-coded at payout time. A commission keeps the amount it was given on the day of the sale.
 
 ## Ledger
 

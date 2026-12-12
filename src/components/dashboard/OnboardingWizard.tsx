@@ -7,7 +7,7 @@ import { ArrowRight, Check } from "lucide-react";
 import { Badge, Button, Card, Input, Toast } from "@/components/ui";
 import { LISTED_TEMPLATE_LIST } from "@/lib/demo-data";
 import type { TemplateId } from "@/lib/schema";
-import { coupleDisplayName } from "@/lib/utils";
+import { coupleDisplayName, PRICE_INR } from "@/lib/utils";
 
 type TemplateMeta = (typeof LISTED_TEMPLATE_LIST)[number];
 
@@ -186,7 +186,7 @@ export function OnboardingWizard({ templates }: { templates: TemplateMeta[] }) {
               . You can add events, photos, venue maps, and publish when ready.
             </p>
             <ul className="grid gap-2.5 text-sm text-[var(--p-ink-secondary)] sm:grid-cols-2">
-              {["Basics & parents", "Ceremony schedule", "Story & gallery", "Venue & RSVP", "Publish for ₹999"].map(
+              {["Basics & parents", "Ceremony schedule", "Story & gallery", "Venue & RSVP", `Publish for ₹${PRICE_INR}`].map(
                 (item) => (
                   <li key={item} className="flex items-center gap-2">
                     <span className="inline-flex h-5 w-5 items-center justify-center rounded-full bg-[var(--p-accent-soft)] text-[var(--p-accent)]">

@@ -11,7 +11,7 @@ export async function finalizeWeddingPayment(id: string, opts: MarkPaidOpts) {
         to: user.email,
         couple: `${result.wedding.data.groomName} & ${result.wedding.data.brideName}`,
         slug: result.wedding.slug,
-        amountPaise: result.wedding.amountPaise || 99900,
+        amountPaise: result.wedding.amountPaise || 29900,
         paymentId: result.wedding.razorpayPaymentId || opts.paymentId || "paid",
         appUrl: appUrl("/").replace(/\/$/, ""),
       });

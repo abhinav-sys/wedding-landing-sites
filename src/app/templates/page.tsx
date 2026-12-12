@@ -25,8 +25,8 @@ export default function TemplatesPage() {
           </h1>
           <p className="mt-3 max-w-2xl text-base text-[var(--p-muted)]">
             Every template shares the same guest experience: opening ritual, bilingual copy,
-            events, RSVP, venue map. The art, palette, and gate change. Personalise free — pay
-            ₹999 only when you publish.
+            events, RSVP, venue map. The art, palette, and gate change. Build and edit free — pay
+            ₹299 (GST included) only when you publish. Site stays live for 1 year.
           </p>
         </div>
       </section>

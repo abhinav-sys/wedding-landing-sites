@@ -107,7 +107,7 @@ function LoginForm({ showDemoLogin }: { showDemoLogin: boolean }) {
                 Royal Temple
               </p>
               <p className="truncate text-sm font-semibold text-[var(--p-ink)]">
-                Design &amp; preview free · ₹999 to publish
+                Build &amp; edit free · ₹299 (GST included) to publish
               </p>
             </div>
           </div>
