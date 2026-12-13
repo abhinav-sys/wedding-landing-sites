@@ -63,7 +63,7 @@ function SideCard({
         <>
           <OrnamentDivider glyph="kalash" className="my-5" />
           <p className="rt-eyebrow">{t("rt.family.withLove")}</p>
-          <p className="rt-body mx-auto mt-3 max-w-[40ch] text-[var(--kt-ink)]">
+          <p className="rt-lead mx-auto mt-3 max-w-[40ch] not-italic tracking-wide text-[var(--kt-maroon-deep)]">
             {shown.map((name, i) => (
               <span key={name}>
                 {i > 0 && <span className="mx-2 text-[var(--kt-gold-text)]">&middot;</span>}
