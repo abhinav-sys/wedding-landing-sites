@@ -14,7 +14,9 @@ const nextConfig: NextConfig = {
     return [
       { source: "/templates/:path*", headers: immutable },
       { source: "/marketing/:path*", headers: immutable },
-      { source: "/_next/static/:path*", headers: immutable },
+      ...(process.env.NODE_ENV === "production"
+        ? [{ source: "/_next/static/:path*", headers: immutable }]
+        : []),
     ];
   },
 };

@@ -1,8 +1,10 @@
 "use client";
 
 import { useState } from "react";
+import Image from "next/image";
 import { useInvite } from "@/lib/invite";
 import { useReveal } from "@/components/effects/useReveal";
+import { OrnamentDivider } from "@/components/royal-temple/OrnamentDivider";
 
 function SideCard({
   label,
@@ -39,6 +41,17 @@ function SideCard({
         className="absolute inset-x-0 top-0 h-[3px]"
         style={{ background: "linear-gradient(90deg,#7A1F2B,#B8801A)" }}
       />
+      <Image
+        src="/templates/royal-temple/layers/motif-floral-corner.webp"
+        alt=""
+        aria-hidden
+        width={56}
+        height={56}
+        unoptimized
+        className={`pointer-events-none absolute top-3 opacity-80 ${
+          side === "left" ? "left-3" : "right-3 -scale-x-100"
+        }`}
+      />
       <p className="rt-eyebrow">{label}</p>
       <h3 className="rt-h3 mt-2">{parents}</h3>
       {grandparents && (
@@ -48,27 +61,25 @@ function SideCard({
       )}
       {chips.length > 0 && (
         <>
-          <div className="my-4 h-px bg-[rgba(184,128,26,.35)]" />
+          <OrnamentDivider glyph="kalash" className="my-5" />
           <p className="rt-eyebrow">{t("rt.family.withLove")}</p>
-          <div className="mt-3 flex flex-wrap justify-center gap-2">
-            {shown.map((name) => (
-              <span
-                key={name}
-                className="rt-caption inline-flex h-8 items-center rounded-full border border-[rgba(184,128,26,.35)] bg-[var(--kt-parchment)] px-3 text-[var(--kt-ink)]"
-              >
+          <p className="rt-body mx-auto mt-3 max-w-[40ch] text-[var(--kt-ink)]">
+            {shown.map((name, i) => (
+              <span key={name}>
+                {i > 0 && <span className="mx-2 text-[var(--kt-gold-text)]">&middot;</span>}
                 {name}
               </span>
             ))}
             {more > 0 && (
               <button
                 type="button"
-                className="rt-caption inline-flex min-h-[44px] items-center rounded-full border border-[rgba(184,128,26,.35)] px-4"
+                className="rt-caption ml-2 inline-flex min-h-[32px] items-center text-[var(--kt-maroon)] underline underline-offset-2"
                 onClick={() => setExpanded(true)}
               >
                 +{more} {t("rt.family.more")}
               </button>
             )}
-          </div>
+          </p>
         </>
       )}
       {note && <p className="rt-body mx-auto mt-4">{note}</p>}

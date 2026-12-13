@@ -33,7 +33,6 @@ export async function POST(req: NextRequest) {
     });
     return jsonOk({ ok: true, wedding }, { status: 201 });
   } catch (err) {
-
     if (err instanceof Error && err.message === "UNAUTHORIZED") {
       return unauthorized();
     }

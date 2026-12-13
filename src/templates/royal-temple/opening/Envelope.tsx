@@ -120,6 +120,10 @@ export function Envelope({
   useEffect(() => {
     if (preview) {
       setMode("done");
+      // SceneStage may already be listening for this (it mounted while the
+      // envelope was briefly sealed, before the ?preview=1 flip above landed);
+      // without it, lazy scenes past the first stay stuck on their placeholder.
+      window.dispatchEvent(new Event("kalash:envelope-done"));
       return;
     }
 

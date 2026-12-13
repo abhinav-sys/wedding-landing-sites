@@ -117,13 +117,35 @@ export function SceneStage({
         });
       });
     };
-    const locked = Boolean(document.querySelector('[data-envelope-overlay="1"]'));
-    if (!locked) {
+    const overlay = document.querySelector('[data-envelope-overlay="1"]');
+    if (!overlay) {
       return whenUnlockedOrPaint(loadLate);
     }
-    window.addEventListener("kalash:envelope-done", loadLate, { once: true });
+
+    let done = false;
+    const runOnce = () => {
+      if (done) return;
+      done = true;
+      observer.disconnect();
+      window.removeEventListener("kalash:envelope-done", runOnce);
+      loadLate();
+    };
+
+    // Primary signal: the open sequence dispatches this on completion. But a
+    // preview-mode remount (e.g. after a hydration-mismatch recovery) can leave
+    // this listener subscribed with no matching dispatch ever reaching it, so
+    // we also watch the overlay node directly — whenever it leaves the DOM
+    // (closed, skipped, or swapped straight to "done"), that alone unblocks us.
+    window.addEventListener("kalash:envelope-done", runOnce, { once: true });
+    const observer = new MutationObserver(() => {
+      if (!document.body.contains(overlay)) runOnce();
+    });
+    observer.observe(document.body, { childList: true, subtree: true });
+
     return () => {
-      window.removeEventListener("kalash:envelope-done", loadLate);
+      done = true;
+      observer.disconnect();
+      window.removeEventListener("kalash:envelope-done", runOnce);
     };
   }, [disabled, scenes.length]);
 

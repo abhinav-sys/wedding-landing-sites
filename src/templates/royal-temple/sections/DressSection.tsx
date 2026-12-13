@@ -1,8 +1,10 @@
 "use client";
 
+import Image from "next/image";
 import { useInvite } from "@/lib/invite";
 import { useReveal } from "@/components/effects/useReveal";
 import { PaperGrain } from "@/components/royal-temple/PaperGrain";
+import { OrnamentDivider } from "@/components/royal-temple/OrnamentDivider";
 
 export function DressSection() {
   const { wedding, t } = useInvite();
@@ -17,7 +19,7 @@ export function DressSection() {
       ref={ref}
       data-section="dress"
       className="rt-sec relative"
-      style={{ background: "#F6EEDB" }}
+      style={{ background: "linear-gradient(180deg,#F6EEDB,#FBE3DC)" }}
     >
       <PaperGrain />
       <div className="rt-container relative z-[1]">
@@ -26,6 +28,7 @@ export function DressSection() {
           <p className="rt-eyebrow text-[var(--kt-maroon)]">{t("rt.dress.eyebrow")}</p>
           <h2 className="rt-h2">{t("rt.dress.title")}</h2>
           <p className="rt-body mx-auto">{t("rt.dress.body")}</p>
+          <OrnamentDivider className="mt-5" />
         </div>
         <div className="grid gap-[var(--rt-card-gap)] md:grid-cols-2 xl:grid-cols-3">
           {rows.map((event) => (
@@ -51,7 +54,16 @@ export function DressSection() {
                             : "var(--kt-acc-pheras)",
                 }}
               />
-              <h3 className="rt-h3">{event.name}</h3>
+              <Image
+                src="/templates/royal-temple/layers/motif-kalash.webp"
+                alt=""
+                aria-hidden
+                width={28}
+                height={28}
+                unoptimized
+                className="pointer-events-none absolute right-4 top-4 opacity-70"
+              />
+              <h3 className="rt-h3 pr-8">{event.name}</h3>
               <p className="rt-eyebrow mt-1">{event.date}</p>
               {event.dressCode && (
                 <p className="rt-body mt-3 text-[var(--kt-ink)]">{event.dressCode}</p>

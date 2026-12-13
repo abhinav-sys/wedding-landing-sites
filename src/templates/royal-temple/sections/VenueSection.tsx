@@ -4,6 +4,21 @@ import { useMemo, useState } from "react";
 import { useInvite } from "@/lib/invite";
 import { useReveal } from "@/components/effects/useReveal";
 import { whatsappLink } from "@/lib/utils";
+import { OrnamentDivider } from "@/components/royal-temple/OrnamentDivider";
+
+function PinGlyph() {
+  return (
+    <svg width="34" height="34" viewBox="0 0 24 24" fill="none" aria-hidden>
+      <path
+        d="M12 2c-4.1 0-7.4 3.3-7.4 7.4 0 5.5 7.4 12.6 7.4 12.6s7.4-7.1 7.4-12.6C19.4 5.3 16.1 2 12 2Z"
+        fill="var(--kt-maroon)"
+        stroke="var(--kt-gold-text)"
+        strokeWidth="1"
+      />
+      <circle cx="12" cy="9.4" r="3" fill="var(--kt-gold-light)" />
+    </svg>
+  );
+}
 
 export function VenueSection() {
   const { wedding, t } = useInvite();
@@ -47,13 +62,14 @@ export function VenueSection() {
       ref={ref}
       data-section="venue"
       className="rt-sec"
-      style={{ background: "#FFF6E5" }}
+      style={{ background: "linear-gradient(180deg,#FFF6E5,#F6EEDB)" }}
     >
       <div className="rt-container">
         <div className="rt-head">
           <p className="rt-hindi text-[var(--kt-gold-text)]">{t("rt.venue.hi")}</p>
           <p className="rt-eyebrow text-[var(--kt-maroon)]">{t("rt.venue.eyebrow")}</p>
           <h2 className="rt-h2">{t("rt.venue.title")}</h2>
+          <OrnamentDivider glyph="kalash" className="mt-5" />
         </div>
 
         {venues.length > 1 && (
@@ -99,12 +115,12 @@ export function VenueSection() {
                 onClick={() => setMapOn(true)}
                 style={{
                   backgroundImage:
-                    "linear-gradient(#e8dcc8 1px, transparent 1px), linear-gradient(90deg, #e8dcc8 1px, transparent 1px)",
-                  backgroundSize: "24px 24px",
+                    "radial-gradient(ellipse at 50% 40%, rgba(184,128,26,0.12), transparent 65%), linear-gradient(#e8dcc8 1px, transparent 1px), linear-gradient(90deg, #e8dcc8 1px, transparent 1px)",
+                  backgroundSize: "100% 100%, 24px 24px, 24px 24px",
                 }}
               >
-                <span className="rt-h3 mb-2" aria-hidden>
-                  📍
+                <span className="mb-2">
+                  <PinGlyph />
                 </span>
                 <span className="rt-body font-medium text-[var(--kt-maroon-deep)]">
                   {t("rt.venue.loadMap")}
