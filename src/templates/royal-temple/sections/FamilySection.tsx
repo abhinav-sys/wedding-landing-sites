@@ -42,14 +42,14 @@ function SideCard({
         style={{ background: "linear-gradient(90deg,#7A1F2B,#B8801A)" }}
       />
       <Image
-        src="/templates/royal-temple/layers/motif-floral-corner.webp"
+        src={`/templates/royal-temple/layers/corner-floral-photo-${side}.webp`}
         alt=""
         aria-hidden
         width={56}
         height={56}
         unoptimized
         className={`pointer-events-none absolute top-3 opacity-80 ${
-          side === "left" ? "left-3" : "right-3 -scale-x-100"
+          side === "left" ? "left-3" : "right-3"
         }`}
       />
       <p className="rt-eyebrow">{label}</p>

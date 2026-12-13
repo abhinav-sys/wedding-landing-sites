@@ -96,22 +96,22 @@ export function StorySection() {
               </div>
             </div>
             <Image
-              src="/templates/royal-temple/layers/motif-floral-corner.webp"
+              src="/templates/royal-temple/layers/corner-floral-photo-left.webp"
               alt=""
               aria-hidden
               width={90}
               height={90}
               unoptimized
-              className="pointer-events-none absolute -left-2 -top-2"
+              className="pointer-events-none absolute -left-3 -top-3 opacity-90"
             />
             <Image
-              src="/templates/royal-temple/layers/motif-floral-corner.webp"
+              src="/templates/royal-temple/layers/corner-floral-photo-right.webp"
               alt=""
               aria-hidden
               width={90}
               height={90}
               unoptimized
-              className="pointer-events-none absolute -right-2 -top-2 -scale-x-100"
+              className="pointer-events-none absolute -right-3 -top-3 opacity-90"
             />
           </div>
         )}
