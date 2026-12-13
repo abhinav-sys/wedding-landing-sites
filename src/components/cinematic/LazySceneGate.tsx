@@ -16,7 +16,11 @@ export function LazySceneGate({
   const [show, setShow] = useState(eager);
 
   useEffect(() => {
-    if (eager || show) return;
+    if (eager) {
+      setShow(true);
+      return;
+    }
+    if (show) return;
     const el = ref.current;
     if (!el) return;
     if (typeof IntersectionObserver === "undefined") {

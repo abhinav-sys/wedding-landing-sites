@@ -112,6 +112,9 @@ export function SceneStage({
           CelebrationsScene: cel.CelebrationsScene,
           Scene: sc.Scene,
         });
+        void loadScrollTrigger().then(({ ScrollTrigger }) => {
+          scheduleScrollTriggerRefresh(ScrollTrigger, 180);
+        });
       });
     };
     const locked = Boolean(document.querySelector('[data-envelope-overlay="1"]'));
