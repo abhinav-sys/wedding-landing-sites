@@ -11,12 +11,16 @@ type Props = {
 };
 
 /** Local couple plate & distinct demo gallery crops (see docs/ASSET_LICENSES.md). */
-const RT_COUPLE = "/templates/royal-temple/layers/s2-couple-700w.webp";
+const RT_COUPLE = "/templates/royal-temple/demo/hero-couple.webp";
 const RT_GALLERY = [
-  "/templates/royal-temple/demo/gallery-1.webp",
-  "/templates/royal-temple/demo/gallery-2.webp",
-  "/templates/royal-temple/demo/gallery-3.webp",
-  "/templates/royal-temple/demo/gallery-4.webp",
+  "/templates/royal-temple/demo/gallery-couple-1.webp",
+  "/templates/royal-temple/demo/hero-couple.webp",
+  "/templates/royal-temple/demo/gallery-couple-3.webp",
+  "/templates/royal-temple/demo/gallery-bride-detail.webp",
+  "/templates/royal-temple/demo/gallery-groom-detail.webp",
+  "/templates/royal-temple/demo/gallery-pheras.webp",
+  "/templates/royal-temple/demo/gallery-family.webp",
+  "/templates/royal-temple/demo/gallery-celebration.webp",
 ];
 
 function kitGallery(templateId: TemplateId): string[] {

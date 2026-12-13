@@ -22,26 +22,46 @@ export const DEMO_COUPLE: WeddingData = {
     "Ananya and Vihaan met over shared playlists and late-night chai. What began as friendship turned into a promise — to keep choosing each other, every season.",
   loveStory:
     "From college corridors to temple courtyards, their story is stitched with quiet glances, loud laughter, and a family that grew around them.",
-  heroPhotoUrl: "/templates/royal-temple/layers/s2-couple-700w.webp",
+  heroPhotoUrl: "/templates/royal-temple/demo/hero-couple.webp",
   gallery: [
     {
       id: "g1",
-      url: "/templates/royal-temple/scenes/s1-sky-m-1080w.webp",
+      url: "/templates/royal-temple/demo/gallery-couple-1.webp",
       caption: "Golden hour",
     },
     {
       id: "g2",
-      url: "/templates/royal-temple/layers/s2-couple-700w.webp",
+      url: "/templates/royal-temple/demo/hero-couple.webp",
       caption: "Together",
     },
     {
       id: "g3",
-      url: "/templates/royal-temple/scenes/s4-garden-pavilion-m-1080w.webp",
+      url: "/templates/royal-temple/demo/gallery-couple-3.webp",
       caption: "Promise",
     },
     {
       id: "g4",
-      url: "/templates/royal-temple/scenes/s5-courtyard-m-1080w.webp",
+      url: "/templates/royal-temple/demo/gallery-bride-detail.webp",
+      caption: "Details",
+    },
+    {
+      id: "g5",
+      url: "/templates/royal-temple/demo/gallery-groom-detail.webp",
+      caption: "Dressed to celebrate",
+    },
+    {
+      id: "g6",
+      url: "/templates/royal-temple/demo/gallery-pheras.webp",
+      caption: "Sacred vows",
+    },
+    {
+      id: "g7",
+      url: "/templates/royal-temple/demo/gallery-family.webp",
+      caption: "With our families",
+    },
+    {
+      id: "g8",
+      url: "/templates/royal-temple/demo/gallery-celebration.webp",
       caption: "Celebration",
     },
   ],
