@@ -1,6 +1,5 @@
 "use client";
 
-import Image from "next/image";
 import { useInvite } from "@/lib/invite";
 import { useReveal } from "@/components/effects/useReveal";
 import { PaperGrain } from "@/components/royal-temple/PaperGrain";
@@ -54,15 +53,16 @@ export function DressSection() {
                             : "var(--kt-acc-pheras)",
                 }}
               />
-              <Image
-                src="/templates/royal-temple/layers/motif-kalash.webp"
-                alt=""
+              <svg
                 aria-hidden
-                width={28}
-                height={28}
-                unoptimized
-                className="pointer-events-none absolute right-4 top-4 opacity-70"
-              />
+                viewBox="0 0 24 24"
+                fill="currentColor"
+                className="pointer-events-none absolute right-4 top-4 h-6 w-6 text-[var(--kt-gold-text)] opacity-80"
+              >
+                <path d="M12 3.2c.5 1.1 1.4 1.9 2.4 2.2-.9.4-1.6 1.1-2 2-.4-.9-1.1-1.6-2-2 1-.3 1.9-1.1 2.4-2.2Z" />
+                <path d="M8.2 9.2c1.1-.7 2.4-1.1 3.8-1.1s2.7.4 3.8 1.1c.6 2.2.2 4.4-1.1 6.1-.7.9-1.6 1.6-2.7 2v2.5h-2v-2.5c-1.1-.4-2-1.1-2.7-2-1.3-1.7-1.7-3.9-1.1-6.1Z" />
+                <ellipse cx="12" cy="9.4" rx="5.2" ry="1.3" opacity="0.85" />
+              </svg>
               <h3 className="rt-h3 pr-8">{event.name}</h3>
               <p className="rt-eyebrow mt-1">{event.date}</p>
               {event.dressCode && (
