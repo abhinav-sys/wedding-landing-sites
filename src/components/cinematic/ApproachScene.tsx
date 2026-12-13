@@ -106,12 +106,12 @@ export function ApproachScene({
               (window.innerHeight * Math.max(190, scene.durationVh) * (window.innerWidth < 768 ? 0.55 : 1)) /
                 100,
             ),
-          scrub: isMobile ? true : 0.5,
+          scrub: isMobile ? 0.08 : 0.5,
           pin: true,
           pinSpacing: true,
-          anticipatePin: 1,
+          anticipatePin: isMobile ? 0 : 1,
           invalidateOnRefresh: true,
-          fastScrollEnd: true,
+          fastScrollEnd: !isMobile,
         },
       });
 
@@ -241,16 +241,21 @@ export function ApproachScene({
     };
   }, []);
 
-  // Couple bob loop (±1.5px, 1.1s) — runs on mobile too unless reduced-motion, throttled on phone.
+  // Couple bob loop (±1.5px, 1.1s) — pauses during scroll so fast flicks never contend with GSAP transforms.
   useEffect(() => {
     if (reduce) return;
+    let scrollingUntil = 0;
+    const onScroll = () => {
+      scrollingUntil = performance.now() + 180;
+    };
+    window.addEventListener("scroll", onScroll, { passive: true });
     const startLoop = () => {
       if (bobRaf.current !== null) return;
       const start = performance.now();
       let lastMobileDraw = 0;
       const tick = (now: number) => {
         const isMobile = window.innerWidth < 768;
-        if (isMobile && now - lastMobileDraw < 32) {
+        if (now < scrollingUntil || (isMobile && now - lastMobileDraw < 32)) {
           bobRaf.current = requestAnimationFrame(tick);
           return;
         }
@@ -278,6 +283,7 @@ export function ApproachScene({
       startLoop();
     }
     return () => {
+      window.removeEventListener("scroll", onScroll);
       if (onUnlock) {
         window.removeEventListener("kalash:envelope-opening", onUnlock);
         window.removeEventListener("kalash:envelope-done", onUnlock);

@@ -90,12 +90,12 @@ export function CelebrationsScene({
         end: () =>
           "+=" +
           Math.round((window.innerHeight * scene.durationVh * (window.innerWidth < 768 ? 0.55 : 1)) / 100),
-        scrub: isMobile ? true : 0.6,
+        scrub: isMobile ? 0.08 : 0.6,
         pin: true,
         pinSpacing: true,
-        anticipatePin: 1,
+        anticipatePin: isMobile ? 0 : 1,
         invalidateOnRefresh: true,
-        fastScrollEnd: true,
+        fastScrollEnd: !isMobile,
         onEnter: () => {
           if (reduceMotion) {
             if (leftRef.current) gsap.set(leftRef.current, { xPercent: 0, opacity: 1 });
@@ -162,7 +162,8 @@ export function CelebrationsScene({
               fill
               sizes="100vw"
               style={{ objectFit: "cover" }}
-              loading="lazy"
+              loading="eager"
+              decoding="async"
             />
           </div>
         )}

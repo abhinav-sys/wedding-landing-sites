@@ -70,6 +70,7 @@ export function useViewport() {
 }
 
 let scrollTriggerConfigured = false;
+let refreshTimer: number | null = null;
 
 /** Lazy-load GSAP + ScrollTrigger with iOS mobile-resize stabilization. */
 export async function loadScrollTrigger() {
@@ -83,6 +84,16 @@ export async function loadScrollTrigger() {
     ScrollTrigger.config({ ignoreMobileResize: true });
   }
   return { gsap, ScrollTrigger };
+}
+
+/** Coalesce bursty ScrollTrigger.refresh() calls so fast scroll never triggers refresh storms. */
+export function scheduleScrollTriggerRefresh(ScrollTrigger: { refresh: () => void }, delayMs = 120) {
+  if (typeof window === "undefined") return;
+  if (refreshTimer !== null) window.clearTimeout(refreshTimer);
+  refreshTimer = window.setTimeout(() => {
+    refreshTimer = null;
+    ScrollTrigger.refresh();
+  }, delayMs);
 }
 
 export function resolveLayer(

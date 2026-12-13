@@ -124,12 +124,12 @@ export function Scene({
         end: () =>
           "+=" +
           Math.round((window.innerHeight * scene.durationVh * (window.innerWidth < 768 ? 0.55 : 1)) / 100),
-        scrub: isMobile ? true : 0.6,
+        scrub: isMobile ? 0.08 : 0.6,
         pin: true,
         pinSpacing: true,
-        anticipatePin: 1,
+        anticipatePin: isMobile ? 0 : 1,
         invalidateOnRefresh: true,
-        fastScrollEnd: true,
+        fastScrollEnd: !isMobile,
         onUpdate: (self) => applyProgress(self.progress),
         onRefresh: (self) => applyProgress(self.progress),
       });
@@ -220,7 +220,7 @@ export function Scene({
                 })()}
                 sizes="100vw"
                 priority={false}
-                lazy
+                lazy={false}
                 fill={isPlate}
                 width={isPlate ? undefined : Math.max(1, Math.round(w))}
                 height={isPlate ? undefined : Math.max(1, Math.round(h))}

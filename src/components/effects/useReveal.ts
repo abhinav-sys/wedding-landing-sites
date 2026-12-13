@@ -1,7 +1,10 @@
 "use client";
 
 import { useEffect, useRef } from "react";
-import { loadScrollTrigger } from "@/components/cinematic/sceneUtils";
+import {
+  loadScrollTrigger,
+  scheduleScrollTriggerRefresh,
+} from "@/components/cinematic/sceneUtils";
 
 /** GSAP reveal helper — opacity/transform only (never visibility:hidden). */
 export function useReveal<T extends HTMLElement>(opts?: {
@@ -69,6 +72,10 @@ export function useReveal<T extends HTMLElement>(opts?: {
 
     const armGsap = async () => {
       if (cancelled) return;
+      if (window.innerWidth < 768) {
+        showFull(targets());
+        return;
+      }
       let loaded: Awaited<ReturnType<typeof loadScrollTrigger>>;
       try {
         loaded = await loadScrollTrigger();
@@ -127,7 +134,7 @@ export function useReveal<T extends HTMLElement>(opts?: {
         );
       }, root);
 
-      ScrollTrigger.refresh();
+      scheduleScrollTriggerRefresh(ScrollTrigger, 120);
 
       cleanup = () => {
         io.disconnect();

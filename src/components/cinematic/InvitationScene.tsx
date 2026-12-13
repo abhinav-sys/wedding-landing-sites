@@ -125,8 +125,6 @@ export function InvitationScene({
           riseRef.current.style.transform = `translate3d(0, ${ry}%, 0)`;
           riseRef.current.style.opacity = String(clamp01(0.35 + cardT * 0.65));
         }
-        setCardReveal(true);
-        setDrawGanesh(true);
       };
 
       const isMobile = window.innerWidth < 768;
@@ -140,12 +138,12 @@ export function InvitationScene({
             (window.innerHeight * Math.max(130, scene.durationVh) * (window.innerWidth < 768 ? 0.55 : 1)) /
               100,
           ),
-        scrub: isMobile ? true : 0.4,
+        scrub: isMobile ? 0.08 : 0.4,
         pin: true,
         pinSpacing: true,
-        anticipatePin: 1,
+        anticipatePin: isMobile ? 0 : 1,
         invalidateOnRefresh: true,
-        fastScrollEnd: true,
+        fastScrollEnd: !isMobile,
         onUpdate: (self) => applyProgress(self.progress),
       });
 
@@ -204,7 +202,7 @@ export function InvitationScene({
             top: "-2%",
             width: "104%",
             height: "104%",
-            filter: "blur(1.5px) saturate(0.95) brightness(1.02)",
+            filter: isNarrow ? undefined : "blur(1.5px) saturate(0.95) brightness(1.02)",
           }}
         >
           <Image
@@ -215,8 +213,7 @@ export function InvitationScene({
             fill
             sizes="100vw"
             style={{ objectFit: "cover" }}
-            priority
-            decoding="sync"
+            decoding="async"
           />
         </div>
       )}

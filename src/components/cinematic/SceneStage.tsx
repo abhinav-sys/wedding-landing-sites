@@ -9,7 +9,7 @@ import { usePerfTier } from "@/lib/perf";
 import { THEMES, type ThemeTokens } from "@/lib/themes";
 import { ApproachScene } from "./ApproachScene";
 import { LazySceneGate } from "./LazySceneGate";
-import { loadScrollTrigger } from "./sceneUtils";
+import { loadScrollTrigger, scheduleScrollTriggerRefresh } from "./sceneUtils";
 
 type InvitationProps = {
   scene: SceneConfig;
@@ -201,7 +201,7 @@ export function SceneStage({
           };
         } else {
           const onScroll = () => ScrollTrigger.update();
-          const onEnvelopeDone = () => ScrollTrigger.refresh();
+          const onEnvelopeDone = () => scheduleScrollTriggerRefresh(ScrollTrigger, 80);
           window.addEventListener("scroll", onScroll, { passive: true });
           window.addEventListener("kalash:envelope-done", onEnvelopeDone);
           cleanup = () => {
@@ -244,7 +244,7 @@ export function SceneStage({
     <div ref={rootRef}>
       <div style={{ position: "relative" }}>
         {scenes.map((scene, index) => {
-          const eager = index < 1;
+          const eager = index < 1 || Boolean(late);
           let node: ReactNode = null;
           if (scene.id === "approach" && wedding) {
             node = (
