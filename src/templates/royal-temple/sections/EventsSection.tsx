@@ -174,7 +174,22 @@ export function EventsSection() {
                     {event.time}
                   </p>
                   <p className="rt-caption mt-1 flex items-start gap-2 text-[var(--kt-muted)]">
-                    <span aria-hidden className="text-[var(--kt-maroon)]">📍</span>
+                    <svg
+                      aria-hidden
+                      width="14"
+                      height="14"
+                      viewBox="0 0 24 24"
+                      fill="none"
+                      className="mt-0.5 shrink-0"
+                    >
+                      <path
+                        d="M12 2c-4.1 0-7.4 3.3-7.4 7.4 0 5.5 7.4 12.6 7.4 12.6s7.4-7.1 7.4-12.6C19.4 5.3 16.1 2 12 2Z"
+                        fill="var(--kt-maroon)"
+                        stroke="var(--kt-gold-text)"
+                        strokeWidth="1"
+                      />
+                      <circle cx="12" cy="9.4" r="3" fill="var(--kt-gold-light)" />
+                    </svg>
                     {event.venue}
                   </p>
                   <div className="mt-3 flex flex-col gap-2 border-t border-[rgba(184,128,26,.25)] pt-3">
