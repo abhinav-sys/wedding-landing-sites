@@ -21,8 +21,19 @@ export const referralPhase2Inr = 499;
 
 export const referralPhase1SaleLimit = 10;
 
+export const supportPhoneDigits = "919634767581";
+export const supportPhoneDisplay = "+91 96347 67581";
+
 export function whatsAppDigits() {
-  return process.env.NEXT_PUBLIC_WHATSAPP || "919999999999";
+  return process.env.NEXT_PUBLIC_WHATSAPP || supportPhoneDigits;
+}
+
+export function upiId() {
+  return process.env.NEXT_PUBLIC_UPI_ID || "abhinav.csrl2020@okicici";
+}
+
+export function upiPayeeName() {
+  return process.env.NEXT_PUBLIC_UPI_NAME || "Abhinav Soni";
 }
 
 export function supportEmail() {

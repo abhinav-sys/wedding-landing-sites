@@ -173,6 +173,7 @@ export const weddingDataSchema = z.object({
   defaultLanguage: z.enum(["en", "hi"]).optional().default("en"),
   privacy: privacySchema.optional().default({ noindex: true }),
   ogImageUrl: z.string().optional().default(""),
+  cardImageUrl: z.string().optional().default(""),
 });
 
 export type WeddingData = z.infer<typeof weddingDataSchema>;
@@ -314,15 +315,30 @@ export const guestPhotoSchema = z.object({
 
 export type GuestPhotoRecord = z.infer<typeof guestPhotoSchema>;
 
+export const FOLLOWUP_STATUSES = [
+  "new",
+  "contacted",
+  "interested",
+  "paid",
+  "not_interested",
+] as const;
+export type FollowupStatus = (typeof FOLLOWUP_STATUSES)[number];
+
 export const userSchema = z.object({
   id: z.string(),
   email: z.string().email(),
   name: z.string().optional().default(""),
+  phone: z.string().optional().default(""),
   role: z.enum(["customer", "admin"]).default("customer"),
   referralCode: z.string().optional().default(""),
   referredByUserId: z.string().optional().default(""),
   attributedAt: z.string().optional().default(""),
   upiId: z.string().optional().default(""),
+  lastLoginAt: z.string().optional().default(""),
+  loginCount: z.number().int().nonnegative().optional().default(0),
+  followupStatus: z.enum(FOLLOWUP_STATUSES).optional().default("new"),
+  followupNote: z.string().optional().default(""),
+  nextFollowupAt: z.string().optional().default(""),
   createdAt: z.string(),
 });
 
