@@ -171,6 +171,7 @@ export const DEMO_COUPLE: WeddingData = {
   defaultLanguage: "en",
   privacy: { noindex: true },
   ogImageUrl: "",
+  cardImageUrl: "",
   events: [
     {
       id: "e1",
