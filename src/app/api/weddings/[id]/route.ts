@@ -1,3 +1,4 @@
+import { revalidateTag } from "next/cache";
 import { NextRequest } from "next/server";
 import { z } from "zod";
 import { requireSession } from "@/lib/auth";
@@ -50,6 +51,7 @@ export async function PATCH(req: NextRequest, ctx: Ctx) {
         ? ({ ...wedding.data, ...body.data } as typeof wedding.data)
         : undefined,
     });
+    revalidateTag("weddings", { expire: 0 });
     return jsonOk({ ok: true, wedding: updated });
 
   } catch (err) {

@@ -1,3 +1,4 @@
+import { revalidateTag } from "next/cache";
 import { NextRequest } from "next/server";
 import { requireSession } from "@/lib/auth";
 import { getWeddingById, updateWedding } from "@/lib/store";
@@ -16,6 +17,7 @@ export async function POST(_req: NextRequest, ctx: Ctx) {
     }
 
     const updated = await updateWedding(id, { published: true });
+    revalidateTag("weddings", { expire: 0 });
     return jsonOk({ ok: true, wedding: updated });
   } catch (err) {
     if (err instanceof Error && err.message === "UNAUTHORIZED") {

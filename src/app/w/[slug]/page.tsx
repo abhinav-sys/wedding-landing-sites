@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { unstable_cache } from "next/cache";
 import { notFound, redirect } from "next/navigation";
 import WeddingSite from "@/components/wedding/WeddingSite";
 import { preloadRoyalTempleHero } from "@/templates/royal-temple/preload-hero";
@@ -12,6 +13,16 @@ import {
   markGuestOpened,
 } from "@/lib/store";
 
+const getPublishedWedding = unstable_cache(
+  async (slug: string) => {
+    const w = await getWeddingBySlug(slug);
+    if (w) return w;
+    return getWeddingByPreviousSlug(slug);
+  },
+  ["published-wedding"],
+  { revalidate: 300, tags: ["weddings"] },
+);
+
 type Props = {
   params: Promise<{ slug: string }>;
   searchParams: Promise<{ to?: string; g?: string; lang?: string; preview?: string }>;
@@ -22,11 +33,7 @@ export const dynamic = "force-dynamic";
 export async function generateMetadata({ params, searchParams }: Props): Promise<Metadata> {
   const { slug } = await params;
   const sp = await searchParams;
-  let wedding = await getWeddingBySlug(slug);
-  if (!wedding) {
-    const previous = await getWeddingByPreviousSlug(slug);
-    if (previous) wedding = previous;
-  }
+  const wedding = await getPublishedWedding(slug);
   if (!wedding) return { title: "Invitation not found" };
 
   let guest = null;
@@ -40,20 +47,16 @@ export default async function PublishedWeddingPage({ params, searchParams }: Pro
   const { slug } = await params;
   const sp = await searchParams;
 
-  const current = await getWeddingBySlug(slug);
-  if (!current) {
-    const previous = await getWeddingByPreviousSlug(slug);
-    if (previous) {
-      const qs = new URLSearchParams();
-      if (sp.to) qs.set("to", sp.to);
-      if (sp.g) qs.set("g", sp.g);
-      if (sp.lang) qs.set("lang", sp.lang);
-      const suffix = qs.toString() ? `?${qs.toString()}` : "";
-      redirect(`/w/${previous.slug}${suffix}`);
-    }
-    notFound();
+  const wedding = await getPublishedWedding(slug);
+  if (!wedding) notFound();
+  if (wedding.slug !== slug) {
+    const qs = new URLSearchParams();
+    if (sp.to) qs.set("to", sp.to);
+    if (sp.g) qs.set("g", sp.g);
+    if (sp.lang) qs.set("lang", sp.lang);
+    const suffix = qs.toString() ? `?${qs.toString()}` : "";
+    redirect(`/w/${wedding.slug}${suffix}`);
   }
-  const wedding = current;
 
   let guest: Guest = null;
   if (sp.g) {

@@ -1,14 +1,18 @@
-"use client";
+﻿"use client";
 
 import Image from "next/image";
 import { useCallback, useEffect, useMemo, useRef, useState, useTransition } from "react";
 import browserImageCompression from "browser-image-compression";
 import {
   Check,
+  Copy,
   ExternalLink,
   Eye,
   EyeOff,
+  FileImage,
   Loader2,
+  MessageCircle,
+  Phone,
   Plus,
   Save,
   Sparkles,
@@ -25,27 +29,16 @@ import {
   Textarea,
   Toast,
 } from "@/components/ui";
+import type { CardImportPatch } from "@/lib/card-import";
+import {
+  supportPhoneDisplay,
+  upiId as getUpiId,
+  upiPayeeName,
+  whatsAppDigits,
+} from "@/lib/business";
 import { LISTED_TEMPLATE_LIST } from "@/lib/demo-data";
 import type { TemplateId, WeddingData, WeddingRecord } from "@/lib/schema";
-import { coupleDisplayName, getSiteHost, PRICE_INR } from "@/lib/utils";
-
-declare global {
-  interface Window {
-    Razorpay?: new (options: Record<string, unknown>) => { open: () => void };
-  }
-}
-
-function loadRazorpayScript() {
-  return new Promise<boolean>((resolve) => {
-    if (typeof window === "undefined") return resolve(false);
-    if (window.Razorpay) return resolve(true);
-    const script = document.createElement("script");
-    script.src = "https://checkout.razorpay.com/v1/checkout.js";
-    script.onload = () => resolve(true);
-    script.onerror = () => resolve(false);
-    document.body.appendChild(script);
-  });
-}
+import { coupleDisplayName, getSiteHost, PRICE_INR, whatsappLink } from "@/lib/utils";
 
 const STEPS = [
   { id: "0", label: "Basics" },
@@ -134,18 +127,24 @@ export function WeddingEditor({
   const [paymentStatus, setPaymentStatus] = useState(wedding.paymentStatus);
   const [published, setPublished] = useState(wedding.published);
   const [plan, setPlan] = useState(wedding.plan);
-  const [utr, setUtr] = useState("");
+  const [utr, setUtr] = useState(wedding.utr || "");
   const referralCode = useMemo(
     () => (wedding.referralCode || suggestedReferralCode || "").trim().toUpperCase(),
     [wedding.referralCode, suggestedReferralCode],
   );
-  const [qr, setQr] = useState<string | null>(null);
-  const [testOpen, setTestOpen] = useState(false);
-  const [testOrderId, setTestOrderId] = useState("");
+  const [upiCopied, setUpiCopied] = useState(false);
+  const [submittingUtr, setSubmittingUtr] = useState(false);
   const [saveState, setSaveState] = useState<"saved" | "saving" | "error">("saved");
   const [message, setMessage] = useState("");
   const [aiBusyField, setAiBusyField] = useState<string | null>(null);
   const [showPreview, setShowPreview] = useState(false);
+  const [cardModalOpen, setCardModalOpen] = useState(false);
+  const [cardPreviewUrl, setCardPreviewUrl] = useState(wedding.data.cardImageUrl || "");
+  const [cardImageDataUrl, setCardImageDataUrl] = useState("");
+  const [cardText, setCardText] = useState("");
+  const [cardBusy, setCardBusy] = useState(false);
+  const [cardNote, setCardNote] = useState("");
+  const [cardPatch, setCardPatch] = useState<CardImportPatch | null>(null);
   const [siteHost, setSiteHost] = useState("kalash.kalash-weddings.workers.dev");
   const didMountRef = useRef(false);
   const [, startTransition] = useTransition();
@@ -266,111 +265,120 @@ export function WeddingEditor({
     }
   }
 
-  useEffect(() => {
-    if (step !== 4) return;
-    void fetch("/api/payments/upi-qr")
-      .then((res) => res.json())
-      .then((json) => {
-        if (json.qrDataUrl) setQr(json.qrDataUrl);
-      })
-      .catch(() => setQr(null));
-  }, [step]);
-
-  async function markPublished(text: string) {
-    setPaymentStatus("paid");
-    setPublished(true);
-    setMessage(text);
-    setTestOpen(false);
-  }
-
-  async function payRazorpay() {
-    setMessage("");
-    const res = await fetch(`/api/weddings/${wedding.id}/pay/razorpay`, {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ referralCode }),
-    });
-    const json = await res.json();
-    if (!res.ok) {
-      setMessage(json.error || "Payment init failed");
-      return;
+  async function copyUpiId() {
+    try {
+      await navigator.clipboard.writeText(upiId);
+      setUpiCopied(true);
+      setTimeout(() => setUpiCopied(false), 2000);
+    } catch {
+      setMessage(`UPI ID: ${upiId}`);
     }
-    if (json.alreadyPaid) {
-      await markPublished("This site is already paid.");
-      return;
-    }
-    if (json.testMode) {
-      setTestOrderId(json.order?.id || "");
-      setTestOpen(true);
-      return;
-    }
-    const ready = await loadRazorpayScript();
-    if (!ready || !window.Razorpay) {
-      setMessage("Could not load Razorpay Checkout. Check your connection and try again.");
-      return;
-    }
-    const checkout = new window.Razorpay({
-      key: json.keyId,
-      amount: json.order.amount,
-      currency: json.order.currency || "INR",
-      name: "Kalash",
-      description: `Wedding website · ₹${PRICE_INR}`,
-      order_id: json.order.id,
-      theme: { color: "#7A1F2B" },
-      handler: async (response: {
-        razorpay_order_id: string;
-        razorpay_payment_id: string;
-        razorpay_signature: string;
-      }) => {
-        const verify = await fetch(`/api/weddings/${wedding.id}/pay/razorpay/verify`, {
-          method: "POST",
-          headers: { "Content-Type": "application/json" },
-          body: JSON.stringify(response),
-        });
-        const verified = await verify.json();
-        if (!verify.ok) {
-          setMessage(verified.error || "Payment could not be verified");
-          return;
-        }
-        await markPublished("Paid and published. A receipt is emailed when Resend is configured.");
-      },
-      modal: {
-        ondismiss: () => setMessage("Checkout closed before payment."),
-      },
-    });
-    checkout.open();
-  }
-
-  async function confirmTestPayment() {
-    const res = await fetch(`/api/weddings/${wedding.id}/pay/razorpay/verify`, {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ test: true, razorpay_order_id: testOrderId }),
-    });
-    const json = await res.json();
-    if (!res.ok) {
-      setMessage(json.error || "Test payment failed");
-      return;
-    }
-    await markPublished("Test checkout complete — site is paid and published.");
   }
 
   async function submitUtr() {
-    const res = await fetch(`/api/weddings/${wedding.id}/pay/upi`, {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ utr, referralCode }),
-    });
-    const json = await res.json();
-    if (!res.ok) {
-      setMessage(json.error || "UTR submit failed");
-      return;
+    setSubmittingUtr(true);
+    setMessage("");
+    try {
+      const res = await fetch(`/api/weddings/${wedding.id}/pay/upi`, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ utr, referralCode }),
+      });
+      const json = await res.json();
+      if (!res.ok) {
+        setMessage(json.error || "UTR submit failed");
+        return;
+      }
+      setPaymentStatus("upi_pending");
+      setMessage(
+        `UTR submitted for verification. For instant activation, WhatsApp your payment screenshot to ${supportPhoneDisplay}.`,
+      );
+    } finally {
+      setSubmittingUtr(false);
     }
-    setPaymentStatus("upi_pending");
-    setMessage("UTR submitted — waiting for admin approval.");
   }
 
-  const upiId = process.env.NEXT_PUBLIC_UPI_ID || "abhinav@upi";
+  async function handleCardFileChange(file: File) {
+    setCardNote("");
+    try {
+      const compressed = await browserImageCompression(file, {
+        maxSizeMB: 0.9,
+        maxWidthOrHeight: 1600,
+        useWebWorker: true,
+      });
+      const reader = new FileReader();
+      reader.onload = () => {
+        if (typeof reader.result === "string") {
+          setCardImageDataUrl(reader.result);
+        }
+      };
+      reader.readAsDataURL(compressed);
+
+      const form = new FormData();
+      form.append("file", compressed, file.name);
+      form.append("weddingId", wedding.id);
+      const res = await fetch("/api/upload", { method: "POST", body: form });
+      const json = await res.json();
+      if (res.ok && json.url) {
+        setCardPreviewUrl(json.url);
+        update("cardImageUrl", json.url);
+        setCardNote("Card image saved to this wedding.");
+      }
+    } catch (err) {
+      setCardNote(err instanceof Error ? err.message : "Could not upload card image");
+    }
+  }
+
+  async function runCardImport() {
+    setCardBusy(true);
+    setCardNote("");
+    try {
+      const res = await fetch("/api/import-card", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          cardText,
+          imageDataUrl: cardImageDataUrl,
+        }),
+      });
+      const json = await res.json();
+      if (!res.ok) throw new Error(json.error || "Import failed");
+      if (json.patch) {
+        setCardPatch(json.patch);
+        setCardNote("Extracted details ready below — review and click Apply to Invitation.");
+      } else {
+        setCardPatch(null);
+        setCardNote(
+          json.message ||
+            "Card uploaded. Paste the text from the card below to auto-fill all fields.",
+        );
+      }
+    } catch (err) {
+      setCardNote(err instanceof Error ? err.message : "Could not extract card details");
+    } finally {
+      setCardBusy(false);
+    }
+  }
+
+  function applyCardPatch() {
+    if (!cardPatch) return;
+    setData((prev) => ({
+      ...prev,
+      ...cardPatch,
+      cardImageUrl: cardPreviewUrl || prev.cardImageUrl,
+      events: cardPatch.events && cardPatch.events.length > 0 ? cardPatch.events : prev.events,
+    }));
+    setCardModalOpen(false);
+    setMessage("Imported wedding details from card.");
+  }
+
+  const upiId = getUpiId();
+  const payeeName = upiPayeeName();
+  const upiPayUrl = `upi://pay?pa=${encodeURIComponent(upiId)}&pn=${encodeURIComponent(payeeName)}&am=${PRICE_INR}&cu=INR&tn=${encodeURIComponent(`Kalash ${slug}`)}`;
+  const waConfirmHref = whatsappLink(
+    whatsAppDigits(),
+    `Hi Abhinav! I have paid ₹${PRICE_INR} via Google Pay/UPI for my wedding site (${coupleDisplayName(data)} — /w/${slug}).${utr ? ` UTR: ${utr}` : ""} Please activate access.`,
+  );
 
   return (
     <div className="grid gap-6 lg:grid-cols-[minmax(0,1.1fr)_minmax(340px,0.9fr)]">
@@ -402,6 +410,15 @@ export function WeddingEditor({
               </Button>
               <Button href={`/dashboard/${wedding.id}/wall`} variant="ghost" size="sm">
                 Wall
+              </Button>
+              <Button
+                type="button"
+                variant="secondary"
+                size="sm"
+                onClick={() => setCardModalOpen(true)}
+              >
+                <FileImage className="h-3.5 w-3.5 text-[var(--p-accent)]" aria-hidden />
+                Import from Card
               </Button>
               <Button
                 type="button"
@@ -649,20 +666,143 @@ export function WeddingEditor({
                       }}
                     />
                   </label>
+                  <div className="mt-3">
+                    <p className="mb-1.5 text-[10px] font-medium uppercase tracking-wide text-[var(--p-muted)]">
+                      Example hero portraits
+                    </p>
+                    <div className="flex gap-1.5">
+                      {[
+                        { id: "photo-1769776820288-6323be041a1f", label: "Traditional" },
+                        { id: "photo-1591604466107-ec97de577aff", label: "Western" },
+                        { id: "photo-1727430256509-0f897d6f4765", label: "Pre-wedding" },
+                      ].map(({ id, label }) => (
+                        <div key={id} className="flex-1">
+                          <div className="relative aspect-[3/4] overflow-hidden rounded-[6px] bg-[var(--p-surface-subtle)]">
+                            <Image
+                              src={`https://images.unsplash.com/${id}?auto=format&fit=crop&w=200&q=70`}
+                              alt={`Example ${label} couple photo`}
+                              fill
+                              unoptimized
+                              className="object-cover"
+                            />
+                          </div>
+                          <p className="mt-0.5 text-center text-[9px] text-[var(--p-muted)]">{label}</p>
+                        </div>
+                      ))}
+                    </div>
+                    <p className="mt-1.5 text-[10px] text-[var(--p-muted)]">
+                      Clear face, good lighting. Portrait orientation works best.
+                    </p>
+                  </div>
                 </Card>
                 <Card variant="subtle" padding="sm">
-                  <label className="block text-sm font-medium text-[var(--p-ink)]">
-                    Add gallery photo ({data.gallery.length} added)
+                  <div className="flex flex-wrap items-center justify-between gap-2">
+                    <span className="text-sm font-medium text-[var(--p-ink)]">
+                      Gallery photos ({data.gallery.length})
+                    </span>
+                    {data.gallery.some((g) => g.url.startsWith("/templates/")) && (
+                      <button
+                        type="button"
+                        onClick={() =>
+                          update(
+                            "gallery",
+                            data.gallery.filter((g) => !g.url.startsWith("/templates/")),
+                          )
+                        }
+                        className="text-xs font-medium text-[var(--p-accent)] hover:underline"
+                      >
+                        Clear sample photos
+                      </button>
+                    )}
+                  </div>
+                  <label className="mt-2 block text-xs text-[var(--p-muted)]">
+                    Upload new photo
                     <input
                       type="file"
                       accept="image/*"
-                      className="mt-2 block w-full text-xs text-[var(--p-muted)] file:mr-3 file:rounded-[8px] file:border file:border-[var(--p-border-strong)] file:bg-white file:px-3 file:py-1.5 file:text-xs file:font-medium file:text-[var(--p-ink)]"
+                      className="mt-1.5 block w-full text-xs text-[var(--p-muted)] file:mr-3 file:rounded-[8px] file:border file:border-[var(--p-border-strong)] file:bg-white file:px-3 file:py-1.5 file:text-xs file:font-medium file:text-[var(--p-ink)]"
                       onChange={(e) => {
                         const f = e.target.files?.[0];
                         if (f) void uploadImage(f, "gallery").catch((err) => setMessage(String(err)));
                       }}
                     />
                   </label>
+                  {data.gallery.length === 0 && (
+                    <div className="mt-3">
+                      <p className="mb-1.5 text-[10px] font-medium uppercase tracking-wide text-[var(--p-muted)]">
+                        Example gallery photos
+                      </p>
+                      <div className="grid grid-cols-2 gap-1.5">
+                        {[
+                          { id: "photo-1587271636175-90d58cdad458", label: "Ceremony" },
+                          { id: "photo-1599462616558-2b75fd26a283", label: "Romantic" },
+                          { id: "photo-1775566417313-e57b7c47716c", label: "Outdoor" },
+                          { id: "photo-1779475559689-a19f9c339352", label: "Candid" },
+                        ].map(({ id, label }) => (
+                          <div key={id} className="relative aspect-[4/3] overflow-hidden rounded-[6px] bg-[var(--p-surface-subtle)]">
+                            <Image
+                              src={`https://images.unsplash.com/${id}?auto=format&fit=crop&w=200&q=70`}
+                              alt={`Example ${label} wedding photo`}
+                              fill
+                              unoptimized
+                              className="object-cover"
+                            />
+                            <span className="absolute bottom-1 left-1 rounded bg-black/55 px-1.5 py-0.5 text-[9px] font-medium text-white">
+                              {label}
+                            </span>
+                          </div>
+                        ))}
+                      </div>
+                      <p className="mt-1.5 text-[10px] text-[var(--p-muted)]">
+                        Upload 4–8 photos: ceremony, candid moments, family &amp; celebrations.
+                      </p>
+                    </div>
+                  )}
+                  {data.gallery.length > 0 && (
+                    <div className="mt-3 grid grid-cols-2 gap-2.5 sm:grid-cols-3">
+                      {data.gallery.map((item, idx) => (
+                        <div
+                          key={item.id}
+                          className="rounded-[var(--p-r-sm)] border border-[var(--p-border)] bg-white p-1.5"
+                        >
+                          <div className="relative aspect-[4/3] w-full overflow-hidden rounded-[6px] bg-[var(--p-surface-subtle)]">
+                            <Image
+                              src={item.url}
+                              alt={item.caption || `Gallery photo ${idx + 1}`}
+                              fill
+                              unoptimized
+                              className="object-cover"
+                            />
+                            <button
+                              type="button"
+                              aria-label={`Remove photo ${idx + 1}`}
+                              onClick={() =>
+                                update(
+                                  "gallery",
+                                  data.gallery.filter((g) => g.id !== item.id),
+                                )
+                              }
+                              className="absolute right-1.5 top-1.5 inline-flex h-7 w-7 items-center justify-center rounded-full bg-black/65 text-white transition hover:bg-black/85"
+                            >
+                              <Trash2 className="h-3.5 w-3.5" aria-hidden />
+                            </button>
+                          </div>
+                          <input
+                            type="text"
+                            value={item.caption || ""}
+                            onChange={(e) => {
+                              const next = data.gallery.map((g) =>
+                                g.id === item.id ? { ...g, caption: e.target.value } : g,
+                              );
+                              update("gallery", next);
+                            }}
+                            placeholder="Caption"
+                            className="mt-1.5 w-full rounded-[6px] border border-[var(--p-border)] px-2 py-1 text-xs text-[var(--p-ink)] focus:border-[var(--p-accent)] focus:outline-none"
+                          />
+                        </div>
+                      ))}
+                    </div>
+                  )}
                 </Card>
               </div>
             </div>
@@ -866,12 +1006,27 @@ export function WeddingEditor({
                   <div>
                     <p className="product-eyebrow">Publish your site</p>
                     <h2 className="mt-1 text-lg font-semibold text-[var(--p-ink)]">
-                      ₹{PRICE_INR} — GST included
+                      ₹{PRICE_INR} — Pay via Google Pay / UPI
                     </h2>
                     <p className="text-xs text-[var(--p-muted)]">
                       Current plan: {plan} · Site stays live for 1 year · Removes watermark.
                     </p>
                   </div>
+                  <Badge
+                    tone={
+                      published && paymentStatus === "paid"
+                        ? "success"
+                        : paymentStatus === "upi_pending"
+                          ? "gold"
+                          : "neutral"
+                    }
+                  >
+                    {published && paymentStatus === "paid"
+                      ? "Live & Paid"
+                      : paymentStatus === "upi_pending"
+                        ? "Awaiting verification"
+                        : "Unpaid draft"}
+                  </Badge>
                 </div>
 
                 {referralCode && (
@@ -880,41 +1035,113 @@ export function WeddingEditor({
                   </div>
                 )}
 
-                <div className="mt-4">
-                  <Button type="button" variant="primary" size="lg" onClick={() => void payRazorpay()}>
-                    Pay ₹{PRICE_INR} with Razorpay
-                  </Button>
-                </div>
-
-                <div className="mt-6 border-t border-[var(--p-border)] pt-4">
-                  <p className="text-sm font-semibold text-[var(--p-ink)]">Manual UPI</p>
-                  <p className="mt-1 font-mono text-sm text-[var(--p-ink-secondary)]">{upiId}</p>
-                  {qr && (
-                    <Image
-                      src={qr}
-                      alt="UPI QR code"
-                      width={160}
-                      height={160}
-                      unoptimized
-                      className="mt-3 h-40 w-40 rounded-[var(--p-r-sm)] border border-[var(--p-border)] bg-white p-2"
-                    />
-                  )}
-                  <p className="mt-2 text-xs text-[var(--p-muted)]">
-                    Pay ₹{PRICE_INR} (GST included) and paste your UTR reference below.
-                  </p>
-                  <div className="mt-3 flex flex-wrap gap-2">
-                    <div className="flex-1 min-w-[180px]">
-                      <Input
-                        value={utr}
-                        onChange={(e) => setUtr(e.target.value)}
-                        placeholder="UTR / reference number"
-                      />
-                    </div>
-                    <Button type="button" variant="secondary" size="md" onClick={() => void submitUtr()}>
-                      Submit UTR
-                    </Button>
+                {paymentStatus === "paid" && published ? (
+                  <div className="mt-4 rounded-[var(--p-r-md)] border border-[var(--p-success)]/30 bg-[var(--p-surface)] p-4">
+                    <p className="text-sm font-semibold text-[var(--p-success)]">
+                      Your wedding invitation is live and active!
+                    </p>
+                    <p className="mt-1 text-xs text-[var(--p-muted)]">
+                      Share your link: <span className="font-mono text-[var(--p-ink)]">{siteHost}/w/{slug}</span>
+                    </p>
                   </div>
-                </div>
+                ) : (
+                  <div className="mt-5 grid gap-5 border-t border-[var(--p-border)] pt-5 sm:grid-cols-[200px_1fr]">
+                    <div className="flex flex-col items-center rounded-[var(--p-r-md)] border border-[var(--p-border)] bg-white p-3">
+                      <Image
+                        src="/images/gpay-scanner.jpg"
+                        alt={`Google Pay QR scanner for ${payeeName}`}
+                        width={200}
+                        height={260}
+                        unoptimized
+                        className="h-auto w-full max-w-[180px] rounded-[var(--p-r-sm)] object-contain"
+                      />
+                      <a
+                        href={upiPayUrl}
+                        className="mt-2 inline-flex w-full items-center justify-center rounded-[var(--p-r-sm)] bg-[var(--p-accent)] px-3 py-2 text-xs font-semibold text-white transition hover:bg-[var(--p-accent-hover)] sm:hidden"
+                      >
+                        Open UPI App to Pay ₹{PRICE_INR}
+                      </a>
+                    </div>
+
+                    <div className="space-y-4">
+                      <div>
+                        <p className="text-sm font-semibold text-[var(--p-ink)]">
+                          Scan with Google Pay, PhonePe, Paytm, or any UPI app
+                        </p>
+                        <div className="mt-2 flex flex-wrap items-center gap-2">
+                          <code className="rounded-[var(--p-r-sm)] border border-[var(--p-border)] bg-[var(--p-surface)] px-2.5 py-1.5 font-mono text-xs text-[var(--p-ink)]">
+                            {upiId}
+                          </code>
+                          <button
+                            type="button"
+                            onClick={() => void copyUpiId()}
+                            className="inline-flex items-center gap-1.5 rounded-[var(--p-r-sm)] border border-[var(--p-border)] bg-[var(--p-surface)] px-2.5 py-1.5 text-xs font-medium text-[var(--p-ink-secondary)] hover:bg-[var(--p-surface-subtle)]"
+                          >
+                            {upiCopied ? (
+                              <>
+                                <Check className="h-3.5 w-3.5 text-[var(--p-success)]" aria-hidden />
+                                Copied
+                              </>
+                            ) : (
+                              <>
+                                <Copy className="h-3.5 w-3.5" aria-hidden />
+                                Copy UPI ID
+                              </>
+                            )}
+                          </button>
+                        </div>
+                        <p className="mt-1.5 text-xs text-[var(--p-muted)]">
+                          Payee: <span className="font-medium text-[var(--p-ink)]">{payeeName}</span> · Amount: <span className="font-medium text-[var(--p-ink)]">₹{PRICE_INR}</span>
+                        </p>
+                      </div>
+
+                      <div className="rounded-[var(--p-r-md)] border border-[var(--p-border)] bg-[var(--p-surface)] p-3">
+                        <p className="text-xs font-semibold text-[var(--p-ink)]">
+                          1. Paste your UTR / UPI Transaction ID
+                        </p>
+                        <p className="mt-0.5 text-xs text-[var(--p-muted)]">
+                          After paying ₹{PRICE_INR}, enter the 12-digit UTR / reference number below so we can verify and publish your site.
+                        </p>
+                        <div className="mt-2.5 flex flex-wrap gap-2">
+                          <div className="min-w-[180px] flex-1">
+                            <Input
+                              value={utr}
+                              onChange={(e) => setUtr(e.target.value)}
+                              placeholder="UTR / UPI reference number"
+                            />
+                          </div>
+                          <Button
+                            type="button"
+                            variant="primary"
+                            size="md"
+                            disabled={submittingUtr || utr.trim().length < 6}
+                            onClick={() => void submitUtr()}
+                          >
+                            {submittingUtr ? "Submitting…" : "Submit UTR"}
+                          </Button>
+                        </div>
+                      </div>
+
+                      <div className="flex flex-wrap items-center justify-between gap-3 rounded-[var(--p-r-md)] border border-[var(--p-border)] bg-[var(--p-surface)] p-3">
+                        <div>
+                          <p className="text-xs font-semibold text-[var(--p-ink)]">
+                            2. Send screenshot or call for instant access
+                          </p>
+                          <p className="mt-0.5 inline-flex items-center gap-1.5 text-xs text-[var(--p-muted)]">
+                            <Phone className="h-3.5 w-3.5 text-[var(--p-accent)]" aria-hidden />
+                            <a href={`tel:+${whatsAppDigits()}`} className="font-medium text-[var(--p-ink)] hover:underline">
+                              {supportPhoneDisplay}
+                            </a>
+                          </p>
+                        </div>
+                        <Button href={waConfirmHref} external variant="secondary" size="sm">
+                          <MessageCircle className="h-3.5 w-3.5 text-[var(--p-accent)]" aria-hidden />
+                          WhatsApp Screenshot
+                        </Button>
+                      </div>
+                    </div>
+                  </div>
+                )}
               </Card>
             </div>
           )}
@@ -987,18 +1214,84 @@ export function WeddingEditor({
       </div>
 
       <Modal
-        open={testOpen}
-        onClose={() => setTestOpen(false)}
-        title="Razorpay test checkout"
-        description="Local test mode — runs the same paid-and-publish flow as a live payment."
+        open={cardModalOpen}
+        onClose={() => setCardModalOpen(false)}
+        title="Import from Wedding Card"
+        description="Upload a photo of the physical wedding card and/or paste the card text to auto-fill names, parents, dates, venue, and events."
       >
-        <div className="flex justify-end gap-2">
-          <Button type="button" variant="secondary" size="md" onClick={() => setTestOpen(false)}>
-            Cancel
-          </Button>
-          <Button type="button" variant="primary" size="md" onClick={() => void confirmTestPayment()}>
-            Pay ₹{PRICE_INR}
-          </Button>
+        <div className="space-y-4">
+          <label className="block text-sm font-medium text-[var(--p-ink)]">
+            Upload wedding card image
+            <input
+              type="file"
+              accept="image/*"
+              className="mt-2 block w-full text-xs text-[var(--p-muted)] file:mr-3 file:rounded-[8px] file:border file:border-[var(--p-border-strong)] file:bg-white file:px-3 file:py-1.5 file:text-xs file:font-medium file:text-[var(--p-ink)]"
+              onChange={(e) => {
+                const f = e.target.files?.[0];
+                if (f) void handleCardFileChange(f);
+              }}
+            />
+          </label>
+
+          {(cardImageDataUrl || cardPreviewUrl) && (
+            <div className="overflow-hidden rounded-[var(--p-r-sm)] border border-[var(--p-border)] bg-[var(--p-surface-subtle)] p-2">
+              <Image
+                src={cardImageDataUrl || cardPreviewUrl}
+                alt="Uploaded wedding card preview"
+                width={480}
+                height={320}
+                unoptimized
+                className="max-h-48 w-full rounded-[6px] object-contain"
+              />
+            </div>
+          )}
+
+          <Textarea
+            label="Paste card text (names, dates, events, venue, phone)"
+            rows={5}
+            value={cardText}
+            onChange={(e) => setCardText(e.target.value)}
+            placeholder="e.g. Smt. Sarita & Sh. Sanjeev Chauhan invite you to Akshay Chauhan weds Vanshika Rajput on 14th January 2027..."
+          />
+
+          {cardNote && <Toast tone="info" message={cardNote} />}
+
+          {cardPatch && (
+            <div className="rounded-[var(--p-r-sm)] border border-[var(--p-border)] bg-[var(--p-surface-subtle)] p-3 text-xs text-[var(--p-ink)]">
+              <p className="font-semibold">Extracted preview:</p>
+              <ul className="mt-1 space-y-0.5 text-[var(--p-ink-secondary)]">
+                {cardPatch.groomName && cardPatch.brideName && (
+                  <li>
+                    Couple: {cardPatch.groomName} &amp; {cardPatch.brideName}
+                  </li>
+                )}
+                {cardPatch.groomParents && <li>Groom parents: {cardPatch.groomParents}</li>}
+                {cardPatch.brideParents && <li>Bride parents: {cardPatch.brideParents}</li>}
+                {cardPatch.venueName && <li>Venue: {cardPatch.venueName}</li>}
+                {cardPatch.events && <li>Events found: {cardPatch.events.length}</li>}
+              </ul>
+            </div>
+          )}
+
+          <div className="flex flex-wrap justify-end gap-2 pt-2">
+            <Button type="button" variant="secondary" size="md" onClick={() => setCardModalOpen(false)}>
+              Close
+            </Button>
+            <Button
+              type="button"
+              variant="secondary"
+              size="md"
+              disabled={cardBusy || (!cardText.trim() && !cardImageDataUrl)}
+              onClick={() => void runCardImport()}
+            >
+              {cardBusy ? "Extracting…" : "Extract Details"}
+            </Button>
+            {cardPatch && (
+              <Button type="button" variant="primary" size="md" onClick={applyCardPatch}>
+                Apply to Invitation
+              </Button>
+            )}
+          </div>
         </div>
       </Modal>
     </div>
