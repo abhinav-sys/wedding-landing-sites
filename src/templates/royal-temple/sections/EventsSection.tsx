@@ -143,7 +143,8 @@ export function EventsSection() {
                   </span>
                 )}
               </div>
-              <div className="flex gap-4 p-[var(--rt-card-pad)]">
+              <div className="p-[var(--rt-card-pad)]">
+              <div className="flex gap-4">
                 <time
                   dateTime={chip.datetime}
                   className="flex h-[94px] w-[76px] shrink-0 flex-col items-center justify-center rounded-[20px] xl:h-[104px] xl:w-[82px]"
@@ -192,47 +193,48 @@ export function EventsSection() {
                     </svg>
                     {event.venue}
                   </p>
-                  <div className="mt-3 flex flex-col gap-2 border-t border-[rgba(184,128,26,.25)] pt-3">
-                    {map && (
-                      <a
-                        href={map}
-                        target="_blank"
-                        rel="noreferrer"
-                        className="rt-pill-secondary min-h-[44px] w-full whitespace-nowrap text-center"
-                      >
-                        {t("rt.events.route")}
-                      </a>
-                    )}
-                    <div className="relative w-full">
-                      <button
-                        type="button"
-                        className="rt-pill-primary min-h-[44px] w-full whitespace-nowrap"
-                        onClick={() => setOpenCal((v) => (v === event.id ? null : event.id))}
-                      >
-                        {t("rt.events.calendar")}
-                      </button>
-                      {openCal === event.id && (
-                        <div className="absolute bottom-full left-0 z-10 mb-2 w-full rounded-2xl border border-[rgba(184,128,26,.35)] bg-[#FFF8EA] p-2 shadow-lg">
-                          {links.google && (
-                            <a className="block rounded-lg px-3 py-2 text-sm text-[var(--kt-maroon-deep)] hover:bg-[var(--kt-parchment)]" href={links.google} target="_blank" rel="noreferrer">
-                              Google
-                            </a>
-                          )}
-                          {links.outlook && (
-                            <a className="block rounded-lg px-3 py-2 text-sm text-[var(--kt-maroon-deep)] hover:bg-[var(--kt-parchment)]" href={links.outlook} target="_blank" rel="noreferrer">
-                              Outlook
-                            </a>
-                          )}
-                          {links.ics && (
-                            <a className="block rounded-lg px-3 py-2 text-sm text-[var(--kt-maroon-deep)] hover:bg-[var(--kt-parchment)]" href={links.ics}>
-                              Apple .ics
-                            </a>
-                          )}
-                        </div>
+                </div>
+              </div>
+              <div className="mt-3 flex flex-col gap-2 border-t border-[rgba(184,128,26,.25)] pt-3">
+                {map && (
+                  <a
+                    href={map}
+                    target="_blank"
+                    rel="noreferrer"
+                    className="rt-pill-secondary min-h-[44px] w-full whitespace-nowrap text-center"
+                  >
+                    {t("rt.events.route")}
+                  </a>
+                )}
+                <div className="relative w-full">
+                  <button
+                    type="button"
+                    className="rt-pill-primary min-h-[44px] w-full whitespace-nowrap"
+                    onClick={() => setOpenCal((v) => (v === event.id ? null : event.id))}
+                  >
+                    {t("rt.events.calendar")}
+                  </button>
+                  {openCal === event.id && (
+                    <div className="absolute bottom-full left-0 z-10 mb-2 w-full rounded-2xl border border-[rgba(184,128,26,.35)] bg-[#FFF8EA] p-2 shadow-lg">
+                      {links.google && (
+                        <a className="block rounded-lg px-3 py-2 text-sm text-[var(--kt-maroon-deep)] hover:bg-[var(--kt-parchment)]" href={links.google} target="_blank" rel="noreferrer">
+                          Google
+                        </a>
+                      )}
+                      {links.outlook && (
+                        <a className="block rounded-lg px-3 py-2 text-sm text-[var(--kt-maroon-deep)] hover:bg-[var(--kt-parchment)]" href={links.outlook} target="_blank" rel="noreferrer">
+                          Outlook
+                        </a>
+                      )}
+                      {links.ics && (
+                        <a className="block rounded-lg px-3 py-2 text-sm text-[var(--kt-maroon-deep)] hover:bg-[var(--kt-parchment)]" href={links.ics}>
+                          Apple .ics
+                        </a>
                       )}
                     </div>
-                  </div>
+                  )}
                 </div>
+              </div>
               </div>
             </article>
           );

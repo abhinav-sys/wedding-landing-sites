@@ -492,16 +492,16 @@ export function ApproachScene({
           <div
             className="relative z-10 mx-auto my-3 overflow-hidden border-2 border-[#C99A3B] bg-[#FFF8EA] shadow-lg"
             style={{
-              width: isNarrow ? 112 : 144,
-              height: isNarrow ? 136 : 176,
+              width: isNarrow ? 148 : 192,
+              height: isNarrow ? 180 : 234,
               borderRadius: "999px 999px 16px 16px",
             }}
           >
             <Image
               src={wedding.heroPhotoUrl}
               alt={`${wedding.groomName} & ${wedding.brideName}`}
-              width={144}
-              height={176}
+              width={192}
+              height={234}
               unoptimized
               className="h-full w-full object-cover"
             />

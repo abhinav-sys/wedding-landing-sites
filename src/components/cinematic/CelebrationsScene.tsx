@@ -18,7 +18,7 @@ import {
 
 export function CelebrationsScene({
   scene,
-  wedding: _wedding,
+  wedding,
   theme,
   tier,
   slug: _slug,
@@ -29,7 +29,6 @@ export function CelebrationsScene({
   tier: PerfTier;
   slug?: string;
 }) {
-  void _wedding;
   void _slug;
   const viewport = useViewport();
   const { t } = useInvite();
@@ -37,8 +36,11 @@ export function CelebrationsScene({
   const leftRef = useRef<HTMLDivElement | null>(null);
   const rightRef = useRef<HTMLDivElement | null>(null);
   const titleRef = useRef<HTMLDivElement | null>(null);
+  const photoRef = useRef<HTMLDivElement | null>(null);
   const triggerRef = useRef<{ kill: () => void } | null>(null);
   const panelRef = useRef<HTMLDivElement | null>(null);
+
+  const couplePhotoUrl = wedding.gallery?.[2]?.url || wedding.heroPhotoUrl;
 
   const useMobile = viewport.w <= 1200 || tier === "low";
   const isNarrow = viewport.w < 768;
@@ -81,6 +83,9 @@ export function CelebrationsScene({
       if (rightRef.current) {
         gsap.set(rightRef.current, { xPercent: 18, opacity: 0 });
       }
+      if (photoRef.current) {
+        gsap.set(photoRef.current, { y: 24, opacity: 0 });
+      }
 
       const isMobile = window.innerWidth < 768;
       const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -100,6 +105,7 @@ export function CelebrationsScene({
           if (reduceMotion) {
             if (leftRef.current) gsap.set(leftRef.current, { xPercent: 0, opacity: 1 });
             if (rightRef.current) gsap.set(rightRef.current, { xPercent: 0, opacity: 1 });
+            if (photoRef.current) gsap.set(photoRef.current, { y: 0, opacity: 1 });
             return;
           }
           if (leftRef.current) {
@@ -118,10 +124,20 @@ export function CelebrationsScene({
               ease: "expo.out",
             });
           }
+          if (photoRef.current) {
+            gsap.to(photoRef.current, {
+              y: 0,
+              opacity: 1,
+              duration: 1.1,
+              delay: 0.15,
+              ease: "expo.out",
+            });
+          }
         },
         onEnterBack: () => {
           if (leftRef.current) gsap.set(leftRef.current, { xPercent: 0, opacity: 1 });
           if (rightRef.current) gsap.set(rightRef.current, { xPercent: 0, opacity: 1 });
+          if (photoRef.current) gsap.set(photoRef.current, { y: 0, opacity: 1 });
         },
         onUpdate: (self) => {
           const p = self.progress;
@@ -208,6 +224,29 @@ export function CelebrationsScene({
               width={Math.round(rightW)}
               height={Math.round(rightH)}
               style={{ width: "100%", height: "100%", objectFit: "contain" }}
+            />
+          </div>
+        )}
+
+        {couplePhotoUrl && (
+          <div
+            ref={photoRef}
+            className="pointer-events-none absolute left-1/2 z-[2] -translate-x-1/2 overflow-hidden border-2 border-[#C99A3B] bg-[#FFF8EA] shadow-xl"
+            style={{
+              top: "58%",
+              width: isNarrow ? 132 : 172,
+              height: isNarrow ? 164 : 212,
+              borderRadius: "999px 999px 20px 20px",
+              opacity: 0,
+            }}
+          >
+            <Image
+              src={couplePhotoUrl}
+              alt={`${wedding.groomName} & ${wedding.brideName}`}
+              unoptimized
+              width={172}
+              height={212}
+              className="h-full w-full object-cover"
             />
           </div>
         )}

@@ -234,22 +234,28 @@ export function Scene({
       {scene.id === "mandap" && (
         <div
           className="rt-container--narrow pointer-events-none absolute inset-x-0 z-20 text-center"
-          style={{
-            top: "var(--rt-top-safe)",
-            textShadow: "0 1px 16px rgba(255, 246, 229, 0.96), 0 0 28px rgba(255, 246, 229, 0.9)",
-          }}
+          style={{ top: "var(--rt-top-safe)" }}
         >
-          <p className="rt-eyebrow" style={{ color: "#4A0E1E" }}>
-            {t("rt.mandap.eyebrow")}
-          </p>
-          <h2 className="rt-h2 mt-[var(--rt-gap-eye)]" style={{ fontStyle: "italic" }}>
-            {t("rt.mandap.title")}
-          </h2>
-          {dateLine && (
-            <p className="rt-lead mt-[var(--rt-gap-sub)]" style={{ color: "#6E1F2A" }}>
-              {dateLine}
+          <div
+            className="mx-auto inline-block rounded-[28px] px-[var(--rt-card-pad)] py-[var(--rt-s4)]"
+            style={{
+              background:
+                "linear-gradient(180deg, rgba(255,246,229,.94), rgba(255,246,229,.78))",
+              boxShadow: "0 12px 34px rgba(74,14,30,.16)",
+            }}
+          >
+            <p className="rt-eyebrow" style={{ color: "#4A0E1E" }}>
+              {t("rt.mandap.eyebrow")}
             </p>
-          )}
+            <h2 className="rt-h2 mt-[var(--rt-gap-eye)]" style={{ fontStyle: "italic" }}>
+              {t("rt.mandap.title")}
+            </h2>
+            {dateLine && (
+              <p className="rt-lead mt-[var(--rt-gap-sub)]" style={{ color: "#6E1F2A" }}>
+                {dateLine}
+              </p>
+            )}
+          </div>
         </div>
       )}
 
@@ -258,21 +264,24 @@ export function Scene({
           className="rt-container--narrow absolute inset-x-0 z-20 text-center"
           style={{ top: "var(--rt-top-safe)" }}
         >
-          <p className="rt-eyebrow pointer-events-none" style={{ color: "#4A0E1E" }}>
-            {t("rt.lotus.eyebrow")}
-          </p>
-          <h2
-            className="rt-h2 pointer-events-none mt-[var(--rt-gap-eye)]"
+          <div
+            className="pointer-events-none mx-auto inline-block rounded-[28px] px-[var(--rt-card-pad)] py-[var(--rt-s4)]"
             style={{
-              fontStyle: "italic",
-              textShadow: "0 1px 12px rgba(255,246,229,.85)",
+              background:
+                "linear-gradient(180deg, rgba(255,246,229,.94), rgba(255,246,229,.78))",
+              boxShadow: "0 12px 34px rgba(74,14,30,.16)",
             }}
           >
-            {t("rt.lotus.title")}
-          </h2>
+            <p className="rt-eyebrow" style={{ color: "#4A0E1E" }}>
+              {t("rt.lotus.eyebrow")}
+            </p>
+            <h2 className="rt-h2 mt-[var(--rt-gap-eye)]" style={{ fontStyle: "italic" }}>
+              {t("rt.lotus.title")}
+            </h2>
+          </div>
           <a
             href="#rsvp"
-            className="rt-pill-primary mt-[var(--rt-gap-sub)] min-h-[48px] px-7"
+            className="rt-pill-primary pointer-events-auto mt-[var(--rt-gap-sub)] min-h-[48px] px-7"
           >
             {t("rt.lotus.cta")}
           </a>

@@ -38,28 +38,71 @@ export function ScratchSaveDate({
     canvas.width = w;
     canvas.height = h;
 
-    const grad = ctx.createLinearGradient(0, 0, w, h);
-    grad.addColorStop(0, "#E8BC52");
-    grad.addColorStop(0.5, "#F6DA86");
-    grad.addColorStop(1, "#C9962E");
-    ctx.fillStyle = grad;
-    ctx.fillRect(0, 0, w, h);
-
-    // Subtle 3 gold diya motifs
-    ctx.fillStyle = "rgba(122, 31, 43, 0.28)";
-    for (const cx of [72, 160, 248]) {
+    const drawDiya = (cx: number, cy: number) => {
+      // Bowl
       ctx.beginPath();
-      ctx.arc(cx, 44, 14, 0, Math.PI);
+      ctx.moveTo(cx - 17, cy - 2);
+      ctx.quadraticCurveTo(cx - 15, cy + 12, cx, cy + 13);
+      ctx.quadraticCurveTo(cx + 15, cy + 12, cx + 17, cy - 2);
+      ctx.quadraticCurveTo(cx, cy + 5, cx - 17, cy - 2);
+      ctx.closePath();
+      ctx.fillStyle = "rgba(122, 31, 43, 0.3)";
       ctx.fill();
+      // Flame
       ctx.beginPath();
-      ctx.ellipse(cx, 28, 4.5, 9, 0, 0, Math.PI * 2);
+      ctx.moveTo(cx, cy - 22);
+      ctx.quadraticCurveTo(cx + 6, cy - 12, cx + 4, cy - 4);
+      ctx.quadraticCurveTo(cx, cy, cx - 4, cy - 4);
+      ctx.quadraticCurveTo(cx - 6, cy - 12, cx, cy - 22);
+      ctx.closePath();
+      ctx.fillStyle = "rgba(122, 31, 43, 0.34)";
       ctx.fill();
-    }
+    };
 
-    ctx.fillStyle = "#4A0E1E";
-    ctx.font = "600 13px sans-serif";
-    ctx.textAlign = "center";
-    ctx.fillText(hintText, w / 2, 86);
+    const paintCard = (foilPattern: CanvasPattern | null) => {
+      const grad = ctx.createLinearGradient(0, 0, w, h);
+      grad.addColorStop(0, "#DFA93F");
+      grad.addColorStop(0.45, "#F6DA86");
+      grad.addColorStop(0.55, "#FCEAB4");
+      grad.addColorStop(1, "#C9962E");
+      ctx.fillStyle = grad;
+      ctx.fillRect(0, 0, w, h);
+
+      if (foilPattern) {
+        ctx.save();
+        ctx.globalAlpha = 0.5;
+        ctx.globalCompositeOperation = "soft-light";
+        ctx.fillStyle = foilPattern;
+        ctx.fillRect(0, 0, w, h);
+        ctx.restore();
+      }
+
+      // Soft sheen sweep
+      const sheen = ctx.createLinearGradient(0, 0, w, 0);
+      sheen.addColorStop(0, "rgba(255,255,255,0)");
+      sheen.addColorStop(0.5, "rgba(255,255,255,0.22)");
+      sheen.addColorStop(1, "rgba(255,255,255,0)");
+      ctx.fillStyle = sheen;
+      ctx.fillRect(0, 0, w, h);
+
+      for (const cx of [68, 160, 252]) {
+        drawDiya(cx, 46);
+      }
+
+      ctx.fillStyle = "#4A0E1E";
+      ctx.font = "600 13px var(--font-jost), sans-serif";
+      ctx.textAlign = "center";
+      ctx.fillText(hintText, w / 2, 90);
+    };
+
+    const foilImg = new window.Image();
+    foilImg.src = "/templates/royal-temple/ui/gold-foil-1024w.webp";
+    foilImg.onload = () => {
+      if (canvasRef.current !== canvas) return;
+      const pattern = ctx.createPattern(foilImg, "repeat");
+      paintCard(pattern);
+    };
+    paintCard(null);
   }, [hintText, reduce, revealed]);
 
   const eraseAt = (e: ReactPointerEvent<HTMLCanvasElement>) => {
@@ -92,7 +135,10 @@ export function ScratchSaveDate({
 
   return (
     <div className="mx-auto mt-6 max-w-[336px] text-center">
-      <div className="relative mx-auto flex h-[112px] w-full flex-col items-center justify-center overflow-hidden rounded-2xl border border-[#F2C45A]/65 bg-[#FFF7E6] px-4 shadow-md">
+      <div
+        className="relative mx-auto flex h-[112px] w-full flex-col items-center justify-center overflow-hidden rounded-2xl border border-[#F2C45A]/65 bg-[#FFF7E6] px-4"
+        style={{ boxShadow: "0 14px 34px rgba(74,14,30,.22), inset 0 1px 0 rgba(255,255,255,.5)" }}
+      >
         <p className="rt-lead font-semibold text-[#4A0E1E]">
           {dateText}
         </p>
@@ -129,7 +175,7 @@ export function ScratchSaveDate({
         <button
           type="button"
           onClick={() => setRevealed(true)}
-          className="rt-label mt-2.5 inline-flex min-h-[44px] items-center justify-center rounded-full border border-[#F2C45A]/45 bg-[#FFF2D6]/10 px-4 text-[#FFF2D6] hover:bg-[#FFF2D6]/20"
+          className="rt-pill-gold mt-3 min-h-[44px] px-6"
           aria-live="polite"
         >
           {lang === "hi" ? revealBtnLabel : revealBtnLabel}

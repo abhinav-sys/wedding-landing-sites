@@ -55,7 +55,10 @@ export function FooterSection() {
           <p className="rt-lead mt-4 text-[#F2C45A]">
             {t("rt.footer.thanks")}
           </p>
-          <p className="rt-lead mt-2 text-[#FFF2D6]">
+          <p
+            className="rt-lead mt-2 not-italic"
+            style={{ color: "#FFFCF4", fontWeight: 500, textShadow: "0 1px 6px rgba(0,0,0,.45)" }}
+          >
             {t("rt.footer.love", { families: families || "Sharma & Mehta" })}
           </p>
           <div className="mt-6 flex flex-col items-center gap-3">
