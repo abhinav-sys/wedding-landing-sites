@@ -19,6 +19,7 @@ import {
   type CommissionRecord,
   type GuestPhotoRecord,
   type GuestRecord,
+  type PaymentLedgerRecord,
   type PayoutRecord,
   type RsvpRecord,
   type UserRecord,
@@ -28,6 +29,7 @@ import {
   commissionSchema,
   guestPhotoSchema,
   guestRecordSchema,
+  paymentLedgerSchema,
   payoutSchema,
   referralClickSchema,
   rsvpSchema,
@@ -50,7 +52,7 @@ import type {
 } from "@/lib/store-local";
 
 const ALPHABET = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789";
-const ADMIN_EMAIL = (process.env.ADMIN_EMAIL || "abhinav.soni@inchbrick.com").toLowerCase();
+const ADMIN_EMAIL = (process.env.ADMIN_EMAIL || "abhinav.csrl2020@gmail.com").toLowerCase();
 
 function client() {
   const supabase = getServiceClient();
@@ -77,11 +79,17 @@ function toUser(row: Record<string, unknown>): UserRecord {
     id: row.id,
     email: row.email,
     name: row.name || "",
+    phone: row.phone || "",
     role: row.role,
     referralCode: row.referral_code || "",
     referredByUserId: row.referred_by_user_id || "",
     attributedAt: row.attributed_at || "",
     upiId: row.upi_id || "",
+    lastLoginAt: row.last_login_at || "",
+    loginCount: typeof row.login_count === "number" ? row.login_count : 0,
+    followupStatus: row.followup_status || "new",
+    followupNote: row.followup_note || "",
+    nextFollowupAt: row.next_followup_at || "",
     createdAt: row.created_at,
   });
 }
@@ -91,11 +99,17 @@ function userToRow(user: UserRecord) {
     id: user.id,
     email: user.email,
     name: user.name,
+    phone: user.phone,
     role: user.role,
     referral_code: user.referralCode,
     referred_by_user_id: user.referredByUserId,
     attributed_at: user.attributedAt || null,
     upi_id: user.upiId,
+    last_login_at: user.lastLoginAt || null,
+    login_count: user.loginCount ?? 0,
+    followup_status: user.followupStatus || "new",
+    followup_note: user.followupNote || "",
+    next_followup_at: user.nextFollowupAt || null,
     created_at: user.createdAt,
   };
 }
@@ -387,13 +401,23 @@ export async function getUserByReferralCode(code: string) {
 }
 
 export async function upsertUser(email: string, name = "") {
+  const stamp = now();
   const existing = await getUserByEmail(email);
   if (existing) {
     if (name && !existing.name) {
       existing.name = name;
-      const { error } = await client().from("users").update({ name }).eq("id", existing.id);
-      fail(error, "Could not update user");
     }
+    existing.lastLoginAt = stamp;
+    existing.loginCount = (existing.loginCount ?? 0) + 1;
+    const { error } = await client()
+      .from("users")
+      .update({
+        name: existing.name,
+        last_login_at: stamp,
+        login_count: existing.loginCount,
+      })
+      .eq("id", existing.id);
+    fail(error, "Could not update user");
     return existing;
   }
   for (let attempt = 0; attempt < 5; attempt += 1) {
@@ -403,7 +427,10 @@ export async function upsertUser(email: string, name = "") {
       name,
       role: email.toLowerCase() === ADMIN_EMAIL ? "admin" : "customer",
       referralCode: generateReferralCode(),
-      createdAt: now(),
+      lastLoginAt: stamp,
+      loginCount: 1,
+      followupStatus: "new",
+      createdAt: stamp,
     });
     const { error } = await client().from("users").insert(userToRow(user));
     if (!error) return user;
@@ -412,14 +439,33 @@ export async function upsertUser(email: string, name = "") {
   throw new Error("Could not allocate a referral code");
 }
 
-export async function updateUser(id: string, patch: Partial<Pick<UserRecord, "name" | "upiId">>) {
+export async function updateUser(
+  id: string,
+  patch: Partial<
+    Pick<
+      UserRecord,
+      "name" | "phone" | "upiId" | "followupStatus" | "followupNote" | "nextFollowupAt"
+    >
+  >,
+) {
   const user = await loadUser(id);
   if (!user) return null;
   if (typeof patch.name === "string") user.name = patch.name;
+  if (typeof patch.phone === "string") user.phone = patch.phone.trim();
   if (typeof patch.upiId === "string") user.upiId = patch.upiId.trim();
+  if (patch.followupStatus) user.followupStatus = patch.followupStatus;
+  if (typeof patch.followupNote === "string") user.followupNote = patch.followupNote;
+  if (typeof patch.nextFollowupAt === "string") user.nextFollowupAt = patch.nextFollowupAt;
   const { error } = await client()
     .from("users")
-    .update({ name: user.name, upi_id: user.upiId })
+    .update({
+      name: user.name,
+      phone: user.phone,
+      upi_id: user.upiId,
+      followup_status: user.followupStatus,
+      followup_note: user.followupNote,
+      next_followup_at: user.nextFollowupAt || null,
+    })
     .eq("id", id);
   fail(error, "Could not update user");
   return user;
@@ -1277,6 +1323,26 @@ export async function listCommissions() {
     .order("created_at", { ascending: false });
   fail(error, "Could not list commissions");
   return (data || []).map((row) => toCommission(row as Record<string, unknown>));
+}
+
+export async function listPayments(): Promise<PaymentLedgerRecord[]> {
+  const { data, error } = await client()
+    .from("payments")
+    .select("*")
+    .order("created_at", { ascending: false });
+  fail(error, "Could not list payments");
+  return (data || []).map((row) =>
+    paymentLedgerSchema.parse({
+      id: row.id,
+      weddingId: row.wedding_id,
+      provider: row.provider,
+      paymentId: row.payment_id,
+      orderId: row.order_id || "",
+      amountPaise: row.amount_paise || 0,
+      status: row.status,
+      createdAt: row.created_at,
+    }),
+  );
 }
 
 function toBlessing(row: Record<string, unknown>): BlessingRecord {

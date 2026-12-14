@@ -155,7 +155,7 @@ export type RevenueStats = {
 };
 
 const ADMIN_EMAIL = (
-  process.env.ADMIN_EMAIL || "abhinav.soni@inchbrick.com"
+  process.env.ADMIN_EMAIL || "abhinav.csrl2020@gmail.com"
 ).toLowerCase();
 
 let queue: Promise<unknown> = Promise.resolve();
@@ -370,14 +370,17 @@ export async function getUserByReferralCode(code: string) {
 export async function upsertUser(email: string, name = "") {
   return withLock(async () => {
     const db = await readDb();
+    const stamp = now();
     const existing = db.users.find(
       (user) => user.email.toLowerCase() === email.toLowerCase(),
     );
     if (existing) {
       if (name && !existing.name) {
         existing.name = name;
-        await saveDb(db);
       }
+      existing.lastLoginAt = stamp;
+      existing.loginCount = (existing.loginCount ?? 0) + 1;
+      await saveDb(db);
       return existing;
     }
     const used = new Set(db.users.map((user) => user.referralCode));
@@ -387,7 +390,10 @@ export async function upsertUser(email: string, name = "") {
       name,
       role: email.toLowerCase() === ADMIN_EMAIL ? "admin" : "customer",
       referralCode: freshCode(used),
-      createdAt: now(),
+      lastLoginAt: stamp,
+      loginCount: 1,
+      followupStatus: "new",
+      createdAt: stamp,
     });
     db.users.push(user);
     await saveDb(db);
@@ -397,14 +403,23 @@ export async function upsertUser(email: string, name = "") {
 
 export async function updateUser(
   id: string,
-  patch: Partial<Pick<UserRecord, "name" | "upiId">>,
+  patch: Partial<
+    Pick<
+      UserRecord,
+      "name" | "phone" | "upiId" | "followupStatus" | "followupNote" | "nextFollowupAt"
+    >
+  >,
 ) {
   return withLock(async () => {
     const db = await readDb();
     const user = db.users.find((row) => row.id === id);
     if (!user) return null;
     if (typeof patch.name === "string") user.name = patch.name;
+    if (typeof patch.phone === "string") user.phone = patch.phone.trim();
     if (typeof patch.upiId === "string") user.upiId = patch.upiId.trim();
+    if (patch.followupStatus) user.followupStatus = patch.followupStatus;
+    if (typeof patch.followupNote === "string") user.followupNote = patch.followupNote;
+    if (typeof patch.nextFollowupAt === "string") user.nextFollowupAt = patch.nextFollowupAt;
     await saveDb(db);
     return user;
   });
@@ -1293,6 +1308,13 @@ export async function listCommissions() {
     const db = await readDb();
     if (mature(db)) await saveDb(db);
     return db.commissions.slice().reverse();
+  });
+}
+
+export async function listPayments() {
+  return withLock(async () => {
+    const db = await readDb();
+    return db.payments.slice().reverse();
   });
 }
 

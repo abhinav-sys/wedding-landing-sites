@@ -80,4 +80,5 @@ export const setPayoutStatus: typeof local.setPayoutStatus = (id, status, note) 
   api().setPayoutStatus(id, status, note);
 export const adminRevenue = () => api().adminRevenue();
 export const listCommissions = () => api().listCommissions();
+export const listPayments = () => api().listPayments();
 export const resetSeed = () => api().resetSeed();
