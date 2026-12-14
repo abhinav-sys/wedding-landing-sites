@@ -92,7 +92,7 @@ export function StorySection() {
                   fill
                   unoptimized
                   sizes="(max-width:768px) 300px, 320px"
-                  className="object-cover"
+                  className="object-cover object-[50%_20%]"
                 />
               </div>
             </div>
