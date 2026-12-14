@@ -107,6 +107,12 @@ jobs:
         env:
           AUTH_SECRET: ${{ secrets.AUTH_SECRET || 'ci-only-placeholder-auth-secret-32-chars' }}
           CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          # Public-by-design (shipped in the client bundle, protected by Supabase RLS) —
+          # must be set at build time or the deployed Worker throws on every request
+          # (see src/lib/env.ts dataBackend()). Not secret like SUPABASE_SERVICE_ROLE_KEY,
+          # which is already bound server-side via `wrangler secret put`.
+          NEXT_PUBLIC_SUPABASE_URL: ${{ secrets.NEXT_PUBLIC_SUPABASE_URL }}
+          NEXT_PUBLIC_SUPABASE_ANON_KEY: ${{ secrets.NEXT_PUBLIC_SUPABASE_ANON_KEY }}
         run: npm run deploy:cf
 
   live:
