@@ -16,6 +16,9 @@ import {
   useViewport,
 } from "./sceneUtils";
 
+/** Peacock-feather "eyes" ringing the courtyard couple medallion — echoes the peacocks already flanking this scene instead of reusing the plain gold-pill frame used elsewhere. */
+const FEATHER_ANGLES = Array.from({ length: 12 }, (_, i) => (360 / 12) * i);
+
 export function CelebrationsScene({
   scene,
   wedding,
@@ -40,7 +43,8 @@ export function CelebrationsScene({
   const triggerRef = useRef<{ kill: () => void } | null>(null);
   const panelRef = useRef<HTMLDivElement | null>(null);
 
-  const couplePhotoUrl = wedding.gallery?.[2]?.url || wedding.heroPhotoUrl;
+  const couplePhotoUrl =
+    wedding.celebrationsPhotoUrl || wedding.gallery?.[2]?.url || wedding.heroPhotoUrl;
 
   const useMobile = viewport.w <= 1200 || tier === "low";
   const isNarrow = viewport.w < 768;
@@ -100,7 +104,6 @@ export function CelebrationsScene({
         pinSpacing: true,
         anticipatePin: isMobile ? 0 : 1,
         invalidateOnRefresh: true,
-        fastScrollEnd: !isMobile,
         onEnter: () => {
           if (reduceMotion) {
             if (leftRef.current) gsap.set(leftRef.current, { xPercent: 0, opacity: 1 });
@@ -231,23 +234,49 @@ export function CelebrationsScene({
         {couplePhotoUrl && (
           <div
             ref={photoRef}
-            className="pointer-events-none absolute left-1/2 z-[2] -translate-x-1/2 overflow-hidden border-2 border-[#C99A3B] bg-[#FFF8EA] shadow-xl"
+            className="pointer-events-none absolute left-1/2 z-[2] -translate-x-1/2"
             style={{
-              top: "58%",
-              width: isNarrow ? 132 : 172,
-              height: isNarrow ? 164 : 212,
-              borderRadius: "999px 999px 20px 20px",
+              top: "56%",
+              width: isNarrow ? 172 : 228,
+              height: isNarrow ? 172 : 228,
               opacity: 0,
             }}
           >
-            <Image
-              src={couplePhotoUrl}
-              alt={`${wedding.groomName} & ${wedding.brideName}`}
-              unoptimized
-              width={172}
-              height={212}
-              className="h-full w-full object-cover"
-            />
+            <svg
+              viewBox="0 0 200 200"
+              className="absolute inset-0 h-full w-full"
+              aria-hidden
+              focusable="false"
+            >
+              {FEATHER_ANGLES.map((angle) => (
+                <g key={angle} transform={`rotate(${angle} 100 100)`}>
+                  <line x1="100" y1="34" x2="100" y2="76" stroke="#C99A3B" strokeWidth="1.4" opacity="0.85" />
+                  <ellipse cx="100" cy="20" rx="7" ry="10.5" fill="#1F294D" opacity="0.92" />
+                  <ellipse cx="100" cy="20" rx="4.2" ry="6.3" fill="#C99A3B" />
+                  <circle cx="100" cy="19" r="2.1" fill="#7A1F2B" />
+                  <circle cx="99.3" cy="17.8" r="0.7" fill="#FFF6E5" opacity="0.9" />
+                </g>
+              ))}
+            </svg>
+            <div
+              className="absolute overflow-hidden rounded-full border-2 border-[#C99A3B] bg-[#FFF8EA] shadow-xl"
+              style={{
+                left: "50%",
+                top: "50%",
+                width: isNarrow ? 112 : 150,
+                height: isNarrow ? 112 : 150,
+                transform: "translate(-50%, -50%)",
+              }}
+            >
+              <Image
+                src={couplePhotoUrl}
+                alt={`${wedding.groomName} & ${wedding.brideName}`}
+                unoptimized
+                width={150}
+                height={150}
+                className="h-full w-full object-cover"
+              />
+            </div>
           </div>
         )}
 

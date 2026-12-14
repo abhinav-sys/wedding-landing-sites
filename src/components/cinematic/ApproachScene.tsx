@@ -111,7 +111,6 @@ export function ApproachScene({
           pinSpacing: true,
           anticipatePin: isMobile ? 0 : 1,
           invalidateOnRefresh: true,
-          fastScrollEnd: !isMobile,
         },
       });
 

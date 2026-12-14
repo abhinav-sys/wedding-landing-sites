@@ -134,15 +134,6 @@ export const peacockGardenConfig: TemplateConfig = {
     timelineOverrides: { openDurationSec: 1.6, repeatDurationSec: 1, reducedMotionMs: 300 },
     cues: { open: AUDIO + "envelope-open.mp3" },
   },
-  scenes: [
-    {
-      id: "pavilion",
-      component: "scene",
-      pin: false,
-      durationVh: 0,
-      assets: ["/templates/peacock-garden/scenes/pavilion-1024w.avif"],
-    },
-  ],
   sections: [
     { id: "story", enabled: true },
     { id: "events", enabled: true },

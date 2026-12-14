@@ -7,7 +7,10 @@
 
 @layer base {
   html {
-    scroll-behavior: smooth;
+    /* Lenis (see SceneStage.tsx) owns smooth scrolling on desktop; native CSS smooth-scroll
+       fights its RAF-driven position updates and freezes GSAP ScrollTrigger's scrub/pin
+       animations (approach-scene walk, celebrations-scene peacocks) on desktop. */
+    scroll-behavior: auto;
   }
 
   body {

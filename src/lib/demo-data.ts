@@ -284,6 +284,10 @@ export const DEMO_COUPLE: WeddingData = {
   shagunPayeeName: "Ananya Sharma",
   shagunNote: "Your presence is the real gift. If you wish to send shagun, this QR pays us directly.",
   photoWallEnabled: true,
+  celebrationsPhotoUrl: "/templates/royal-temple/demo/gallery-pavilion-medallion.webp",
+  storyEnabled: true,
+  eventsEnabled: true,
+  countdownEnabled: true,
 };
 
 /** Demo-only Hindi localization for user-editable copy when switching demo invite to `हि`. */

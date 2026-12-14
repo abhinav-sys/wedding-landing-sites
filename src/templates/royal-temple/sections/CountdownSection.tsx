@@ -23,6 +23,8 @@ export function CountdownSection() {
     { label: t("rt.seconds"), value: state.parts?.seconds },
   ];
 
+  if (!wedding.data.countdownEnabled) return null;
+
   return (
     <section
       data-section="countdown"

@@ -68,7 +68,7 @@ export function EventsSection() {
     return formatEventsSummary(events, wedding.data.weddingDate, lang);
   }, [events, lang, wedding.data.weddingDate]);
 
-  if (!events.length) return null;
+  if (!wedding.data.eventsEnabled || !events.length) return null;
 
   return (
     <section

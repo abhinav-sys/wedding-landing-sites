@@ -32,6 +32,7 @@ export function StorySection() {
   const { wedding, t, lang } = useInvite();
   const data = wedding.data;
   const ref = useReveal<HTMLElement>({ childSelector: "[data-reveal]" });
+  if (!data.storyEnabled) return null;
   const milestones =
     data.story?.milestones?.length
       ? data.story.milestones

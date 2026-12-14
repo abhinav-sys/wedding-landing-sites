@@ -143,7 +143,6 @@ export function InvitationScene({
         pinSpacing: true,
         anticipatePin: isMobile ? 0 : 1,
         invalidateOnRefresh: true,
-        fastScrollEnd: !isMobile,
         onUpdate: (self) => applyProgress(self.progress),
       });
 

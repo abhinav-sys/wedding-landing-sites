@@ -740,6 +740,33 @@ export function WeddingEditor({
                   />
                   Guest photo wall
                 </label>
+                <label className="flex items-center gap-2 text-sm font-medium text-[var(--p-ink)]">
+                  <input
+                    type="checkbox"
+                    checked={data.storyEnabled}
+                    onChange={(e) => update("storyEnabled", e.target.checked)}
+                    className="h-4 w-4 accent-[var(--p-accent)]"
+                  />
+                  Our Story section
+                </label>
+                <label className="flex items-center gap-2 text-sm font-medium text-[var(--p-ink)]">
+                  <input
+                    type="checkbox"
+                    checked={data.eventsEnabled}
+                    onChange={(e) => update("eventsEnabled", e.target.checked)}
+                    className="h-4 w-4 accent-[var(--p-accent)]"
+                  />
+                  Events section
+                </label>
+                <label className="flex items-center gap-2 text-sm font-medium text-[var(--p-ink)]">
+                  <input
+                    type="checkbox"
+                    checked={data.countdownEnabled}
+                    onChange={(e) => update("countdownEnabled", e.target.checked)}
+                    className="h-4 w-4 accent-[var(--p-accent)]"
+                  />
+                  Countdown section
+                </label>
               </div>
 
               <Input

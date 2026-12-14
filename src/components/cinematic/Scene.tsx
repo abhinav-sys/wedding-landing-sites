@@ -129,7 +129,6 @@ export function Scene({
         pinSpacing: true,
         anticipatePin: isMobile ? 0 : 1,
         invalidateOnRefresh: true,
-        fastScrollEnd: !isMobile,
         onUpdate: (self) => applyProgress(self.progress),
         onRefresh: (self) => applyProgress(self.progress),
       });

@@ -143,6 +143,10 @@ export const weddingDataSchema = z.object({
     .optional()
     .default("Your presence is the real gift. Shagun, if you wish, can travel by UPI."),
   photoWallEnabled: z.boolean().optional().default(true),
+  celebrationsPhotoUrl: z.string().optional().default(""),
+  storyEnabled: z.boolean().optional().default(true),
+  eventsEnabled: z.boolean().optional().default(true),
+  countdownEnabled: z.boolean().optional().default(true),
   brideNameHi: z.string().optional().default(""),
   groomNameHi: z.string().optional().default(""),
   monogram: z.string().optional().default(""),

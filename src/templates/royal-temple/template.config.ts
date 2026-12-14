@@ -291,48 +291,6 @@ export const royalTempleConfig: TemplateConfig = {
       bell: "/templates/royal-temple/audio/temple-bell.mp3",
     },
   },
-  scenes: [
-    {
-      id: "approach",
-      component: "approach",
-      pin: true,
-      durationVh: 110,
-      assets: [
-        "/templates/royal-temple/scenes/s1-sky-1080w.avif",
-        "/templates/royal-temple/scenes/s1-sky-m-640w.avif",
-      ],
-    },
-    {
-      id: "invitation",
-      component: "invitation",
-      pin: true,
-      durationVh: 115,
-      assets: [
-        "/templates/royal-temple/scenes/s2-approach-1080.avif",
-        "/templates/royal-temple/scenes/s2-approach-m-1080w.avif",
-      ],
-    },
-    {
-      id: "garden-pavilion",
-      component: "scene",
-      pin: true,
-      durationVh: 95,
-      assets: [
-        "/templates/royal-temple/scenes/s4-garden-pavilion-1080.avif",
-        "/templates/royal-temple/scenes/s4-garden-pavilion-m-1080w.avif",
-      ],
-    },
-    {
-      id: "celebrations",
-      component: "celebrations",
-      pin: true,
-      durationVh: 115,
-      assets: [
-        "/templates/royal-temple/scenes/s6-lotus-pond-1080.avif",
-        "/templates/royal-temple/scenes/s6-lotus-pond-m-1080w.avif",
-      ],
-    },
-  ],
   sections: [
     { id: "story", enabled: true },
     { id: "events", enabled: true },

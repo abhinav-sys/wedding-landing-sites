@@ -78,14 +78,6 @@ export const templateOpeningSchema = z.object({
   }),
 });
 
-export const templateSceneConfigSchema = z.object({
-  id: z.string().min(1),
-  component: z.enum(["approach", "invitation", "celebrations", "scene"]),
-  pin: z.boolean(),
-  durationVh: z.number().nonnegative(),
-  assets: z.array(z.string()).default([]),
-});
-
 export const templateSectionEntrySchema = z.object({
   id: z.enum([
     "story",
@@ -113,7 +105,6 @@ export const templateConfigSchema = z.object({
   meta: templateMetaConfigSchema,
   tokens: templateTokensSchema,
   opening: templateOpeningSchema,
-  scenes: z.array(templateSceneConfigSchema).min(1),
   sections: z.array(templateSectionEntrySchema).min(1),
   eventArt: z.object({
     haldi: eventArtEntrySchema,
