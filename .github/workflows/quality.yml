@@ -111,6 +111,7 @@ jobs:
           # must be set at build time or the deployed Worker throws on every request
           # (see src/lib/env.ts dataBackend()). Not secret like SUPABASE_SERVICE_ROLE_KEY,
           # which is already bound server-side via `wrangler secret put`.
+          NEXT_PUBLIC_APP_URL: https://kalash.kalash-weddings.workers.dev
           NEXT_PUBLIC_SUPABASE_URL: ${{ secrets.NEXT_PUBLIC_SUPABASE_URL }}
           NEXT_PUBLIC_SUPABASE_ANON_KEY: ${{ secrets.NEXT_PUBLIC_SUPABASE_ANON_KEY }}
         run: npm run deploy:cf

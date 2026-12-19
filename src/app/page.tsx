@@ -22,6 +22,7 @@ import { SiteHeader } from "@/components/marketing/SiteHeader";
 import { Badge, Button, Card } from "@/components/ui";
 import { storefront, templatePriceInr } from "@/lib/pricing";
 import { whatsappLink } from "@/lib/utils";
+import { whatsAppDigits } from "@/lib/business";
 
 export const dynamic = "force-static";
 export const revalidate = 60;
@@ -141,7 +142,7 @@ export default async function HomePage() {
   const { tiers, templates, startingPriceInr } = await storefront();
   const STEPS = steps(startingPriceInr);
   const FAQS = faqs(startingPriceInr);
-  const wa = process.env.NEXT_PUBLIC_WHATSAPP || "919999999999";
+  const wa = whatsAppDigits();
   const waHref = whatsappLink(wa, "Namaste Kalash! I'd like a wedding invitation website.");
 
   return (
