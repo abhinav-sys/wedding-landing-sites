@@ -39,6 +39,8 @@ export const DEFAULT_REFERRAL_SETTINGS: ReferralSettings = {
 
 /** A commission never exceeds this share of what the buyer paid. */
 export const COMMISSION_CAP_PERCENT = 20;
+/** Sales at or below this have no referral: no commission and no discount. */
+export const NO_REFERRAL_UPTO_PAISE = 29900;
 
 export const REFERRAL_COOKIE = "kalash_ref";
 export const REFERRAL_COOKIE_MAX_AGE_SECONDS = 60 * 60 * 24 * 30;
@@ -114,6 +116,7 @@ export function commissionPaise(phase: 1 | 2, settings: ReferralSettings) {
 
 /** The phase amount, limited to the cap and rounded down to a whole rupee. */
 export function cappedCommissionPaise(amountPaise: number, salePaise: number) {
+  if (salePaise <= NO_REFERRAL_UPTO_PAISE) return 0;
   const cap = Math.floor((salePaise * COMMISSION_CAP_PERCENT) / 10000) * 100;
   return Math.max(0, Math.min(amountPaise, cap));
 }
@@ -152,7 +155,7 @@ export function checkoutAmountPaise(
   hasValidReferral: boolean,
 ) {
   const price = settings.sitePricePaise;
-  if (!settings.discountEnabled || !hasValidReferral) return price;
+  if (!settings.discountEnabled || !hasValidReferral || price <= NO_REFERRAL_UPTO_PAISE) return price;
   const discount = Math.min(Math.max(settings.discountPaise, 0), Math.max(price - 100, 0));
   if (discount <= 0) return price;
   return price - discount;
@@ -206,7 +209,7 @@ export function shouldApproveCommission(input: {
 }
 
 export function describePhase(settings: ReferralSettings) {
-  return `${describeAmounts(settings)}, never more than ${COMMISSION_CAP_PERCENT}% of the sale`;
+  return `${describeAmounts(settings)}, never more than ${COMMISSION_CAP_PERCENT}% of the sale (none on sales of ₹${NO_REFERRAL_UPTO_PAISE / 100} or less)`;
 }
 
 function describeAmounts(settings: ReferralSettings) {

@@ -3,6 +3,7 @@ import { notFound, redirect } from "next/navigation";
 import { ArrowLeft, Shield } from "lucide-react";
 import { WeddingEditor } from "@/components/dashboard/WeddingEditor";
 import { getSession } from "@/lib/auth";
+import { storefront } from "@/lib/pricing";
 import { readReferralCookie } from "@/lib/referral-cookie";
 import { getWeddingById } from "@/lib/store";
 
@@ -44,7 +45,7 @@ export default async function WeddingEditPage({
         )}
       </div>
       <div className="mt-4">
-        <WeddingEditor wedding={wedding} suggestedReferralCode={suggestedReferralCode} />
+        <WeddingEditor templates={(await storefront()).templates} wedding={wedding} suggestedReferralCode={suggestedReferralCode} />
       </div>
     </div>
   );

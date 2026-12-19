@@ -36,7 +36,8 @@ import {
   upiPayeeName,
   whatsAppDigits,
 } from "@/lib/business";
-import { LISTED_TEMPLATE_LIST } from "@/lib/demo-data";
+import type { StorefrontTemplate } from "@/lib/pricing";
+import { NO_REFERRAL_UPTO_PAISE } from "@/lib/referral";
 import type { TemplateId, WeddingData, WeddingRecord } from "@/lib/schema";
 import { coupleDisplayName, getSiteHost, whatsappLink } from "@/lib/utils";
 
@@ -116,7 +117,9 @@ function AiTextareaField({
 export function WeddingEditor({
   wedding,
   suggestedReferralCode = "",
+  templates,
 }: {
+  templates: StorefrontTemplate[];
   wedding: WeddingRecord;
   suggestedReferralCode?: string;
 }) {
@@ -1001,7 +1004,7 @@ export function WeddingEditor({
           {step === 4 && (
             <div className="mt-6 space-y-5">
               <div className="grid gap-3">
-                {LISTED_TEMPLATE_LIST.map((t) => (
+                {templates.map((t) => (
                   <button
                     key={t.id}
                     type="button"
@@ -1053,7 +1056,7 @@ export function WeddingEditor({
                   </Badge>
                 </div>
 
-                {referralCode && (
+                {referralCode && quote && quote.amountInr * 100 > NO_REFERRAL_UPTO_PAISE && (
                   <div className="mt-3">
                     <Toast tone="success" message={`Referral applied: ${referralCode}`} />
                   </div>

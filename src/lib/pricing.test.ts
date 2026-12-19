@@ -39,8 +39,9 @@ describe("per-template pricing", () => {
 
 describe("referral commission cap", () => {
   it.each([
-    [29900, 29900, 5900],
-    [49900, 29900, 5900],
+    [29900, 29900, 0],
+    [49900, 29900, 0],
+    [29900, 49900, 9900],
     [29900, 149900, 29900],
     [49900, 149900, 29900],
     [49900, 299900, 49900],
@@ -49,7 +50,7 @@ describe("referral commission cap", () => {
     expect(cappedCommissionPaise(amount, sale)).toBe(expected);
   });
 
-  it("is applied to the ledger for a ₹299 sale", async () => {
+  it("records no commission for a ₹299 sale", async () => {
     const referrer = await store.upsertUser("cap-ref@example.com", "Referrer");
     const buyer = await store.upsertUser("cap-buyer@example.com", "Buyer");
     const wedding = await store.createWedding({ userId: buyer.id, templateId: "lotus-pond", slug: "price-cap" });
@@ -60,6 +61,6 @@ describe("referral commission cap", () => {
     });
     await store.markPaid(wedding.id, { method: "upi", utr: "123456789012" });
     const dash = await store.referralDashboard(referrer.id);
-    expect(dash?.ledger[0]?.amountPaise).toBe(5900);
+    expect(dash?.ledger).toEqual([]);
   });
 });

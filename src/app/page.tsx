@@ -20,13 +20,13 @@ import { RoyalTemplePhonePreview } from "@/components/marketing/RoyalTemplePhone
 import { SiteFooter } from "@/components/marketing/SiteFooter";
 import { SiteHeader } from "@/components/marketing/SiteHeader";
 import { Badge, Button, Card } from "@/components/ui";
-import { templatePriceInr } from "@/lib/pricing";
-import { STARTING_PRICE_INR, whatsappLink } from "@/lib/utils";
+import { storefront, templatePriceInr } from "@/lib/pricing";
+import { whatsappLink } from "@/lib/utils";
 
 export const dynamic = "force-static";
 export const revalidate = 60;
 
-const STEPS = [
+const steps = (fromInr: number) => [
   {
     step: "01",
     title: "Preview a template live",
@@ -40,7 +40,7 @@ const STEPS = [
   {
     step: "03",
     title: "Publish & share on WhatsApp",
-    body: `Build and edit for free. Pay from ₹${STARTING_PRICE_INR} (GST included) once to publish your link and track every RSVP.`,
+    body: `Build and edit for free. Pay from ₹${fromInr} (GST included) once to publish your link and track every RSVP.`,
   },
 ];
 
@@ -88,19 +88,11 @@ const FEATURES: Array<{
   },
 ];
 
-const PRICING_INCLUDED = [
-  "Full animated invitation (any listed template)",
-  "Unlimited guests & personal WhatsApp links",
-  "Event-wise RSVP dashboard & CSV export",
-  "Bilingual Hindi & English support",
-  "Custom URL slug + print-ready QR code",
-  "Site stays live for 1 year · GST included",
-];
 
-const FAQS = [
+const faqs = (fromInr: number) => [
   {
     q: "Can I design and preview my invite before paying?",
-    a: `Yes. Build and edit your invitation and preview it with family for free. You only pay when you publish, from ₹${STARTING_PRICE_INR} (GST included) depending on the design — and your site stays live for 1 year.`,
+    a: `Yes. Build and edit your invitation and preview it with family for free. You only pay when you publish, from ₹${fromInr} (GST included) depending on the design — and your site stays live for 1 year.`,
   },
   {
     q: "Do guests need to download an app to RSVP?",
@@ -146,6 +138,9 @@ const SHOWCASE_SCENES = [
 
 export default async function HomePage() {
   const royalPrice = await templatePriceInr("royal-temple");
+  const { tiers, templates, startingPriceInr } = await storefront();
+  const STEPS = steps(startingPriceInr);
+  const FAQS = faqs(startingPriceInr);
   const wa = process.env.NEXT_PUBLIC_WHATSAPP || "919999999999";
   const waHref = whatsappLink(wa, "Namaste Kalash! I'd like a wedding invitation website.");
 
@@ -374,44 +369,33 @@ export default async function HomePage() {
             </p>
             <div className="mt-6 flex items-center gap-3 text-sm text-[var(--p-muted)]">
               <ShieldCheck className="h-5 w-5 text-[var(--p-accent)]" aria-hidden />
-              <span>Pay ₹{royalPrice} by UPI · GST included · live within a few hours</span>
+              <span>Pay from ₹{startingPriceInr} by UPI · GST included · live within a few hours</span>
             </div>
           </div>
 
-          <Card variant="elevated" padding="lg" className="border-[var(--p-border-strong)]" data-reveal>
-            <div className="flex items-baseline justify-between gap-4 border-b border-[var(--p-border)] pb-6">
-              <div>
-                <Badge tone="accent">Royal Temple</Badge>
-                <h3 className="mt-3 text-2xl font-semibold text-[var(--p-ink)]">
-                  Complete Wedding Site
-                </h3>
-              </div>
-              <div className="text-right">
-                <p className="font-serif text-4xl font-semibold text-[var(--p-ink)]">
-                  ₹{royalPrice}
-                </p>
-                <p className="text-xs text-[var(--p-muted)]">GST included · 1 year live</p>
-              </div>
-            </div>
-
-            <ul className="mt-6 grid gap-3 sm:grid-cols-2">
-              {PRICING_INCLUDED.map((line) => (
-                <li key={line} className="flex items-start gap-2.5 text-sm text-[var(--p-ink-secondary)]">
-                  <Check className="mt-0.5 h-4 w-4 shrink-0 text-[var(--p-accent)]" aria-hidden />
-                  <span>{line}</span>
-                </li>
-              ))}
-            </ul>
-
-            <div className="mt-8 flex flex-wrap gap-3">
-              <Button href="/login?template=royal-temple" variant="primary" size="lg" className="flex-1">
-                Start building for free
-              </Button>
-              <Button href="/demo/royal-temple" variant="secondary" size="lg">
-                Live demo
-              </Button>
-            </div>
-          </Card>
+          <div className="grid gap-4 sm:grid-cols-2 lg:col-span-2 lg:grid-cols-3" data-reveal>
+            {tiers.map((tier) => (
+              <Card key={tier.id} variant="elevated" padding="lg" className="flex flex-col border-[var(--p-border-strong)]">
+                <Badge tone="accent" className="self-start">{tier.name}</Badge>
+                <p className="mt-3 font-serif text-4xl font-semibold text-[var(--p-ink)]">₹{tier.priceInr}</p>
+                <p className="text-xs text-[var(--p-muted)]">One payment · GST included</p>
+                <p className="mt-3 text-sm text-[var(--p-muted)]">{tier.description}</p>
+                <ul className="mt-4 grid gap-2">
+                  {tier.features.map((line) => (
+                    <li key={line} className="flex items-start gap-2.5 text-sm text-[var(--p-ink-secondary)]">
+                      <Check className="mt-0.5 h-4 w-4 shrink-0 text-[var(--p-accent)]" aria-hidden />
+                      <span>{line}</span>
+                    </li>
+                  ))}
+                </ul>
+                <div className="mt-auto pt-6">
+                  <Button href={`/templates?tier=${tier.id}`} variant="primary" size="md" className="w-full">
+                    See {templates.filter((t) => t.tier === tier.id).length === 1 ? "the design" : `${templates.filter((t) => t.tier === tier.id).length} designs`}
+                  </Button>
+                </div>
+              </Card>
+            ))}
+          </div>
         </div>
       </section>
 
@@ -442,7 +426,7 @@ export default async function HomePage() {
                 Have questions before your wedding week?
               </p>
               <p className="mt-1 text-sm text-[var(--p-muted)]">
-                Made in India · Pay ₹{royalPrice} by UPI (GST included) · Real human support on WhatsApp.
+                Made in India · Pay from ₹{startingPriceInr} by UPI (GST included) · Real human support on WhatsApp.
               </p>
             </div>
             <Button href={waHref} external variant="secondary" size="md">

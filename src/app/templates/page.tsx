@@ -3,8 +3,7 @@ import { MarketingShell } from "@/components/marketing/MarketingShell";
 import { SiteFooter } from "@/components/marketing/SiteFooter";
 import { SiteHeader } from "@/components/marketing/SiteHeader";
 import { TemplatesGallery } from "@/components/marketing/TemplatesGallery";
-import { listedTemplatesWithPrices } from "@/lib/pricing";
-import { STARTING_PRICE_INR } from "@/lib/utils";
+import { storefront } from "@/lib/pricing";
 
 export const dynamic = "force-static";
 export const revalidate = 60;
@@ -16,7 +15,7 @@ export const metadata: Metadata = {
 };
 
 export default async function TemplatesPage() {
-  const templates = await listedTemplatesWithPrices();
+  const { templates, tiers, startingPriceInr } = await storefront();
   return (
     <MarketingShell>
       <SiteHeader solid />
@@ -24,16 +23,16 @@ export default async function TemplatesPage() {
         <div className="product-container">
           <p className="product-eyebrow">The Collection</p>
           <h1 className="product-display-section mt-3 max-w-3xl">
-            Hand-illustrated Indian wedding invites — pick a world, then make it yours.
+            Indian wedding invites — pick a world, then make it yours.
           </h1>
           <p className="mt-3 max-w-2xl text-base text-[var(--p-muted)]">
             Every template shares the same guest experience: opening ritual, bilingual copy,
             events, RSVP, venue map. The art, palette, and gate change. Build and edit free — pay
-            from ₹{STARTING_PRICE_INR} (GST included) only when you publish. Site stays live for 1 year.
+            from ₹{startingPriceInr} (GST included) only when you publish. Site stays live for 1 year.
           </p>
         </div>
       </section>
-      <TemplatesGallery templates={templates} />
+      <TemplatesGallery templates={templates} tiers={tiers} />
       <SiteFooter />
     </MarketingShell>
   );

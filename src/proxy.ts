@@ -1,7 +1,7 @@
 import { NextResponse, type NextRequest } from "next/server";
 import { REFERRAL_COOKIE, REFERRAL_COOKIE_MAX_AGE_SECONDS } from "@/lib/referral";
-import type { TemplateId } from "@/lib/schema";
-import { isTemplateListed, TEMPLATE_META_SYNC } from "@/templates/registry";
+import { isPublicEntry } from "@/lib/template-catalog";
+import { getCatalog } from "@/lib/template-catalog-store";
 
 const SESSION_COOKIE = "kalash_session";
 
@@ -34,8 +34,9 @@ export async function proxy(request: NextRequest) {
   // Draft templates 404 on live unless localhost dev or signed-in ADMIN_EMAIL.
   if (pathname.startsWith("/demo/")) {
     const seg = pathname.slice("/demo/".length).split("/")[0];
-    const meta = TEMPLATE_META_SYNC[seg as TemplateId];
-    if (!meta || !isTemplateListed(meta)) {
+    const { tiers, entries } = await getCatalog();
+    const entry = entries.find((e) => e.id === seg);
+    if (!entry || !isPublicEntry(entry, tiers)) {
       const host = (request.headers.get("host") || "").toLowerCase();
       const isLocal = host.includes("localhost") || host.startsWith("127.0.0.1");
       if (!isLocal && !(await isAdminCookie(request))) {

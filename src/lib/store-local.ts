@@ -1,4 +1,4 @@
-import { priceForTemplatePaise } from "@/lib/template-catalog";
+import { templatePricePaise } from "@/lib/template-catalog-store";
 import { randomInt } from "crypto";
 import { promises as fs } from "fs";
 import path from "path";
@@ -799,7 +799,7 @@ export async function markPaid(id: string, opts: MarkPaidOpts): Promise<PaidResu
       return { wedding: db.weddings[idx], fresh: false };
     }
     const stamp = now();
-    const amountPaise = opts.amountPaise || current.amountPaise || priceForTemplatePaise(current.templateId) || db.settings.sitePricePaise;
+    const amountPaise = opts.amountPaise || current.amountPaise || (await templatePricePaise(current.templateId)) || db.settings.sitePricePaise;
     const storedPaymentId = paymentId || `${opts.method}_${nanoid(10)}`;
     const updated = weddingRecordSchema.parse({
       ...current,
@@ -1126,7 +1126,7 @@ export async function assignWeddingReferral(input: {
       payerEmail: payer.email,
       findReferrer: (code) => db.users.find((row) => row.referralCode === code) || null,
     });
-    const basePaise = priceForTemplatePaise(wedding.templateId) ?? db.settings.sitePricePaise;
+    const basePaise = (await templatePricePaise(wedding.templateId)) ?? db.settings.sitePricePaise;
     const pricing = { ...db.settings, sitePricePaise: basePaise };
     const amountPaise = checkoutAmountPaise(pricing, Boolean(picked));
     const discountPaise = basePaise - amountPaise;
