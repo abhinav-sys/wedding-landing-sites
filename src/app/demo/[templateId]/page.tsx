@@ -58,8 +58,9 @@ function demoDataFor(templateId: TemplateId): WeddingData {
 }
 
 export const dynamic = "force-static";
-// Price comes from the templates table, so admin edits show within a minute.
-export const revalidate = 60;
+// Price comes from the templates table, so admin edits show within an hour.
+// Kept long because every refresh of every demo is a KV write.
+export const revalidate = 3600;
 
 async function demoPriceInr(id: TemplateId) {
   const paise = await templatePricePaise(id);

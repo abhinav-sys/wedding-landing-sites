@@ -9,6 +9,9 @@
     "directory": ".open-next/assets",
     "binding": "ASSETS"
   },
+  // Cached pages live in KV so they can refresh without a redeploy.
+  "kv_namespaces": [{ "binding": "NEXT_INC_CACHE_KV", "id": "08ebb437b78b4534a6ece10832b344fe" }],
+  "services": [{ "binding": "WORKER_SELF_REFERENCE", "service": "kalash" }],
   "observability": {
     "enabled": true
   },

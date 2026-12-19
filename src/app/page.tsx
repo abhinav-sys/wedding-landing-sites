@@ -25,7 +25,8 @@ import { whatsappLink } from "@/lib/utils";
 import { whatsAppDigits } from "@/lib/business";
 
 export const dynamic = "force-static";
-export const revalidate = 60;
+// Each refresh writes to KV (1,000 free writes a day), so not more often than this.
+export const revalidate = 300;
 
 const steps = (fromInr: number) => [
   {

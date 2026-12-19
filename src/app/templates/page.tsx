@@ -6,7 +6,7 @@ import { TemplatesGallery } from "@/components/marketing/TemplatesGallery";
 import { storefront } from "@/lib/pricing";
 
 export const dynamic = "force-static";
-export const revalidate = 60;
+export const revalidate = 300;
 
 export const metadata: Metadata = {
   title: "Wedding invite templates",
