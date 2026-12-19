@@ -156,10 +156,10 @@ export function ChapterInvite({ design, data, watermark, weddingId, slug }: Prop
       )}
 
       {!opened ? (
-        <section className="absolute inset-0 z-10 flex flex-col items-center justify-between px-5 pb-28 pt-24 text-center">
-          <div className="rounded-t-[7rem] rounded-b-3xl border px-9 pb-6 pt-9 backdrop-blur-sm" style={card}>
+        <section className="absolute inset-0 z-10 flex flex-col items-center justify-between px-5 pb-28 pt-24 text-center [@media(max-height:700px)]:pt-20">
+          <div className="rounded-t-[7rem] rounded-b-3xl border px-9 pb-6 pt-9 backdrop-blur-sm [@media(max-height:700px)]:pb-4 [@media(max-height:700px)]:pt-5" style={card}>
             <p className="text-[11px] uppercase tracking-[0.35em]" style={{ color: colors.accent }}>{say(design.eyebrow)}</p>
-            <h1 className="mt-3 text-5xl leading-tight sm:text-7xl" style={script}>{couple}</h1>
+            <h1 className="mt-3 text-5xl leading-tight sm:text-7xl [@media(max-height:700px)]:mt-1 [@media(max-height:700px)]:text-4xl" style={script}>{couple}</h1>
             <Divider color={colors.accent} />
             <p className="mt-3 text-xs uppercase tracking-[0.2em]">{date(data.weddingDate)}</p>
           </div>
