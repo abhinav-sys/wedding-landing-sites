@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useMemo, useRef, useState } from "react";
+import { useEffect, useMemo, useRef, useState, type CSSProperties } from "react";
 import dynamic from "next/dynamic";
 import Image from "next/image";
 import { useInvite } from "@/lib/invite";
@@ -366,24 +366,17 @@ export function ApproachScene({
               }
             : null;
           // Art preview: mobile temple ~102% viewport width; desktop 39% bottom-aligned below protected hero sky.
+          // Sized by CSS media queries (classes below), not by useViewport: the server
+          // renders before it knows the screen, and a phone-sized temple jumping to
+          // desktop size was a large layout shift.
           const templeStyle = isTemple
-            ? isNarrow
-              ? {
-                  left: "50%",
-                  bottom: "-1%",
-                  width: "102%",
-                  height: "auto",
-                  aspectRatio: `${layer.refWMobile ?? layer.refW} / ${layer.refHMobile ?? layer.refH}`,
-                  transform: "translateX(-50%)",
-                }
-              : {
-                  left: "50%",
-                  bottom: "-6%",
-                  width: "39%",
-                  height: "auto",
-                  aspectRatio: `${layer.refW} / ${layer.refH}`,
-                  transform: "translateX(-50%)",
-                }
+            ? ({
+                left: "50%",
+                height: "auto",
+                transform: "translateX(-50%)",
+                "--temple-ar-m": `${layer.refWMobile ?? layer.refW} / ${layer.refHMobile ?? layer.refH}`,
+                "--temple-ar": `${layer.refW} / ${layer.refH}`,
+              } as CSSProperties)
             : null;
           // Plant the temple dhwaj flagpole cleanly atop the central kalash spire (never hanging from top header).
           const flagStyle = isFlag
@@ -404,7 +397,11 @@ export function ApproachScene({
           return (
             <div
               key={src + layer.z}
-              className="pointer-events-none absolute"
+              className={`pointer-events-none absolute${
+                isTemple
+                  ? " bottom-[-1%] w-[102%] [aspect-ratio:var(--temple-ar-m)] md:bottom-[-6%] md:w-[39%] md:[aspect-ratio:var(--temple-ar)]"
+                  : ""
+              }`}
               style={{
                 zIndex: layer.z,
                 ...(fullBleed
