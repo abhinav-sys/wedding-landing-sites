@@ -25,7 +25,6 @@ function extFromMime(mime: string) {
   if (mime.includes("png")) return "png";
   if (mime.includes("webp")) return "webp";
   if (mime.includes("gif")) return "gif";
-  if (mime.includes("svg")) return "svg";
   if (mime.includes("mpeg") || mime.includes("mp3")) return "mp3";
   if (mime.includes("wav")) return "wav";
   if (mime.includes("ogg")) return "ogg";
@@ -49,7 +48,8 @@ export async function POST(req: NextRequest) {
     }
 
     if (!b64) return jsonError("base64 or dataUrl required", 400);
-    const allowed = mime.startsWith("image/") || mime.startsWith("audio/");
+    // SVG can carry scripts, so it is not accepted.
+    const allowed = (mime.startsWith("image/") && !mime.includes("svg")) || mime.startsWith("audio/");
     if (!allowed) {
       return jsonError("Only image and audio uploads are allowed", 400);
     }

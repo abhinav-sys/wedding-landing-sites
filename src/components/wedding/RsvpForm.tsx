@@ -16,6 +16,23 @@ type FunctionState = {
 
 const MEAL_OPTIONS: MealChoice[] = ["veg", "non_veg", "jain"];
 
+const WORDS = {
+  en: {
+    confirm: "Please confirm your presence", name: "Your name", attending: "Attending", not: "Can't make it",
+    party: "Guests in your party", defaultMeal: "Default meal", functions: "Functions", guests: "Guests", meal: "Meal",
+    phone: "Phone (optional)", note: "Message (optional)", sending: "Sending…", submit: "Confirm RSVP",
+    whatsapp: "Send on WhatsApp", done: "Thank you — your RSVP is recorded.", failed: "Could not save RSVP. Please try again.",
+    meals: mealChoiceLabels,
+  },
+  hi: {
+    confirm: "कृपया अपनी उपस्थिति बताएँ", name: "आपका नाम", attending: "आ रहे हैं", not: "नहीं आ पाएँगे",
+    party: "आपके साथ कितने मेहमान", defaultMeal: "भोजन", functions: "कार्यक्रम", guests: "मेहमान", meal: "भोजन",
+    phone: "फ़ोन (वैकल्पिक)", note: "संदेश (वैकल्पिक)", sending: "भेज रहे हैं…", submit: "उत्तर भेजें",
+    whatsapp: "WhatsApp पर भेजें", done: "धन्यवाद — आपका उत्तर दर्ज हो गया।", failed: "उत्तर सहेजा नहीं जा सका। फिर कोशिश करें।",
+    meals: { veg: "शाकाहारी", non_veg: "मांसाहारी", jain: "जैन" } satisfies Record<MealChoice, string>,
+  },
+};
+
 function fieldStyle(theme: ThemeTokens) {
   return {
     borderColor: `${theme.gold}88`,
@@ -30,7 +47,9 @@ export function RsvpForm({
   whatsappNumber,
   message,
   events = [],
+  lang = "en",
 }: {
+  lang?: "en" | "hi";
   weddingId?: string;
   slug?: string;
   theme: ThemeTokens;
@@ -38,6 +57,10 @@ export function RsvpForm({
   message?: string;
   events?: WeddingEvent[];
 }) {
+  const t = WORDS[lang];
+  // Function names are stored in English and only shown in Hindi.
+  const label = (id: string, fallback: string) =>
+    (lang === "hi" && events.find((e) => e.id === id)?.hindiName) || fallback;
   const [name, setName] = useState("");
   const [guests, setGuests] = useState(1);
   const [phone, setPhone] = useState("");
@@ -157,12 +180,12 @@ export function RsvpForm({
 
   return (
     <form onSubmit={onSubmit} className="space-y-3">
-      <p className="text-sm opacity-70">{message || "Please confirm your presence"}</p>
+      <p className="text-sm opacity-70">{message || t.confirm}</p>
       <input
         required
         value={name}
         onChange={(e) => setName(e.target.value)}
-        placeholder="Your name"
+        placeholder={t.name}
         className={inputClass}
         style={fieldStyle(theme)}
       />
@@ -178,7 +201,7 @@ export function RsvpForm({
             border: `1px solid ${theme.gold}88`,
           }}
         >
-          Attending
+          {t.attending}
         </button>
         <button
           type="button"
@@ -190,13 +213,13 @@ export function RsvpForm({
             border: `1px solid ${theme.gold}88`,
           }}
         >
-          Can&apos;t make it
+          {t.not}
         </button>
       </div>
 
       {attending && (
         <>
-          <label className="block text-xs opacity-70">Guests in your party</label>
+          <label className="block text-xs opacity-70">{t.party}</label>
           <input
             type="number"
             min={1}
@@ -207,7 +230,7 @@ export function RsvpForm({
             style={fieldStyle(theme)}
           />
 
-          <label className="block text-xs opacity-70">Default meal</label>
+          <label className="block text-xs opacity-70">{t.defaultMeal}</label>
           <select
             value={mealChoice}
             onChange={(e) => setDefaultMeal(e.target.value as MealChoice)}
@@ -216,7 +239,7 @@ export function RsvpForm({
           >
             {MEAL_OPTIONS.map((opt) => (
               <option key={opt} value={opt}>
-                {mealChoiceLabels[opt]}
+                {t.meals[opt]}
               </option>
             ))}
           </select>
@@ -224,7 +247,7 @@ export function RsvpForm({
           {functions.length > 0 && (
             <fieldset className="space-y-2 border p-3" style={{ borderColor: `${theme.gold}55` }}>
               <legend className="px-1 text-xs uppercase tracking-wide opacity-70">
-                Functions
+                {t.functions}
               </legend>
               {functions.map((fn) => (
                 <div key={fn.eventId} className="space-y-2 border-b pb-2 last:border-b-0 last:pb-0" style={{ borderColor: `${theme.gold}33` }}>
@@ -240,12 +263,12 @@ export function RsvpForm({
                         })
                       }
                     />
-                    <span className="font-medium">{fn.eventName}</span>
+                    <span className="font-medium">{label(fn.eventId, fn.eventName)}</span>
                   </label>
                   {fn.attending && (
                     <div className="grid grid-cols-2 gap-2 pl-6">
                       <div>
-                        <label className="block text-[11px] opacity-60">Guests</label>
+                        <label className="block text-[11px] opacity-60">{t.guests}</label>
                         <input
                           type="number"
                           min={1}
@@ -261,7 +284,7 @@ export function RsvpForm({
                         />
                       </div>
                       <div>
-                        <label className="block text-[11px] opacity-60">Meal</label>
+                        <label className="block text-[11px] opacity-60">{t.meal}</label>
                         <select
                           value={fn.mealChoice}
                           onChange={(e) =>
@@ -274,7 +297,7 @@ export function RsvpForm({
                         >
                           {MEAL_OPTIONS.map((opt) => (
                             <option key={opt} value={opt}>
-                              {mealChoiceLabels[opt]}
+                              {t.meals[opt]}
                             </option>
                           ))}
                         </select>
@@ -291,14 +314,14 @@ export function RsvpForm({
       <input
         value={phone}
         onChange={(e) => setPhone(e.target.value)}
-        placeholder="Phone (optional)"
+        placeholder={t.phone}
         className={inputClass}
         style={fieldStyle(theme)}
       />
       <textarea
         value={note}
         onChange={(e) => setNote(e.target.value)}
-        placeholder="Message (optional)"
+        placeholder={t.note}
         rows={3}
         className={inputClass}
         style={fieldStyle(theme)}
@@ -309,7 +332,7 @@ export function RsvpForm({
         className="w-full py-3 text-sm font-medium text-white"
         style={{ background: theme.cta }}
       >
-        {status === "saving" ? "Sending…" : "Confirm RSVP"}
+        {status === "saving" ? t.sending : t.submit}
       </button>
       {wa && (
         <a
@@ -319,17 +342,17 @@ export function RsvpForm({
           className="block w-full py-3 text-center text-sm font-medium text-white"
           style={{ background: "#25D366" }}
         >
-          Send on WhatsApp
+          {t.whatsapp}
         </a>
       )}
       {status === "done" && (
         <p className="text-sm" style={{ color: theme.green }}>
-          Thank you — your RSVP is recorded.
+          {t.done}
         </p>
       )}
       {status === "error" && (
         <p className="text-sm text-red-700">
-          {errorMsg && errorMsg !== "fail" ? errorMsg : "Could not save RSVP. Please try again."}
+          {lang === "en" && errorMsg && errorMsg !== "fail" ? errorMsg : t.failed}
         </p>
       )}
     </form>

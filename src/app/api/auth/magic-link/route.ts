@@ -45,6 +45,8 @@ export async function POST(req: NextRequest) {
       });
     }
 
+    // Showing the link in the reply would let anyone sign in as anyone.
+    if (process.env.NODE_ENV === "production") return jsonError("Email sign-in is not configured", 503);
     return jsonOk({
       ok: true,
       mode: "local",

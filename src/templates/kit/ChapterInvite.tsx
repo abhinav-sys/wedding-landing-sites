@@ -225,6 +225,7 @@ export function ChapterInvite({ design, data, watermark, weddingId, slug }: Prop
                   {data.venueAddress ? ` · ${data.venueAddress}` : ""}
                 </p>
                 <RsvpForm
+                  lang={hindi ? "hi" : "en"}
                   weddingId={weddingId}
                   slug={slug}
                   theme={THEMES[design.themeId]}

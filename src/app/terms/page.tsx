@@ -26,10 +26,9 @@ export default function TermsPage() {
       </p>
       <h2>Fees</h2>
       <p>
-        The fee depends on the design chosen, starting at ₹299 (GST included) per wedding website; the amount shown at checkout applies — keeping your site
-        live for 1 year — unless a different price is shown at checkout. Build and edit are free;
-        you pay only to publish. Checkout is currently manual UPI; there is no monthly subscription
-        for the standard plan.
+        The fee depends on the design chosen, starting at ₹299 (GST included) per wedding website,
+        and keeps your site live for 1 year. The amount shown at checkout applies. Build and edit are
+        free; you pay only to publish. Moving to a costlier design after paying needs an upgrade payment. Checkout is currently manual UPI; there is no monthly subscription.
       </p>
       <h2>Your account</h2>
       <p>

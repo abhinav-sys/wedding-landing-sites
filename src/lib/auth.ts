@@ -5,9 +5,12 @@ import { isSecureRequest } from "@/lib/http";
 import { getUserById, upsertUser } from "@/lib/store";
 
 const COOKIE = "kalash_session";
-const secret = new TextEncoder().encode(
-  process.env.AUTH_SECRET || "kalash-dev-secret-change-me-in-production",
-);
+// Without a real secret the live site refuses to sign or accept sessions.
+function secret() {
+  const value = process.env.AUTH_SECRET || (process.env.NODE_ENV === "production" ? "" : "kalash-dev-secret-change-me-in-production");
+  if (!value) throw new Error("AUTH_SECRET is not set");
+  return new TextEncoder().encode(value);
+}
 
 const sessionCookieOptions = {
   httpOnly: true,
@@ -34,7 +37,7 @@ async function signSession(user: SessionUser) {
     .setSubject(user.id)
     .setIssuedAt()
     .setExpirationTime("30d")
-    .sign(secret);
+    .sign(secret());
 }
 
 export async function setSessionCookie(user: SessionUser) {
@@ -90,7 +93,7 @@ export async function getSession(): Promise<SessionUser | null> {
   const token = jar.get(COOKIE)?.value;
   if (!token) return null;
   try {
-    const { payload } = await jwtVerify(token, secret);
+    const { payload } = await jwtVerify(token, secret());
     const id = payload.sub;
     if (!id) return null;
     const user = await getUserById(id);

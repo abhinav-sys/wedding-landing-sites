@@ -13,7 +13,7 @@ const nextConfig: NextConfig = {
     const immutable = [{ key: "Cache-Control", value: "public, max-age=31536000, immutable" }];
     const images = [{ key: "Cache-Control", value: "public, max-age=86400, stale-while-revalidate=604800" }];
     return [
-      { source: "/templates/:path*", headers: immutable },
+      { source: "/templates/:path+", headers: immutable },
       { source: "/marketing/:path*", headers: immutable },
       { source: "/audio/:path*", headers: immutable },
       { source: "/images/:path*", headers: images },
