@@ -95,9 +95,9 @@ export const CATALOG_SEED: CatalogEntry[] = [
   standard("sindoor-maroon", "Sindoor Maroon", "Deep maroon and gold — a classic bridal palette.", "#7A1230", 27),
   // Unbuilt and unreviewed designs stay unlisted.
   luxury("deepotsav-ghat", "Deepotsav Ghat", "Light the lamps and drift down a dusk river under marigold arches.", "#12414A", 100, "live", true),
-  luxury("banyan-vows", "Banyan Vows", "Ribbons and lanterns under an old banyan tree.", "#2F4A2A", 101, "live"),
-  luxury("monsoon-courtyard", "Monsoon Courtyard", "Rain on a tiled courtyard with brass pots.", "#23505C", 102, "live"),
-  luxury("saffron-caravan", "Saffron Caravan", "A desert journey of tents and camel bells.", "#B5651D", 103, "live"),
+  luxury("banyan-vows", "Banyan Vows", "Ribbons and lanterns under an old banyan tree.", "#2F4A2A", 101, "live", true),
+  luxury("monsoon-courtyard", "Monsoon Courtyard", "Rain on a tiled courtyard with brass pots.", "#23505C", 102, "live", true),
+  luxury("saffron-caravan", "Saffron Caravan", "A desert journey of tents and camel bells.", "#B5651D", 103, "live", true),
   ...UNBUILT.map(([id, name, blurb, accent], i) => luxury(id, name, blurb, accent, 104 + i)),
 ];
 

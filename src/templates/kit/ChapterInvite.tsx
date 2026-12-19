@@ -1,12 +1,15 @@
 "use client";
 
 import { useEffect, useMemo, useRef, useState } from "react";
+import { Volume2, VolumeX } from "lucide-react";
 import { LanguageToggle } from "@/components/invite/LanguageToggle";
 import { RsvpForm } from "@/components/wedding/RsvpForm";
 import { useInvite } from "@/lib/invite";
 import type { TemplateId, WeddingData } from "@/lib/schema";
 import { THEMES } from "@/lib/themes";
 import { formatWeddingDate } from "@/lib/utils";
+import { Divider, FlowerFrame } from "./ornaments";
+import { useInviteSound } from "./sound";
 import type { SceneApi } from "./stage";
 
 type Words = { en: string; hi: string };
@@ -45,6 +48,7 @@ export function ChapterInvite({ design, data, watermark, weddingId, slug }: Prop
   const [opened, setOpened] = useState(false);
   const [index, setIndex] = useState(0);
   const [ready, setReady] = useState(false);
+  const sound = useInviteSound(data.musicUrl);
 
   const couple = hindi && data.brideNameHi && data.groomNameHi
     ? `${data.brideNameHi} और ${data.groomNameHi}`
@@ -95,14 +99,42 @@ export function ChapterInvite({ design, data, watermark, weddingId, slug }: Prop
   }, [ready, opened, current, chapters.length]);
 
   const { colors } = design;
-  const button = "rounded-full px-6 py-3 text-xs font-semibold uppercase tracking-[0.18em] transition disabled:opacity-30";
-  const filled = { background: colors.accent, color: colors.onAccent };
-  const card = { background: `${colors.night}cc`, borderColor: `${colors.accent}55` };
+  const button = "rounded-full px-6 py-3 text-xs font-semibold uppercase tracking-[0.18em] transition active:scale-95 disabled:opacity-30";
+  const filled = {
+    background: `linear-gradient(180deg, #ffffff55, transparent 55%), ${colors.accent}`,
+    color: colors.onAccent,
+    boxShadow: `0 0 0 2px ${colors.night}, 0 0 0 3px ${colors.accent}, 0 6px 22px #0007`,
+  };
+  const card = {
+    background: `linear-gradient(180deg, ${colors.night}e6, ${colors.night}c4)`,
+    borderColor: `${colors.accent}aa`,
+    // A second gold line inside the edge.
+    boxShadow: `inset 0 0 0 4px ${colors.night}, inset 0 0 0 5px ${colors.accent}55, 0 18px 40px #0006`,
+  };
+  // Devanagari has no script face, so Hindi keeps its own serif.
+  const script = { fontFamily: hindi ? "var(--font-tiro), serif" : "var(--font-great-vibes), cursive", color: colors.accent };
+  const next = (to: number) => {
+    sound.chime();
+    setIndex(to);
+  };
 
   return (
     <main className="fixed inset-0 overflow-hidden" style={{ background: colors.fallback, color: colors.ink }}>
       <div ref={hostRef} aria-hidden className="absolute inset-0 [&>canvas]:block [&>canvas]:h-full [&>canvas]:w-full" />
+      <FlowerFrame accent={colors.accent} />
       <LanguageToggle onDark className="absolute right-3 top-9 z-40" />
+      {opened && (
+        <button
+          type="button"
+          onClick={sound.toggle}
+          aria-label={sound.muted ? "Turn sound on" : "Turn sound off"}
+          aria-pressed={!sound.muted}
+          className="absolute left-3 top-9 z-40 flex h-11 w-11 items-center justify-center rounded-full border"
+          style={{ background: `${colors.night}cc`, borderColor: `${colors.accent}88` }}
+        >
+          {sound.muted ? <VolumeX className="h-4 w-4" aria-hidden /> : <Volume2 className="h-4 w-4" aria-hidden />}
+        </button>
+      )}
 
       {watermark && (
         <div className="pointer-events-none absolute inset-0 z-30 flex items-center justify-center">
@@ -114,12 +146,21 @@ export function ChapterInvite({ design, data, watermark, weddingId, slug }: Prop
 
       {!opened ? (
         <section className="absolute inset-0 z-10 flex flex-col items-center justify-between px-5 pb-28 pt-24 text-center">
-          <div className="rounded-3xl border px-7 py-5 backdrop-blur-sm" style={card}>
+          <div className="rounded-t-[7rem] rounded-b-3xl border px-9 pb-6 pt-9 backdrop-blur-sm" style={card}>
             <p className="text-[11px] uppercase tracking-[0.35em]" style={{ color: colors.accent }}>{say(design.eyebrow)}</p>
-            <h1 className="mt-2 font-serif text-4xl sm:text-6xl">{couple}</h1>
+            <h1 className="mt-3 text-5xl leading-tight sm:text-7xl" style={script}>{couple}</h1>
+            <Divider color={colors.accent} />
             <p className="mt-3 text-xs uppercase tracking-[0.2em]">{date(data.weddingDate)}</p>
           </div>
-          <button type="button" onClick={() => setOpened(true)} className={button} style={{ ...filled, boxShadow: `0 0 40px ${colors.accent}99` }}>
+          <button
+            type="button"
+            onClick={() => {
+              sound.start();
+              setOpened(true);
+            }}
+            className={`${button} animate-pulse motion-reduce:animate-none`}
+            style={filled}
+          >
             {say(design.openLabel)}
           </button>
         </section>
@@ -132,7 +173,8 @@ export function ChapterInvite({ design, data, watermark, weddingId, slug }: Prop
 
             {chapter.kind === "welcome" && (
               <>
-                <h2 className="mt-2 font-serif text-3xl sm:text-4xl">{couple}</h2>
+                <h2 className="mt-2 text-4xl leading-tight sm:text-5xl" style={script}>{couple}</h2>
+                <Divider color={colors.accent} />
                 {(data.brideParents || data.groomParents) && (
                   <p className="mt-2 text-xs opacity-75">{[data.brideParents, data.groomParents].filter(Boolean).join("  ·  ")}</p>
                 )}
@@ -147,7 +189,8 @@ export function ChapterInvite({ design, data, watermark, weddingId, slug }: Prop
 
             {event && (
               <>
-                <h2 className="mt-2 font-serif text-3xl">{eventName}</h2>
+                <h2 className="mt-2 text-4xl leading-tight" style={script}>{eventName}</h2>
+                <Divider color={colors.accent} />
                 <p className="mt-2 text-sm" style={{ color: colors.accent }}>
                   {date(event.date)}
                   {event.time ? ` · ${event.time}` : ""}
@@ -193,10 +236,10 @@ export function ChapterInvite({ design, data, watermark, weddingId, slug }: Prop
           </div>
 
           <nav className="mt-3 flex shrink-0 gap-3" aria-label="Invitation chapters">
-            <button type="button" onClick={() => setIndex(current - 1)} disabled={current === 0} className={`${button} border`} style={{ ...card, color: colors.ink }}>
+            <button type="button" onClick={() => next(current - 1)} disabled={current === 0} className={`${button} border`} style={{ ...card, color: colors.ink }}>
               {text.back}
             </button>
-            <button type="button" onClick={() => setIndex(current + 1)} disabled={current === chapters.length - 1} className={button} style={filled}>
+            <button type="button" onClick={() => next(current + 1)} disabled={current === chapters.length - 1} className={button} style={filled}>
               {say(design.nextLabel)}
             </button>
           </nav>

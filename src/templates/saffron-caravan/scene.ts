@@ -8,7 +8,7 @@ import { clamp01, createStage, type SceneApi } from "@/templates/kit/stage";
 const SPACING = 11;
 
 export function startCaravan(host: HTMLElement): SceneApi {
-  const s = createStage(host, 2609, ["#10133a", "#3b2a66", "#d9642e", "#f5b04a", "#7a3b1c"]);
+  const s = createStage(host, 2609, ["#0b0e30", "#3b2a66", "#d9642e", "#f7bd58", "#7a3b1c"], 0.8);
   const { scene, camera, random, solid, mesh, glow, scatter } = s;
   scene.fog = new THREE.Fog(0x8a4528, 25, 75);
   scene.add(new THREE.HemisphereLight(0xc9b8ff, 0x8a4a1c, 1.6));
@@ -56,6 +56,36 @@ export function startCaravan(host: HTMLElement): SceneApi {
     }
   }
 
+  // Lamps strung across the track between camps.
+  const bulbs: THREE.Sprite[] = [];
+  for (let camp = 0; camp < 12; camp++) {
+    const z = -camp * SPACING - 8;
+    const height = dune(0, z) + 5.2;
+    for (const x of [-3.4, 3.4]) mesh(column, wood, x, (dune(x, z) + height) / 2, z, 0.06, height - dune(x, z), 0.06);
+    s.garland(new THREE.Vector3(-3.4, height, z), new THREE.Vector3(3.4, height, z), 0.5);
+    for (let b = 1; b < 8; b++) {
+      const t = b / 8;
+      const bulb = glow(0xffc766, 0.5);
+      bulb.position.set(-3.4 + t * 6.8, height - 4 * 0.5 * t * (1 - t) - 0.22, z);
+      bulbs.push(bulb);
+    }
+  }
+
+  // A fort on the far ridge that stays ahead of the caravan.
+  const fort = new THREE.Group();
+  scene.add(fort);
+  const wall = new THREE.MeshBasicMaterial({ color: 0x4a1f3a, fog: false });
+  const window_ = new THREE.MeshBasicMaterial({ color: 0xffc766, fog: false });
+  const box = new THREE.BoxGeometry(1, 1, 1);
+  mesh(box, wall, 0, 0, 0, 30, 4, 1, fort);
+  for (let i = -5; i <= 5; i++) {
+    const tall = 5 + ((i * i * 7) % 5);
+    mesh(column, wall, i * 2.8, tall / 2, 0, 0.9, tall, 0.9, fort);
+    mesh(ball, wall, i * 2.8, tall, 0, 1.05, 1.2, 1.05, fort);
+    for (let w = 0; w < 3; w++) mesh(box, window_, i * 2.8, 1 + w * 1.4, 0.95, 0.22, 0.45, 0.05, fort);
+  }
+  s.petals([0xf59a1b, 0xffd56b], 45);
+
   // The caravan: camels built from simple shapes.
   const hide = solid(0x3d2112);
   function camel(saddle: THREE.Material) {
@@ -66,6 +96,14 @@ export function startCaravan(host: HTMLElement): SceneApi {
     mesh(column, hide, 0, 1.55, -0.78, 0.09, 0.85, 0.09, g).rotation.x = -0.62;
     mesh(ball, hide, 0, 1.92, -1.08, 0.13, 0.13, 0.24, g);
     mesh(ball, saddle, 0, 1.42, 0.2, 0.4, 0.2, 0.3, g);
+    for (const px of [-0.24, 0.24]) {
+      for (const pz of [0.02, 0.4]) mesh(column, gold, px, 1.8, pz, 0.018, 0.62, 0.018, g);
+    }
+    mesh(cone, saddle, 0, 2.27, 0.21, 0.44, 0.34, 0.44, g);
+    mesh(ball, gold, 0, 2.48, 0.21, 0.05, 0.05, 0.05, g);
+    for (const px of [-0.41, 0.41]) {
+      for (let t = 0; t < 4; t++) mesh(ball, gold, px, 1.22, 0.02 + t * 0.12, 0.035, 0.07, 0.035, g);
+    }
     const legs = [[-0.2, -0.45], [0.2, -0.45], [-0.2, 0.45], [0.2, 0.45]].map(([lx, lz]) => {
       const hip = new THREE.Group();
       hip.position.set(lx, 1, lz);
@@ -115,6 +153,8 @@ export function startCaravan(host: HTMLElement): SceneApi {
     camera.position.set(Math.sin(time * 0.3) * 0.15, y, z);
     camera.lookAt(0, y - (opened < 0 ? 0.3 : 1.1), z - 9);
     moonGlow.position.set(-9, 11, z - 45);
+    fort.position.set(0, y - 4.5, z - 62);
+    bulbs.forEach((bulb, i) => (bulb.material.opacity = 0.75 + Math.sin(time * 4 + i * 1.7) * 0.25));
 
     const part = opened < 0 ? 0 : clamp01(opened / 2.2);
     const eased = part * part * (3 - 2 * part);

@@ -6,7 +6,7 @@ import { clamp01, createStage, type SceneApi } from "@/templates/kit/stage";
  * downpour and lights the niches; each chapter turns to face the next side.
  */
 export function startCourtyard(host: HTMLElement): SceneApi {
-  const s = createStage(host, 7717, ["#2b3d48", "#5f7c87", "#9fb4b6", "#33484f"]);
+  const s = createStage(host, 7717, ["#1d2f42", "#456a7a", "#c2b7a0", "#2c3c44"], 0.6);
   const { scene, camera, random, solid, mesh, glow, scatter } = s;
   scene.fog = new THREE.Fog(0x55717b, 12, 34);
   scene.add(new THREE.HemisphereLight(0xdcefff, 0x2c2018, 1.9));
@@ -67,8 +67,11 @@ export function startCourtyard(host: HTMLElement): SceneApi {
     [[0, 0], [0.34, 0.04], [0.5, 0.35], [0.4, 0.66], [0.18, 0.76], [0.28, 0.92]].map(([x, y]) => new THREE.Vector2(x, y)),
     20,
   );
-  const frond = new THREE.PlaneGeometry(0.6, 1.9, 1, 4);
-  frond.translate(0, 0.95, 0);
+  const blade = new THREE.Shape();
+  blade.moveTo(0, 0);
+  blade.bezierCurveTo(0.45, 0.45, 0.42, 1.4, 0, 1.95);
+  blade.bezierCurveTo(-0.42, 1.4, -0.45, 0.45, 0, 0);
+  const frond = new THREE.ShapeGeometry(blade, 12);
   for (const x of [-3.4, 3.4]) {
     for (const z of [-3.4, 3.4]) {
       mesh(pot, brass, x, 0, z);
@@ -90,6 +93,44 @@ export function startCourtyard(host: HTMLElement): SceneApi {
       lamps.push(lamp);
     }
   }
+
+  // Marigold toran across every veranda, and hanging brass lamps.
+  for (let side = 0; side < 4; side++) {
+    const wing = new THREE.Group();
+    wing.rotation.y = (side * Math.PI) / 2;
+    scene.add(wing);
+    for (let p = -3; p < 3; p++) {
+      s.garland(new THREE.Vector3(p * 2.35, 3.15, -6.95), new THREE.Vector3((p + 1) * 2.35, 3.15, -6.95), 0.32, wing);
+      mesh(column, brass, (p + 0.5) * 2.35, 2.45, -6.95, 0.015, 0.5, 0.015, wing);
+      mesh(new THREE.SphereGeometry(0.13, 12, 8), brass, (p + 0.5) * 2.35, 2.15, -6.95, 1, 0.8, 1, wing);
+    }
+  }
+  // A rangoli around the basin and blossoms floating in it.
+  const rangoli = s.paint(512, 512, (c) => {
+    c.translate(256, 256);
+    ["#d9472b", "#f2b63a", "#f6ead2"].forEach((colour, ring) => {
+      c.fillStyle = colour;
+      for (let i = 0; i < 24; i++) {
+        c.save();
+        c.rotate((i / 24) * Math.PI * 2 + ring * 0.13);
+        c.beginPath();
+        c.ellipse(0, -232 + ring * 30, 13 - ring * 2, 24 - ring * 4, 0, 0, Math.PI * 2);
+        c.fill();
+        c.restore();
+      }
+    });
+  });
+  mesh(new THREE.PlaneGeometry(5.4, 5.4), new THREE.MeshBasicMaterial({ map: rangoli, transparent: true, opacity: 0.8 }), 0, 0.012, 0).rotation.x = -Math.PI / 2;
+  const blossom = new THREE.SphereGeometry(0.11, 8, 5);
+  const bloomColours = [new THREE.Color(0xf59a1b), new THREE.Color(0xe0527a), new THREE.Color(0xfff1d0)];
+  scatter(blossom, solid(0xffffff), 34, (d, i) => {
+    const a = random() * Math.PI * 2;
+    const r = Math.sqrt(random()) * 1.2;
+    d.position.set(Math.cos(a) * r, 0.4, Math.sin(a) * r);
+    d.scale.set(1, 0.45, 1);
+    return bloomColours[i % 3];
+  });
+  s.petals([0xf59a1b, 0xe0527a], 36);
 
   // Rain streaks and the rings they leave.
   const drops = 1400;
