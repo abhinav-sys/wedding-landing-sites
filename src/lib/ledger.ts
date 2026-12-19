@@ -50,6 +50,7 @@ export function buildCommission(input: {
       activeCommissionForWedding(input.commissions, input.wedding.id),
     ),
     priorNonReversed: referrer ? priorNonReversedCount(input.commissions, referrer.id) : 0,
+    salePaise: input.wedding.amountPaise,
   });
   if (!decision.ok || !referrer) return null;
   return {

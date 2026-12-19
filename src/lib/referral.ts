@@ -37,6 +37,9 @@ export const DEFAULT_REFERRAL_SETTINGS: ReferralSettings = {
   sitePricePaise: 149900,
 };
 
+/** A commission never exceeds this share of what the buyer paid. */
+export const COMMISSION_CAP_PERCENT = 20;
+
 export const REFERRAL_COOKIE = "kalash_ref";
 export const REFERRAL_COOKIE_MAX_AGE_SECONDS = 60 * 60 * 24 * 30;
 
@@ -54,7 +57,7 @@ export type CommissionDraft = {
 
 export type CommissionDecision =
   | { ok: true; phase: 1 | 2; amountPaise: number }
-  | { ok: false; reason: "no_referrer" | "self" | "duplicate" };
+  | { ok: false; reason: "no_referrer" | "self" | "duplicate" | "no_sale_amount" };
 
 function positiveInt(value: unknown, fallback: number) {
   const n = Number(value);
@@ -109,6 +112,12 @@ export function commissionPaise(phase: 1 | 2, settings: ReferralSettings) {
   return phase === 1 ? settings.phase1AmountPaise : settings.phase2AmountPaise;
 }
 
+/** The phase amount, limited to the cap and rounded down to a whole rupee. */
+export function cappedCommissionPaise(amountPaise: number, salePaise: number) {
+  const cap = Math.floor((salePaise * COMMISSION_CAP_PERCENT) / 10000) * 100;
+  return Math.max(0, Math.min(amountPaise, cap));
+}
+
 export function isSelfReferral(input: {
   payerUserId: string;
   payerEmail: string;
@@ -127,12 +136,15 @@ export function evaluateCommission(input: {
   self: boolean;
   alreadyHasActiveCommission: boolean;
   priorNonReversed: number;
+  salePaise: number;
 }): CommissionDecision {
   if (!input.hasReferrer) return { ok: false, reason: "no_referrer" };
   if (input.self) return { ok: false, reason: "self" };
   if (input.alreadyHasActiveCommission) return { ok: false, reason: "duplicate" };
   const phase = phaseForNextSale(input.priorNonReversed, input.settings);
-  return { ok: true, phase, amountPaise: commissionPaise(phase, input.settings) };
+  const amountPaise = cappedCommissionPaise(commissionPaise(phase, input.settings), input.salePaise);
+  if (!amountPaise) return { ok: false, reason: "no_sale_amount" };
+  return { ok: true, phase, amountPaise };
 }
 
 export function checkoutAmountPaise(
@@ -194,6 +206,10 @@ export function shouldApproveCommission(input: {
 }
 
 export function describePhase(settings: ReferralSettings) {
+  return `${describeAmounts(settings)}, never more than ${COMMISSION_CAP_PERCENT}% of the sale`;
+}
+
+function describeAmounts(settings: ReferralSettings) {
   if (settings.forcedPhase === 1) {
     return `Global Phase 1 — ₹${settings.phase1AmountPaise / 100} on every sale`;
   }

@@ -2,6 +2,7 @@ import { mkdtempSync } from "fs";
 import { tmpdir } from "os";
 import path from "path";
 import { beforeAll, describe, expect, it } from "vitest";
+import { cappedCommissionPaise } from "@/lib/referral";
 import type * as Store from "@/lib/store-local";
 import type { TemplateId } from "@/lib/schema";
 
@@ -33,5 +34,32 @@ describe("per-template pricing", () => {
     const wedding = await store.createWedding({ userId: buyer.id, templateId: "lotus-pond", slug: "price-grant" });
     const paid = await store.markPaid(wedding.id, { method: "manual" });
     expect(paid?.wedding.amountPaise).toBe(29900);
+  });
+});
+
+describe("referral commission cap", () => {
+  it.each([
+    [29900, 29900, 5900],
+    [49900, 29900, 5900],
+    [29900, 149900, 29900],
+    [49900, 149900, 29900],
+    [49900, 299900, 49900],
+    [29900, 0, 0],
+  ])("%i paise on a %i paise sale pays %i", (amount, sale, expected) => {
+    expect(cappedCommissionPaise(amount, sale)).toBe(expected);
+  });
+
+  it("is applied to the ledger for a ₹299 sale", async () => {
+    const referrer = await store.upsertUser("cap-ref@example.com", "Referrer");
+    const buyer = await store.upsertUser("cap-buyer@example.com", "Buyer");
+    const wedding = await store.createWedding({ userId: buyer.id, templateId: "lotus-pond", slug: "price-cap" });
+    await store.assignWeddingReferral({
+      weddingId: wedding.id,
+      payerUserId: buyer.id,
+      explicitCode: referrer.referralCode,
+    });
+    await store.markPaid(wedding.id, { method: "upi", utr: "123456789012" });
+    const dash = await store.referralDashboard(referrer.id);
+    expect(dash?.ledger[0]?.amountPaise).toBe(5900);
   });
 });

@@ -4,6 +4,7 @@ import { FormEvent, useState } from "react";
 import { Check, Copy, IndianRupee, MousePointerClick, Share2, UserPlus, Users } from "lucide-react";
 import { Badge, Button, Card, Input, Stat, Toast } from "@/components/ui";
 import type { ReferralDashboard } from "@/lib/store";
+import { COMMISSION_CAP_PERCENT } from "@/lib/referral";
 import { STARTING_PRICE_INR } from "@/lib/utils";
 
 function rupees(paise: number) {
@@ -72,7 +73,7 @@ export function ReferralDesk({ stats, link }: { stats: ReferralDashboard; link: 
           </Button>
         </div>
         <p className="mt-3 text-xs text-[var(--p-muted)]">
-          Next sale for you: Phase {stats.nextPhase} · {rupees(stats.nextAmountPaise)}. The link sets a 30-day cookie.
+          Next sale for you: Phase {stats.nextPhase} · up to {rupees(stats.nextAmountPaise)}, never more than {COMMISSION_CAP_PERCENT}% of what the buyer pays. The link sets a 30-day cookie.
         </p>
       </Card>
 

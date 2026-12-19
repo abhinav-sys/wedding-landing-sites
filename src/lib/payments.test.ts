@@ -98,6 +98,7 @@ describe("referral phase rules", () => {
       self: false,
       alreadyHasActiveCommission: false,
       priorNonReversed: 0,
+      salePaise: 299900,
     });
     const later = evaluateCommission({
       settings,
@@ -105,6 +106,7 @@ describe("referral phase rules", () => {
       self: false,
       alreadyHasActiveCommission: false,
       priorNonReversed: 10,
+      salePaise: 299900,
     });
     expect(first).toEqual({ ok: true, phase: 1, amountPaise: 29900 });
     expect(later).toEqual({ ok: true, phase: 2, amountPaise: 49900 });
@@ -125,6 +127,7 @@ describe("referral phase rules", () => {
         self: true,
         alreadyHasActiveCommission: false,
         priorNonReversed: 0,
+        salePaise: 299900,
       }).ok,
     ).toBe(false);
     expect(
@@ -134,6 +137,7 @@ describe("referral phase rules", () => {
         self: false,
         alreadyHasActiveCommission: true,
         priorNonReversed: 1,
+        salePaise: 299900,
       }),
     ).toMatchObject({ ok: false, reason: "duplicate" });
   });

@@ -67,7 +67,7 @@ describe("local payment and referral ledger", () => {
     }
 
     expect(commissions.slice(0, 10).every((amount) => amount === 29900)).toBe(true);
-    expect(commissions[10]).toBe(49900);
+    expect(commissions[10]).toBe(29900); // phase 2, capped at 20% of ₹1,499
     const dash = await store.referralDashboard(referrer.id);
     expect(dash?.paidSales).toBe(11);
     expect(dash?.nextPhase).toBe(2);
