@@ -452,6 +452,8 @@ export function ApproachScene({
                   lazy={!isTemple}
                   width={Math.max(1, Math.round(isTemple ? (isNarrow ? viewport.w * 1.02 : viewport.w * 0.42) : isMist ? viewport.w : w))}
                   height={Math.max(1, Math.round(isTemple ? ((isNarrow ? viewport.w * 1.02 : viewport.w * 0.42) * h) / Math.max(1, w) : isMist ? (viewport.w * mistRatioH) / Math.max(1, mistRatioW) : h))}
+                  // The mist box is sized by CSS alone, so its image cannot push it around.
+                  fill={isMist}
                   objectFit="contain"
                 />
               )}
