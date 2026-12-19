@@ -1,6 +1,7 @@
 import { mkdir, readFile, writeFile } from "fs/promises";
 import path from "path";
-import { dataBackend } from "@/lib/env";
+import { createClient } from "@supabase/supabase-js";
+import { dataBackend, supabaseEnv } from "@/lib/env";
 import { getServiceClient } from "@/lib/supabase/admin";
 import { CATALOG_SEED, TIER_SEED, type CatalogEntry, type PriceTier } from "@/lib/template-catalog";
 
@@ -58,7 +59,32 @@ async function writeLocal(next: Partial<Catalog>) {
 
 let cache: { at: number; data: Catalog } | null = null;
 
+/**
+ * The deploy build on CI has only the public key. The catalog is public data, so
+ * prerendering reads it with that key. A failed read stops the build instead of
+ * baking the seed prices into the site.
+ */
+async function readForBuild(url: string, anon: string): Promise<Catalog> {
+  const supabase = createClient(url, anon, { auth: { persistSession: false } });
+  const [templates, tiers] = await Promise.all([
+    supabase.from("templates").select("*"),
+    supabase.from("price_tiers").select("*"),
+  ]);
+  if (templates.error || tiers.error || !templates.data?.length || !tiers.data?.length) {
+    throw new Error(`Could not read the template catalog: ${templates.error?.message ?? tiers.error?.message ?? "no rows"}`);
+  }
+  const rows = (templates.data as Row[]).map(fromRow);
+  const visible = new Set(rows.map((r) => r.id));
+  const data = assemble((tiers.data as TierRow[]).map(fromTierRow), rows);
+  // The public key cannot see unlisted rows, so the seed must not list them again.
+  return { ...data, entries: data.entries.map((e) => (visible.has(e.id) ? e : { ...e, listed: false })) };
+}
+
 export async function getCatalog(opts: { fresh?: boolean } = {}): Promise<Catalog> {
+  const { url, anon, service } = supabaseEnv();
+  if (process.env.NEXT_PHASE === "phase-production-build" && url && anon && !service) {
+    return readForBuild(url, anon);
+  }
   if (dataBackend() !== "supabase") {
     const local = await readLocal();
     return assemble(local.tiers ?? TIER_SEED, local.entries ?? []);

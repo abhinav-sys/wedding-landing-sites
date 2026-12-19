@@ -114,8 +114,6 @@ jobs:
           NEXT_PUBLIC_APP_URL: https://kalash.kalash-weddings.workers.dev
           NEXT_PUBLIC_SUPABASE_URL: ${{ secrets.NEXT_PUBLIC_SUPABASE_URL }}
           NEXT_PUBLIC_SUPABASE_ANON_KEY: ${{ secrets.NEXT_PUBLIC_SUPABASE_ANON_KEY }}
-          # The build reads prices and templates from the database.
-          SUPABASE_SERVICE_ROLE_KEY: ${{ secrets.SUPABASE_SERVICE_ROLE_KEY }}
         run: npm run deploy:cf
 
   live:
