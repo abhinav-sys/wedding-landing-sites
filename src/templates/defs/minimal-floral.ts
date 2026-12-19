@@ -7,7 +7,7 @@ export const minimalFloralDef = makeDef({
     hindiName: "कोमल पुष्प",
     blurb: "Airy pastels, soft serif type, scalloped photo frames — quiet modern romance.",
     religion: "modern",
-    priceTierInr: 1499,
+    priceTierInr: 299,
     tier: "atelier",
     status: "preview",
     listed: true,

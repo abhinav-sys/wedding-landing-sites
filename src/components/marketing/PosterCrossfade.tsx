@@ -26,6 +26,7 @@ export function PosterCrossfade({
   priority?: boolean;
 }) {
   const [idx, setIdx] = useState(0);
+  const [preloadOthers, setPreloadOthers] = useState(false);
 
   useEffect(() => {
     if (
@@ -34,29 +35,37 @@ export function PosterCrossfade({
     ) {
       return;
     }
+    const warmTimer = window.setTimeout(() => setPreloadOthers(true), 1200);
     const timer = window.setInterval(() => {
+      setPreloadOthers(true);
       setIdx((i) => (i + 1) % POSTERS.length);
     }, 4200);
-    return () => window.clearInterval(timer);
+    return () => {
+      window.clearTimeout(warmTimer);
+      window.clearInterval(timer);
+    };
   }, []);
 
   return (
     <div className="relative h-full w-full overflow-hidden bg-[#FFF6E5]">
-      {POSTERS.map((poster, i) => (
-        <Image
-          key={poster.src}
-          src={poster.src}
-          alt={poster.alt}
-          width={390}
-          height={844}
-          sizes={sizes}
-          priority={priority && i === 0}
-          loading="eager"
-          unoptimized
-          className="absolute inset-0 h-full w-full object-cover object-top transition-opacity duration-1000 ease-in-out"
-          style={{ opacity: i === idx ? 1 : 0 }}
-        />
-      ))}
+      {POSTERS.map((poster, i) => {
+        if (i > 0 && !preloadOthers && idx !== i) return null;
+        return (
+          <Image
+            key={poster.src}
+            src={poster.src}
+            alt={poster.alt}
+            width={390}
+            height={844}
+            sizes={sizes}
+            priority={priority && i === 0}
+            loading={i === 0 ? "eager" : "lazy"}
+            unoptimized
+            className="absolute inset-0 h-full w-full object-cover object-top transition-opacity duration-1000 ease-in-out"
+            style={{ opacity: i === idx ? 1 : 0 }}
+          />
+        );
+      })}
     </div>
   );
 }

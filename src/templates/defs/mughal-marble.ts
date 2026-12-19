@@ -7,7 +7,7 @@ export const mughalMarbleDef = makeDef({
     hindiName: "संगमरमर",
     blurb: "Ivory marble, emerald and ruby inlay, arabesque jaali — a pietra dura evening.",
     religion: "muslim",
-    priceTierInr: 1499,
+    priceTierInr: 299,
     tier: "royal",
     status: "preview",
     listed: true,

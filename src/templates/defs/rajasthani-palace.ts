@@ -7,7 +7,7 @@ export const rajasthaniPalaceDef = makeDef({
     hindiName: "राजस्थानी महल",
     blurb: "Jharokha windows, pink-stone haveli arches, and desert-sunset romance.",
     religion: "hindu-north",
-    priceTierInr: 1499,
+    priceTierInr: 299,
     tier: "royal",
     status: "preview",
     listed: true,

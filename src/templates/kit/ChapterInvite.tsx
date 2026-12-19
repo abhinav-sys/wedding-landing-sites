@@ -1,0 +1,207 @@
+"use client";
+
+import { useEffect, useMemo, useRef, useState } from "react";
+import { LanguageToggle } from "@/components/invite/LanguageToggle";
+import { RsvpForm } from "@/components/wedding/RsvpForm";
+import { useInvite } from "@/lib/invite";
+import type { TemplateId, WeddingData } from "@/lib/schema";
+import { THEMES } from "@/lib/themes";
+import { formatWeddingDate } from "@/lib/utils";
+import type { SceneApi } from "./stage";
+
+type Words = { en: string; hi: string };
+
+export type InviteDesign = {
+  themeId: TemplateId;
+  load: () => Promise<(host: HTMLElement) => SceneApi>;
+  eyebrow: Words;
+  openLabel: Words;
+  nextLabel: Words;
+  colors: { ink: string; night: string; accent: string; onAccent: string; fallback: string };
+};
+
+type Props = {
+  design: InviteDesign;
+  data: WeddingData;
+  watermark: boolean;
+  weddingId?: string;
+  slug?: string;
+};
+
+const TEXT = {
+  en: { welcome: "Welcome", story: "Our story", moments: "Moments", rsvp: "RSVP", back: "Back", maps: "Open in Maps", dress: "Dress", of: "of", unpaid: "Preview · Unpaid" },
+  hi: { welcome: "स्वागत", story: "हमारी कहानी", moments: "यादें", rsvp: "आपका उत्तर", back: "पीछे", maps: "नक्शा खोलें", dress: "परिधान", of: "में से", unpaid: "पूर्वावलोकन · भुगतान बाकी" },
+};
+
+/** Opening gesture + chapter cards + RSVP, shared by every 3D design. */
+export function ChapterInvite({ design, data, watermark, weddingId, slug }: Props) {
+  const { lang } = useInvite();
+  const text = TEXT[lang === "hi" ? "hi" : "en"];
+  const say = (words: Words) => (lang === "hi" ? words.hi : words.en);
+  const hindi = lang === "hi";
+
+  const hostRef = useRef<HTMLDivElement | null>(null);
+  const apiRef = useRef<SceneApi | null>(null);
+  const [opened, setOpened] = useState(false);
+  const [index, setIndex] = useState(0);
+  const [ready, setReady] = useState(false);
+
+  const couple = hindi && data.brideNameHi && data.groomNameHi
+    ? `${data.brideNameHi} और ${data.groomNameHi}`
+    : `${data.brideName} & ${data.groomName}`;
+  const date = (iso: string) => formatWeddingDate(iso, hindi ? "hi" : "en");
+
+  const chapters = useMemo(() => {
+    const list: { kind: "welcome" | "story" | "event" | "gallery" | "rsvp"; event?: number }[] = [{ kind: "welcome" }];
+    if (data.coupleBio || data.loveStory) list.push({ kind: "story" });
+    data.events?.forEach((_, i) => list.push({ kind: "event", event: i }));
+    if (data.gallery?.length) list.push({ kind: "gallery" });
+    list.push({ kind: "rsvp" });
+    return list;
+  }, [data]);
+
+  const current = Math.min(index, chapters.length - 1);
+  const chapter = chapters[current];
+  const event = chapter.event === undefined ? undefined : data.events[chapter.event];
+  const eventName = event ? (hindi && event.hindiName) || event.name : "";
+  const label = { welcome: text.welcome, story: text.story, gallery: text.moments, rsvp: text.rsvp, event: eventName }[chapter.kind];
+
+  const { load } = design;
+  useEffect(() => {
+    const host = hostRef.current;
+    if (!host) return;
+    let cancelled = false;
+    void load().then((start) => {
+      if (cancelled) return;
+      try {
+        apiRef.current = start(host);
+        setReady(true);
+      } catch {
+        // No WebGL: the gradient behind the canvas stays and the text still reads.
+      }
+    });
+    return () => {
+      cancelled = true;
+      apiRef.current?.dispose();
+      apiRef.current = null;
+      setReady(false);
+    };
+  }, [load]);
+
+  // `ready` replays the current position if the scene finished loading late.
+  useEffect(() => {
+    if (opened) apiRef.current?.open();
+    apiRef.current?.goTo(current, opened && current === chapters.length - 1);
+  }, [ready, opened, current, chapters.length]);
+
+  const { colors } = design;
+  const button = "rounded-full px-6 py-3 text-xs font-semibold uppercase tracking-[0.18em] transition disabled:opacity-30";
+  const filled = { background: colors.accent, color: colors.onAccent };
+  const card = { background: `${colors.night}cc`, borderColor: `${colors.accent}55` };
+
+  return (
+    <main className="fixed inset-0 overflow-hidden" style={{ background: colors.fallback, color: colors.ink }}>
+      <div ref={hostRef} aria-hidden className="absolute inset-0 [&>canvas]:block [&>canvas]:h-full [&>canvas]:w-full" />
+      <LanguageToggle onDark className="absolute right-3 top-9 z-40" />
+
+      {watermark && (
+        <div className="pointer-events-none absolute inset-0 z-30 flex items-center justify-center">
+          <p className="-rotate-[24deg] whitespace-nowrap text-3xl font-semibold uppercase tracking-[0.3em] text-white/25 sm:text-6xl">
+            {text.unpaid}
+          </p>
+        </div>
+      )}
+
+      {!opened ? (
+        <section className="absolute inset-0 z-10 flex flex-col items-center justify-between px-5 pb-28 pt-24 text-center">
+          <div className="rounded-3xl border px-7 py-5 backdrop-blur-sm" style={card}>
+            <p className="text-[11px] uppercase tracking-[0.35em]" style={{ color: colors.accent }}>{say(design.eyebrow)}</p>
+            <h1 className="mt-2 font-serif text-4xl sm:text-6xl">{couple}</h1>
+            <p className="mt-3 text-xs uppercase tracking-[0.2em]">{date(data.weddingDate)}</p>
+          </div>
+          <button type="button" onClick={() => setOpened(true)} className={button} style={{ ...filled, boxShadow: `0 0 40px ${colors.accent}99` }}>
+            {say(design.openLabel)}
+          </button>
+        </section>
+      ) : (
+        <section className="absolute inset-x-0 bottom-0 z-10 flex max-h-[calc(100%-5.25rem)] flex-col items-center px-3 pb-24">
+          <div className="min-h-0 w-full max-w-xl overflow-y-auto rounded-3xl border px-5 py-5 text-center backdrop-blur-md" style={card} aria-live="polite">
+            <p className="text-[10px] uppercase tracking-[0.3em]" style={{ color: colors.accent }}>
+              {label} · {current + 1} {text.of} {chapters.length}
+            </p>
+
+            {chapter.kind === "welcome" && (
+              <>
+                <h2 className="mt-2 font-serif text-3xl sm:text-4xl">{couple}</h2>
+                {(data.brideParents || data.groomParents) && (
+                  <p className="mt-2 text-xs opacity-75">{[data.brideParents, data.groomParents].filter(Boolean).join("  ·  ")}</p>
+                )}
+                <p className="mt-3 text-sm opacity-90">{data.invitationLine}</p>
+                <p className="mt-3 font-serif text-lg" style={{ color: colors.accent }}>{date(data.weddingDate)}</p>
+              </>
+            )}
+
+            {chapter.kind === "story" && (
+              <p className="mt-3 text-sm leading-relaxed opacity-90">{[data.coupleBio, data.loveStory].filter(Boolean).join(" ")}</p>
+            )}
+
+            {event && (
+              <>
+                <h2 className="mt-2 font-serif text-3xl">{eventName}</h2>
+                <p className="mt-2 text-sm" style={{ color: colors.accent }}>
+                  {date(event.date)}
+                  {event.time ? ` · ${event.time}` : ""}
+                </p>
+                <p className="mt-1 text-sm">{event.venue || data.venueName}</p>
+                {event.dressCode && <p className="mt-1 text-xs opacity-75">{text.dress}: {event.dressCode}</p>}
+                {event.description && <p className="mt-2 text-sm opacity-90">{event.description}</p>}
+                {(event.mapLink || data.mapLink) && (
+                  <a href={event.mapLink || data.mapLink} target="_blank" rel="noreferrer" className="mt-3 inline-block text-xs underline underline-offset-4">
+                    {text.maps}
+                  </a>
+                )}
+              </>
+            )}
+
+            {chapter.kind === "gallery" && (
+              <ul className="mt-3 flex snap-x gap-3 overflow-x-auto pb-2">
+                {data.gallery.map((photo) => (
+                  <li key={photo.id} className="w-40 shrink-0 snap-center">
+                    {/* eslint-disable-next-line @next/next/no-img-element */}
+                    <img src={photo.url} alt={photo.caption || couple} loading="lazy" className="h-52 w-40 rounded-t-full border-2 object-cover" style={{ borderColor: colors.accent }} />
+                    <p className="mt-1 text-xs opacity-75">{photo.caption}</p>
+                  </li>
+                ))}
+              </ul>
+            )}
+
+            {chapter.kind === "rsvp" && (
+              <div className="mt-3 rounded-2xl bg-[#fff6e3] p-3 text-left text-[#3a1f14]">
+                <p className="mb-2 text-center text-sm">
+                  {data.venueName}
+                  {data.venueAddress ? ` · ${data.venueAddress}` : ""}
+                </p>
+                <RsvpForm
+                  weddingId={weddingId}
+                  slug={slug}
+                  theme={THEMES[design.themeId]}
+                  whatsappNumber={data.whatsappNumber}
+                  events={data.events}
+                />
+              </div>
+            )}
+          </div>
+
+          <nav className="mt-3 flex shrink-0 gap-3" aria-label="Invitation chapters">
+            <button type="button" onClick={() => setIndex(current - 1)} disabled={current === 0} className={`${button} border`} style={{ ...card, color: colors.ink }}>
+              {text.back}
+            </button>
+            <button type="button" onClick={() => setIndex(current + 1)} disabled={current === chapters.length - 1} className={button} style={filled}>
+              {say(design.nextLabel)}
+            </button>
+          </nav>
+        </section>
+      )}
+    </main>
+  );
+}

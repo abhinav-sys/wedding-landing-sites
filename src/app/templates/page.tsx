@@ -3,9 +3,11 @@ import { MarketingShell } from "@/components/marketing/MarketingShell";
 import { SiteFooter } from "@/components/marketing/SiteFooter";
 import { SiteHeader } from "@/components/marketing/SiteHeader";
 import { TemplatesGallery } from "@/components/marketing/TemplatesGallery";
-import { LISTED_TEMPLATE_LIST } from "@/lib/demo-data";
+import { listedTemplatesWithPrices } from "@/lib/pricing";
+import { STARTING_PRICE_INR } from "@/lib/utils";
 
 export const dynamic = "force-static";
+export const revalidate = 60;
 
 export const metadata: Metadata = {
   title: "Wedding invite templates",
@@ -13,7 +15,8 @@ export const metadata: Metadata = {
     "Browse Kalash wedding invitation templates — Royal Temple, Peacock Garden, Rajasthani Palace, Kerala Temple, and more.",
 };
 
-export default function TemplatesPage() {
+export default async function TemplatesPage() {
+  const templates = await listedTemplatesWithPrices();
   return (
     <MarketingShell>
       <SiteHeader solid />
@@ -26,11 +29,11 @@ export default function TemplatesPage() {
           <p className="mt-3 max-w-2xl text-base text-[var(--p-muted)]">
             Every template shares the same guest experience: opening ritual, bilingual copy,
             events, RSVP, venue map. The art, palette, and gate change. Build and edit free — pay
-            ₹1,499 (GST included) only when you publish. Site stays live for 1 year.
+            from ₹{STARTING_PRICE_INR} (GST included) only when you publish. Site stays live for 1 year.
           </p>
         </div>
       </section>
-      <TemplatesGallery templates={LISTED_TEMPLATE_LIST} />
+      <TemplatesGallery templates={templates} />
       <SiteFooter />
     </MarketingShell>
   );

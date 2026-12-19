@@ -1,7 +1,6 @@
 "use client";
 
 import dynamic from "next/dynamic";
-import { PRICE_INR } from "@/lib/utils";
 import {
   CornerToran,
   DiyaFlame,
@@ -100,7 +99,7 @@ export function GenericTemplate({
             className="rotate-[-28deg] select-none text-center text-3xl font-semibold uppercase tracking-[0.25em] opacity-[0.14] sm:text-5xl"
             style={{ color: theme.brown }}
           >
-            Preview — pay ₹{PRICE_INR} to publish
+            Preview — pay to publish
           </p>
         </div>
       )}

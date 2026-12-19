@@ -163,6 +163,12 @@ export function DarshanIntro({
   }, [mode, reduceMotion, hydrated]);
 
   useEffect(() => {
+    if (mode === "end") {
+      window.dispatchEvent(new Event("kalash:envelope-done"));
+    }
+  }, [mode]);
+
+  useEffect(() => {
     return () => {
       if (tapTimeoutRef.current) window.clearTimeout(tapTimeoutRef.current);
     };
@@ -172,6 +178,7 @@ export function DarshanIntro({
     if (mode !== "idle") return;
     if (hasEndedRef.current) return;
     setMode("playing");
+    window.dispatchEvent(new Event("kalash:envelope-opening"));
 
     try {
       window.navigator.vibrate?.(18);
@@ -231,17 +238,18 @@ export function DarshanIntro({
 
   return (
     <div className="relative">
-      <audio ref={bellAudioRef} src={`${RT}/audio/temple-bell.mp3`} preload="auto" />
+      <audio ref={bellAudioRef} src={`${RT}/audio/temple-bell.mp3`} preload="none" />
       <audio
         ref={shehnaiAudioRef}
         src={`${RT}/audio/shehnai-loop.mp3`}
-        preload="auto"
+        preload="none"
       />
 
       <AnimatePresence>
         {mode !== "end" && (
           <motion.div
             key="overlay"
+            data-envelope-overlay="1"
             className="fixed inset-0 z-50"
             style={{ background: "#1a0f0a" }}
             initial={{ opacity: 1 }}

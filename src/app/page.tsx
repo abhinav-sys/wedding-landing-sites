@@ -20,9 +20,11 @@ import { RoyalTemplePhonePreview } from "@/components/marketing/RoyalTemplePhone
 import { SiteFooter } from "@/components/marketing/SiteFooter";
 import { SiteHeader } from "@/components/marketing/SiteHeader";
 import { Badge, Button, Card } from "@/components/ui";
-import { PRICE_INR, whatsappLink } from "@/lib/utils";
+import { templatePriceInr } from "@/lib/pricing";
+import { STARTING_PRICE_INR, whatsappLink } from "@/lib/utils";
 
 export const dynamic = "force-static";
+export const revalidate = 60;
 
 const STEPS = [
   {
@@ -38,7 +40,7 @@ const STEPS = [
   {
     step: "03",
     title: "Publish & share on WhatsApp",
-    body: `Build and edit for free. Pay ₹${PRICE_INR} (GST included) once to publish your link and track every RSVP.`,
+    body: `Build and edit for free. Pay from ₹${STARTING_PRICE_INR} (GST included) once to publish your link and track every RSVP.`,
   },
 ];
 
@@ -92,13 +94,13 @@ const PRICING_INCLUDED = [
   "Event-wise RSVP dashboard & CSV export",
   "Bilingual Hindi & English support",
   "Custom URL slug + print-ready QR code",
-  "Site stays live for 1 year · ₹1,499 — GST included",
+  "Site stays live for 1 year · GST included",
 ];
 
 const FAQS = [
   {
     q: "Can I design and preview my invite before paying?",
-    a: `Yes. Build and edit your invitation and preview it with family for free. You only pay ₹${PRICE_INR} (GST included) when you publish — and your site stays live for 1 year.`,
+    a: `Yes. Build and edit your invitation and preview it with family for free. You only pay when you publish, from ₹${STARTING_PRICE_INR} (GST included) depending on the design — and your site stays live for 1 year.`,
   },
   {
     q: "Do guests need to download an app to RSVP?",
@@ -142,7 +144,8 @@ const SHOWCASE_SCENES = [
   },
 ];
 
-export default function HomePage() {
+export default async function HomePage() {
+  const royalPrice = await templatePriceInr("royal-temple");
   const wa = process.env.NEXT_PUBLIC_WHATSAPP || "919999999999";
   const waHref = whatsappLink(wa, "Namaste Kalash! I'd like a wedding invitation website.");
 
@@ -158,7 +161,7 @@ export default function HomePage() {
           <div className="max-w-xl">
               <Badge tone="gold" className="mb-4">
                 <Sparkles className="h-3.5 w-3.5" aria-hidden />
-                Royal Temple Edition · ₹{PRICE_INR} — GST included
+                Royal Temple Edition · ₹{royalPrice} — GST included
               </Badge>
 
             <h1 className="product-display-hero">
@@ -172,7 +175,7 @@ export default function HomePage() {
 
             <div className="mt-7 flex flex-wrap items-center gap-3">
               <Button href="/login?template=royal-temple" variant="primary" size="lg">
-                Create your invite — ₹{PRICE_INR}
+                Create your invite — ₹{royalPrice}
                 <ArrowRight className="h-4 w-4" aria-hidden />
               </Button>
               <Button href="/demo/royal-temple" variant="secondary" size="lg">
@@ -285,7 +288,7 @@ export default function HomePage() {
                 size="lg"
                 className="!border-white/20 !bg-[#F2C45A] !text-[#1C1917] hover:!bg-[#f6cf6b]"
               >
-                Create your invite — ₹{PRICE_INR}
+                Create your invite — ₹{royalPrice}
                 <ArrowRight className="h-4 w-4" aria-hidden />
               </Button>
               <Button
@@ -302,10 +305,11 @@ export default function HomePage() {
           <div className="relative overflow-hidden rounded-[var(--p-r-lg)] border border-white/15 shadow-[var(--p-shadow-lg)]" data-reveal>
             <div className="aspect-[16/10] w-full overflow-hidden bg-[#1C1917]">
               <Image
-                src="/templates/royal-temple/scenes/s5-courtyard-2560w.webp"
+                src="/templates/royal-temple/scenes/s5-courtyard-m-1080w.avif"
                 alt="Royal Temple sacred mandap courtyard scene"
                 width={1080}
                 height={675}
+                sizes="(max-width: 1024px) 100vw, 50vw"
                 loading="lazy"
                 className="h-full w-full object-cover"
               />
@@ -363,14 +367,14 @@ export default function HomePage() {
           <div data-reveal>
             <p className="product-eyebrow">Simple pricing</p>
             <h2 className="product-display-section mt-3">
-              One celebration, one price.
+              One payment per celebration.
             </h2>
             <p className="mt-4 max-w-md text-base leading-relaxed text-[var(--p-muted)]">
               Build and edit your entire wedding website for free. Pay only to publish — site stays live for 1 year.
             </p>
             <div className="mt-6 flex items-center gap-3 text-sm text-[var(--p-muted)]">
               <ShieldCheck className="h-5 w-5 text-[var(--p-accent)]" aria-hidden />
-              <span>Pay ₹{PRICE_INR} by UPI · GST included · live within a few hours</span>
+              <span>Pay ₹{royalPrice} by UPI · GST included · live within a few hours</span>
             </div>
           </div>
 
@@ -384,7 +388,7 @@ export default function HomePage() {
               </div>
               <div className="text-right">
                 <p className="font-serif text-4xl font-semibold text-[var(--p-ink)]">
-                  ₹{PRICE_INR}
+                  ₹{royalPrice}
                 </p>
                 <p className="text-xs text-[var(--p-muted)]">GST included · 1 year live</p>
               </div>
@@ -438,7 +442,7 @@ export default function HomePage() {
                 Have questions before your wedding week?
               </p>
               <p className="mt-1 text-sm text-[var(--p-muted)]">
-                Made in India · Pay ₹{PRICE_INR} by UPI (GST included) · Real human support on WhatsApp.
+                Made in India · Pay ₹{royalPrice} by UPI (GST included) · Real human support on WhatsApp.
               </p>
             </div>
             <Button href={waHref} external variant="secondary" size="md">

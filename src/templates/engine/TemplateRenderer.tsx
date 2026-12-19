@@ -4,7 +4,6 @@ import dynamic from "next/dynamic";
 import type { CSSProperties } from "react";
 import { SceneStage } from "@/components/cinematic/SceneStage";
 import { THEMES } from "@/lib/themes";
-import { PRICE_INR } from "@/lib/utils";
 import type { TemplateConfig } from "@/templates/engine/schema";
 import type { TemplateRenderProps } from "@/templates/generic/GenericTemplate";
 import { Envelope } from "@/templates/royal-temple/opening/Envelope";
@@ -135,7 +134,7 @@ export function TemplateRenderer({
         {watermark && (
           <div className="pointer-events-none fixed inset-0 z-30 flex items-center justify-center">
             <p className="rotate-[-28deg] select-none text-center text-3xl font-semibold uppercase tracking-[0.25em] opacity-[0.14] sm:text-5xl">
-              Preview — pay ₹{PRICE_INR} to publish
+              Preview — pay to publish
             </p>
           </div>
         )}

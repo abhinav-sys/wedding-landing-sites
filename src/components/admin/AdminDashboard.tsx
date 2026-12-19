@@ -18,6 +18,7 @@ import {
 } from "lucide-react";
 import { LISTED_TEMPLATE_LIST } from "@/lib/demo-data";
 import { ReferralAdmin } from "@/components/admin/ReferralAdmin";
+import { TemplateCatalogAdmin } from "@/components/admin/TemplateCatalogAdmin";
 import {
   Badge,
   Button,
@@ -40,7 +41,7 @@ import type {
   UserRecord,
   WeddingRecord,
 } from "@/lib/schema";
-import { coupleDisplayName, PRICE_INR, whatsappLink } from "@/lib/utils";
+import { coupleDisplayName, whatsappLink } from "@/lib/utils";
 import type { RevenueStats } from "@/lib/store";
 
 type Props = {
@@ -119,7 +120,7 @@ export function AdminDashboard({
   // Grant Access modal state
   const [grantWedding, setGrantWedding] = useState<WeddingRecord | null>(null);
   const [grantUtr, setGrantUtr] = useState("");
-  const [grantAmountInr, setGrantAmountInr] = useState(String(PRICE_INR));
+  const [grantAmountInr, setGrantAmountInr] = useState("");
 
   // Create Invite for Customer modal state
   const [createForUser, setCreateForUser] = useState<UserRecord | null>(null);
@@ -280,12 +281,13 @@ export function AdminDashboard({
   function openGrantModal(w: WeddingRecord) {
     setGrantWedding(w);
     setGrantUtr(w.utr || "");
-    setGrantAmountInr(String(w.amountPaise ? Math.round(w.amountPaise / 100) : PRICE_INR));
+    setGrantAmountInr(w.amountPaise ? String(Math.round(w.amountPaise / 100)) : "");
   }
 
   async function confirmGrantAccess() {
     if (!grantWedding) return;
-    const rupees = Number(grantAmountInr) || PRICE_INR;
+    // Blank means "the template's own price", worked out on the server.
+    const rupees = Number(grantAmountInr) || 0;
     await callWeddingAction(grantWedding.id, "mark-paid", {
       utr: grantUtr.trim(),
       amountPaise: Math.max(0, Math.round(rupees * 100)),
@@ -389,6 +391,7 @@ export function AdminDashboard({
           { id: "upi", label: "Pending UPI", count: pendingUpiWeddings.length },
           { id: "payments", label: "Accepted Payments", count: payments.length },
           { id: "referrals", label: "Referrals & Payouts", count: payouts.length },
+          { id: "templates", label: "Templates & Pricing" },
         ]}
       />
 
@@ -782,6 +785,7 @@ export function AdminDashboard({
       )}
 
       {/* TAB 4: Referrals & Payouts */}
+      {tab === "templates" && <TemplateCatalogAdmin />}
       {tab === "referrals" && (
         <ReferralAdmin settings={settings} payouts={payouts} users={users} />
       )}

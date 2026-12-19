@@ -11,7 +11,7 @@ export function MarketingShell({
   stickyCta?: { href: string; label: string };
   hideStickyCta?: boolean;
 }) {
-  const cta = stickyCta ?? { href: "/login?template=royal-temple", label: `Create invite — ₹${PRICE_INR}` };
+  const cta = stickyCta ?? { href: "/login?template=royal-temple", label: `Royal Temple invite — ₹${PRICE_INR}` };
 
   return (
     <div className={`product-shell ${hideStickyCta ? "" : "pb-24 lg:pb-0"}`}>

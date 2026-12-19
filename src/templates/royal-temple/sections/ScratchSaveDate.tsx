@@ -26,8 +26,29 @@ export function ScratchSaveDate({
   const strokeCountRef = useRef(0);
   const [revealed, setRevealed] = useState(false);
 
+  const [inView, setInView] = useState(false);
+
   useEffect(() => {
-    if (reduce || revealed) return;
+    const canvas = canvasRef.current;
+    if (!canvas || typeof IntersectionObserver === "undefined") {
+      setInView(true);
+      return;
+    }
+    const obs = new IntersectionObserver(
+      (entries) => {
+        if (entries.some((e) => e.isIntersecting)) {
+          setInView(true);
+          obs.disconnect();
+        }
+      },
+      { rootMargin: "320px 0px" },
+    );
+    obs.observe(canvas);
+    return () => obs.disconnect();
+  }, []);
+
+  useEffect(() => {
+    if (reduce || revealed || !inView) return;
     const canvas = canvasRef.current;
     if (!canvas) return;
     const ctx = canvas.getContext("2d");
@@ -103,7 +124,7 @@ export function ScratchSaveDate({
       paintCard(pattern);
     };
     paintCard(null);
-  }, [hintText, reduce, revealed]);
+  }, [hintText, reduce, revealed, inView]);
 
   const eraseAt = (e: ReactPointerEvent<HTMLCanvasElement>) => {
     const canvas = canvasRef.current;

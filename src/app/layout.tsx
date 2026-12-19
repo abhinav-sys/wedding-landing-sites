@@ -1,6 +1,5 @@
 import type { Metadata } from "next";
 import { Fraunces, Inter } from "next/font/google";
-import { inviteFontClassName } from "@/lib/invite/fonts";
 import "./globals.css";
 
 const inter = Inter({
@@ -23,7 +22,7 @@ export const metadata: Metadata = {
     template: "%s · Kalash",
   },
   description:
-    "Kalash — elegant digital wedding invitations for Indian celebrations. Build & edit free; pay ₹1,499 (GST included) only to publish. Site stays live for 1 year.",
+    "Kalash — elegant digital wedding invitations for Indian celebrations. Build & edit free; pay from ₹299 (GST included) only to publish. Site stays live for 1 year.",
   keywords: [
     "Indian wedding invitation",
     "digital wedding card",
@@ -34,7 +33,7 @@ export const metadata: Metadata = {
   openGraph: {
     title: "Kalash",
     description:
-      "Premium Indian wedding invitation websites — build free, publish for ₹1,499 (GST included).",
+      "Premium Indian wedding invitation websites — build free, publish from ₹299 (GST included).",
     locale: "en_IN",
     type: "website",
   },
@@ -47,7 +46,7 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="en">
-      <body className={`${inter.variable} ${fraunces.variable} ${inviteFontClassName} antialiased`}>
+      <body className={`${inter.variable} ${fraunces.variable} antialiased`}>
         {children}
       </body>
     </html>

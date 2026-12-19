@@ -72,6 +72,11 @@ export function useViewport() {
 let scrollTriggerConfigured = false;
 let refreshTimer: number | null = null;
 
+export function isPreviewMode(): boolean {
+  if (typeof window === "undefined") return false;
+  return new URLSearchParams(window.location.search).get("preview") === "1";
+}
+
 /** Lazy-load GSAP + ScrollTrigger with iOS mobile-resize stabilization. */
 export async function loadScrollTrigger() {
   const [{ default: gsap }, { ScrollTrigger }] = await Promise.all([

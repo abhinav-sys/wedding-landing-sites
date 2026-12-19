@@ -12,6 +12,10 @@ export const TEMPLATES: Record<TemplateId, () => Promise<TemplateModule>> = {
   "lotus-pond": () => import("@/templates/lotus-pond"),
   "mughal-marble": () => import("@/templates/mughal-marble"),
   "sindoor-maroon": () => import("@/templates/sindoor-maroon"),
+  "deepotsav-ghat": () => import("@/templates/deepotsav-ghat"),
+  "banyan-vows": () => import("@/templates/banyan-vows"),
+  "monsoon-courtyard": () => import("@/templates/monsoon-courtyard"),
+  "saffron-caravan": () => import("@/templates/saffron-caravan"),
 };
 
 function fromDef(id: TemplateId): TemplateMeta | null {
@@ -57,6 +61,65 @@ export const TEMPLATE_META_SYNC: Record<TemplateId, TemplateMeta> = {
   "lotus-pond": fromDef("lotus-pond")!,
   "mughal-marble": fromDef("mughal-marble")!,
   "sindoor-maroon": fromDef("sindoor-maroon")!,
+  "deepotsav-ghat": {
+    id: "deepotsav-ghat",
+    name: "Deepotsav Ghat",
+    hindiName: "दीपोत्सव घाट",
+    blurb: "Light the lamps and drift down a dusk river under marigold arches.",
+    religion: "hindu-north",
+    priceTierInr: 2999,
+    previewCard: "/templates/deepotsav-ghat/preview.jpg",
+    supportsHindi: true,
+    status: "live",
+    accent: "#12414A",
+    previewGradient: "from-[#06222B] via-[#A2506A] to-[#F08A3C]",
+    listed: true,
+  },
+  "banyan-vows": {
+    id: "banyan-vows",
+    name: "Banyan Vows",
+    hindiName: "वट वचन",
+    blurb: "Ribbons and lanterns under an old banyan tree.",
+    religion: "modern",
+    priceTierInr: 2999,
+    previewCard: "/templates/banyan-vows/preview.jpg",
+    supportsHindi: true,
+    status: "live",
+    accent: "#2F4A2A",
+    previewGradient: "from-[#0B1A14] via-[#1F4434] to-[#C98A4B]",
+    // Unlisted until reviewed against the finishing checklist.
+    listed: false,
+  },
+  "monsoon-courtyard": {
+    id: "monsoon-courtyard",
+    name: "Monsoon Courtyard",
+    hindiName: "सावन आँगन",
+    blurb: "Rain on a tiled courtyard with brass pots.",
+    religion: "modern",
+    priceTierInr: 2999,
+    previewCard: "/templates/monsoon-courtyard/preview.jpg",
+    supportsHindi: true,
+    status: "live",
+    accent: "#23505C",
+    previewGradient: "from-[#2B3D48] via-[#5F7C87] to-[#9FB4B6]",
+    // Unlisted until reviewed against the finishing checklist.
+    listed: false,
+  },
+  "saffron-caravan": {
+    id: "saffron-caravan",
+    name: "Saffron Caravan",
+    hindiName: "केसरिया कारवाँ",
+    blurb: "A desert journey of tents and camel bells.",
+    religion: "modern",
+    priceTierInr: 2999,
+    previewCard: "/templates/saffron-caravan/preview.jpg",
+    supportsHindi: true,
+    status: "live",
+    accent: "#B5651D",
+    previewGradient: "from-[#10133A] via-[#3B2A66] to-[#D9642E]",
+    // Unlisted until reviewed against the finishing checklist.
+    listed: false,
+  },
 };
 
 export function isTemplateListed(meta: TemplateMeta): boolean {

@@ -7,7 +7,7 @@ export const peacockGardenDef = makeDef({
     hindiName: "मोर बाग",
     blurb: "Twilight peacocks, a jaali garden gate, and jewel-teal gold — a Mughal-miniature evening.",
     religion: "hindu-north",
-    priceTierInr: 1499,
+    priceTierInr: 299,
     tier: "royal",
     status: "preview",
     listed: true,

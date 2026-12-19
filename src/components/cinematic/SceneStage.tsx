@@ -9,7 +9,7 @@ import { usePerfTier } from "@/lib/perf";
 import { THEMES, type ThemeTokens } from "@/lib/themes";
 import { ApproachScene } from "./ApproachScene";
 import { LazySceneGate } from "./LazySceneGate";
-import { loadScrollTrigger, scheduleScrollTriggerRefresh } from "./sceneUtils";
+import { isPreviewMode, loadScrollTrigger, scheduleScrollTriggerRefresh } from "./sceneUtils";
 
 type InvitationProps = {
   scene: SceneConfig;
@@ -150,7 +150,7 @@ export function SceneStage({
   }, [disabled, scenes.length]);
 
   useEffect(() => {
-    if (disabled || scenes.length === 0) return;
+    if (disabled || scenes.length === 0 || isPreviewMode()) return;
 
     let cancelled = false;
     let cleanup = () => {};

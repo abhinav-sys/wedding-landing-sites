@@ -2,6 +2,7 @@ import { revalidateTag } from "next/cache";
 import { NextRequest } from "next/server";
 import { z } from "zod";
 import { requireSession } from "@/lib/auth";
+import { templatePricePaise } from "@/lib/template-catalog-store";
 import { TEMPLATE_IDS, weddingDataSchema } from "@/lib/schema";
 import { getWeddingById, updateWedding } from "@/lib/store";
 import { forbidden, jsonError, jsonOk, notFound, unauthorized } from "@/lib/http";
@@ -42,7 +43,18 @@ export async function PATCH(req: NextRequest, ctx: Ctx) {
     }
 
     const body = patchSchema.parse(await req.json());
+    const switching = Boolean(body.templateId && body.templateId !== wedding.templateId);
+    const settled = wedding.paymentStatus === "paid" || wedding.paymentStatus === "upi_pending";
+    if (switching && settled && session.role !== "admin") {
+      const covered = Math.max(wedding.amountPaise, (await templatePricePaise(wedding.templateId)) ?? 0);
+      const wanted = (await templatePricePaise(body.templateId!)) ?? 0;
+      if (wanted > covered) {
+        return jsonError("That design costs more than you paid. Message us on WhatsApp to upgrade.", 402);
+      }
+    }
     const updated = await updateWedding(id, {
+      amountPaise: switching && !settled ? 0 : undefined,
+      discountPaise: switching && !settled ? 0 : undefined,
       templateId: body.templateId,
       slug: body.slug,
       plan: body.plan,

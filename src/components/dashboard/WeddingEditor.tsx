@@ -38,7 +38,7 @@ import {
 } from "@/lib/business";
 import { LISTED_TEMPLATE_LIST } from "@/lib/demo-data";
 import type { TemplateId, WeddingData, WeddingRecord } from "@/lib/schema";
-import { coupleDisplayName, getSiteHost, PRICE_INR, whatsappLink } from "@/lib/utils";
+import { coupleDisplayName, getSiteHost, whatsappLink } from "@/lib/utils";
 
 const STEPS = [
   { id: "0", label: "Basics" },
@@ -133,6 +133,9 @@ export function WeddingEditor({
     [wedding.referralCode, suggestedReferralCode],
   );
   const [upiCopied, setUpiCopied] = useState(false);
+  // What this wedding owes, from the server. Null while loading.
+  const [quote, setQuote] = useState<{ amountInr: number; payUrl: string } | null>(null);
+  const [savedCount, setSavedCount] = useState(0);
   const [submittingUtr, setSubmittingUtr] = useState(false);
   const [saveState, setSaveState] = useState<"saved" | "saving" | "error">("saved");
   const [message, setMessage] = useState("");
@@ -168,6 +171,7 @@ export function WeddingEditor({
         setPublished(json.wedding.published);
         setPlan(json.wedding.plan);
         setSaveState("saved");
+        setSavedCount((n) => n + 1);
       } catch (e) {
         setSaveState("error");
         setMessage(e instanceof Error ? e.message : "Save failed");
@@ -188,6 +192,25 @@ export function WeddingEditor({
     }, 450);
     return () => clearTimeout(t);
   }, [data, templateId, slug, patch]);
+
+  // Re-price after every save, so a change of design shows its new price.
+  useEffect(() => {
+    let cancelled = false;
+    setQuote(null);
+    void fetch(`/api/weddings/${wedding.id}/pay/quote`, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ referralCode }),
+    })
+      .then((res) => res.json())
+      .then((json) => {
+        if (!cancelled && json.ok) setQuote(json);
+      })
+      .catch(() => {});
+    return () => {
+      cancelled = true;
+    };
+  }, [wedding.id, referralCode, savedCount]);
 
   function update<K extends keyof WeddingData>(key: K, value: WeddingData[K]) {
     setData((d) => ({ ...d, [key]: value }));
@@ -374,10 +397,11 @@ export function WeddingEditor({
 
   const upiId = getUpiId();
   const payeeName = upiPayeeName();
-  const upiPayUrl = `upi://pay?pa=${encodeURIComponent(upiId)}&pn=${encodeURIComponent(payeeName)}&am=${PRICE_INR}&cu=INR&tn=${encodeURIComponent(`Kalash ${slug}`)}`;
+  const upiPayUrl = quote?.payUrl;
+  const price = quote ? `₹${quote.amountInr}` : "…";
   const waConfirmHref = whatsappLink(
     whatsAppDigits(),
-    `Hi Abhinav! I have paid ₹${PRICE_INR} via Google Pay/UPI for my wedding site (${coupleDisplayName(data)} — /w/${slug}).${utr ? ` UTR: ${utr}` : ""} Please activate access.`,
+    `Hi Abhinav! I have paid ${price} via Google Pay/UPI for my wedding site (${coupleDisplayName(data)} — /w/${slug}).${utr ? ` UTR: ${utr}` : ""} Please activate access.`,
   );
 
   return (
@@ -1006,7 +1030,7 @@ export function WeddingEditor({
                   <div>
                     <p className="product-eyebrow">Publish your site</p>
                     <h2 className="mt-1 text-lg font-semibold text-[var(--p-ink)]">
-                      ₹{PRICE_INR} — Pay via Google Pay / UPI
+                      {price} — Pay via Google Pay / UPI
                     </h2>
                     <p className="text-xs text-[var(--p-muted)]">
                       Current plan: {plan} · Site stays live for 1 year · Removes watermark.
@@ -1059,7 +1083,7 @@ export function WeddingEditor({
                         href={upiPayUrl}
                         className="mt-2 inline-flex w-full items-center justify-center rounded-[var(--p-r-sm)] bg-[var(--p-accent)] px-3 py-2 text-xs font-semibold text-white transition hover:bg-[var(--p-accent-hover)] sm:hidden"
                       >
-                        Open UPI App to Pay ₹{PRICE_INR}
+                        Open UPI App to Pay {price}
                       </a>
                     </div>
 
@@ -1091,7 +1115,7 @@ export function WeddingEditor({
                           </button>
                         </div>
                         <p className="mt-1.5 text-xs text-[var(--p-muted)]">
-                          Payee: <span className="font-medium text-[var(--p-ink)]">{payeeName}</span> · Amount: <span className="font-medium text-[var(--p-ink)]">₹{PRICE_INR}</span>
+                          Payee: <span className="font-medium text-[var(--p-ink)]">{payeeName}</span> · Amount: <span className="font-medium text-[var(--p-ink)]">{price}</span>
                         </p>
                       </div>
 
@@ -1100,7 +1124,7 @@ export function WeddingEditor({
                           1. Paste your UTR / UPI Transaction ID
                         </p>
                         <p className="mt-0.5 text-xs text-[var(--p-muted)]">
-                          After paying ₹{PRICE_INR}, enter the 12-digit UTR / reference number below so we can verify and publish your site.
+                          After paying {price}, enter the 12-digit UTR / reference number below so we can verify and publish your site.
                         </p>
                         <div className="mt-2.5 flex flex-wrap gap-2">
                           <div className="min-w-[180px] flex-1">

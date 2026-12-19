@@ -5,7 +5,7 @@ import { useEffect, useState } from "react";
 import { PRICE_INR } from "@/lib/utils";
 
 /** Fixed 28px demo bar centered at viewport top + bottom CTA bar; hidden in ?preview=1. */
-export function DemoChrome({ templateId }: { templateId: string }) {
+export function DemoChrome({ templateId, priceInr = PRICE_INR }: { templateId: string; priceInr?: number }) {
   const [isIframePreview, setIsIframePreview] = useState(false);
   const [lang, setLang] = useState<"en" | "hi">("en");
 
@@ -48,7 +48,7 @@ export function DemoChrome({ templateId }: { templateId: string }) {
             {lang === "hi" ? "← सभी टेम्पलेट" : "← All templates"}
           </Link>
           <span className="hidden text-[13px] text-[rgba(255,242,214,0.8)] sm:inline md:text-[14px]">
-            {lang === "hi" ? `डेमो पूर्वावलोकन · ₹${PRICE_INR} (GST सहित)` : `Live demo · ₹${PRICE_INR} — GST included`}
+            {lang === "hi" ? `डेमो पूर्वावलोकन · ₹${priceInr} (GST सहित)` : `Live demo · ₹${priceInr} — GST included`}
           </span>
         </div>
       </div>
@@ -64,7 +64,7 @@ export function DemoChrome({ templateId }: { templateId: string }) {
       >
         <span>{lang === "hi" ? "यह निमंत्रण अपनाएँ" : "Use this invite"}</span>
         <span className="inline-flex h-[30px] items-center rounded-full bg-[var(--kt-gold-light,#F2C45A)] px-3 text-[13px] font-semibold text-[var(--kt-maroon-deep,#4A0E1E)] md:text-[14px]">
-          ₹{PRICE_INR}
+          ₹{priceInr}
         </span>
       </Link>
     </>

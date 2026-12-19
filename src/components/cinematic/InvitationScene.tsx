@@ -13,6 +13,7 @@ import { formatWeddingDate } from "@/lib/utils";
 import { GaneshStroke } from "./GaneshStroke";
 import {
   clamp01,
+  isPreviewMode,
   lerp,
   loadScrollTrigger,
   resolveLayer,
@@ -128,6 +129,10 @@ export function InvitationScene({
       };
 
       const isMobile = window.innerWidth < 768;
+      if (isPreviewMode()) {
+        applyProgress(1);
+        return;
+      }
       applyProgress(0);
       const st = ScrollTrigger.create({
         trigger: root,

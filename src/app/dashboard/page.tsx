@@ -24,7 +24,7 @@ import {
   listWeddingsForUser,
   referralDashboard,
 } from "@/lib/store";
-import { coupleDisplayName, PRICE_INR } from "@/lib/utils";
+import { coupleDisplayName, STARTING_PRICE_INR } from "@/lib/utils";
 
 function statusBadge(w: WeddingRecord) {
   if (w.published && w.paymentStatus === "paid" && !w.refunded) {
@@ -34,7 +34,7 @@ function statusBadge(w: WeddingRecord) {
     return <Badge tone="warning">Awaiting UPI</Badge>;
   }
   if (w.paymentStatus !== "paid") {
-    return <Badge tone="gold">Draft · ₹{PRICE_INR} to publish</Badge>;
+    return <Badge tone="gold">Draft · not published</Badge>;
   }
   return <Badge tone="neutral">Draft</Badge>;
 }
@@ -107,7 +107,7 @@ export default async function DashboardPage() {
         <EmptyState
           icon={<Sparkles className="h-5 w-5" />}
           title="Create your first animated invite"
-          description={`Start with Royal Temple, add your names and events, preview it live, and publish for ₹${PRICE_INR} when you're ready.`}
+          description={`Start with Royal Temple, add your names and events, preview it live, and publish from ₹${STARTING_PRICE_INR} when you're ready.`}
           action={
             <Button href="/dashboard/new" variant="primary" size="md">
               Create your invite
@@ -144,7 +144,7 @@ function UnpaidHome({
     { label: "Pick Royal Temple template", done: true },
     { label: "Add couple names & events", done: Boolean(featured?.data.events?.length) },
     { label: "Preview live on mobile", done: false },
-    { label: `Pay ₹${PRICE_INR} to publish`, done: false },
+    { label: "Pay to publish", done: false },
   ];
 
   return (

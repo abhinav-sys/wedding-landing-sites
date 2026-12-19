@@ -7,7 +7,7 @@ export const keralaTempleDef = makeDef({
     hindiName: "केरल मंदिर",
     blurb: "Deep green and kasavu gold, brass nilavilakku glow, Kerala mural calm.",
     religion: "hindu-south",
-    priceTierInr: 1499,
+    priceTierInr: 299,
     tier: "royal",
     status: "preview",
     listed: true,

@@ -1,5 +1,5 @@
+import { cache } from "react";
 import type { Metadata } from "next";
-import { unstable_cache } from "next/cache";
 import { notFound, redirect } from "next/navigation";
 import WeddingSite from "@/components/wedding/WeddingSite";
 import { preloadRoyalTempleHero } from "@/templates/royal-temple/preload-hero";
@@ -12,16 +12,23 @@ import {
   getWeddingBySlug,
   markGuestOpened,
 } from "@/lib/store";
+import { getOrSetWeddingCache, runInBackground } from "@/lib/wedding-cache";
 
-const getPublishedWedding = unstable_cache(
-  async (slug: string) => {
-    const w = await getWeddingBySlug(slug);
-    if (w) return w;
-    return getWeddingByPreviousSlug(slug);
-  },
-  ["published-wedding"],
-  { revalidate: 300, tags: ["weddings"] },
-);
+const getPublishedWedding = cache(async (slug: string, bypassCache = false) => {
+  return getOrSetWeddingCache(
+    slug,
+    async () => {
+      const w = await getWeddingBySlug(slug);
+      if (w) return w;
+      return getWeddingByPreviousSlug(slug);
+    },
+    { bypassCache },
+  );
+});
+
+const getCachedGuest = cache(async (weddingId: string, token: string) => {
+  return getGuestByToken(weddingId, token);
+});
 
 type Props = {
   params: Promise<{ slug: string }>;
@@ -33,12 +40,12 @@ export const dynamic = "force-dynamic";
 export async function generateMetadata({ params, searchParams }: Props): Promise<Metadata> {
   const { slug } = await params;
   const sp = await searchParams;
-  const wedding = await getPublishedWedding(slug);
+  const wedding = await getPublishedWedding(slug, sp.preview === "1");
   if (!wedding) return { title: "Invitation not found" };
 
   let guest = null;
   if (sp.g) {
-    guest = await getGuestByToken(wedding.id, sp.g);
+    guest = await getCachedGuest(wedding.id, sp.g);
   }
   return buildInviteMetadata(wedding, guest);
 }
@@ -46,8 +53,9 @@ export async function generateMetadata({ params, searchParams }: Props): Promise
 export default async function PublishedWeddingPage({ params, searchParams }: Props) {
   const { slug } = await params;
   const sp = await searchParams;
+  const preview = sp.preview === "1";
 
-  const wedding = await getPublishedWedding(slug);
+  const wedding = await getPublishedWedding(slug, preview);
   if (!wedding) notFound();
   if (wedding.slug !== slug) {
     const qs = new URLSearchParams();
@@ -60,9 +68,11 @@ export default async function PublishedWeddingPage({ params, searchParams }: Pro
 
   let guest: Guest = null;
   if (sp.g) {
-    const record = await getGuestByToken(wedding.id, sp.g);
+    const record = await getCachedGuest(wedding.id, sp.g);
     if (record) {
-      await markGuestOpened(record.id);
+      if (!record.openedAt) {
+        runInBackground(() => markGuestOpened(record.id));
+      }
       guest = {
         id: record.id,
         token: record.token,
@@ -85,7 +95,6 @@ export default async function PublishedWeddingPage({ params, searchParams }: Pro
       : guest?.language || wedding.data.defaultLanguage || "en";
 
   const showWatermark = wedding.paymentStatus !== "paid" || wedding.refunded;
-  const preview = sp.preview === "1";
 
   if (wedding.templateId === "royal-temple") {
     preloadRoyalTempleHero();

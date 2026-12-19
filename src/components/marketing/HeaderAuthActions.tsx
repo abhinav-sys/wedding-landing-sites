@@ -33,7 +33,7 @@ export function HeaderAuthActions() {
           Dashboard
         </Button>
         {user.role === "admin" && (
-          <Button href="/admin" variant="ghost" size="sm" className="hidden sm:inline-flex">
+          <Button href="/admin" variant="ghost" size="sm">
             Admin
           </Button>
         )}

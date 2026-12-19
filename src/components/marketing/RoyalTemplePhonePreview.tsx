@@ -12,7 +12,7 @@ export function RoyalTemplePhonePreview() {
     <div className="relative mx-auto flex flex-col items-center lg:pr-4">
       {/* Soft maroon + gold ambient glow */}
       <div
-        className="pointer-events-none absolute -inset-10 rounded-full opacity-75 blur-3xl"
+        className="pointer-events-none absolute -inset-10 rounded-full opacity-75"
         style={{
           background:
             "radial-gradient(circle at 60% 40%, rgba(201,154,59,0.28) 0%, rgba(122,31,43,0.18) 50%, transparent 76%)",

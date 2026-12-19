@@ -16,7 +16,7 @@ export const metadata: Metadata = {
 
 export default function AboutPage() {
   return (
-    <MarketingShell stickyCta={{ href: "/login?template=royal-temple", label: `Create invite — ₹${priceInr}` }}>
+    <MarketingShell stickyCta={{ href: "/login?template=royal-temple", label: `Royal Temple invite — ₹${priceInr}` }}>
       <SiteHeader solid />
 
       <section className="border-b border-[var(--p-border)] bg-[var(--p-surface)] py-12 sm:py-16 lg:py-20">
@@ -67,7 +67,7 @@ export default function AboutPage() {
               Draft free, pay once
             </h2>
             <p className="mt-2 text-sm leading-relaxed text-[var(--p-muted)]">
-              Our standard plan is ₹{priceInr} — GST included. Build and edit everything with
+              Plans start at ₹299 — GST included. Build and edit everything with
               your family for free, and pay only when you are ready to publish. Site stays live for 1 year.
             </p>
           </Card>

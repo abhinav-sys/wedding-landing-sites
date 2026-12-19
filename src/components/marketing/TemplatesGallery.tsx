@@ -2,7 +2,6 @@ import Image from "next/image";
 import Link from "next/link";
 import { ArrowRight, Sparkles } from "lucide-react";
 import { Badge, Button } from "@/components/ui";
-import { PRICE_INR } from "@/lib/utils";
 import type { TemplateMeta } from "@/templates/types";
 
 /* Link used for cover; Button uses href for CTAs. */
@@ -69,7 +68,7 @@ export function TemplatesGallery({ templates }: { templates: TemplateMeta[] }) {
                   <p className="text-sm leading-relaxed text-[var(--p-muted)]">{tpl.blurb}</p>
                   <div className="mt-auto flex flex-wrap items-center gap-2 pt-2">
                     <Button href={`/dashboard/new?template=${tpl.id}`} variant="primary" size="md">
-                      Create — ₹{PRICE_INR}
+                      Create — ₹{tpl.priceTierInr}
                       <ArrowRight className="h-4 w-4" aria-hidden />
                     </Button>
                     <Button href={`/demo/${tpl.id}`} variant="secondary" size="md">

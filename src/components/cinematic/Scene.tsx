@@ -7,7 +7,7 @@ import type { WeddingData } from "@/lib/schema";
 import type { SceneConfig, SceneLayer } from "@/lib/scenes";
 import { formatWeddingDate } from "@/lib/utils";
 import { ResponsiveArt } from "./ResponsiveArt";
-import { loadScrollTrigger, useViewport } from "./sceneUtils";
+import { isPreviewMode, loadScrollTrigger, useViewport } from "./sceneUtils";
 
 const BASE_DESKTOP_W = 2560;
 const BASE_MOBILE_W = 1080;
@@ -118,6 +118,10 @@ export function Scene({
       };
 
       const isMobile = window.innerWidth < 768;
+      if (isPreviewMode()) {
+        applyProgress(0.5);
+        return;
+      }
       triggerRef.current = ScrollTrigger.create({
         trigger: root,
         start: "top top",

@@ -10,6 +10,10 @@ export const TEMPLATE_IDS = [
   "lotus-pond",
   "mughal-marble",
   "sindoor-maroon",
+  "deepotsav-ghat",
+  "banyan-vows",
+  "monsoon-courtyard",
+  "saffron-caravan",
 ] as const;
 
 export type TemplateId = (typeof TEMPLATE_IDS)[number];

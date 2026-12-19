@@ -1,12 +1,15 @@
 import { requireAdmin } from "@/lib/auth";
-import { listUsers, listWeddings } from "@/lib/store";
-import { listRsvps } from "@/lib/store";
+import { listPayments, listRsvps, listUsers, listWeddings } from "@/lib/store";
 import { forbidden, jsonError, jsonOk, unauthorized } from "@/lib/http";
 
 export async function GET() {
   try {
     await requireAdmin();
-    const [users, weddings] = await Promise.all([listUsers(), listWeddings()]);
+    const [users, weddings, ledger] = await Promise.all([
+      listUsers(),
+      listWeddings(),
+      listPayments(),
+    ]);
 
     const payments = weddings.map((w) => ({
       weddingId: w.id,
@@ -15,8 +18,8 @@ export async function GET() {
       plan: w.plan,
       paymentStatus: w.paymentStatus,
       utr: w.utr,
-      razorpayOrderId: w.razorpayOrderId,
-      razorpayPaymentId: w.razorpayPaymentId,
+      amountPaise: w.amountPaise,
+      paidAt: w.paidAt,
       published: w.published,
       updatedAt: w.updatedAt,
     }));
@@ -33,13 +36,14 @@ export async function GET() {
       users,
       weddings,
       payments,
+      ledger,
       rsvpCounts,
       stats: {
         users: users.length,
+        activeLogins: users.filter((u) => Boolean(u.lastLoginAt)).length,
         weddings: weddings.length,
         paid: weddings.filter((w) => w.paymentStatus === "paid").length,
-        upiPending: weddings.filter((w) => w.paymentStatus === "upi_pending")
-          .length,
+        upiPending: weddings.filter((w) => w.paymentStatus === "upi_pending").length,
         published: weddings.filter((w) => w.published).length,
       },
     });

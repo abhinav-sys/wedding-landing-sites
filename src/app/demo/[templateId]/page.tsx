@@ -4,6 +4,7 @@ import { DemoChrome } from "@/components/demo/DemoChrome";
 import WeddingSite from "@/components/wedding/WeddingSite";
 import { DEMO_COUPLE, TEMPLATE_META, listedTemplateMeta } from "@/lib/demo-data";
 import { TEMPLATE_IDS, type TemplateId, type WeddingData } from "@/lib/schema";
+import { templatePricePaise } from "@/lib/template-catalog-store";
 import { preloadRoyalTempleHero } from "@/templates/royal-temple/preload-hero";
 
 type Props = {
@@ -23,12 +24,15 @@ const RT_GALLERY = [
   "/templates/royal-temple/demo/gallery-celebration.webp",
 ];
 
+/** 3D designs have no art kit of their own, so their demos use the shared photos. */
+const PHOTO_DEMOS: TemplateId[] = ["deepotsav-ghat", "banyan-vows", "monsoon-courtyard", "saffron-caravan"];
+
 function kitGallery(templateId: TemplateId): string[] {
   return [1, 2, 3, 4].map((n) => `/templates/${templateId}/demo/gallery-${n}.webp`);
 }
 
 function demoDataFor(templateId: TemplateId): WeddingData {
-  if (templateId !== "royal-temple") {
+  if (templateId !== "royal-temple" && !PHOTO_DEMOS.includes(templateId)) {
     const gallery = kitGallery(templateId);
     return {
       ...DEMO_COUPLE,
@@ -54,6 +58,13 @@ function demoDataFor(templateId: TemplateId): WeddingData {
 }
 
 export const dynamic = "force-static";
+// Price comes from the templates table, so admin edits show within a minute.
+export const revalidate = 60;
+
+async function demoPriceInr(id: TemplateId) {
+  const paise = await templatePricePaise(id);
+  return paise === null ? undefined : paise / 100;
+}
 
 export async function generateStaticParams() {
   return listedTemplateMeta().map((m) => ({ templateId: m.id }));
@@ -85,7 +96,7 @@ export default async function DemoTemplatePage({ params }: Props) {
       style={{ background: isRoyal ? "var(--kt-cream, #FFF6E5)" : undefined }}
       data-demo-template={id}
     >
-      <DemoChrome templateId={id} />
+      <DemoChrome templateId={id} priceInr={await demoPriceInr(id)} />
       <WeddingSite
         data={demoDataFor(id)}
         templateId={id}

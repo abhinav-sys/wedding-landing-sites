@@ -11,9 +11,12 @@ const nextConfig: NextConfig = {
   ...(process.env.KALASH_DIST_DIR ? { distDir: process.env.KALASH_DIST_DIR } : {}),
   async headers() {
     const immutable = [{ key: "Cache-Control", value: "public, max-age=31536000, immutable" }];
+    const images = [{ key: "Cache-Control", value: "public, max-age=86400, stale-while-revalidate=604800" }];
     return [
       { source: "/templates/:path*", headers: immutable },
       { source: "/marketing/:path*", headers: immutable },
+      { source: "/audio/:path*", headers: immutable },
+      { source: "/images/:path*", headers: images },
       ...(process.env.NODE_ENV === "production"
         ? [{ source: "/_next/static/:path*", headers: immutable }]
         : []),

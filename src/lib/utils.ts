@@ -31,7 +31,10 @@ export function whatsappLink(phone: string, text: string) {
   return `https://wa.me/${normalized}?text=${encoded}`;
 }
 
+/** Royal Temple's price and the fallback when a template has none. */
 export const PRICE_INR = 1499;
+/** Cheapest plan, for general marketing copy. */
+export const STARTING_PRICE_INR = 299;
 export const PREMIUM_PRICE_INR = 2499;
 
 export function getSiteHost() {

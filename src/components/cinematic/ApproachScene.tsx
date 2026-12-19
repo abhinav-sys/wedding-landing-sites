@@ -18,6 +18,7 @@ import { ROYAL_TEMPLE_HERO_LQIP } from "@/templates/royal-temple/hero-lqip";
 import { ResponsiveArt } from "./ResponsiveArt";
 import {
   anchorPosition,
+  isPreviewMode,
   loadScrollTrigger,
   resolveLayer,
   useViewport,
@@ -70,13 +71,14 @@ export function ApproachScene({
   );
 
   useEffect(() => {
+    if (!heroSettled) return;
     const isReal =
       typeof navigator !== "undefined" &&
       !(navigator as Navigator & { webdriver?: boolean }).webdriver;
     if (!isReal) return;
     const t = window.setTimeout(() => setParticlesAllowed(true), 1200);
     return () => window.clearTimeout(t);
-  }, []);
+  }, [heroSettled]);
 
   useEffect(() => {
     let cancelled = false;
@@ -89,6 +91,7 @@ export function ApproachScene({
 
       const { gsap } = await loadScrollTrigger();
       if (cancelled) return;
+      if (isPreviewMode()) return;
 
       const root = rootRef.current;
       if (!root) return;
@@ -169,8 +172,8 @@ export function ApproachScene({
       tl.to(
         walkState,
         {
-          yPct: -4,
-          scale: 0.86,
+          yPct: -10,
+          scale: 0.74,
           duration: 0.38,
           ease: "none",
           onUpdate: () => {
@@ -178,9 +181,7 @@ export function ApproachScene({
             if (!el) return;
             el.dataset.walkY = String(walkState.yPct);
             el.dataset.walkScale = String(walkState.scale);
-            if (!bobRaf.current) {
-              el.style.transform = `translate3d(-50%, ${walkState.yPct}%, 0) scale(${walkState.scale})`;
-            }
+            el.style.transform = `translate3d(-50%, ${walkState.yPct}%, 0) scale(${walkState.scale})`;
           },
         },
         "walk",
@@ -298,6 +299,26 @@ export function ApproachScene({
     ? couple.w / Math.max(1, couple.h)
     : 700 / 926;
   const coupleW = coupleH * coupleAspect;
+
+  const hasHeroPhoto = Boolean(
+    wedding.heroPhotoUrl && !wedding.heroPhotoUrl.includes("s2-couple-"),
+  );
+  const maxNameLen = Math.max(
+    wedding.groomName.trim().length,
+    wedding.brideName.trim().length,
+  );
+  const isCompactHero = hasHeroPhoto || maxNameLen > 10;
+  const compactDisplaySize = isCompactHero
+    ? viewport.w < 768
+      ? 36
+      : viewport.w < 1280
+        ? 48
+        : viewport.h <= 760 || maxNameLen > 18
+          ? 56
+          : 64
+    : undefined;
+  const heroPhotoW = isNarrow ? 116 : viewport.h <= 760 ? 132 : 156;
+  const heroPhotoH = isNarrow ? 140 : viewport.h <= 760 ? 160 : 188;
 
   return (
     <section
@@ -430,8 +451,8 @@ export function ApproachScene({
                     return [wTok, wTok] as [number, number];
                   })()}
                   sizes={isTemple ? (isNarrow ? "400px" : "42vw") : isMist ? "100vw" : "45vw"}
-                  priority={isTemple || isMist}
-                  lazy={!(isTemple || isMist)}
+                  priority={isTemple}
+                  lazy={!isTemple}
                   width={Math.max(1, Math.round(isTemple ? (isNarrow ? viewport.w * 1.02 : viewport.w * 0.42) : isMist ? viewport.w : w))}
                   height={Math.max(1, Math.round(isTemple ? ((isNarrow ? viewport.w * 1.02 : viewport.w * 0.42) * h) / Math.max(1, w) : isMist ? (viewport.w * mistRatioH) / Math.max(1, mistRatioW) : h))}
                   objectFit="contain"
@@ -482,41 +503,44 @@ export function ApproachScene({
           {t("rt.hero.shri")}
         </p>
         <p
-          className="rt-eyebrow relative z-10 mt-4"
+          className={`rt-eyebrow relative z-10 ${isCompactHero ? "mt-2" : "mt-4"}`}
           style={{ color: "#4A0E1E" }}
         >
           {t("rt.hero.together")}
         </p>
-        {wedding.heroPhotoUrl && !wedding.heroPhotoUrl.includes("s2-couple-") && (
+        {hasHeroPhoto && (
           <div
-            className="relative z-10 mx-auto my-3 overflow-hidden border-2 border-[#C99A3B] bg-[#FFF8EA] shadow-lg"
+            className="relative z-10 mx-auto my-2 overflow-hidden border-2 border-[#C99A3B] bg-[#FFF8EA] shadow-lg"
             style={{
-              width: isNarrow ? 148 : 192,
-              height: isNarrow ? 180 : 234,
+              width: heroPhotoW,
+              height: heroPhotoH,
               borderRadius: "999px 999px 16px 16px",
             }}
           >
             <Image
               src={wedding.heroPhotoUrl}
               alt={`${wedding.groomName} & ${wedding.brideName}`}
-              width={192}
-              height={234}
+              width={heroPhotoW}
+              height={heroPhotoH}
+              loading="eager"
               unoptimized
-              className="h-full w-full object-cover"
+              className="h-full w-full object-cover object-[50%_25%]"
             />
           </div>
         )}
         <h1
-          className="rt-display relative z-10 mt-6"
+          className={`rt-display relative z-10 ${isCompactHero ? "mt-2" : "mt-6"}`}
           style={{
             color: "#4A0E1E",
+            fontSize: compactDisplaySize,
+            lineHeight: isCompactHero ? 1.02 : undefined,
             textShadow: "0 1px 1px rgba(255, 248, 234, 0.7)",
           }}
         >
           {wedding.groomName}
         </h1>
         <p
-          className="rt-script rt-lead relative z-10 -my-2"
+          className={`rt-script rt-lead relative z-10 ${isCompactHero ? "my-0.5" : "-my-2"}`}
           style={{ color: "#5A1722" }}
         >
           {t("rt.hero.weds")}
@@ -525,14 +549,21 @@ export function ApproachScene({
           className="rt-display relative z-10"
           style={{
             color: "#4A0E1E",
+            fontSize: compactDisplaySize,
+            lineHeight: isCompactHero ? 1.02 : undefined,
             textShadow: "0 1px 1px rgba(255, 248, 234, 0.7)",
           }}
         >
           {wedding.brideName}
         </p>
         <p
-          className="rt-lead relative z-10 mt-6 italic"
-          style={{ color: "#4A0E1E" }}
+          className={`rt-lead relative z-10 ${isCompactHero ? "mt-3" : "mt-6"} italic`}
+          style={{
+            color: "#4A0E1E",
+            fontWeight: 600,
+            textShadow:
+              "0 1px 10px rgba(255, 246, 229, 0.95), 0 0 18px rgba(255, 246, 229, 0.85)",
+          }}
         >
           {formatWeddingDate(wedding.weddingDate, lang)}
           {wedding.venueAddress || wedding.venueName

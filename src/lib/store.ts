@@ -1,6 +1,7 @@
 import { dataBackend } from "@/lib/env";
 import * as local from "@/lib/store-local";
 import * as remote from "@/lib/store-supabase";
+import { invalidateWeddingCache } from "@/lib/wedding-cache";
 
 function api() {
   return dataBackend() === "supabase" ? remote : local;
@@ -31,7 +32,11 @@ export const getWeddingBySlug = (slug: string) => api().getWeddingBySlug(slug);
 export const getWeddingByPreviousSlug = (slug: string) => api().getWeddingByPreviousSlug(slug);
 export const isSlugAvailable: typeof local.isSlugAvailable = (slug, exceptWeddingId) =>
   api().isSlugAvailable(slug, exceptWeddingId);
-export const changeSlug: typeof local.changeSlug = (id, newSlug) => api().changeSlug(id, newSlug);
+export const changeSlug: typeof local.changeSlug = async (id, newSlug) => {
+  const res = await api().changeSlug(id, newSlug);
+  invalidateWeddingCache();
+  return res;
+};
 export const listGuests = (weddingId: string) => api().listGuests(weddingId);
 export const createGuests: typeof local.createGuests = (weddingId, inputs) =>
   api().createGuests(weddingId, inputs);
@@ -45,10 +50,26 @@ export const recordAnalytics: typeof local.recordAnalytics = (event) => api().re
 export const analyticsSummary: typeof local.analyticsSummary = (weddingId, sinceIso) =>
   api().analyticsSummary(weddingId, sinceIso);
 export const createWedding: typeof local.createWedding = (input) => api().createWedding(input);
-export const updateWedding: typeof local.updateWedding = (id, patch) => api().updateWedding(id, patch);
-export const markPaid: typeof local.markPaid = (id, opts) => api().markPaid(id, opts);
-export const submitUtr = (id: string, utr: string) => api().submitUtr(id, utr);
-export const refundWedding = (id: string, reason?: string) => api().refundWedding(id, reason);
+export const updateWedding: typeof local.updateWedding = async (id, patch) => {
+  const res = await api().updateWedding(id, patch);
+  invalidateWeddingCache(res?.slug);
+  return res;
+};
+export const markPaid: typeof local.markPaid = async (id, opts) => {
+  const res = await api().markPaid(id, opts);
+  invalidateWeddingCache(res?.wedding?.slug);
+  return res;
+};
+export const submitUtr = async (id: string, utr: string) => {
+  const res = await api().submitUtr(id, utr);
+  invalidateWeddingCache(res?.slug);
+  return res;
+};
+export const refundWedding = async (id: string, reason?: string) => {
+  const res = await api().refundWedding(id, reason);
+  invalidateWeddingCache(res?.slug);
+  return res;
+};
 export const listRsvps = (weddingId: string) => api().listRsvps(weddingId);
 export const createRsvp: typeof local.createRsvp = (input) => api().createRsvp(input);
 export const updateRsvp: typeof local.updateRsvp = (id, input) => api().updateRsvp(id, input);

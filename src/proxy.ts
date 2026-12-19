@@ -1,4 +1,3 @@
-import { jwtVerify } from "jose";
 import { NextResponse, type NextRequest } from "next/server";
 import { REFERRAL_COOKIE, REFERRAL_COOKIE_MAX_AGE_SECONDS } from "@/lib/referral";
 import type { TemplateId } from "@/lib/schema";
@@ -20,6 +19,7 @@ async function isAdminCookie(request: NextRequest): Promise<boolean> {
   const token = request.cookies.get(SESSION_COOKIE)?.value;
   if (!token) return false;
   try {
+    const { jwtVerify } = await import("jose");
     const { payload } = await jwtVerify(token, secret);
     return payload.role === "admin";
   } catch {
@@ -64,5 +64,11 @@ export async function proxy(request: NextRequest) {
 }
 
 export const config = {
-  matcher: ["/demo/:path*", "/"],
+  matcher: [
+    "/demo/:path*",
+    {
+      source: "/",
+      has: [{ type: "query", key: "ref" }],
+    },
+  ],
 };

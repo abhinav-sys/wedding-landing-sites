@@ -1,3 +1,4 @@
+import { templatePricePaise } from "@/lib/template-catalog-store";
 import { randomInt } from "crypto";
 import { nanoid } from "nanoid";
 import { buildCommission, matureCommissionList, approvedUnlockedPaise } from "@/lib/ledger";
@@ -522,13 +523,15 @@ export async function getWeddingBySlug(slug: string) {
 
 export async function getWeddingByPreviousSlug(slug: string) {
   const needle = slug.trim().toLowerCase();
-  const { data, error } = await client().from("weddings").select("*");
-  fail(error, "Failed to load weddings");
-  const match = (data || []).find((row) => {
-    const prev = Array.isArray(row.previous_slugs) ? row.previous_slugs : [];
-    return prev.some((value: string) => String(value).toLowerCase() === needle);
-  });
-  return match ? toWedding(match as Record<string, unknown>) : null;
+  if (!needle) return null;
+  const { data, error } = await client()
+    .from("weddings")
+    .select("*")
+    .contains("previous_slugs", [needle])
+    .limit(1)
+    .maybeSingle();
+  fail(error, "Failed to load wedding by previous slug");
+  return data ? toWedding(data as Record<string, unknown>) : null;
 }
 
 export async function isSlugAvailable(slug: string, exceptWeddingId?: string) {
@@ -635,19 +638,22 @@ export async function deleteGuest(id: string) {
 }
 
 export async function getGuestByToken(slugOrWeddingId: string, token: string) {
-  let weddingId = slugOrWeddingId;
-  const byId = await getWeddingById(slugOrWeddingId);
-  if (!byId) {
-    const bySlug = await getWeddingBySlug(slugOrWeddingId);
-    if (!bySlug) return null;
-    weddingId = bySlug.id;
-  } else {
-    weddingId = byId.id;
-  }
+  const { data: direct, error: directErr } = await client()
+    .from("guests")
+    .select("*")
+    .eq("wedding_id", slugOrWeddingId)
+    .eq("token", token)
+    .maybeSingle();
+  fail(directErr, "Failed to load guest");
+  if (direct) return toGuest(direct as Record<string, unknown>);
+
+  // Fallback when caller passed a wedding slug instead of wedding_id.
+  const bySlug = await getWeddingBySlug(slugOrWeddingId);
+  if (!bySlug) return null;
   const { data, error } = await client()
     .from("guests")
     .select("*")
-    .eq("wedding_id", weddingId)
+    .eq("wedding_id", bySlug.id)
     .eq("token", token)
     .maybeSingle();
   fail(error, "Failed to load guest");
@@ -817,7 +823,7 @@ export async function markPaid(id: string, opts: MarkPaidOpts): Promise<PaidResu
   }
   const settings = await loadSettings();
   const stamp = now();
-  const amountPaise = opts.amountPaise || current.amountPaise || settings.sitePricePaise;
+  const amountPaise = opts.amountPaise || current.amountPaise || (await templatePricePaise(current.templateId)) || settings.sitePricePaise;
   const storedPaymentId = paymentId || `${opts.method}_${nanoid(10)}`;
   const updated = weddingRecordSchema.parse({
     ...current,
@@ -1087,7 +1093,10 @@ export async function assignWeddingReferral(input: {
     payerEmail: payer.email,
     findReferrer: (code) => referrers.find((row) => row.referralCode === code) || null,
   });
-  const settings = await loadSettings();
+  const loaded = await loadSettings();
+  // Price is per template (templates table); fall back to the global site price.
+  const basePaise = (await templatePricePaise(wedding.templateId)) ?? loaded.sitePricePaise;
+  const settings = { ...loaded, sitePricePaise: basePaise };
   const amountPaise = checkoutAmountPaise(settings, Boolean(picked));
   const discountPaise = settings.sitePricePaise - amountPaise;
   const next = await updateWedding(wedding.id, {

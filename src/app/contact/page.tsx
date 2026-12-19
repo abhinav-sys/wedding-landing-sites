@@ -9,6 +9,7 @@ import {
   addressLine,
   brandName,
   supportEmail,
+  supportPhoneDisplay,
   whatsAppDigits,
 } from "@/lib/business";
 import { whatsappLink } from "@/lib/utils";
@@ -74,10 +75,10 @@ export default function ContactPage() {
               <div className="flex h-10 w-10 items-center justify-center rounded-[10px] bg-[var(--p-accent-soft)] text-[var(--p-accent)]">
                 <MessageCircle className="h-5 w-5" aria-hidden />
               </div>
-              <h2 className="mt-4 text-lg font-semibold text-[var(--p-ink)]">WhatsApp</h2>
+              <h2 className="mt-4 text-lg font-semibold text-[var(--p-ink)]">WhatsApp &amp; Phone</h2>
               <p className="mt-2 text-sm leading-relaxed text-[var(--p-muted)]">
-                Fastest way to reach {brandName} for setup help, custom questions, or urgent
-                edits.
+                Fastest way to reach {brandName} for setup help, payment confirmation, or urgent
+                edits: <span className="font-semibold text-[var(--p-ink)]">{supportPhoneDisplay}</span>.
               </p>
             </div>
             <div className="mt-5">

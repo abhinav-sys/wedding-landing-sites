@@ -14,7 +14,8 @@ import {
 import type { SessionUser } from "@/lib/auth";
 import { cn } from "@/lib/utils";
 
-function navFromPath(pathname: string): "overview" | "referrals" | "new" {
+function navFromPath(pathname: string): "overview" | "referrals" | "new" | "admin" {
+  if (pathname.startsWith("/admin")) return "admin";
   if (pathname.startsWith("/dashboard/referrals")) return "referrals";
   if (pathname.startsWith("/dashboard/new")) return "new";
   return "overview";
@@ -128,14 +129,30 @@ export function DashboardShell({
             </span>
             <span className="font-serif text-lg font-semibold text-[var(--p-ink)]">Kalash</span>
           </Link>
-          <form action="/api/auth/logout" method="post">
+          <div className="flex items-center gap-2">
+            {session.role === "admin" && (
+              <Link
+                href="/admin"
+                className={cn(
+                  "inline-flex min-h-[36px] items-center gap-1.5 rounded-[var(--p-r-sm)] border px-2.5 py-1 text-xs font-medium transition",
+                  active === "admin"
+                    ? "border-[var(--p-accent)] bg-[var(--p-accent-soft)] text-[var(--p-accent)]"
+                    : "border-[var(--p-border-strong)] bg-[var(--p-surface)] text-[var(--p-ink)]",
+                )}
+              >
+                <Shield className="h-3.5 w-3.5" aria-hidden />
+                Admin
+              </Link>
+            )}
+            <form action="/api/auth/logout" method="post">
               <button
                 type="submit"
                 className="inline-flex min-h-[44px] items-center gap-1.5 rounded-[var(--p-r-sm)] border border-[var(--p-border-strong)] px-3 py-1.5 text-xs font-medium text-[var(--p-ink)]"
               >
-              Sign out
-            </button>
-          </form>
+                Sign out
+              </button>
+            </form>
+          </div>
         </header>
 
         <main className="mx-auto w-full max-w-6xl flex-1 px-4 py-6 pb-24 sm:px-6 lg:px-8 lg:py-8 lg:pb-12">
@@ -178,6 +195,18 @@ export function DashboardShell({
           >
             <Gift className="h-4 w-4" aria-hidden />
             <span>Refer</span>
+          </Link>
+        )}
+        {session.role === "admin" && (
+          <Link
+            href="/admin"
+            className={cn(
+              "flex flex-col items-center gap-0.5 rounded-lg px-3 py-1 text-[11px] font-medium",
+              active === "admin" ? "text-[var(--p-accent)]" : "text-[var(--p-muted)]",
+            )}
+          >
+            <Shield className="h-4 w-4" aria-hidden />
+            <span>Admin</span>
           </Link>
         )}
       </nav>

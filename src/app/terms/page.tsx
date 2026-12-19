@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { PolicyPageShell } from "@/components/marketing/PolicyPageShell";
-import { brandName, legalEntity, priceInr } from "@/lib/business";
+import { brandName, legalEntity } from "@/lib/business";
 
 export const dynamic = "force-static";
 
@@ -26,7 +26,7 @@ export default function TermsPage() {
       </p>
       <h2>Fees</h2>
       <p>
-        The standard fee is ₹{priceInr} (GST included) per wedding website — keeping your site
+        The fee depends on the design chosen, starting at ₹299 (GST included) per wedding website; the amount shown at checkout applies — keeping your site
         live for 1 year — unless a different price is shown at checkout. Build and edit are free;
         you pay only to publish. Checkout is currently manual UPI; there is no monthly subscription
         for the standard plan.

@@ -9,6 +9,7 @@ import type { SceneConfig } from "@/lib/scenes";
 import type { ThemeTokens } from "@/lib/themes";
 import {
   clamp01,
+  isPreviewMode,
   lerp,
   loadScrollTrigger,
   resolveLayer,
@@ -44,10 +45,14 @@ export function CelebrationsScene({
   const panelRef = useRef<HTMLDivElement | null>(null);
 
   const couplePhotoUrl =
-    wedding.celebrationsPhotoUrl || wedding.gallery?.[2]?.url || wedding.heroPhotoUrl;
+    wedding.celebrationsPhotoUrl || wedding.heroPhotoUrl || wedding.gallery?.[0]?.url;
 
   const useMobile = viewport.w <= 1200 || tier === "low";
   const isNarrow = viewport.w < 768;
+  const outerSize = isNarrow
+    ? Math.round(Math.max(204, Math.min(252, viewport.w * 0.58, viewport.h * 0.31)))
+    : Math.round(Math.max(244, Math.min(324, viewport.h * 0.41)));
+  const innerSize = Math.round(outerSize * 0.72);
 
   const layers = useMemo(
     () => scene.layers.map((l) => resolveLayer(l, viewport.w, useMobile)),
@@ -80,6 +85,14 @@ export function CelebrationsScene({
       const root = pinRef.current;
       if (!root) return;
       triggerRef.current?.kill?.();
+
+      if (isPreviewMode()) {
+        if (leftRef.current) gsap.set(leftRef.current, { xPercent: 0, opacity: 1 });
+        if (rightRef.current) gsap.set(rightRef.current, { xPercent: 0, opacity: 1 });
+        if (photoRef.current) gsap.set(photoRef.current, { y: 0, opacity: 1 });
+        if (titleRef.current) titleRef.current.style.opacity = "1";
+        return;
+      }
 
       if (leftRef.current) {
         gsap.set(leftRef.current, { xPercent: -18, opacity: 0 });
@@ -236,9 +249,9 @@ export function CelebrationsScene({
             ref={photoRef}
             className="pointer-events-none absolute left-1/2 z-[2] -translate-x-1/2"
             style={{
-              top: "56%",
-              width: isNarrow ? 172 : 228,
-              height: isNarrow ? 172 : 228,
+              top: isNarrow ? "52%" : "49%",
+              width: outerSize,
+              height: outerSize,
               opacity: 0,
             }}
           >
@@ -250,21 +263,21 @@ export function CelebrationsScene({
             >
               {FEATHER_ANGLES.map((angle) => (
                 <g key={angle} transform={`rotate(${angle} 100 100)`}>
-                  <line x1="100" y1="34" x2="100" y2="76" stroke="#C99A3B" strokeWidth="1.4" opacity="0.85" />
-                  <ellipse cx="100" cy="20" rx="7" ry="10.5" fill="#1F294D" opacity="0.92" />
-                  <ellipse cx="100" cy="20" rx="4.2" ry="6.3" fill="#C99A3B" />
-                  <circle cx="100" cy="19" r="2.1" fill="#7A1F2B" />
-                  <circle cx="99.3" cy="17.8" r="0.7" fill="#FFF6E5" opacity="0.9" />
+                  <line x1="100" y1="26" x2="100" y2="76" stroke="#C99A3B" strokeWidth="1.4" opacity="0.85" />
+                  <ellipse cx="100" cy="16" rx="6.2" ry="9" fill="#1F294D" opacity="0.92" />
+                  <ellipse cx="100" cy="16" rx="3.7" ry="5.4" fill="#C99A3B" />
+                  <circle cx="100" cy="15.2" r="1.8" fill="#7A1F2B" />
+                  <circle cx="99.4" cy="14.2" r="0.6" fill="#FFF6E5" opacity="0.9" />
                 </g>
               ))}
             </svg>
             <div
-              className="absolute overflow-hidden rounded-full border-2 border-[#C99A3B] bg-[#FFF8EA] shadow-xl"
+              className="absolute overflow-hidden rounded-full border-[3px] border-[#C99A3B] bg-[#FFF8EA] shadow-xl ring-1 ring-[#F2C45A]/45"
               style={{
                 left: "50%",
                 top: "50%",
-                width: isNarrow ? 112 : 150,
-                height: isNarrow ? 112 : 150,
+                width: innerSize,
+                height: innerSize,
                 transform: "translate(-50%, -50%)",
               }}
             >
@@ -272,9 +285,9 @@ export function CelebrationsScene({
                 src={couplePhotoUrl}
                 alt={`${wedding.groomName} & ${wedding.brideName}`}
                 unoptimized
-                width={150}
-                height={150}
-                className="h-full w-full object-cover"
+                width={innerSize}
+                height={innerSize}
+                className="h-full w-full object-cover object-[50%_25%]"
               />
             </div>
           </div>

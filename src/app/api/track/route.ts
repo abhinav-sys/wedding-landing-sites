@@ -28,7 +28,7 @@ const trackBodySchema = z.object({
 export async function POST(req: NextRequest) {
   const ua = req.headers.get("user-agent") || "";
   if (isBotUserAgent(ua)) {
-    return jsonError("Ignored", 400);
+    return jsonOk({ ok: true, skipped: "bot" });
   }
   if (respectDoNotTrack(req.headers.get("dnt"))) {
     return jsonOk({ ok: true, skipped: "dnt" });
