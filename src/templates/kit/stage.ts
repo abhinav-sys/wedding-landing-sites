@@ -10,6 +10,8 @@ export type SceneApi = {
   open: () => void;
   /** Travel to a chapter. `final` marks the last (RSVP) chapter. */
   goTo: (stop: number, final: boolean) => void;
+  /** Optional: what each chapter is, so a world can dress a place for it. */
+  rooms?: (chapters: string[]) => void;
   dispose: () => void;
 };
 
@@ -189,6 +191,7 @@ export function createStage(host: HTMLElement, seed: number, sky: string[], bloo
     let openedAt = -1;
     let final = false;
     let time = 0;
+    let lift = 0;
     let last = performance.now();
     let id = 0;
     const frame = (now: number) => {
@@ -199,6 +202,12 @@ export function createStage(host: HTMLElement, seed: number, sky: string[], bloo
       stop += (target - stop) * (still ? 1 : Math.min(1, delta * 1.5));
       const state: Frame = { time: still ? 0 : time, delta, stop, opened: openedAt < 0 ? -1 : time - openedAt, final };
       update(state);
+      // On a phone the cards cover the lower screen (the cover card the upper one),
+      // so slide the picture into the part the guest can actually see.
+      const want = camera.aspect < 1 ? (openedAt < 0 ? -0.12 : 0.2) : 0;
+      lift += (want - lift) * (still ? 1 : Math.min(1, delta * 2));
+      const { clientWidth: w, clientHeight: h } = host;
+      if (w && h) camera.setViewOffset(w, h, 0, Math.round(h * lift), w, h);
       updaters.forEach((each) => each(state));
       if (composer) composer.render(delta);
       else renderer.render(scene, camera);
@@ -231,7 +240,7 @@ export function createStage(host: HTMLElement, seed: number, sky: string[], bloo
     };
   }
 
-  return { scene, camera, random, paint, solid, mesh, glow, scatter, petals, garland, stars, run, still };
+  return { scene, camera, renderer, random, paint, solid, mesh, glow, scatter, petals, garland, stars, run, still };
 }
 
 export const clamp01 = (v: number) => Math.max(0, Math.min(1, v));

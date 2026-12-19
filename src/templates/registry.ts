@@ -16,6 +16,7 @@ export const TEMPLATES: Record<TemplateId, () => Promise<TemplateModule>> = {
   "banyan-vows": () => import("@/templates/banyan-vows"),
   "monsoon-courtyard": () => import("@/templates/monsoon-courtyard"),
   "saffron-caravan": () => import("@/templates/saffron-caravan"),
+  "sheesh-mahal": () => import("@/templates/sheesh-mahal"),
 };
 
 function fromDef(id: TemplateId): TemplateMeta | null {
@@ -104,6 +105,20 @@ export const TEMPLATE_META_SYNC: Record<TemplateId, TemplateMeta> = {
     previewGradient: "from-[#2B3D48] via-[#5F7C87] to-[#9FB4B6]",
     // Unlisted until reviewed against the finishing checklist.
     listed: false,
+  },
+  "sheesh-mahal": {
+    id: "sheesh-mahal",
+    name: "Sheesh Mahal",
+    hindiName: "शीश महल",
+    blurb: "Walk through chambers of mirror and gold, one for each celebration.",
+    religion: "modern",
+    priceTierInr: 2999,
+    previewCard: "/templates/sheesh-mahal/preview.jpg",
+    supportsHindi: true,
+    status: "live",
+    accent: "#7A2A52",
+    previewGradient: "from-[#12061A] via-[#3A1140] to-[#7A3A22]",
+    listed: true,
   },
   "saffron-caravan": {
     id: "saffron-caravan",

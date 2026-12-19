@@ -72,8 +72,9 @@ export function startCourtyard(host: HTMLElement): SceneApi {
   blade.bezierCurveTo(0.45, 0.45, 0.42, 1.4, 0, 1.95);
   blade.bezierCurveTo(-0.42, 1.4, -0.45, 0.45, 0, 0);
   const frond = new THREE.ShapeGeometry(blade, 12);
-  for (const x of [-3.4, 3.4]) {
-    for (const z of [-3.4, 3.4]) {
+  // Outside the circle the camera travels, so a leaf can never fill the screen.
+  for (const x of [-5.3, 5.3]) {
+    for (const z of [-5.3, 5.3]) {
       mesh(pot, brass, x, 0, z);
       for (let l = 0; l < 6; l++) {
         const stalk = new THREE.Group();

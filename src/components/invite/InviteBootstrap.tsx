@@ -6,7 +6,7 @@ import { MusicConsent } from "@/components/invite/MusicConsent";
 
 /** Mount analytics + audio engine once per invite. */
 /** 3D designs start their own sound from the opening tap, so they need no prompt. */
-const OWN_SOUND = ["deepotsav-ghat", "banyan-vows", "monsoon-courtyard", "saffron-caravan"];
+const OWN_SOUND = ["deepotsav-ghat", "banyan-vows", "monsoon-courtyard", "saffron-caravan", "sheesh-mahal"];
 
 export function InviteBootstrap() {
   useTrack();

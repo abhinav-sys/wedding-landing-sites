@@ -20,6 +20,8 @@ export type InviteDesign = {
   eyebrow: Words;
   openLabel: Words;
   nextLabel: Words;
+  /** Show one of the couple photos, each in a different frame, on the ceremony cards. */
+  photos?: boolean;
   colors: { ink: string; night: string; accent: string; onAccent: string; fallback: string };
 };
 
@@ -35,6 +37,14 @@ const TEXT = {
   en: { welcome: "Welcome", story: "Our story", moments: "Moments", rsvp: "RSVP", back: "Back", maps: "Open in Maps", dress: "Dress", of: "of", unpaid: "Preview · Unpaid" },
   hi: { welcome: "स्वागत", story: "हमारी कहानी", moments: "यादें", rsvp: "आपका उत्तर", back: "पीछे", maps: "नक्शा खोलें", dress: "परिधान", of: "में से", unpaid: "पूर्वावलोकन · भुगतान बाकी" },
 };
+
+const FRAMES = [
+  { borderRadius: "999px 999px 14px 14px" },
+  { borderRadius: "999px" },
+  { clipPath: "polygon(30% 0, 70% 0, 100% 30%, 100% 70%, 70% 100%, 30% 100%, 0 70%, 0 30%)" },
+  { borderRadius: "48% 10px 48% 10px" },
+  { clipPath: "polygon(50% 0, 100% 24%, 100% 100%, 0 100%, 0 24%)" },
+];
 
 /** Opening gesture + chapter cards + RSVP, shared by every 3D design. */
 export function ChapterInvite({ design, data, watermark, weddingId, slug }: Props) {
@@ -95,8 +105,9 @@ export function ChapterInvite({ design, data, watermark, weddingId, slug }: Prop
   // `ready` replays the current position if the scene finished loading late.
   useEffect(() => {
     if (opened) apiRef.current?.open();
+    apiRef.current?.rooms?.(chapters.map((c) => (c.event === undefined ? c.kind : data.events[c.event].name)));
     apiRef.current?.goTo(current, opened && current === chapters.length - 1);
-  }, [ready, opened, current, chapters.length]);
+  }, [ready, opened, current, chapters, data]);
 
   const { colors } = design;
   const button = "rounded-full px-6 py-3 text-xs font-semibold uppercase tracking-[0.18em] transition active:scale-95 disabled:opacity-30";
@@ -165,7 +176,7 @@ export function ChapterInvite({ design, data, watermark, weddingId, slug }: Prop
           </button>
         </section>
       ) : (
-        <section className="absolute inset-x-0 bottom-0 z-10 flex max-h-[calc(100%-5.25rem)] flex-col items-center px-3 pb-24">
+        <section className={`absolute inset-x-0 bottom-0 z-10 flex ${design.photos ? "max-h-[70%]" : "max-h-[64%]"} flex-col items-center px-3 pb-24 sm:max-h-[calc(100%-5.25rem)]`}>
           <div className="min-h-0 w-full max-w-xl overflow-y-auto rounded-3xl border px-5 py-5 text-center backdrop-blur-md" style={card} aria-live="polite">
             <p className="text-[10px] uppercase tracking-[0.3em]" style={{ color: colors.accent }}>
               {label} · {current + 1} {text.of} {chapters.length}
@@ -189,6 +200,15 @@ export function ChapterInvite({ design, data, watermark, weddingId, slug }: Prop
 
             {event && (
               <>
+                {design.photos && data.gallery?.length > 0 && (
+                  // eslint-disable-next-line @next/next/no-img-element
+                  <img
+                    src={data.gallery[chapter.event! % data.gallery.length].url}
+                    alt={couple}
+                    className="mx-auto mt-2 h-20 w-16 object-cover"
+                    style={{ ...FRAMES[chapter.event! % FRAMES.length], boxShadow: `0 0 0 2px ${colors.accent}` }}
+                  />
+                )}
                 <h2 className="mt-2 text-4xl leading-tight" style={script}>{eventName}</h2>
                 <Divider color={colors.accent} />
                 <p className="mt-2 text-sm" style={{ color: colors.accent }}>

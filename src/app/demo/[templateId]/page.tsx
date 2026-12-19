@@ -25,7 +25,7 @@ const RT_GALLERY = [
 ];
 
 /** 3D designs have no art kit of their own, so their demos use the shared photos. */
-const PHOTO_DEMOS: TemplateId[] = ["deepotsav-ghat", "banyan-vows", "monsoon-courtyard", "saffron-caravan"];
+const PHOTO_DEMOS: TemplateId[] = ["deepotsav-ghat", "banyan-vows", "monsoon-courtyard", "saffron-caravan", "sheesh-mahal"];
 
 function kitGallery(templateId: TemplateId): string[] {
   return [1, 2, 3, 4].map((n) => `/templates/${templateId}/demo/gallery-${n}.webp`);
