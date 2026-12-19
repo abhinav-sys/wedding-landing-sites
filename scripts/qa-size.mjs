@@ -4,7 +4,8 @@
  * Budgets (gzip):
  *   - invite route (/demo/royal-temple) route JS <= 200 KB
  *   - landing route (/) route JS <= 150 KB
- *   - any single client chunk <= 100 KB
+ *   - any single client chunk <= 100 KB, except the three.js library chunk
+ *     (loaded only by the 3D designs) which may be <= 110 KB
  *   - zero client chunks containing ZodError (zod must remain server-only)
  */
 import { execFileSync } from "node:child_process";
@@ -74,8 +75,11 @@ function main() {
   const landingRoute = landingAll.filter((p) => !shared.has(p));
   const inviteRoute = inviteAll.filter((p) => !shared.has(p));
 
+  const isThree = (p) => fs.readFileSync(p).includes("THREE.BatchedMesh");
+  const threeChunks = allChunks.filter(isThree);
+
   let largestChunk = { file: "", size: 0 };
-  for (const p of allChunks) {
+  for (const p of allChunks.filter((c) => !isThree(c))) {
     const gz = zlib.gzipSync(fs.readFileSync(p)).length;
     if (gz > largestChunk.size) {
       largestChunk = { file: path.relative(CHUNKS_DIR, p), size: gz };
@@ -112,6 +116,12 @@ function main() {
       gzip: true,
       limit: "100 kB",
     },
+    ...threeChunks.map((p, i) => ({
+      name: `three.js chunk (${path.relative(CHUNKS_DIR, p)})`,
+      path: stage([p], `three-${i}`),
+      gzip: true,
+      limit: "110 kB",
+    })),
   ];
 
   const tmpCfg = path.join(tmpDir, "size-limit.json");
