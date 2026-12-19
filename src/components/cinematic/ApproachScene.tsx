@@ -523,6 +523,8 @@ export function ApproachScene({
               width={heroPhotoW}
               height={heroPhotoH}
               loading="eager"
+              // Hidden behind the envelope at first, so it must not be preloaded ahead of it.
+              fetchPriority="low"
               unoptimized
               className="h-full w-full object-cover object-[50%_25%]"
             />

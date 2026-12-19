@@ -70,7 +70,8 @@ export function GallerySection() {
                   alt={item.caption || ""}
                   fill
                   unoptimized
-                  loading={i < 2 ? "eager" : "lazy"}
+                  // Eager photos here were fetched before the envelope, far above, had painted.
+                  loading="lazy"
                   sizes={isFeatured ? "(max-width:768px) 100vw, 760px" : "(max-width:768px) 260px, 380px"}
                   className="object-cover"
                   style={{ objectPosition: isFeatured ? "50% 30%" : frame.objectPosition }}
